@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@layer base {
+  h1 {
+    @apply text-[88px] font-medium leading-[92px];
+  }
+  h2 {
+    @apply text-[64px] font-medium leading-[68px];
+  }
+  h3 {
+    @apply text-[48px] font-medium leading-[52px];
+  }
+  h4 {
+    @apply text-[32px] font-medium leading-[36px];
+  }
+  h5 {
+    @apply text-[24px] font-medium leading-[26px];
+  }
+  h6 {
+    @apply text-[20px] font-medium leading-[24px];
+  }
+}
+
+@layer utilities {
+  .sub-title-1 {
+    @apply text-[20px] font-medium leading-[22px];
+  }
+  .sub-title-2 {
+    @apply text-[18px] font-medium leading-[20px];
+  }
+  .sub-title-3 {
+    @apply text-[16px] font-medium leading-[18px];
+  }
+}

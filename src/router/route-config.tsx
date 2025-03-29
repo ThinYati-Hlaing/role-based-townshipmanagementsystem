@@ -1,0 +1,38 @@
+import PageTitle from "../components/PageTitle";
+import { ROUTE_PATHs } from "../constants/route_paths";
+import { AnnouncementPage, DashboardPage, LoginPage } from "../pages";
+import ProtectedRoute from "./ProtectedRoute";
+
+export const routeConfigLists = [
+  {
+    path: ROUTE_PATHs.DASHBOARD,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Dashboard " />
+          <DashboardPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.ANNOUNCEMENT,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Anouncement" />
+          <AnnouncementPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.LOGIN,
+    element: (
+      <>
+        <PageTitle title="Login" />
+        <LoginPage />
+      </>
+    ),
+  },
+];
