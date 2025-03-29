@@ -12,22 +12,22 @@ export default function DashboardPage() {
     dispatch(systemLogout());
   };
   return (
-    <div className=" p-5 space-y-3">
+    <div className="w-full space-y-3 p-5">
       <h6>Dashboard page</h6>
       <button
-        className=" cursor-pointer bg-blue-700 text-white p-3 rounded-md"
+        className="cursor-pointer rounded-md bg-blue-700 p-3 text-white"
         onClick={handleLogout}
       >
         Logout
         {isLoading && "..."}
       </button>
-      <div className=" space-y-2">
+      <div className="space-y-2">
         <h6>Access Menus</h6>
-        <ul className=" space-y-2">
+        <ul className="space-y-2">
           {menus.map((menu) => (
             <li
               key={menu.id}
-              className=" border p-2 rounded-md w-fit sub-title-3"
+              className="sub-title-3 w-fit rounded-md border p-2"
             >
               {menu.name}
             </li>
