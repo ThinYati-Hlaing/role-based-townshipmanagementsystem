@@ -1,6 +1,12 @@
 import PageTitle from "../components/PageTitle";
 import { ROUTE_PATHs } from "../constants/route_paths";
-import { AnnouncementPage, DashboardPage, LoginPage } from "../pages";
+import {
+  AnnouncementPage,
+  DashboardPage,
+  LoginPage,
+  TeamTask,
+  Create,
+} from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 
 export const routeConfigLists = [
@@ -22,6 +28,28 @@ export const routeConfigLists = [
         <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
           <PageTitle title="Anouncement" />
           <AnnouncementPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.TEAM_TASK,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="TeamTask" />
+          <TeamTask />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CREATE,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Create" />
+          <Create />
         </ProtectedRoute>
       </>
     ),

@@ -1,34 +1,116 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@theme {
+  /* Custom Colors */
+  --color-pink: #fce2e3;
+  --color-green-50: #e6f6ee;
+  --color-green-100: #b0e3c9;
+  --color-green-200: #8ad6af;
+  --color-green-300: #54c38a;
+  --color-green-400: #33b874;
+  --color-green-500: #00a651;
+  --color-green-600: #00974a;
+  --color-green-700: #00763a;
+  --color-green-800: #005b2d;
+  --color-green-900: #004622;
+  --color-yellow-50: #fef8e8;
+  --color-yellow-100: #fbe9b8;
+  --color-yellow-200: #f9de96;
+  --color-yellow-300: #f7cf66;
+  --color-yellow-400: #f5c548;
+  --color-yellow-500: #f3b71a;
+  --color-yellow-600: #dda718;
+  --color-yellow-700: #ad8212;
+  --color-yellow-800: #86650e;
+  --color-yellow-900: #664d0b;
+  --color-blue-50: #e6e6fe;
+  --color-blue-100: #b0b0fc;
+  --color-blue-200: #8a8afa;
+  --color-blue-300: #5454f8;
+  --color-blue-400: #3333f6;
+  --color-blue-500: #0000f4;
+  --color-blue-600: #0000de;
+  --color-blue-700: #0000ad;
+  --color-blue-800: #000086;
+  --color-blue-900: #000066;
+  --color-gray-50: #6d6d6d;
+  --color-gray-100: #888888;
+  --color-warning: #ff7d1e;
+  --color-danger: #ff0000;
+  --color-red-2: #e9413f;
+  --color-info: #0066ff;
+  --color-success: #00d415;
+  --color-neutral-1: #22282c;
+  --color-neutral-2: #888888;
+  --color-neutral-3: #dddddd;
+  --color-neutral-4: #f5f5f5;
+  --color-neutral-5: #ffffff;
+  --color-inactive: #909090;
+  --color-black: #000000;
+  --color-chat-color: #263238;
+  /* Custom Fonts */
+  /* --font-sans: "Inter", sans-serif; */
+  --font-heading: "Poppins", sans-serif; /* Heading Font */
+}
+* {
+  font-family: var(--font-heading) !important;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+:root {
+  padding: 24px;
+}
 
 @layer base {
   h1 {
-    @apply text-[88px] font-medium leading-[92px];
+    @apply text-[88px] leading-[92px] font-medium;
   }
   h2 {
-    @apply text-[64px] font-medium leading-[68px];
+    @apply text-[64px] leading-[68px] font-medium;
   }
   h3 {
-    @apply text-[48px] font-medium leading-[52px];
+    @apply text-[48px] leading-[52px] font-medium;
   }
   h4 {
-    @apply text-[32px] font-medium leading-[36px];
+    @apply text-[32px] leading-[36px] font-medium;
   }
   h5 {
-    @apply text-[24px] font-medium leading-[26px];
+    @apply text-[24px] leading-[26px] font-medium;
   }
   h6 {
-    @apply text-[20px] font-medium leading-[24px];
+    @apply text-[20px] leading-[24px] font-medium;
   }
 }
 
 @layer utilities {
   .sub-title-1 {
-    @apply text-[20px] font-medium leading-[22px];
+    @apply text-[20px] leading-[22px] font-medium;
   }
   .sub-title-2 {
-    @apply text-[18px] font-medium leading-[20px];
+    @apply text-[18px] leading-[20px] font-medium;
   }
   .sub-title-3 {
-    @apply text-[16px] font-medium leading-[18px];
+    @apply text-[16px] leading-[18px] font-medium;
   }
+  .body-1 {
+    @apply text-[20px] leading-[20px] font-normal;
+  }
+  .body-2 {
+    @apply text-[18px] leading-[18px] font-normal;
+  }
+  .body-3 {
+    @apply text-[16px] leading-[16px] font-normal;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  background: transparent; /* Optional: makes scrollbar invisible */
+}
+
+.custom-scrollbar {
+  -ms-overflow-style: none; /* Hide scrollbar in IE & Edge */
+  scrollbar-width: none; /* Hide scrollbar in Firefox */
 }

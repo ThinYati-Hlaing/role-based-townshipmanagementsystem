@@ -37,15 +37,15 @@ export default function LoginPage() {
     return <Navigate to="/" />;
   }
   return (
-    <div className="w-full h-screen grid place-items-center">
+    <div className="grid h-screen w-full place-items-center">
       <form
         action=""
         onSubmit={handleSubmit(handleLogin)}
-        className=" w-[90%] md:w-[300px] space-y-2"
+        className="w-[90%] space-y-2 md:w-[300px]"
       >
         <input
           type="text"
-          className=" border w-full px-3 py-2 rounded-md"
+          className="w-full rounded-md border px-3 py-2"
           placeholder="Username"
           {...register("username")}
         />
@@ -54,7 +54,7 @@ export default function LoginPage() {
         )}
         <input
           type="password"
-          className=" border w-full px-3 py-2 rounded-md"
+          className="w-full rounded-md border px-3 py-2"
           placeholder="Password"
           {...register("password")}
         />
@@ -63,9 +63,9 @@ export default function LoginPage() {
         )}
         <button
           type="submit"
-          className=" w-full px-5 py-2 bg-blue-800 rounded-md text-white cursor-pointer"
+          className="w-full cursor-pointer rounded-md bg-blue-800 px-5 py-2 text-white"
         >
-          Login
+          Login mgh
         </button>
       </form>
     </div>
