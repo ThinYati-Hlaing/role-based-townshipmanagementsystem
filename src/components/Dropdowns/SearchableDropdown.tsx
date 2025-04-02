@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
 
-
 type Option = {
   value: string;
   label: string;
@@ -28,8 +27,8 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
     setSearch(query);
     setFilteredOptions(
       options.filter((option) =>
-        option.label.toLowerCase().includes(query.toLowerCase())
-      )
+        option.label.toLowerCase().includes(query.toLowerCase()),
+      ),
     );
   };
 
@@ -43,34 +42,34 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
   return (
     <div className="relative w-[284px]">
       <div
-        className="border p-2 rounded cursor-pointer bg-white"
+        className="cursor-pointer rounded border bg-white p-2"
         onClick={() => setIsOpen(!isOpen)}
       >
         {selectedOption ? selectedOption.label : placeholder}
       </div>
 
       {isOpen && (
-        <div className="absolute mt-2 w-full bg-white border rounded shadow-lg">
+        <div className="absolute mt-2 w-full rounded border bg-white shadow-lg">
           <ul className="max-h-40 p-2">
             <div className="relative w-full">
               <img
                 src={LocalIcon.search}
                 alt=""
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5"
+                className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform"
               />
               <input
                 type="text"
                 value={search}
                 onChange={handleSearchChange}
                 placeholder="Search"
-                className="w-full p-1 pl-10 pr-5 border border-gray-300 rounded focus:outline-none"
+                className="w-full rounded border border-gray-300 p-1 pr-5 pl-10 focus:outline-none"
               />
             </div>
             {filteredOptions.length > 0 ? (
               filteredOptions.map((option) => (
                 <li
                   key={option.value}
-                  className="p-2 cursor-pointer hover:bg-gray-200"
+                  className="cursor-pointer p-2 hover:bg-gray-200"
                   onClick={() => handleSelect(option)}
                 >
                   {option.label}
@@ -86,7 +85,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
         <img
           src={LocalIcon.smallDown}
           alt=""
-          className="absolute right-3 top-1/2 transform -translate-y-1/2"
+          className="absolute top-1/2 right-3 -translate-y-1/2 transform"
         />
       </div>
     </div>

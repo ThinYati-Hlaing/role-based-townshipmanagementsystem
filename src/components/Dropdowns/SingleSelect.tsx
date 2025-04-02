@@ -1,0 +1,121 @@
+import React, { useEffect, useRef, useState } from "react";
+import LocalIcon from "../../assets/index";
+
+interface CustomDropdownProps {
+  options: string[];
+  selectedCustomer: string | null;
+  setSelectedCustomer: React.Dispatch<React.SetStateAction<string | null>>;
+  isModalOpen: boolean;
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const SingleSelect: React.FC<CustomDropdownProps> = ({
+  options,
+  selectedCustomer,
+  setSelectedCustomer,
+  isModalOpen,
+  setIsModalOpen,
+  setAddressModalVisible,
+}) => {
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [search, setSearch] = useState("");
+  const [filteredOptions, setFilteredOptions] = useState<string[]>(options);
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const query = event.target.value;
+    setSearch(query);
+    setFilteredOptions(
+      options.filter((option) =>
+        option.toLowerCase().includes(query.toLowerCase()),
+      ),
+    );
+  };
+
+  const handleSelect = (option: string) => {
+    setSelectedCustomer(option);
+    // setIsModalOpen(false);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsModalOpen(false);
+      }
+    };
+
+    if (isModalOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isModalOpen]);
+
+  return (
+    <div className="w-full" ref={dropdownRef}>
+      {/* Selected Item Display */}
+      <div
+        className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
+        onClick={() => {
+          setIsModalOpen(true);
+          setAddressModalVisible(false);
+        }}
+      >
+        <div className="w-full">
+          {selectedCustomer ? (
+            <span className="text-gray-900">{selectedCustomer}</span>
+          ) : (
+            <span className="text-gray-500">Select Employee</span>
+          )}
+        </div>
+        <img className="absolute right-2" src={LocalIcon.smallDown} alt="" />
+      </div>
+
+      {isModalOpen && (
+        <div className="custom-scrollbar absolute top-14 right-[2%] mt-2 ml-4 max-h-screen w-[30%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+          <div className="subtitle-3 mb-4">Employee</div>
+          <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
+            <img
+              className="absolute left-2 h-6 w-6"
+              src={LocalIcon.yellowSearch}
+              alt=""
+            />
+            <input
+              type="text"
+              placeholder="Search"
+              className="ml-8 w-full p-2 focus:outline-none"
+              value={search}
+              onChange={handleSearchChange}
+            />
+          </div>
+          <div>
+            {filteredOptions.map((option) => (
+              <label
+                key={option}
+                className="flex cursor-pointer items-center border-b border-gray-200 p-2 hover:bg-green-100"
+              >
+                <input
+                  type="radio"
+                  name="employee"
+                  className="mr-2"
+                  checked={selectedCustomer === option}
+                  onChange={() => handleSelect(option)}
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default SingleSelect;

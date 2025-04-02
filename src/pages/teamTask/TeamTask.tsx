@@ -1,16 +1,34 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import SearchableDropdown from "../../components/Dropdowns/SearchableDropdown";
 import Button from "../../components/Buttons/Button";
 import Task from "../../components/Tasks/Task";
 import { useNavigate } from "react-router-dom";
+import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [positionId, setPositionId] = useState();
+  const [townshipId, setTownshipId] = useState();
+  const [phone, setPhone] = useState("");
+
   const options = [
     { value: "developer", label: "Developer" },
     { value: "designer", label: "Designer" },
     { value: "manager", label: "Manager" },
   ];
+
+  const {
+    data: employeeList,
+    error,
+    isLoading,
+  } = useGetEmployeeListsQuery({
+    position_id: positionId,
+    township_id: townshipId,
+    phone: phone,
+    keyword: searchKeyword,
+  });
+  console.log(employeeList, "employeeList");
 
   const handleSelect = (selectedOption: { value: string; label: string }) => {
     console.log("Selected:", selectedOption);
