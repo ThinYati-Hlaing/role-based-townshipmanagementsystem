@@ -1,0 +1,58 @@
+import { menuItems } from "../../constants/menuItems";
+import { useGetProfileQuery } from "../../services/endpoints/auth.api";
+import SidebarMenu from "../SidebarMenu";
+import { Skeleton } from "@/components/ui/skeleton";
+export const Sidebar = () => {
+  const { data: userProfile, isLoading } = useGetProfileQuery({});
+
+  if (isLoading) {
+    return (
+      <aside className="w-64 border-r bg-card">
+        <div className="h-full p-4">
+          <div className="space-y-4">
+            {menuItems.map((_, index) => (
+              <div key={index} className="flex items-center space-x-4">
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <Skeleton className="h-7 w-32" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
+    );
+  }
+  const ALWAYS_VISIBLE = ["Work Items", "Profile", "Rules and Regulations"];
+
+  // Filter menu items based on menu_access
+
+  const MENU_PERMISSION_MAP: Record<
+    string,
+    keyof typeof userProfile.menu_access
+  > = {
+    Announcements: "show_announcement_menu",
+    Suggestions: "show_suggestion_menu",
+    "Knowledge Sharing": "show_knowledge_sharing_menu",
+    Employee: "show_employee_menu",
+  };
+  const filteredMenuItems = menuItems.filter((item) => {
+    if (ALWAYS_VISIBLE.includes(item.label)) return true;
+
+    // Get the corresponding permission key from the map
+    const permissionKey = MENU_PERMISSION_MAP[item.label];
+
+    return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
+  });
+  return (
+    <aside className="w-[250px] bg-[#FFFFFF] text-[#000000] border-2 border-[#DDDDDD]">
+      <nav className="p-0">
+        <ul className="space-y-2 space-x-3.5">
+          {filteredMenuItems.map((menuItem) => (
+            <SidebarMenu menuItem={menuItem} key={menuItem.id} />
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  );
+};
+
+export default Sidebar;

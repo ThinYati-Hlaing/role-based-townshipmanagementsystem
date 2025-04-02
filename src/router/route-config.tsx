@@ -1,6 +1,11 @@
 import PageTitle from "../components/PageTitle";
 import { ROUTE_PATHs } from "../constants/route_paths";
-import { AnnouncementPage, DashboardPage, LoginPage } from "../pages";
+import {
+  AnnouncementPage,
+  DashboardPage,
+  LoginPage,
+  WorkItemPage,
+} from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 
 export const routeConfigLists = [
@@ -15,6 +20,18 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.WORKITEM,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="WORKITEM " />
+          <WorkItemPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.ANNOUNCEMENT,
     element: (
