@@ -59,9 +59,9 @@
   font-weight: 100;
   font-style: normal;
 }
-:root {
+/* :root {
   padding: 24px;
-}
+} */
 
 @layer base {
   h1 {

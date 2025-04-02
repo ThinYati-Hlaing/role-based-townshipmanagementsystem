@@ -2,42 +2,41 @@ import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
 
 type Option = {
-  value: string;
-  label: string;
+  id: number;
+  name: string;
 };
 
 type DropdownProps = {
-  options: Option[];
+  options: { data: Option[] };
   onSelect: (option: Option) => void;
-  placeholder?: string;
+  placeholder: string;
+  searchKeyword: string;
+  setSearchKeyword: (keyword: string) => void;
 };
 
 const SearchableDropdown: React.FC<DropdownProps> = ({
   options,
   onSelect,
   placeholder,
+  searchKeyword = "",
+  setSearchKeyword,
 }) => {
-  const [search, setSearch] = useState("");
+  console.log(options?.data, "options");
+  // const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
-  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
 
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const query = event.target.value;
-    setSearch(query);
-    setFilteredOptions(
-      options.filter((option) =>
-        option.label.toLowerCase().includes(query.toLowerCase()),
-      ),
-    );
-  };
+  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
 
   const handleSelect = (option: Option) => {
     setSelectedOption(option);
     onSelect(option);
     setIsOpen(false);
-    setSearch("");
+    if (setSearchKeyword) setSearchKeyword("");
   };
+
+  const filteredOptions = options?.data?.filter((option) =>
+    option.name.toLowerCase().includes(searchKeyword.toLowerCase()),
+  );
 
   return (
     <div className="relative w-[284px]">
@@ -45,11 +44,11 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
         className="cursor-pointer rounded border bg-white p-2"
         onClick={() => setIsOpen(!isOpen)}
       >
-        {selectedOption ? selectedOption.label : placeholder}
+        {selectedOption ? selectedOption.name : placeholder}
       </div>
 
       {isOpen && (
-        <div className="absolute mt-2 w-full rounded border bg-white shadow-lg">
+        <div className="custom-scrollbar absolute mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
           <ul className="max-h-40 p-2">
             <div className="relative w-full">
               <img
@@ -59,20 +58,20 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
               />
               <input
                 type="text"
-                value={search}
-                onChange={handleSearchChange}
+                value={searchKeyword}
+                onChange={(e) => setSearchKeyword(e.target.value)}
                 placeholder="Search"
                 className="w-full rounded border border-gray-300 p-1 pr-5 pl-10 focus:outline-none"
               />
             </div>
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map((option) => (
+            {filteredOptions?.length > 0 ? (
+              filteredOptions?.map((option) => (
                 <li
-                  key={option.value}
+                  key={option.id}
                   className="cursor-pointer p-2 hover:bg-gray-200"
                   onClick={() => handleSelect(option)}
                 >
-                  {option.label}
+                  {option.name}
                 </li>
               ))
             ) : (

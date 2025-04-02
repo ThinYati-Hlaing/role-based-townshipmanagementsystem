@@ -1,52 +1,34 @@
 import React from "react";
 type CardTitleProps = {
   title: string;
+  tasks: {
+    id: number;
+    title: string;
+    assignor: { name: string };
+    description: string;
+  }[];
 };
 
-const Task: React.FC<CardTitleProps> = ({ title }) => {
+const Task: React.FC<CardTitleProps> = ({ title, tasks }) => {
   return (
-    <div className="bg-[#f5f5f5] rounded p-4 h-[calc(100vh-100px)] overflow-y-auto custom-scrollbar w-full">
-      <h6 className="font-bold mb-4 body-1">{title}</h6>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-        <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>
-      <div className="bg-[#FBE9B8] p-4 rounded-lg shadow-md mb-4 mt-4">
-      <p className="font-semibold subtitle-1">Task 1</p>
-        <p className="body-3">Details about task 1...</p>
-      </div>      
+    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
+      <h6 className="body-1 mb-4 font-bold">{title}</h6>
+      {tasks?.length > 0 ? (
+        tasks.map((task) => (
+          <div
+            key={task.id}
+            className="mt-4 mb-4 rounded-lg bg-[#FBE9B8] p-4 shadow-md"
+          >
+            <p className="subtitle-1 leading-[30px]">{task.title}</p>
+            <p className="line-clamp-3 leading-[30px]">{task.description}</p>
+            <p className="subtitle-3 text-sm leading-[30px]">
+              Assign by : {task.assignor.name}
+            </p>
+          </div>
+        ))
+      ) : (
+        <p className="text-gray-500">No tasks available.</p>
+      )}
     </div>
   );
 };
