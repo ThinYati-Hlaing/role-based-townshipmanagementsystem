@@ -1,8 +1,7 @@
 import { useState } from "react";
-import edit from "../../../assets/images/icon/pencil.svg";
-import info from "../../../assets/images/icon/info.svg";
-import deleteIcon from "../../../assets/images/icon/delete.svg";
-import Pagination from "../../pagination/Pagination";
+import edit from "../../assets/images/icon/pencil.svg";
+import info from "../../assets/images/icon/info.svg";
+import deleteIcon from "../../assets/images/icon/delete.svg";
 const customersReceive = [
   {
     id: 1,
@@ -262,7 +261,7 @@ const CashReceive = () => {
 
   const paginatedCustomers = customersReceive.slice(
     (currentPage - 1) * perPage,
-    currentPage * perPage
+    currentPage * perPage,
   );
 
   return (
@@ -272,14 +271,14 @@ const CashReceive = () => {
         <div className="flex items-center">
           <select
             name="cash-collection"
-            className="w-[250px] border border-[#54C38A] rounded-md px-4 py-2 cursor-pointer focus:outline-none focus:ring-0 focus:ring-[#54C38A]"
+            className="w-[250px] cursor-pointer rounded-md border border-[#54C38A] px-4 py-2 focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
           >
             <option value="1">Cash Receive</option>
             <option value="2">Cash Remitted</option>
           </select>
         </div>
         <div className="px-2">
-          <button className="bg-[#00A651] border border-[#54C38A] rounded-md text-white px-4 py-2 cursor-pointer">
+          <button className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white">
             Create
           </button>
         </div>
@@ -287,30 +286,30 @@ const CashReceive = () => {
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-gray-300 shadow-lg bg-[#FFFFFF]">
+        <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className="p-3 border border-gray-300">No</th>
-              <th className="p-3 border border-gray-300">Customer</th>
-              <th className="p-3 border border-gray-300">Total Amount</th>
-              <th className="p-3 border border-gray-300">Date</th>
-              <th className="p-3 border border-gray-300">Remark</th>
-              <th className="p-3 border border-gray-300 text-center">Action</th>
+              <th className="border border-gray-300 p-3">No</th>
+              <th className="border border-gray-300 p-3">Customer</th>
+              <th className="border border-gray-300 p-3">Total Amount</th>
+              <th className="border border-gray-300 p-3">Date</th>
+              <th className="border border-gray-300 p-3">Remark</th>
+              <th className="border border-gray-300 p-3 text-center">Action</th>
             </tr>
           </thead>
           <tbody>
             {paginatedCustomers.map((customer, index) => (
               <tr key={index} className="hover:bg-gray-100">
-                <td className="p-3 border border-gray-300">{customer.id}</td>
-                <td className="p-3 border border-gray-300">
+                <td className="border border-gray-300 p-3">{customer.id}</td>
+                <td className="border border-gray-300 p-3">
                   {customer.name}
                   <div className="text-gray-500">{customer.type}</div>
                 </td>
-                <td className="p-3 border border-gray-300">
+                <td className="border border-gray-300 p-3">
                   {customer.amount}
                 </td>
-                <td className="p-3 border border-gray-300">{customer.date}</td>
-                <td className="p-3 border border-gray-300">
+                <td className="border border-gray-300 p-3">{customer.date}</td>
+                <td className="border border-gray-300 p-3">
                   {customer.remark}
                 </td>
                 <td className="border border-gray-300 text-center">
@@ -329,13 +328,6 @@ const CashReceive = () => {
           </tbody>
         </table>
       </div>
-
-      {/* Pagination */}
-      <Pagination
-        currentPage={currentPage}
-        totalPages={6}
-        onPageChange={setCurrentPage}
-      />
     </div>
   );
 };

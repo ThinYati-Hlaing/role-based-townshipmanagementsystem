@@ -2,14 +2,13 @@ import { baseApi } from "../../api/baseApi";
 
 const townshipApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getTownship: builder.query({
-            query: () => ({
-              url: "/work/township",
+        getTownships: builder.query<TownshipResType, any>({
+            query: ({keyword}) => ({
+              url: `/work/township/?keyword=${keyword}`,
               method: "GET",
             }),
           }),
-      
     })
 });
 
-export const {useGetTownshipQuery,useLazyGetTownshipQuery} = townshipApi;
+export const {useGetTownshipsQuery,useLazyGetTownshipsQuery} = townshipApi;

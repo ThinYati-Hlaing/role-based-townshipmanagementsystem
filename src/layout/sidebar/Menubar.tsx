@@ -27,16 +27,15 @@ const Menubar = () => {
   });
 
   return (
-    <div className="flex space-x-2 p-2 rounded-lg">
+    <div className="flex space-x-2 rounded-lg p-2">
       {filteredMenuBarItems.map((item, index) => (
         <NavLink
           key={index}
           to={item.route}
           className={({ isActive }) =>
-            `flex items-center gap-2 px-2 py-2 rounded-lg bg-[#E6F6EE] text-green-700 text-[16px] font-[500]
-   hover:bg-[#8AD6AF] transition duration-200 ${
-     isActive ? "bg-green-300 text-white" : "bg-green-50"
-   }`
+            `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-2 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
+              isActive ? "bg-green-300 text-white" : "bg-green-50"
+            }`
           }
         >
           <img src={item.icon} alt={item.label} className="" />

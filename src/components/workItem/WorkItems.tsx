@@ -7,41 +7,37 @@ import dropdownIcon from "../../assets/images/icon/headerdropdown.svg";
 import { useState } from "react";
 import CashReceive from "../cashcollection/CashReceive";
 import Menubar from "../../../src/layout/sidebar/Menubar";
-import { useGetTownshipQuery } from "../../services/endpoints/township.api";
-
-// const regions = [
-//   "Mandalay, Amarapura",
-//   "Mandalay, Pyin Oo Lwin",
-//   "Mandalay, Sagaing",
-// ];
+import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
+import { useDebounce } from "@/hooks/useDebounce";
 
 const WorkItems = () => {
-  const { data: regions } = useGetTownshipQuery([]);
-  console.log("regions", regions);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  // const param = {
+  //   lang: "my",
+  //   page_no: 2,
+  //   per_page: "",
+  //   keyword: "Bogale",
+  // };
   const [searchText, setSearchText] = useState("");
-  const [filteredRegions, setFilteredRegions] = useState(regions);
+  const debouncedSearchText = useDebounce(searchText, 300);
+  const { data: regions } = useGetTownshipsQuery({
+    keyword: debouncedSearchText,
+  });
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedRegion, setSelectedRegion] = useState("Select Region");
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setSearchText(value);
-    setFilteredRegions(
-      regions.filter((region: string) =>
-        region.toLowerCase().includes(value.toLowerCase()),
-      ),
-    );
   };
 
   const handleRegionSelect = (region: string) => {
     setSelectedRegion(region); // Update the selected region
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
-    setFilteredRegions(regions); // Reset the filtered regions
   };
 
   return (
-    <div className="flex-1 bg-gray-100">
+    <div className="flex-1 bg-(--color-white)">
       <div className="flex gap-4 p-3">
         <label className="flex items-center justify-center text-[18px] font-[400] text-gray-700">
           Region:
@@ -67,43 +63,25 @@ const WorkItems = () => {
                 />
               </div>
               <ul className="max-h-40 overflow-y-auto">
-                {filteredRegions?.data?.township?.map(
-                  (region: string, index: number) => (
-                    console.log("region", region),
-                    (
-                      <li
-                        key={index}
-                        onClick={() => handleRegionSelect(region)}
-                        className="cursor-pointer px-4 py-2 hover:bg-gray-100"
-                      >
-                        {region}
-                      </li>
-                    )
-                  ),
-                )}
+                {regions?.data?.map((region, index: number) => (
+                  <li
+                    key={index}
+                    onClick={() =>
+                      handleRegionSelect(
+                        region?.state?.state + ", " + region.township,
+                      )
+                    }
+                    className="cursor-pointer px-4 py-2 hover:bg-gray-100"
+                  >
+                    {region?.state?.state + ", " + region.township}
+                  </li>
+                ))}
               </ul>
             </div>
           )}
         </div>
       </div>
       <Menubar />
-      {/* <div className="flex space-x-2 p-2 rounded-lg">
-        {navItems.map((item, index) => (
-          <NavLink
-            key={index}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-2 py-2 rounded-lg bg-[#E6F6EE] text-green-700 text-[16px] font-[500]
-       hover:bg-[#8AD6AF] transition duration-200 ${
-         isActive ? "bg-green-300 text-white" : "bg-green-50"
-       }`
-            }
-          >
-            <img src={item.icon} alt={item.name} className="" />
-            {item.name}
-          </NavLink>
-        ))}
-      </div> */}
       {/* No Data Image */}
       {/* <div className="flex flex-col items-center justify-center">
         <img src={selectRegion} alt="No Data" className="w-[580px] " />

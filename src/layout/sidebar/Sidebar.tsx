@@ -7,7 +7,7 @@ export const Sidebar = () => {
 
   if (isLoading) {
     return (
-      <aside className="w-64 border-r bg-card">
+      <aside className="bg-card w-64 border-r">
         <div className="h-full p-4">
           <div className="space-y-4">
             {menuItems.map((_, index) => (
@@ -43,7 +43,7 @@ export const Sidebar = () => {
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
   return (
-    <aside className="w-[250px] bg-[#FFFFFF] text-[#000000] border-2 border-[#DDDDDD]">
+    <aside className="w-[250px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
       <nav className="p-0">
         <ul className="space-y-2 space-x-3.5">
           {filteredMenuItems.map((menuItem) => (

@@ -4,11 +4,11 @@ import Sidebar from "../layout/sidebar/Sidebar";
 
 const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
   return (
-    <div className="min-h-screen w-auto flex flex-col">
+    <div className="flex min-h-screen w-auto flex-col">
       <Header />
       <div className="flex flex-1">
         <Sidebar />
-        <main className="flex-1  bg-gray-100">{children}</main>
+        <main className="flex-1 bg-gray-100">{children}</main>
       </div>
     </div>
   );
