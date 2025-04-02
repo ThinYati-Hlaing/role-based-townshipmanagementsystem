@@ -6,6 +6,7 @@ import {
   LoginPage,
   TeamTask,
   Create,
+  WorkItemPage,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -21,6 +22,18 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.WORKITEM,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="WORKITEM " />
+          <WorkItemPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.ANNOUNCEMENT,
     element: (
