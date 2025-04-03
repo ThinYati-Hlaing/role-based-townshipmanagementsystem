@@ -261,7 +261,7 @@ const CashReceive = () => {
 
   const paginatedCustomers = customersReceive.slice(
     (currentPage - 1) * perPage,
-    currentPage * perPage,
+    currentPage * perPage
   );
 
   return (
@@ -299,7 +299,10 @@ const CashReceive = () => {
           </thead>
           <tbody>
             {paginatedCustomers.map((customer, index) => (
-              <tr key={index} className="hover:bg-gray-100">
+              <tr
+                key={index}
+                className="hover:bg-(--sidebar-primary-foreground)"
+              >
                 <td className="border border-gray-300 p-3">{customer.id}</td>
                 <td className="border border-gray-300 p-3">
                   {customer.name}

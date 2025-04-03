@@ -11,7 +11,7 @@ const Menubar = () => {
     keyof typeof userProfile.menu_access
   > = {
     "My Tasks": "show_my_tasks_menu",
-    "Team Tasks": "show_team_tasks_menu",
+    Tasks: "show_team_tasks_menu",
     "Plans & Reports": "show_plans_reports_menu",
     Customers: "show_customers_menu",
     Vehicles: "show_vehicles_menu",
@@ -27,21 +27,26 @@ const Menubar = () => {
   });
 
   return (
-    <div className="flex space-x-2 rounded-lg p-2">
-      {filteredMenuBarItems.map((item, index) => (
-        <NavLink
-          key={index}
-          to={item.route}
-          className={({ isActive }) =>
-            `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-2 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
-              isActive ? "bg-green-300 text-white" : "bg-green-50"
-            }`
-          }
-        >
-          <img src={item.icon} alt={item.label} className="" />
-          {item.label}
-        </NavLink>
-      ))}
+    <div className="max-w-[500px] lg:max-w-full  overflow-x-auto">
+      <div className="w-[1000px] lg:max-w-full flex items-center space-x-4 rounded-lg p-2">
+        {filteredMenuBarItems.map((item, index) => (
+          <NavLink
+            key={index}
+            to={item.route}
+            className={({ isActive }) =>
+              `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
+                isActive ? "bg-green-300 text-white" : "bg-green-50"
+              }`
+            }
+          >
+            {" "}
+            <div className=" flex items-center gap-2">
+              <img src={item.icon} alt={item.label} className="" />
+              {item.label}
+            </div>
+          </NavLink>
+        ))}
+      </div>
     </div>
   );
 };

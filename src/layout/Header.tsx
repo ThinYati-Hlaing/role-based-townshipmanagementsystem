@@ -4,6 +4,7 @@ import profile from "../assets/images/icon/profile.svg";
 import myanmar from "../assets/images/icon/myanmar.svg";
 import english from "../assets/images/icon/united state.svg";
 import dropdownIcon from "../assets/images/icon/headerdropdown.svg";
+import userProfile from "../assets/images/icon/userprofile.svg";
 import changePsssword from "../assets/images/icon/changepassword.svg";
 import logout from "../assets/images/icon/logout.svg";
 import { Link } from "react-router-dom";
@@ -72,7 +73,19 @@ export const Header = () => {
             <ul className="py-1.5">
               <li className="py-1 border-b-1 border-b-[#DDDDDD]">
                 <div
-                  className="w-full text-left px-4 py-2 cursor-pointer"
+                  className="w-full text-left px-3 py-1 cursor-pointer"
+                >
+                  <img
+                    src={userProfile}
+                    alt="Change Password"
+                    className="w-6 h-6 inline-block"
+                  />
+                  <span className="ml-2">Profile</span>
+                </div>
+              </li>
+              <li className="py-1 border-b-1 border-b-[#DDDDDD]">
+                <div
+                  className="w-full flex text-left px-3 py-1 cursor-pointer"
                   onClick={() => {
                     setModalOpen(true), setDropdownOpen(false);
                   }}
@@ -80,14 +93,14 @@ export const Header = () => {
                   <img
                     src={changePsssword}
                     alt="Change Password"
-                    className="w-4 h-4 inline-block"
+                    className="w-5 h-5 inline-block"
                   />
                   <span className="ml-2">Change Password</span>
                 </div>
               </li>
               <li className="py-1">
                 <div
-                  className="w-full text-left px-4 py-2 cursor-pointer"
+                  className="w-full text-left px-3 py-1 cursor-pointer"
                   onClick={() => {
                     setLogoutModalOpen(true), setDropdownOpen(false);
                   }}
