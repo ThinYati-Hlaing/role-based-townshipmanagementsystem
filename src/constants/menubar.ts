@@ -3,7 +3,6 @@ import cashCollection from  "../assets/menubar/cashcollection.svg";
 import checkApproval from "../assets/menubar/checkapproval.svg";
 import checkInOut from "../assets/menubar/checkinout.svg";
 import customers from "../assets/menubar/customers.svg";
-import myTasks from "../assets/menubar/mytasks.svg";
 import plansReports from "../assets/menubar/plans.svg";
 import teamTasks from "../assets/menubar/teamtasks.svg";
 import vehicles from "../assets/menubar/vehicles.svg";
@@ -13,8 +12,9 @@ export const menubar: MenuItem[]= [
     {
         id: 1,
         icon: teamTasks,
-        label: 'Team Tasks',
+        label: 'Tasks',
         route: ROUTE_PATHs.TEAMTASKS,
+        
       },
       {
         id:2,
@@ -45,16 +45,10 @@ export const menubar: MenuItem[]= [
         id:6,
         icon: checkInOut,
         label: 'Check-in/out',
-        route: ROUTE_PATHs.CHECKAPPROVAL,
+        route: ROUTE_PATHs.CHECKINOUT,
       },
       {
         id:7,
-        icon: myTasks,
-        label: 'My Tasks',
-        route: ROUTE_PATHs.MYTASKS,
-      },
-      {
-        id:8,
         icon: plansReports,
         label: 'Plans & Reports',
         route: ROUTE_PATHs.PLANSREPORTS,

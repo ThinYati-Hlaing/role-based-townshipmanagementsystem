@@ -1,3 +1,4 @@
+import path from "path";
 import PageTitle from "../components/PageTitle";
 import { ROUTE_PATHs } from "../constants/route_paths";
 import {
@@ -9,6 +10,8 @@ import {
   WorkItemPage,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
+import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
+import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 
 export const routeConfigLists = [
   {
@@ -67,6 +70,29 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.CHECKAPPROVAL,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Check-in/out Approval" />
+          <CheckoutApproval />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CHECKAPPROVALDETAILS,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Check-in/out Approval Details" />
+          <CheckApprovalDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.LOGIN,
     element: (

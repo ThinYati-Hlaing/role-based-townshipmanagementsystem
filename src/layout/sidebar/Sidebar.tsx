@@ -21,7 +21,7 @@ export const Sidebar = () => {
       </aside>
     );
   }
-  const ALWAYS_VISIBLE = ["Work Items", "Profile", "Rules and Regulations"];
+  const ALWAYS_VISIBLE = ["Work Items", "Rules and Regulations"];
 
   // Filter menu items based on menu_access
 
@@ -29,6 +29,7 @@ export const Sidebar = () => {
     string,
     keyof typeof userProfile.menu_access
   > = {
+    "My Tasks": "show_my_tasks_menu",
     Announcements: "show_announcement_menu",
     Suggestions: "show_suggestion_menu",
     "Knowledge Sharing": "show_knowledge_sharing_menu",

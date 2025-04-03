@@ -1,4 +1,4 @@
-import noPhoto from "./img/nophoto.jpg";
+// import noPhoto from "./img/nophoto.jpg";
 import largeDown from "./img/icons/large-down.svg";
 import mediumDown from "./img/icons/medium-down.svg";
 import smallDown from "./img/icons/small-down.svg";
@@ -15,7 +15,7 @@ import edit from "./img/icons/edit.svg";
 import deleteIcon from "./img/icons/delete.svg";
 
 interface Icons {
-  noPhoto: string;
+  // noPhoto: string;
   largeDown: string;
   mediumDown: string;
   smallDown: string;
@@ -33,7 +33,7 @@ interface Icons {
 }
 
 const icons: Icons = {
-  noPhoto,
+  // noPhoto,
   largeDown,
   mediumDown,
   smallDown,
