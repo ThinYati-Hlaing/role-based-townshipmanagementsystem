@@ -6,7 +6,7 @@ export const employeeApi = baseApi.injectEndpoints({
       query: (data) => ({
         url: `/employee`,
         method: "GET",
-        param: data,
+        params: data,
       }),
     }),
   }),

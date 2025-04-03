@@ -1,7 +1,7 @@
 export const ROUTE_PATHs = {
   // UI
   DASHBOARD: "/",
-  WORKITEM:"/work-item",
+  WORKITEM: "/work-item",
   ANNOUNCEMENT: "/announcement",
   TEAM_TASK: "/team-task",
   CREATE: "/create",
@@ -10,6 +10,7 @@ export const ROUTE_PATHs = {
   EMPLOYEE: "/employee",
   PROFILE: "/profile",
   RULESANDREGULATIONS: "/rules-and-regulations",
+  TASKDETAIL: "/task-detail",
 
   // AUTH
   LOGIN: "/login",
@@ -18,7 +19,7 @@ export const ROUTE_PATHs = {
 
   // MenuBar
   MYTASKS: "/mytasks",
-  TEAMTASKS: "/teamtasks",
+  TEAMTASKS: "/team-task",
   VEHICLES: "/vehicles",
   CUSTOMERS: "/customers",
   CASHCOLLECTION: "/cashcollection",

@@ -4,9 +4,9 @@ export const taskApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getTaskLists: builder.query({
       query: (data) => ({
-        url: `/work/township/${data.id}/task`,
+        url: `/work/township/${data?.id}/task`,
         method: "GET",
-        param: data.param,
+        params: data.params,
       }),
     }),
   }),

@@ -95,7 +95,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
         />
       </div>
       {isAddressModalVisible && (
-        <div className="absolute top-16 right-[2%] w-[30%] rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-32 right-[2%] max-h-screen w-[25%] overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
           <div className="mb-4 flex items-center justify-between">
             <span className="subtitle-3">Address</span>
             <button
@@ -131,12 +131,6 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
 
               {/* Map Input */}
               <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
-                {/* <input
-                  type="text"
-                  value={formData.map}
-                  onChange={(e) => handleInputChange("map", e.target.value)}
-                  className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-                /> */}
                 <AddressMap
                   setMapLocation={(lat, lng) =>
                     handleInputChange("map", `${lat}, ${lng}`)

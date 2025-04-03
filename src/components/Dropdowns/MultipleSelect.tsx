@@ -100,7 +100,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-14 right-[2%] mt-2 ml-4 max-h-screen w-[30%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-30 right-[2%] mt-2 ml-4 max-h-screen w-[25%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img
@@ -111,7 +111,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
             <input
               type="text"
               placeholder="Search"
-              className="ml-8 w-full p-2 focus:outline-none"
+              className="ml-8 w-full p-1 focus:outline-none"
               value={search}
               onChange={handleSearchChange}
             />

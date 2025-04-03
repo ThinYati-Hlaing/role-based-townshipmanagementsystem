@@ -1,4 +1,6 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+
 type CardTitleProps = {
   title: string;
   tasks: {
@@ -10,6 +12,7 @@ type CardTitleProps = {
 };
 
 const Task: React.FC<CardTitleProps> = ({ title, tasks }) => {
+  const navigate = useNavigate();
   return (
     <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
       <h6 className="body-1 mb-4 font-bold">{title}</h6>
@@ -17,7 +20,8 @@ const Task: React.FC<CardTitleProps> = ({ title, tasks }) => {
         tasks.map((task) => (
           <div
             key={task.id}
-            className="mt-4 mb-4 rounded-lg bg-[#FBE9B8] p-4 shadow-md"
+            className="mt-4 mb-4 cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
+            onClick={() => navigate(`/task-detail`, { state: { task } })}
           >
             <p className="subtitle-1 leading-[30px]">{task.title}</p>
             <p className="line-clamp-3 leading-[30px]">{task.description}</p>

@@ -1,3 +1,4 @@
+import TaskDetail from "@/pages/TaskDetail/TaskDetail.page";
 import PageTitle from "../components/PageTitle";
 import { ROUTE_PATHs } from "../constants/route_paths";
 import {
@@ -67,6 +68,18 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.TASKDETAIL,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Task Detail" />
+          <TaskDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.LOGIN,
     element: (

@@ -3,4 +3,10 @@ export { default as LoginPage } from "./auth/Login.page";
 export { default as AnnouncementPage } from "./announcement/Announcement.page";
 export { default as TeamTask } from "./teamTask/TeamTask";
 export { default as Create } from "./CreateTask/Create";
-export {default as WorkItemPage} from "./workItem/WorkItem.page"
+export { default as WorkItemPage } from "./workItem/WorkItem.page";
+export { default as DefaultLayout } from "../layout/DefaultLayout";
+export { default as Breadcrumb } from "../layout/Breadcrumb";
+export { default as CustomDropdown } from "../components/Dropdowns/CustomDropdown";
+export { default as MultipleSelect } from "../components/Dropdowns/MultipleSelect";
+export { default as SearchableDropdown } from "../components/Dropdowns/SearchableDropdown";
+export { default as SingleSelect } from "../components/Dropdowns/SingleSelect";

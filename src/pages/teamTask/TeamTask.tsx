@@ -1,49 +1,58 @@
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import SearchableDropdown from "../../components/Dropdowns/SearchableDropdown";
 import Button from "../../components/Buttons/Button";
 import Task from "../../components/Tasks/Task";
 import { useNavigate } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
-import { useGetProductListsQuery } from "../../services/endpoints/product.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
+import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
+import DefaultLayout from "@/layout/DefaultLayout";
+import Breadcrumb from "@/layout/Breadcrumb";
+import Menubar from "@/layout/sidebar/Menubar";
+import { useDebounce } from "@/hooks/useDebounce";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
-  const [searckKeyword, setSearchKeyword] = useState("");
-  let productParam = {
-    category_id: 1,
-    lang: "my",
-    page_no: 1,
-    per_page: 500,
-    keyword: "",
-  };
-
-  const { data: productList } = useGetProductListsQuery(productParam);
-  console.log(productList, "productList");
-
-  const employeeParam = {
-    keyword: searckKeyword,
-    phone: "091233323",
-    township_id: 31,
-    position_id: 1,
-    lang: "my",
-  };
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [positionId, setPositionId] = useState<number | null>(null);
+  const [selectedTownshipId, setSelectedTownshipId] = useState<number | string>(
+    "all",
+  );
+  const [selectedAddress, setSelectedAddress] = useState<string>("");
+  const [employeeId, setEmployeeId] = useState<number | null>(null);
+  const [originTaskId, setOriginTaskId] = useState<number | null>(null);
+  const debouncedSearchText = useDebounce(searchKeyword, 300);
+  const { data: regions } = useGetTownshipsQuery({
+    keyword: debouncedSearchText,
+  });
+  console.log(regions, "regions");
 
   const {
     data: employeeList,
     error,
     isLoading,
-  } = useGetEmployeeListsQuery(employeeParam);
-  console.log(employeeList?.data, "employeeList");
+  } = useGetEmployeeListsQuery({
+    keyword: searchKeyword,
+    phone: "",
+    township_id: selectedTownshipId,
+    position_id: positionId,
+    lang: "my",
+  });
+  console.log(selectedTownshipId, "selectedTownshipId");
+
+  console.log(employeeList, "employeeList");
 
   const taskParam = {
-    employee_id: 2165,
-    status: "in_progress",
+    employee_id: employeeId,
+    status: "",
     page_no: 1,
     per_page: 500,
-    origin_task_id: 6,
+    my_task: false,
   };
-  const { data: taskList } = useGetTaskListsQuery({ id: 1, param: taskParam });
+  const { data: taskList } = useGetTaskListsQuery({
+    id: selectedTownshipId,
+    params: taskParam,
+  });
   console.log(taskList, "taskList");
 
   const todoTasks = taskList?.data?.filter(
@@ -57,33 +66,53 @@ const TeamTask: FC = () => {
   );
 
   const handleSelect = (selectedOption: { id: number; name: string }) => {
-    console.log("Selected:", selectedOption);
+    setEmployeeId(selectedOption.id);
+  };
+  const townshipSelect = (selectedOption: { id: number; township: string }) => {
+    setSelectedTownshipId(selectedOption.id);
+    setSelectedAddress(selectedOption.township);
   };
 
+  const breadcrumbItems = [
+    { label: "Work Items", path: "/work-item" },
+    { label: "My Tasks", path: "/team-task" },
+  ];
+
   return (
-    <div>
-      <div className="mb-4 flex flex-row items-center justify-between">
+    <DefaultLayout>
+      <Breadcrumb items={breadcrumbItems} />
+      <div className="flex flex-row items-center justify-start gap-2 p-4">
+        <label>Region:</label>
         <SearchableDropdown
-          options={employeeList}
+          options={regions?.data}
+          onSelect={townshipSelect}
+          placeholder="Regions"
+          searchKeyword={searchKeyword}
+          setSearchKeyword={setSearchKeyword}
+        />
+      </div>
+      <Menubar />
+      <div className="flex flex-row items-center justify-between p-4">
+        <SearchableDropdown
+          options={employeeList?.data}
           onSelect={handleSelect}
           placeholder="Employee"
-          searchKeyword={searckKeyword}
+          searchKeyword={searchKeyword}
           setSearchKeyword={setSearchKeyword}
         />
         <Button
           onClick={() => {
             navigate("/create");
-            console.log("Create");
           }}
           name="Create"
         />
       </div>
-      <div className="flex w-full flex-row gap-4">
+      <div className="flex w-full flex-row gap-4 p-4">
         <Task title="To Do" tasks={todoTasks} />
         <Task title="In Progress" tasks={inProgressTasks} />
         <Task title="Done" tasks={doneTasks} />
       </div>
-    </div>
+    </DefaultLayout>
   );
 };
 

@@ -1,13 +1,18 @@
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import LocalIcon from "../../assets/index";
 
 type Option = {
   id: number;
   name: string;
+  township: string;
+  state: {
+    id: number;
+    state: string;
+  };
 };
 
 type DropdownProps = {
-  options: { data: Option[] };
+  options: Option[];
   onSelect: (option: Option) => void;
   placeholder: string;
   searchKeyword: string;
@@ -21,7 +26,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
   searchKeyword = "",
   setSearchKeyword,
 }) => {
-  console.log(options?.data, "options");
+  console.log(options, "options");
   // const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,21 +39,26 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
     if (setSearchKeyword) setSearchKeyword("");
   };
 
-  const filteredOptions = options?.data?.filter((option) =>
-    option.name.toLowerCase().includes(searchKeyword.toLowerCase()),
-  );
+  const filteredOptions = (options ?? []).filter((option) => {
+    let name = option?.name || option?.township;
+    console.log(option?.township, option, "tonnnn");
+    return name?.toLowerCase()?.includes(searchKeyword?.toLowerCase());
+  });
+  console.log(filteredOptions, "filteredOptions");
 
   return (
     <div className="relative w-[284px]">
       <div
-        className="cursor-pointer rounded border bg-white p-2"
+        className="cursor-pointer rounded-lg border border-[color:var(--color-green-300)] bg-white p-2"
         onClick={() => setIsOpen(!isOpen)}
       >
-        {selectedOption ? selectedOption.name : placeholder}
+        {selectedOption
+          ? selectedOption.name || selectedOption.township
+          : placeholder}
       </div>
 
       {isOpen && (
-        <div className="custom-scrollbar absolute mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
+        <div className="custom-scrollbar absolute z-10 mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
           <ul className="max-h-40 p-2">
             <div className="relative w-full">
               <img
@@ -71,7 +81,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
                   className="cursor-pointer p-2 hover:bg-gray-200"
                   onClick={() => handleSelect(option)}
                 >
-                  {option.name}
+                  {option.name || `${option.state.state},${option.township}`}
                 </li>
               ))
             ) : (

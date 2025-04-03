@@ -1,8 +1,13 @@
 import LocalIcon from "../../assets/index";
 import React, { useState } from "react";
-import CustomDropdown from "../../components/Dropdowns/CustomDropdown";
-import MultipleSelect from "../../components/Dropdowns/MultipleSelect";
-import SingleSelect from "../../components/Dropdowns/SingleSelect";
+import {
+  CustomDropdown,
+  MultipleSelect,
+  SingleSelect,
+  DefaultLayout,
+  Breadcrumb,
+} from "../index";
+import { Link } from "react-router-dom";
 
 const options1 = [
   "Oliver Hansen",
@@ -30,6 +35,12 @@ const addresses = [
   { id: 3, address: "Address 3" },
 ];
 
+const breadcrumbItems = [
+  { label: "Work Items", path: "/work-item" },
+  { label: "My Tasks", path: "/team-task" },
+  { label: "Create", path: "/create" },
+];
+
 export default function Create() {
   const [personName, setPersonName] = React.useState<string[]>([]);
   const [customerName, setCustomerName] = React.useState<string | null>(null);
@@ -39,17 +50,26 @@ export default function Create() {
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
 
   return (
-    <div>
-      <div className="mb-4 flex flex-row gap-4">
-        <img src={LocalIcon.back} alt="" width="10px" height="18px" />
+    <DefaultLayout>
+      <Breadcrumb items={breadcrumbItems} />
+      <div className="flex flex-row items-center gap-4 p-4">
+        <Link to="/team-task">
+          <img
+            src={LocalIcon.back}
+            alt=""
+            width="10px"
+            height="18px"
+            className="cursor-pointer"
+          />
+        </Link>
         <span>Create Task</span>
       </div>
-      <div className="flex flex-row gap-4">
+      <div className="flex flex-row gap-4 p-4 pt-0">
         <div className="w-2/3">
           <div className="mb-4 rounded-lg shadow-md">
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.calendar_icon} alt="" />
-              <span>Date- </span>
+              <span>Date - {new Date().toLocaleDateString()}</span>
             </div>
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.map} alt="" />
@@ -82,7 +102,7 @@ export default function Create() {
               placeholder="Tasks *"
             ></textarea>
           </div>
-          <div className="mb-4 w-full">
+          <div className="mb-4 flex w-full flex-row gap-2">
             <MultipleSelect
               options={options1}
               selectedValues={personName}
@@ -90,6 +110,11 @@ export default function Create() {
               isModalOpen={isModalOpen}
               setIsModalOpen={setIsModalOpen}
               setAddressModalVisible={setAddressModalVisible}
+            />
+            <input
+              type="button"
+              value="Self Assign"
+              className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-green-700"
             />
           </div>
           <div className="mb-4 w-full">
@@ -113,9 +138,16 @@ export default function Create() {
               setIsModalOpen={setIsModalOpen}
             />
           </div>
+          <div className="mb-4 w-full">
+            <input
+              type="button"
+              value="Create Task"
+              className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-green-700"
+            />
+          </div>
         </div>
         <div className="w-1/3"></div>
       </div>
-    </div>
+    </DefaultLayout>
   );
 }

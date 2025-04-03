@@ -60,7 +60,7 @@ export default function LoginPage() {
       {
         duration: Infinity,
         position: "top-center",
-      }
+      },
     );
   };
 
