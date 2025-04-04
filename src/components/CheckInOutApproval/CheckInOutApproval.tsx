@@ -1,158 +1,244 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-const customersReceive = [
+const pendingRequests = [
   {
     id: 1,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
     id: 2,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
     id: 3,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
     id: 4,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
     id: 5,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
+  },
+];
+
+const approvedRequests = [
+  {
+    id: 1,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
-    id: 6,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    id: 2,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
-    id: 7,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    id: 3,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
-    id: 8,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    id: 4,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
-    id: 9,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    id: 5,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
+  },
+];
+
+const rejectedRequests = [
+  {
+    id: 1,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
   {
-    id: 10,
-    name: "U Win Naing",
-    type: "Dealer",
-    amount: "50,000,000Ks",
-    date: "20.12.2025",
-    remark: "kbz pay-500,000 / Cash-500,00",
+    id: 2,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
+  },
+  {
+    id: 3,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
+  },
+  {
+    id: 4,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
+  },
+  {
+    id: 5,
+    name: "U Myo Thura Kyaw",
+    customer: "U Kyaw",
+    type: "Check In",
+    time: "20/2/2025 (11:00 AM)",
+    action: "detail",
   },
 ];
 
 const CheckInOutApproval = () => {
-  return (
-    <div className="flex flex-col justify-center">
-      {/* Header */}
-      <div className="flex justify-between p-2">
-        <div className="flex items-center">
-          <select
-            name="cash-collection"
-            className="w-[250px] cursor-pointer rounded-md border border-[#54C38A] px-4 py-2 focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
-          >
-            <option value="1">Cash Receive</option>
-            <option value="2">Cash Remitted</option>
-          </select>
-        </div>
-        <div className="px-2">
-          <button className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white">
-            Create
-          </button>
-        </div>
-      </div>
+  const [activeTab, setActiveTab] = useState<
+    "pending" | "approved" | "rejected"
+  >("pending");
 
-      {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
-          <thead>
-            <tr className="bg-[#FBE9B8] text-left">
-              <th className="border border-gray-300 p-3">No</th>
-              <th className="border border-gray-300 p-3">Name</th>
-              <th className="border border-gray-300 p-3">Customer</th>
-              <th className="border border-gray-300 p-3">Type</th>
-              <th className="border border-gray-300 p-3">Date & Time</th>
-              <th className="border border-gray-300 p-3 text-center">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {customersReceive.map((customer, index) => (
-              <tr
-                key={index}
-                className="hover:bg-(--sidebar-primary-foreground)"
+  const getCurrentData = () => {
+    if (activeTab === "pending") {
+      return pendingRequests;
+    }
+    if (activeTab === "approved") {
+      return approvedRequests;
+    }
+    if (activeTab === "rejected") {
+      return rejectedRequests;
+    }
+    return pendingRequests;
+  };
+
+  return (
+    <div className="flex flex-col w-full px-3">
+      <div className="flex flex-col justify-center bg-[#F5F5F5] px-3">
+        {/* Header */}
+        <div className="flex pb-3">
+          <div className="flex items-center">
+            <div className="flex py-2">
+              <button
+                className={`mr-4 border-2 border-green-200 bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold  rounded-md shadow-b-md ${activeTab === "pending" ? "text-black font-bold" : "text-gray-500"}`}
+                onClick={() => setActiveTab("pending")}
               >
-                <td className="border border-gray-300 p-3">{customer.id}</td>
-                <td className="border border-gray-300 p-3">
-                  {customer.name}
-                  <div className="text-gray-500">{customer.type}</div>
-                </td>
-                <td className="border border-gray-300 p-3">
-                  {customer.amount}
-                </td>
-                <td className="border border-gray-300 p-3">{customer.date}</td>
-                <td className="border border-gray-300 p-3">
-                  {customer.remark}
-                </td>
-                <td className="border border-gray-300 text-center">
-                  <Link
-                    to="/checkapprovaldetails"
-                    className="cursor-pointer text-(--color-info)"
-                  >
-                    detail
-                  </Link>
-                  {/* <button className="cursor-pointer">
-                    <img src={info} alt="Info" />
-                  </button>
-                  <button className="mx-2 cursor-pointer">
-                    <img src={deleteIcon} alt="Delete" />
-                  </button> */}
-                </td>
+                Pending Requests
+              </button>
+            </div>
+            <div className="flex py-2">
+              <button
+                className={`mr-4 border-2 border-green-200 bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold rounded-md ${activeTab === "approved" ? "text-black" : "text-gray-500"}`}
+                onClick={() => setActiveTab("approved")}
+              >
+                Approved
+              </button>
+            </div>
+            <div className="flex py-2 ">
+              <button
+                className={`mr-4 border-2 border-green-200 bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold rounded-md ${activeTab === "rejected" ? "text-black" : "text-gray-500"}`}
+                onClick={() => setActiveTab("rejected")}
+              >
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Table */}
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
+            <thead>
+              <tr className="bg-[#FBE9B8] text-left">
+                <th className="border border-gray-300 p-3">No</th>
+                <th className="border border-gray-300 p-3">Name</th>
+                <th className="border border-gray-300 p-3">Customer</th>
+                <th className="border border-gray-300 p-3">Type</th>
+                <th className="border border-gray-300 p-3">Date & Time</th>
+                <th className="border border-gray-300 p-3 text-center">
+                  Action
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {getCurrentData()?.length > 0 ? (
+                getCurrentData().map((pendingreq, index) => (
+                  <tr
+                    key={index}
+                    className="hover:bg-(--sidebar-primary-foreground)"
+                  >
+                    <td className="border border-gray-300 p-3">
+                      {pendingreq.id}
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {pendingreq.name}
+                      <div className="text-gray-500">{pendingreq.type}</div>
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {pendingreq.customer}
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {pendingreq.type}
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {pendingreq.time}
+                    </td>
+                    <td className="border border-gray-300 text-center">
+                      <Link
+                        to="/checkapprovaldetails"
+                        className="cursor-pointer text-(--color-info)"
+                      >
+                        {pendingreq.action}
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="text-center p-4 text-gray-500">
+                    No {activeTab} requests found
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
