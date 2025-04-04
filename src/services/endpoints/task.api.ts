@@ -9,7 +9,24 @@ export const taskApi = baseApi.injectEndpoints({
         params: data.params,
       }),
     }),
+    getTaskDetail: builder.query({
+      query: (data) => ({
+        url: `/task/${data?.id}`,
+        method: "GET",
+      }),
+    }),
+    getPlansReports: builder.query({
+      query: (data) => ({
+        url: `/work/township/${data?.id}/plan_report`,
+        method: "GET",
+        params: data.params,
+      }),
+    }),
   }),
 });
 
-export const { useGetTaskListsQuery } = taskApi;
+export const {
+  useGetTaskListsQuery,
+  useGetTaskDetailQuery,
+  useGetPlansReportsQuery,
+} = taskApi;

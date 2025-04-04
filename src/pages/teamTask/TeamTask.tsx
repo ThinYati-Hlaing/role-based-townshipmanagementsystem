@@ -108,9 +108,13 @@ const TeamTask: FC = () => {
         />
       </div>
       <div className="flex w-full flex-row gap-4 p-4">
-        <Task title="To Do" tasks={todoTasks} />
-        <Task title="In Progress" tasks={inProgressTasks} />
-        <Task title="Done" tasks={doneTasks} />
+        <Task title="To Do" tasks={todoTasks} townshipId={selectedTownshipId} />
+        <Task
+          title="In Progress"
+          tasks={inProgressTasks}
+          townshipId={selectedTownshipId}
+        />
+        <Task title="Done" tasks={doneTasks} townshipId={selectedTownshipId} />
       </div>
     </DefaultLayout>
   );

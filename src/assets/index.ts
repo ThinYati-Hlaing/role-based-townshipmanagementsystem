@@ -13,6 +13,7 @@ import close from "./img/icons/close.svg";
 import yellowSearch from "./img/icons/yellow-search.svg";
 import edit from "./img/icons/edit.svg";
 import deleteIcon from "./img/icons/delete.svg";
+import status from "./img/icons/status.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -30,6 +31,7 @@ interface Icons {
   yellowSearch: string;
   edit: string;
   deleteIcon: string;
+  status: string;
 }
 
 const icons: Icons = {
@@ -48,6 +50,7 @@ const icons: Icons = {
   yellowSearch,
   edit,
   deleteIcon,
+  status,
 };
 
 export default icons;
