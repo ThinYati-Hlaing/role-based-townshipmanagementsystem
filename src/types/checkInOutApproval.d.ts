@@ -1,0 +1,55 @@
+import { CheckInOutApproval } from '@/components/CheckInOutApproval/CheckInOutApproval';
+type CheckInOutApprovalResType = {
+    per_page : number;
+    month : number;
+    year : number;
+    with_approval: boolean;
+    my_attendance : boolean;
+    approval_status: string;
+    township_id: number;
+    data : CheckInOutApproval[];
+    current_page: number;
+    total_pages: number;
+    total_items: number;
+}
+type CustomerLocation = {
+    id: number;
+    title: string;
+    address: string;
+    latitude: number;
+    longitude: number;
+    village: string;
+    village_group: string;
+    geofencing_radius: number;
+}
+type CheckInOutApprovalType = {
+    id:number;
+    employee: {
+        id: number;
+        name: string;
+        user_role: {
+            id: number;
+            name: string;
+        },
+    },
+    task: {
+        id: number;
+        name: string;
+    },
+    customer: {
+        id: number;
+        name: string;
+    },
+    customer_location: CustomerLocation[];
+    type: string;
+    time: string;
+    with_approval: boolean;
+    approval_status: string;
+    latitude: number;
+    longitude: number;
+    reason_type:{
+        id: number;
+        name: string;
+    },
+    reason: string;
+}

@@ -4,6 +4,7 @@ import dropdownIcon from "../../assets/images/icon/headerdropdown.svg";
 import { useState } from "react";
 import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useTownshipStore } from "@/store/useTownshipStore";
 
 const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
   const [searchText, setSearchText] = useState("");
@@ -19,11 +20,14 @@ const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
     setSearchText(value);
   };
 
-  const handleRegionSelect = (region: string) => {
+  const handleRegionSelect = (region: string, id: number) => {
     setSelectedRegion(region); // Update the selected region
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
+    setCheckInOutTownshipId(id); // Set the township ID in the store
   };
+
+  const { setCheckInOutTownshipId } = useTownshipStore();
 
   return (
     <>
@@ -58,7 +62,8 @@ const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
                       key={index}
                       onClick={() =>
                         handleRegionSelect(
-                          region?.state?.state + ", " + region.township
+                          `${region?.state?.state}, ${region.township}`,
+                          region.id
                         )
                       }
                       className="cursor-pointer px-4 py-2 hover:bg-gray-100"

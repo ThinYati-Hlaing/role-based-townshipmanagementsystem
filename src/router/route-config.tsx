@@ -12,6 +12,7 @@ import {
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
+import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
 
 export const routeConfigLists = [
   {
@@ -99,6 +100,17 @@ export const routeConfigLists = [
         <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
           <PageTitle title="Check-in/out Approval Details" />
           <CheckApprovalDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CHECKINOUT,
+    element: (
+      <>
+        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+          <PageTitle title="Check In/Out" />
+          <CheckInOutHistoryPage />
         </ProtectedRoute>
       </>
     ),
