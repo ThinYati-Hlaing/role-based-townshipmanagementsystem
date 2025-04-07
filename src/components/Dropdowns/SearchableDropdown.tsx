@@ -41,10 +41,8 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
 
   const filteredOptions = (options ?? []).filter((option) => {
     let name = option?.name || option?.township;
-    console.log(option?.township, option, "tonnnn");
     return name?.toLowerCase()?.includes(searchKeyword?.toLowerCase());
   });
-  console.log(filteredOptions, "filteredOptions");
 
   return (
     <div className="relative w-[284px]">

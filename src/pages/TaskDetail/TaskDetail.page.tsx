@@ -29,13 +29,6 @@ const TaskDetail = () => {
       </div>
       <HeaderDetail task={taskDetail} />
       <MenuDetail task={taskDetail} townshipId={townshipId} />
-      {/* <div className="p-4">
-        <h1 className="text-xl font-bold">{task.title}</h1>
-        <p className="text-gray-700">{task.description}</p>
-        <p className="text-sm text-gray-500">
-          Assigned by: {task.assignor.name}
-        </p>
-      </div> */}
     </DefaultLayout>
   );
 };

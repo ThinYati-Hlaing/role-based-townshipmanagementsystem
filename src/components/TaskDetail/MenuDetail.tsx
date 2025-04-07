@@ -40,14 +40,14 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
       </div>
 
       {/* Content Section */}
-      <div className="mt-4 rounded-lg p-4 shadow-md">
+      <div className="mt-4 rounded-lg p-4">
         {activeTab === "Tasks" && <TasksDetail selectedTask={task} />}
         {activeTab === "Plans & Reports" && (
           <PlansReportsDetail selectedTask={task} townshipId={townshipId} />
         )}
         {activeTab === "Link" && <LinksDetail />}
-        {activeTab === "Media" && <MediaDetail />}
-        {activeTab === "Logs" && <LogsDetail />}
+        {activeTab === "Media" && <MediaDetail selectedTask={task} />}
+        {activeTab === "Logs" && <LogsDetail selectedTask={task} />}
       </div>
     </div>
   );

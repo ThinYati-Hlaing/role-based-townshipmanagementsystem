@@ -9,7 +9,7 @@ type CardTitleProps = {
     assignor: { name: string };
     description: string;
   }[];
-  townshipId: number;
+  townshipId: any;
 };
 
 const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {

@@ -14,6 +14,9 @@ import yellowSearch from "./img/icons/yellow-search.svg";
 import edit from "./img/icons/edit.svg";
 import deleteIcon from "./img/icons/delete.svg";
 import status from "./img/icons/status.svg";
+import addButton from "./img/icons/add button.svg";
+import BlackClose from "./img/icons/BlackClose.svg";
+import deleteCircle from "./img/icons/deleteCircle.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -28,10 +31,13 @@ interface Icons {
   calendar_icon: string;
   map: string;
   close: string;
+  BlackClose: string;
   yellowSearch: string;
   edit: string;
   deleteIcon: string;
   status: string;
+  addButton: string;
+  deleteCircle: string;
 }
 
 const icons: Icons = {
@@ -47,10 +53,13 @@ const icons: Icons = {
   calendar_icon,
   map,
   close,
+  BlackClose,
   yellowSearch,
   edit,
   deleteIcon,
   status,
+  addButton,
+  deleteCircle,
 };
 
 export default icons;

@@ -10,14 +10,15 @@ import DefaultLayout from "@/layout/DefaultLayout";
 import Breadcrumb from "@/layout/Breadcrumb";
 import Menubar from "@/layout/sidebar/Menubar";
 import { useDebounce } from "@/hooks/useDebounce";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [positionId, setPositionId] = useState<number | null>(null);
-  const [selectedTownshipId, setSelectedTownshipId] = useState<number | string>(
-    "all",
-  );
+  const [selectedTownshipId, setSelectedTownshipId] = useState<
+    number | string
+  >();
   const [selectedAddress, setSelectedAddress] = useState<string>("");
   const [employeeId, setEmployeeId] = useState<number | null>(null);
   const [originTaskId, setOriginTaskId] = useState<number | null>(null);
@@ -25,7 +26,6 @@ const TeamTask: FC = () => {
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
   });
-  console.log(regions, "regions");
 
   const {
     data: employeeList,
@@ -33,27 +33,23 @@ const TeamTask: FC = () => {
     isLoading,
   } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
-    phone: "",
-    township_id: selectedTownshipId,
-    position_id: positionId,
-    lang: "my",
+    township_id: "",
   });
-  console.log(selectedTownshipId, "selectedTownshipId");
 
-  console.log(employeeList, "employeeList");
-
-  const taskParam = {
-    employee_id: employeeId,
-    status: "",
-    page_no: 1,
-    per_page: 500,
-    my_task: false,
-  };
-  const { data: taskList } = useGetTaskListsQuery({
-    id: selectedTownshipId,
-    params: taskParam,
-  });
-  console.log(taskList, "taskList");
+  const { data: taskList, isFetching: isTasksFetching } = useGetTaskListsQuery(
+    selectedTownshipId
+      ? employeeId
+        ? {
+            id: selectedTownshipId,
+            params: {
+              employee_id: employeeId,
+            },
+          }
+        : {
+            id: selectedTownshipId,
+          }
+      : skipToken,
+  );
 
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do",
