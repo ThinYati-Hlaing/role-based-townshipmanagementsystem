@@ -25,6 +25,6 @@ export const ROUTE_PATHs = {
   CASHCOLLECTION: "/cashcollection",
   CHECKINOUT: "/checkinout",
   CHECKAPPROVAL: "/checkapproval",
-  CHECKAPPROVALDETAILS: "/checkapprovaldetails",
+  CHECKAPPROVALDETAILS: "/checkapprovaldetails/:checkapprovalId",
   PLANSREPORTS: "/plansreports",
 };
