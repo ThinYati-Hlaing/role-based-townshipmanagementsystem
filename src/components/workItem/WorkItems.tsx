@@ -1,10 +1,18 @@
+import { useState } from "react";
+import NoDataImg from "../notFound/NoDataImg";
 import WorkItemMenuWrapper from "./WorkItemMenuWrapper";
+import ChangePasswordSuccessModal from "../modal/ChangePasswordSuccessModal";
 
 const WorkItems = () => {
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   return (
-    <WorkItemMenuWrapper>
-      <h6>hello</h6>
-    </WorkItemMenuWrapper>
+    <>
+      <WorkItemMenuWrapper
+        onRegionSelect={(region) => setSelectedRegion(region)}
+      >
+        {!selectedRegion && <NoDataImg />}
+      </WorkItemMenuWrapper>
+    </>
   );
 };
 

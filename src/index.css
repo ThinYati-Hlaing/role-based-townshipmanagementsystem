@@ -236,3 +236,22 @@
   -ms-overflow-style: none; /* Hide scrollbar in IE & Edge */
   scrollbar-width: none; /* Hide scrollbar in Firefox */
 }
+
+/* Toast */
+.custom-toast {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+.go2072408551 {
+  padding: unset !important;
+  margin: 0px !important;
+  border-left: 4px solid #0066ff !important;
+}
+
+.go3958317564 {
+  padding: unset !important;
+  margin: unset !important;
+}

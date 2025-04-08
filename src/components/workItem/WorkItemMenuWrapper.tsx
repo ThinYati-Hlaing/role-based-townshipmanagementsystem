@@ -6,14 +6,20 @@ import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "@/store/useTownshipStore";
 
-const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
+const WorkItemMenuWrapper = ({
+  children,
+  onRegionSelect,
+}: {
+  children: React.ReactNode;
+  onRegionSelect?: (region: string | null) => void;
+}) => {
   const [searchText, setSearchText] = useState("");
   const debouncedSearchText = useDebounce(searchText, 300);
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedRegion, setSelectedRegion] = useState("Select Region");
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -25,6 +31,9 @@ const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
     setCheckInOutTownshipId(id); // Set the township ID in the store
+    if (onRegionSelect) {
+      onRegionSelect(region); // Call the onRegionSelect function if provided
+    }
   };
 
   const { setCheckInOutTownshipId } = useTownshipStore();
@@ -38,7 +47,7 @@ const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
           </label>
           <div className="">
             <div className="flex w-[350px] cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none">
-              {selectedRegion}
+              {selectedRegion || "Select Region"}
               <div onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
                 <img src={dropdownIcon} alt="select region" />
               </div>
@@ -76,7 +85,7 @@ const WorkItemMenuWrapper = ({ children }: { children: React.ReactNode }) => {
             )}
           </div>
         </div>
-        <Menubar />
+        {selectedRegion && <Menubar />}
       </div>
       {children}
     </>

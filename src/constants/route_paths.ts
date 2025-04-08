@@ -1,6 +1,6 @@
 export const ROUTE_PATHs = {
   // UI
-  DASHBOARD: "/",
+  DASHBOARD: "/dashboard",
   WORKITEM: "/work-item",
   ANNOUNCEMENT: "/announcement",
   TEAM_TASK: "/team-task",

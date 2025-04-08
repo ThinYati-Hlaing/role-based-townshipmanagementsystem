@@ -19,7 +19,7 @@ export const authApi = baseApi.injectEndpoints({
       query: (data) => ({
         url: "/password/change",
         method: "POST",
-        body: data?.data,
+        body: data,
       }),
     }),
     getProfile: builder.query({

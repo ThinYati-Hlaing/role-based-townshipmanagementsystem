@@ -1,11 +1,13 @@
 import { useGetCheckInOutApprovalQuery } from "@/services/endpoints/checkInOutApproval.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 
 const CheckInOutApproval = () => {
   const { checkInOuttownshipId } = useTownshipStore();
-  const [status, setStatus] = useState("pending");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const statusParam = searchParams.get("status") || "pending";
+  const [status, setStatus] = useState(statusParam);
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {
@@ -16,6 +18,15 @@ const CheckInOutApproval = () => {
       skip: !checkInOuttownshipId,
     }
   );
+  const statusMapping = {
+    "Pending Requests": "pending",
+    Approved: "approved",
+    Rejected: "rejected",
+  };
+
+  useEffect(() => {
+    setSearchParams({ status });
+  }, [status, setSearchParams]);
 
   return (
     <div className="flex flex-col w-full px-3">
@@ -23,13 +34,13 @@ const CheckInOutApproval = () => {
         {/* Header */}
         <div className="flex pb-3">
           <div className="flex items-center">
-            {["Pending Requests", "Approved", "Rejected"].map((item, index) => (
+            {Object.entries(statusMapping)?.map(([key, value], index) => (
               <div className="flex py-2" key={index}>
                 <button
-                  onClick={() => setStatus(item)}
-                  className={`mr-4 border-2 ${status.toLocaleLowerCase() === item.toLocaleLowerCase() ? "border-green-200" : "border-gray-200"} bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold  rounded-md shadow-b-md`}
+                  onClick={() => setStatus(value)}
+                  className={`mr-4 border-2 ${status === value ? "border-green-200" : "border-gray-200"} bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold  rounded-md shadow-b-md`}
                 >
-                  {item}
+                  {key}
                 </button>
               </div>
             ))}

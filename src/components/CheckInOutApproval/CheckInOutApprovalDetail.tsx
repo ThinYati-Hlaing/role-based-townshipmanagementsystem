@@ -7,17 +7,18 @@ import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkI
 const CheckInOutApprovalDetail = () => {
   const [remarks, setRemarks] = useState("");
   const { checkapprovalId } = useParams();
-  console.log("id", checkapprovalId);
   const { data: approvalDetail } = useGetCheckInOutApprovalDetailQuery(
     { id: checkapprovalId },
     { skip: !checkapprovalId }
   );
-  console.log("approvalDetail", approvalDetail);
   return (
     <div className="flex flex-col justify-between py-3">
       <div className="flex flex-col px-4">
         <div className="flex">
-          <Link to="/checkapproval" className="flex space-x-3">
+          <Link
+            to={`/checkapproval?status=${approvalDetail?.approval_status}`}
+            className="flex space-x-3"
+          >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span>Check In/Out Approval</span>
           </Link>
@@ -34,8 +35,7 @@ const CheckInOutApprovalDetail = () => {
                 alt="profile"
               />
               <div>
-                <p>{approvalDetail?.employee?.name + " " + "(Employee)"}</p>
-                {/* <p>U Thein Naing (Employee)</p> */}
+                <p>{approvalDetail?.employee?.name}</p>
                 <p>09 695584631</p>
               </div>
             </div>
@@ -45,23 +45,23 @@ const CheckInOutApprovalDetail = () => {
                 <div className="flex space-x-22">
                   <p className="font-semibold ">Task</p>
                   <p className="text-gray-700">
-                    - Fix the car for the client as fast as possible
+                    {"- " + approvalDetail?.task?.name}
                   </p>
                 </div>
 
                 <div className="flex space-x-5">
                   <p className="font-semibold">Check in Time</p>
-                  <p className="text-gray-700"> - 20/2/2025 (1:00 am)</p>
+                  <p className="text-gray-700">{"- " + approvalDetail?.time}</p>
                 </div>
                 <div className="flex space-x-22">
                   <p className="font-semibold">Type</p>
-                  <p className="text-gray-700">- Location error</p>
+                  <p className="text-gray-700">{"- " + approvalDetail?.type}</p>
                 </div>
 
                 <div className="flex space-x-17">
                   <p className="font-semibold">Reason</p>
                   <p className="text-gray-700">
-                    - Lorem Ipsum dolor sit amet consectetur.
+                    {"- " + approvalDetail?.reason}
                   </p>
                 </div>
 
@@ -77,10 +77,10 @@ const CheckInOutApprovalDetail = () => {
               </div>
 
               <div className="flex space-x-2 mt-1">
-                <button className=" w-[200px] px-4 text-(--color-danger) rounded border border-(--color-danger)">
+                <button className=" w-[200px] px-4 text-(--color-danger) rounded border border-(--color-danger) cursor-pointer">
                   Reject
                 </button>
-                <button className=" w-[200px] px-4 text-(--color-green-300) rounded border border-(--color-green-300)">
+                <button className=" w-[200px] px-4 text-(--color-green-300) rounded border border-(--color-green-300) cursor-pointer">
                   Approve
                 </button>
               </div>
