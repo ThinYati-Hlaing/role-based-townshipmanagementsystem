@@ -17,6 +17,7 @@ import status from "./img/icons/status.svg";
 import addButton from "./img/icons/add button.svg";
 import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
+import uploadFile from "./img/icons/uploadFile.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -38,6 +39,7 @@ interface Icons {
   status: string;
   addButton: string;
   deleteCircle: string;
+  uploadFile: string;
 }
 
 const icons: Icons = {
@@ -60,6 +62,7 @@ const icons: Icons = {
   status,
   addButton,
   deleteCircle,
+  uploadFile,
 };
 
 export default icons;

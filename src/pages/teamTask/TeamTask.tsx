@@ -15,13 +15,15 @@ import { skipToken } from "@reduxjs/toolkit/query";
 const TeamTask: FC = () => {
   const navigate = useNavigate();
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [positionId, setPositionId] = useState<number | null>(null);
+  // const [positionId, setPositionId] = useState<number | null>(null);
   const [selectedTownshipId, setSelectedTownshipId] = useState<
     number | string
   >();
   const [selectedAddress, setSelectedAddress] = useState<string>("");
+  const [selectedState, setSelectedState] = useState<string>("");
   const [employeeId, setEmployeeId] = useState<number | null>(null);
-  const [originTaskId, setOriginTaskId] = useState<number | null>(null);
+
+  // const [originTaskId, setOriginTaskId] = useState<number | null>(null);
   const debouncedSearchText = useDebounce(searchKeyword, 300);
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
@@ -64,9 +66,14 @@ const TeamTask: FC = () => {
   const handleSelect = (selectedOption: { id: number; name: string }) => {
     setEmployeeId(selectedOption.id);
   };
-  const townshipSelect = (selectedOption: { id: number; township: string }) => {
+  const townshipSelect = (selectedOption: {
+    id: number;
+    township: string;
+    state: { id: number; state: string };
+  }) => {
     setSelectedTownshipId(selectedOption.id);
     setSelectedAddress(selectedOption.township);
+    setSelectedState(selectedOption.state.state);
   };
 
   const breadcrumbItems = [
@@ -87,31 +94,49 @@ const TeamTask: FC = () => {
           setSearchKeyword={setSearchKeyword}
         />
       </div>
-      <Menubar />
-      <div className="flex flex-row items-center justify-between p-4">
-        <SearchableDropdown
-          options={employeeList?.data}
-          onSelect={handleSelect}
-          placeholder="Employee"
-          searchKeyword={searchKeyword}
-          setSearchKeyword={setSearchKeyword}
-        />
-        <Button
-          onClick={() => {
-            navigate("/create");
-          }}
-          name="Create"
-        />
-      </div>
-      <div className="flex w-full flex-row gap-4 p-4">
-        <Task title="To Do" tasks={todoTasks} townshipId={selectedTownshipId} />
-        <Task
-          title="In Progress"
-          tasks={inProgressTasks}
-          townshipId={selectedTownshipId}
-        />
-        <Task title="Done" tasks={doneTasks} townshipId={selectedTownshipId} />
-      </div>
+      {selectedTownshipId && (
+        <>
+          <Menubar />
+          <div className="flex flex-row items-center justify-between p-4">
+            <SearchableDropdown
+              options={employeeList?.data}
+              onSelect={handleSelect}
+              placeholder="Employee"
+              searchKeyword={searchKeyword}
+              setSearchKeyword={setSearchKeyword}
+            />
+            <Button
+              onClick={() => {
+                navigate("/create", {
+                  state: {
+                    townshipId: selectedTownshipId,
+                    address: selectedAddress,
+                    state: selectedState,
+                  },
+                });
+              }}
+              name="Create"
+            />
+          </div>
+          <div className="flex w-full flex-row gap-4 p-4">
+            <Task
+              title="To Do"
+              tasks={todoTasks}
+              townshipId={selectedTownshipId}
+            />
+            <Task
+              title="In Progress"
+              tasks={inProgressTasks}
+              townshipId={selectedTownshipId}
+            />
+            <Task
+              title="Done"
+              tasks={doneTasks}
+              townshipId={selectedTownshipId}
+            />
+          </div>
+        </>
+      )}
     </DefaultLayout>
   );
 };

@@ -20,3 +20,6 @@ export { default as TeamTask } from "./teamTask/TeamTask";
 export { default as HeaderDetail } from "../components/TaskDetail/HeaderDetail";
 export { default as MenuDetail } from "../components/TaskDetail/MenuDetail";
 export { default as CreatePlansReports } from "../components/TaskDetail/CreatePlansReports";
+
+//FileUpload
+export { default as PhotoUpload } from "../components/uploadFile/PhotoUpload";

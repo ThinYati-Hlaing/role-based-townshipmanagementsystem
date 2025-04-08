@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
 
 type Option = {
@@ -26,8 +26,6 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
   searchKeyword = "",
   setSearchKeyword,
 }) => {
-  console.log(options, "options");
-  // const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
   const [selectedOption, setSelectedOption] = useState<Option | null>(null);

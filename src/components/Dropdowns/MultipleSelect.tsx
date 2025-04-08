@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
 
 interface CustomDropdownProps {
-  options: string[];
-  selectedValues: string[];
-  setSelectedValues: React.Dispatch<React.SetStateAction<string[]>>;
+  options: any;
+  selectedValues: number[];
+  setSelectedValues: React.Dispatch<React.SetStateAction<number[]>>;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
@@ -20,28 +20,32 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
 }) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
-  const [filteredOptions, setFilteredOptions] = useState<string[]>(options);
+  const [filteredOptions, setFilteredOptions] = useState<any[]>(options);
+
+  useEffect(() => {
+    if (options) {
+      setFilteredOptions(options);
+    }
+  }, [options]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
     setSearch(query);
     setFilteredOptions(
-      options.filter((option) =>
-        option.toLowerCase().includes(query.toLowerCase()),
+      options?.filter((option: any) =>
+        option?.name?.toLowerCase().includes(query.toLowerCase()),
       ),
     );
   };
 
-  const handleSelect = (option: string) => {
-    setSelectedValues((prev) =>
-      prev.includes(option)
-        ? prev.filter((item) => item !== option)
-        : [...prev, option],
+  const handleSelect = (id: number) => {
+    setSelectedValues((prev: number[]) =>
+      prev?.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
-  const handleRemove = (option: string) => {
-    setSelectedValues((prev) => prev.filter((item) => item !== option));
+  const handleRemove = (id: number) => {
+    setSelectedValues((prev: number[]) => prev.filter((item) => item !== id));
   };
 
   useEffect(() => {
@@ -76,22 +80,25 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
         }}
       >
         <div className="flex w-full flex-wrap items-center gap-1">
-          {selectedValues.length > 0 ? (
-            selectedValues.map((item) => (
-              <span
-                key={item}
-                className="body-3 flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-2 py-1"
-              >
-                {item}
-
-                <img
-                  className="h-4 w-4 cursor-pointer"
-                  src={LocalIcon.close}
-                  alt=""
-                  onClick={() => handleRemove(item)}
-                />
-              </span>
-            ))
+          {selectedValues?.length > 0 ? (
+            selectedValues?.map((id) => {
+              const user = options?.find((opt: any) => opt.id === id);
+              console.log(user, "userfffff");
+              return (
+                <span
+                  key={id}
+                  className="body-3 flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-2 py-1"
+                >
+                  {user?.name}
+                  <img
+                    className="h-4 w-4 cursor-pointer"
+                    src={LocalIcon.close}
+                    alt=""
+                    onClick={() => handleRemove(id)}
+                  />
+                </span>
+              );
+            })
           ) : (
             <span className="text-gray-500">Employee</span>
           )}
@@ -117,19 +124,32 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
             />
           </div>
           <div>
-            {filteredOptions.map((option) => (
-              <label
-                key={option}
-                className="flex cursor-pointer items-center border-b border-gray-200 p-2 hover:bg-green-100"
-              >
-                <input
-                  type="checkbox"
-                  className="mr-2"
-                  checked={selectedValues.includes(option)}
-                  onChange={() => handleSelect(option)}
-                />
-                {option}
-              </label>
+            {filteredOptions?.map((option, index) => (
+              <>
+                {" "}
+                <label
+                  key={index}
+                  className="cursor-pointer p-2 hover:bg-green-100"
+                >
+                  <div className="flex flex-row items-center border-b border-gray-200">
+                    <input
+                      type="checkbox"
+                      className="mr-2"
+                      checked={selectedValues?.includes(option?.id)}
+                      onChange={() => handleSelect(option?.id)}
+                    />
+
+                    <div className="flex flex-col">
+                      <span className="font-medium">{option?.name}</span>
+                      {option?.phone && (
+                        <span className="text-sm text-gray-500">
+                          {option?.phone}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </label>
+              </>
             ))}
           </div>
         </div>
