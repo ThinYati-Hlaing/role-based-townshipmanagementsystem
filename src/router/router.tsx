@@ -1,9 +1,10 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { routeConfigLists } from "./route-config";
 
 const RouteList = () => {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       {routeConfigLists.map(({ path, element }, index) => {
         const routeElement = element;
 

@@ -25,6 +25,7 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
     },
   },
+  
   extraReducers: (builder) => {
     builder.addMatcher(
       authApi.endpoints.login.matchFulfilled,
@@ -44,6 +45,12 @@ const authSlice = createSlice({
       state.refreshToken = null;
       state.isAuthenticated = false;
     });
+    builder.addMatcher(authApi.endpoints.changePassword.matchFulfilled, (state) => {
+      state.accessToken = null;
+      state.refreshToken = null;
+      state.isAuthenticated = false;
+    });
+
   },
 });
 
