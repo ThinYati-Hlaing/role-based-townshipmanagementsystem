@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
+import { set } from "react-hook-form";
 
 interface Option {
   id: number;
@@ -25,6 +26,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setIsModalOpen,
   setAddressModalVisible,
 }) => {
+  console.log(options, "options");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
@@ -48,6 +50,10 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   const handleSelect = (id: number) => {
     setSelectedCustomer(id);
     setIsModalOpen(false);
+  };
+
+  const handleRemove = (id: number) => {
+    setSelectedCustomer(id);
   };
 
   useEffect(() => {
@@ -83,9 +89,17 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
           setAddressModalVisible(false);
         }}
       >
-        <div className="w-full">
+        <div>
           {selectedOption ? (
-            <span className="text-gray-900">{selectedOption.name}</span>
+            <span className="body-3 flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-2 py-1">
+              {selectedOption.name}
+              <img
+                className="h-4 w-4 cursor-pointer"
+                src={LocalIcon.close}
+                alt=""
+                onClick={handleRemove}
+              />
+            </span>
           ) : (
             <span className="text-gray-500">Select Employee</span>
           )}

@@ -10,33 +10,11 @@ import {
 } from "../index";
 import { Link, useLocation } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
-import { useGetCustomerListsQuery } from "@/services/endpoints/customer.api";
-
-const options1 = [
-  "Oliver Hansen",
-  "Van Henry",
-  "April Tucker",
-  "Ralph Hubbard",
-  "Omar Alexander",
-  "Carlos Abbott",
-  "Miriam Wagner",
-  "Bradley Wilkerson",
-  "Virginia Andrews",
-  "Kelly Snyder",
-];
-const options2 = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
-
-const addresses = [
-  {
-    id: 1,
-    address: "Address 1",
-  },
-  {
-    id: 2,
-    address: "Address 2",
-  },
-  { id: 3, address: "Address 3" },
-];
+import {
+  useGetCustomerListsQuery,
+  useGetCustomerLocationQuery,
+} from "@/services/endpoints/customer.api";
+import MapModal from "@/components/modal/MapModal";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
@@ -64,15 +42,40 @@ export default function Create() {
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
   const [photos, setPhotos] = useState<File[]>([]);
+  const [isMapModalVisible, setIsMapModalVisible] = useState(false);
+  const [mapCoordinates, setMapCoordinates] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+
+  const openMapModal = (lat: number, lng: number) => {
+    setMapCoordinates({ lat, lng });
+    setIsMapModalVisible(true);
+  };
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: "",
     township_id: townshipId,
   });
+  const customerParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
   const { data: customerList } = useGetCustomerListsQuery({
-    township_id: townshipId,
+    params: customerParams,
+    township_id: townshipId ? townshipId : "all",
   });
   console.log(customerList, "customerList");
+
+  const customerLocationParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
+  const { data: customerLocation } = useGetCustomerLocationQuery({
+    township_id: townshipId ? townshipId : "all",
+    params: customerLocationParams,
+  });
+  console.log(customerLocation, "customerLocation");
 
   return (
     <DefaultLayout>
@@ -156,13 +159,14 @@ export default function Create() {
           </div>
           <div className="mb-4 w-full">
             <CustomDropdown
-              addresses={addresses}
+              addresses={customerLocation}
               title={address}
               setTitle={setAddress}
               isAddressModalVisible={isAddressModalVisible}
               setAddressModalVisible={setAddressModalVisible}
               isModalOpen={isModalOpen}
               setIsModalOpen={setIsModalOpen}
+              onViewMap={openMapModal}
             />
           </div>
           <PhotoUpload
@@ -181,6 +185,13 @@ export default function Create() {
         </div>
         <div className="w-1/3"></div>
       </div>
+      {isMapModalVisible && mapCoordinates && (
+        <MapModal
+          lat={mapCoordinates.lat}
+          lng={mapCoordinates.lng}
+          onClose={() => setIsMapModalVisible(false)}
+        />
+      )}
     </DefaultLayout>
   );
 }

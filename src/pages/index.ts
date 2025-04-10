@@ -16,7 +16,9 @@ export { default as SingleSelect } from "../components/Dropdowns/SingleSelect";
 export { default as Create } from "./CreateTask/Create";
 
 //TaskDetails
+export { default as MyTask } from "./teamTask/MyTask";
 export { default as TeamTask } from "./teamTask/TeamTask";
+export { default as TasksDetail } from "../components/TaskDetail/TasksDetail";
 export { default as HeaderDetail } from "../components/TaskDetail/HeaderDetail";
 export { default as MenuDetail } from "../components/TaskDetail/MenuDetail";
 export { default as CreatePlansReports } from "../components/TaskDetail/CreatePlansReports";

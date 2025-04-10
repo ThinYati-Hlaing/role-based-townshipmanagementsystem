@@ -83,7 +83,6 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
           {selectedValues?.length > 0 ? (
             selectedValues?.map((id) => {
               const user = options?.find((opt: any) => opt.id === id);
-              console.log(user, "userfffff");
               return (
                 <span
                   key={id}
@@ -124,31 +123,28 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
             />
           </div>
           <div>
-            {filteredOptions?.map((option, index) => (
+            {filteredOptions?.map((option) => (
               <>
                 {" "}
-                <label
-                  key={index}
-                  className="cursor-pointer p-2 hover:bg-green-100"
-                >
-                  <div className="flex flex-row items-center border-b border-gray-200">
-                    <input
-                      type="checkbox"
-                      className="mr-2"
-                      checked={selectedValues?.includes(option?.id)}
-                      onChange={() => handleSelect(option?.id)}
-                    />
+                {/* <label key={index} className="cursor-pointer"> */}
+                <div className="flex cursor-pointer flex-row items-center border-b border-gray-200 p-2">
+                  <input
+                    type="checkbox"
+                    className="mr-2 cursor-pointer"
+                    checked={selectedValues?.includes(option?.id)}
+                    onChange={() => handleSelect(option?.id)}
+                  />
 
-                    <div className="flex flex-col">
-                      <span className="font-medium">{option?.name}</span>
-                      {option?.phone && (
-                        <span className="text-sm text-gray-500">
-                          {option?.phone}
-                        </span>
-                      )}
-                    </div>
+                  <div className="flex flex-col">
+                    <span className="font-medium">{option?.name}</span>
+                    {option?.phone && (
+                      <span className="text-sm text-gray-500">
+                        {option?.phone}
+                      </span>
+                    )}
                   </div>
-                </label>
+                </div>
+                {/* </label> */}
               </>
             ))}
           </div>

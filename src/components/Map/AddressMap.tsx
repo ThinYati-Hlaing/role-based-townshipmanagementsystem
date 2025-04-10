@@ -2,12 +2,12 @@ import React, { useState, useCallback } from "react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
-  width: "400px",
+  width: "100%",
   height: "200px",
 };
 
 const defaultCenter = {
-  lat: 16.8409, // Default latitude (Yangon, Myanmar)
+  lat: 16.8409,
   lng: 96.1735,
 };
 
@@ -31,7 +31,7 @@ const MapComponent: React.FC<MapComponentProps> = ({ setMapLocation }) => {
         setMapLocation(newLocation.lat, newLocation.lng);
       }
     },
-    [setMapLocation]
+    [setMapLocation],
   );
 
   return (
