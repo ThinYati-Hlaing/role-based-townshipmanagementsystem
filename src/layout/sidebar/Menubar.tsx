@@ -11,7 +11,7 @@ const Menubar = () => {
     keyof typeof userProfile.menu_access
   > = {
     "My Tasks": "show_my_tasks_menu",
-    Tasks: "show_team_tasks_menu",
+    "Team Tasks": "show_team_tasks_menu",
     "Plans & Reports": "show_plans_reports_menu",
     Customers: "show_customers_menu",
     Vehicles: "show_vehicles_menu",

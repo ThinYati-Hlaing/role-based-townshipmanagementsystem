@@ -12,7 +12,7 @@ export const menubar: MenuItem[]= [
     {
         id: 1,
         icon: teamTasks,
-        label: 'Tasks',
+        label: 'Team Tasks',
         route: ROUTE_PATHs.TEAMTASKS,
         
       },

@@ -14,9 +14,19 @@ import yellowSearch from "./img/icons/yellow-search.svg";
 import edit from "./img/icons/edit.svg";
 import deleteIcon from "./img/icons/delete.svg";
 import status from "./img/icons/status.svg";
-import addButton from "./img/icons/add button.svg";
+import addButton from "./img/icons/addbutton.svg";
 import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
+
+// activeIcons
+import activeWorkItemIcon from "../assets/activeImg/active-workitem.svg";
+import activeMyTaskIcon from "../assets/activeImg/activeMyTask.svg";
+import activeTeamTaskIcon from "../assets/menubar/teamtasks.svg";
+import activeAnnouncementIcon from "../assets/activeImg/active-announcement.svg";
+import activeSuggestionIcon from "../assets/activeImg/active-suggests.svg";
+import activeKnowledgeIcon from "../assets/activeImg/active-knowledge.svg";
+import activeEmployeeIcon from "../assets/activeImg/active-employee.svg";
+
 
 interface Icons {
   // noPhoto: string;
@@ -38,6 +48,14 @@ interface Icons {
   status: string;
   addButton: string;
   deleteCircle: string;
+  activeWorkItemIcon: string;
+  activeMyTaskIcon: string;
+  activeTeamTaskIcon: string;
+  activeAnnouncementIcon: string;
+  activeSuggestionIcon: string;
+  activeKnowledgeIcon: string;
+  activeEmployeeIcon: string
+
 }
 
 const icons: Icons = {
@@ -60,6 +78,14 @@ const icons: Icons = {
   status,
   addButton,
   deleteCircle,
+  activeWorkItemIcon,
+  activeMyTaskIcon,
+  activeTeamTaskIcon,
+  activeAnnouncementIcon,
+  activeSuggestionIcon,
+  activeKnowledgeIcon,
+  activeEmployeeIcon
+
 };
 
 export default icons;

@@ -30,6 +30,7 @@ export const Sidebar = () => {
     keyof typeof userProfile.menu_access
   > = {
     "My Tasks": "show_my_tasks_menu",
+    "Team Tasks": "show_team_tasks_menu",
     Announcements: "show_announcement_menu",
     Suggestions: "show_suggestion_menu",
     "Knowledge Sharing": "show_knowledge_sharing_menu",

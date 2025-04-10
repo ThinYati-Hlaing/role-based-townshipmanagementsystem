@@ -3,8 +3,6 @@ import logo from "../../assets/logo/logo.svg";
 import psw from "../../assets/logo/psw.svg";
 import forgotPassword from "../../assets/images/icon/forgotpassword.svg";
 import { EyeOff } from "lucide-react";
-import toast, { Toaster } from "react-hot-toast";
-
 import {
   useLazyGetProfileQuery,
   useLazyLoginQuery,
@@ -14,10 +12,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import useAuth from "../../hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [isToastVisible, setIsToastVisible] = useState(false);
+  const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
 
   const { isAuthenticated } = useAuth();
   const [login] = useLazyLoginQuery();
@@ -29,40 +28,6 @@ export default function LoginPage() {
   } = useForm<LoginSchemaTypes>({
     resolver: zodResolver(loginSchema),
   });
-
-  const forgotPasswordToast = () => {
-    setIsToastVisible(true);
-    toast(
-      (t) => (
-        <div className="border-radius-2 ml-0 flex flex-col p-4">
-          <div className="flex items-center space-x-2">
-            <img src={forgotPassword} className="h-8 w-8" />
-            <h6 className="font-semibold">Forgot Password</h6>
-          </div>
-          <p className="mt-2 text-sm text-gray-700">
-            Forgot your password? Please contact the admin! <br />
-            Admin Phone:{" "}
-            <a href="tel:09695584631" className="text-blue-600 underline">
-              09 695584631
-            </a>
-          </p>
-          <button
-            className="mt-3 cursor-pointer rounded-md border-2 border-[#DDDDDD] px-4 py-2 shadow-md"
-            onClick={() => {
-              toast.dismiss(t.id);
-              setIsToastVisible(false);
-            }}
-          >
-            Ok
-          </button>
-        </div>
-      ),
-      {
-        duration: Infinity,
-        position: "top-center",
-      },
-    );
-  };
 
   const handleLogin = async (data: LoginSchemaTypes) => {
     try {
@@ -82,76 +47,90 @@ export default function LoginPage() {
     return <Navigate to="/work-item" />;
   }
   return (
-    <div className="relative">
-      {isToastVisible && (
-        <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
-      )}
-      <div className="relative flex min-h-screen flex-col items-center justify-center bg-white p-4">
-        <img src={logo} alt="Logo" className="h-32 w-32" />
-        <h1 className="text-2xl font-semibold">Mingalar Hninthar</h1>
-        <form onSubmit={handleSubmit(handleLogin)} className="w-full max-w-sm">
-          <input
-            type="text"
-            placeholder="Username"
-            className="mb-3 w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
-            {...register("username")}
-          />
-          {errors.username && (
-            <p className="text-red-500">{errors.username.message}</p>
-          )}
-
-          <div className="relative">
+    <>
+      <div className="relative">
+        {forgotPasswordModal && (
+          <div className="fixed inset-0 flex items-center justify-center bg-black opacity-60 z-30"></div>
+        )}
+        <div className="relative flex min-h-screen flex-col items-center justify-center bg-white ">
+          <img src={logo} alt="Logo" className="h-32 w-32" />
+          <h1 className="text-2xl font-semibold">Mingalar Hninthar</h1>
+          <form
+            onSubmit={handleSubmit(handleLogin)}
+            className="w-full max-w-sm"
+          >
             <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              className="w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
-              {...register("password")}
+              type="text"
+              placeholder="Username"
+              className="mb-3 w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
+              {...register("username")}
             />
-            {errors.password && (
-              <p className="text-red-500">{errors.password.message}</p>
+            {errors.username && (
+              <p className="text-red-500">{errors.username.message}</p>
             )}
 
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-3 flex items-center text-gray-500"
-            >
-              {showPassword ? (
-                <img src={psw} alt="Show Password" />
-              ) : (
-                <EyeOff className="w-[18px]" />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                className="w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
+                {...register("password")}
+              />
+              {errors.password && (
+                <p className="text-red-500">{errors.password.message}</p>
               )}
-            </button>
-          </div>
-          <button
-            type="submit"
-            className="mt-4 w-full rounded-lg bg-green-600 py-3 text-white hover:bg-green-700"
-          >
-            Login
-          </button>
-          <div className="mt-3 text-center text-gray-600">
-            Forgot password?
+
+              <div
+                onClick={() => setShowPassword(!showPassword)}
+                className={`absolute right-3 items-center transform -translate-y-1/2 cursor-pointer ${errors.password ? " top-1/3" : " top-1/2"}`}
+              >
+                {showPassword ? (
+                  <img src={psw} alt="Show Password" />
+                ) : (
+                  <EyeOff className="w-[18px]" />
+                )}
+              </div>
+            </div>
             <button
-              onClick={forgotPasswordToast}
-              className="ml-1 cursor-pointer text-[#0000F4] underline"
+              type="submit"
+              className="mt-4 w-full rounded-lg bg-green-600 py-3 text-white hover:bg-green-700 cursor-pointer"
             >
-              click here
+              Login
+            </button>
+            <div className="mt-3 text-center text-gray-600">
+              Forgot password?
+              <button
+                onClick={() => setForgotPasswordModal(true)}
+                className="ml-1 cursor-pointer text-[#0000F4] underline"
+              >
+                click here
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {forgotPasswordModal && (
+        <div className="fixed inset-0 flex items-center justify-center z-40">
+          <div className="bg-white border-l-4 border-[#0066ff] px-5 py-3 w-[350px] rounded-lg shadow-lg z-40">
+            <div className="flex items-center space-x-2">
+              <img src={forgotPassword} className="h-8 w-8" />
+              <h6 className="font-semibold">Forgot Password</h6>
+            </div>
+            <p className="mt-2 text-sm text-gray-700">
+              Forgot your password? Please contact the admin! Admin Phone:{" "}
+              <a href="tel:09695584631" className="text-blue-600 underline">
+                09 695584631
+              </a>
+            </p>
+            <button
+              onClick={() => setForgotPasswordModal(false)}
+              className="mt-3 w-full cursor-pointer rounded-md border-2 border-[#DDDDDD] px-4 py-2 shadow-md"
+            >
+              Ok
             </button>
           </div>
-        </form>
-        <Toaster
-          containerStyle={{
-            position: "absolute",
-            top: "37%",
-            left: "0%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            height: "100vh",
-            width: "100vw",
-          }}
-        />
-      </div>
-    </div>
+        </div>
+      )}
+    </>
   );
 }

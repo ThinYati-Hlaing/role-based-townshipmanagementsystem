@@ -72,9 +72,7 @@ export const Header = () => {
           <div className="absolute right-2 top-17 bg-white border border-gray-200 rounded-md shadow-lg w-48">
             <ul className="py-1.5">
               <li className="py-1 border-b-1 border-b-[#DDDDDD]">
-                <div
-                  className="w-full text-left px-3 py-1 cursor-pointer"
-                >
+                <div className="w-full text-left px-3 py-1 cursor-pointer">
                   <img
                     src={userProfile}
                     alt="Change Password"
@@ -130,10 +128,6 @@ export const Header = () => {
           onLogoutClose={() => setLogoutModalOpen(false)}
         />
       )}
-      {/* <LogoutModal
-        isLogoutOpen={logoutModalOpen}
-        onLogoutClose={() => setLogoutModalOpen(false)}
-      /> */}
     </header>
   );
 };

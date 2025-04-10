@@ -59,6 +59,22 @@
   font-weight: 100;
   font-style: normal;
 }
+.bg-primary {
+  background-color: var(--color-green-50) !important;
+}
+
+.bg-secondary {
+  background-color: var(--color-green-200) !important;
+}
+
+.text-primary {
+  color: var(--color-neutral-1) !important;
+}
+
+.text-secondary {
+  color: var(--color-green-900) !important;
+}
+
 /* :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -254,4 +270,8 @@
 .go3958317564 {
   padding: unset !important;
   margin: unset !important;
+}
+
+#_rht_toaster {
+  position: unset !important;
 }

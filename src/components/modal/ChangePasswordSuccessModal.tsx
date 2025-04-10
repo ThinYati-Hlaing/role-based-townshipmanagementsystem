@@ -3,7 +3,7 @@ import sucessAlert from "../../assets/images/icon/success_alert.svg";
 
 const ChangePasswordSuccessModal = () => {
   return (
-    <div className=" flex justify-end items-end px-3 -mt-20">
+    <div className=" flex px-3">
       <div className=" flex flex-col w-[300px] bg-gray-300 p-2 rounded-md border-b-5 border-b-(--color-green-300)">
         <div className="flex  justify-between">
           <div className="flex items-center space-x-2">
