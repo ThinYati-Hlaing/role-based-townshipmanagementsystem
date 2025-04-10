@@ -6,34 +6,15 @@ import {
   SingleSelect,
   DefaultLayout,
   Breadcrumb,
+  PhotoUpload,
 } from "../index";
-import { Link } from "react-router-dom";
-
-const options1 = [
-  "Oliver Hansen",
-  "Van Henry",
-  "April Tucker",
-  "Ralph Hubbard",
-  "Omar Alexander",
-  "Carlos Abbott",
-  "Miriam Wagner",
-  "Bradley Wilkerson",
-  "Virginia Andrews",
-  "Kelly Snyder",
-];
-const options2 = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
-
-const addresses = [
-  {
-    id: 1,
-    address: "Address 1",
-  },
-  {
-    id: 2,
-    address: "Address 2",
-  },
-  { id: 3, address: "Address 3" },
-];
+import { Link, useLocation } from "react-router-dom";
+import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
+import {
+  useGetCustomerListsQuery,
+  useGetCustomerLocationQuery,
+} from "@/services/endpoints/customer.api";
+import MapModal from "@/components/modal/MapModal";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
@@ -42,12 +23,59 @@ const breadcrumbItems = [
 ];
 
 export default function Create() {
-  const [personName, setPersonName] = React.useState<string[]>([]);
-  const [customerName, setCustomerName] = React.useState<string | null>(null);
+  const location = useLocation();
+  const townshipId = location.state?.townshipId;
+  const selectedAddress = location.state?.address;
+  const selectedState = location.state?.state;
+
+  console.log(
+    "Received townshipId:",
+    townshipId,
+    selectedAddress,
+    selectedState,
+  );
+
+  const [personName, setPersonName] = React.useState<number[]>([]);
+  const [customerName, setCustomerName] = React.useState<number | null>(null);
   const [address, setAddress] = React.useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [isMapModalVisible, setIsMapModalVisible] = useState(false);
+  const [mapCoordinates, setMapCoordinates] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+
+  const openMapModal = (lat: number, lng: number) => {
+    setMapCoordinates({ lat, lng });
+    setIsMapModalVisible(true);
+  };
+
+  const { data: employeeList } = useGetEmployeeListsQuery({
+    keyword: "",
+    township_id: townshipId,
+  });
+  const customerParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
+  const { data: customerList } = useGetCustomerListsQuery({
+    params: customerParams,
+    township_id: townshipId ? townshipId : "all",
+  });
+  console.log(customerList, "customerList");
+
+  const customerLocationParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
+  const { data: customerLocation } = useGetCustomerLocationQuery({
+    township_id: townshipId ? townshipId : "all",
+    params: customerLocationParams,
+  });
+  console.log(customerLocation, "customerLocation");
 
   return (
     <DefaultLayout>
@@ -73,7 +101,9 @@ export default function Create() {
             </div>
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.map} alt="" />
-              <span>Address- </span>
+              <span>
+                Address - {selectedState},{selectedAddress}
+              </span>
             </div>
           </div>
           <div className="mb-4">
@@ -82,7 +112,7 @@ export default function Create() {
               name="date"
               id="date"
               placeholder="Start Date(Optional)"
-              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 shadow focus:outline-none"
+              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
           </div>
           <div className="mb-4">
@@ -91,20 +121,20 @@ export default function Create() {
               name="title"
               id="title"
               placeholder="Title *"
-              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 shadow focus:outline-none"
+              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
           </div>
           <div className="mb-4">
             <textarea
               name="description"
               id="description"
-              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 shadow focus:outline-none"
+              className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
               placeholder="Tasks *"
             ></textarea>
           </div>
           <div className="mb-4 flex w-full flex-row gap-2">
             <MultipleSelect
-              options={options1}
+              options={employeeList?.data}
               selectedValues={personName}
               setSelectedValues={setPersonName}
               isModalOpen={isModalOpen}
@@ -114,12 +144,12 @@ export default function Create() {
             <input
               type="button"
               value="Self Assign"
-              className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-green-700"
+              className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
             />
           </div>
           <div className="mb-4 w-full">
             <SingleSelect
-              options={options2}
+              options={customerList?.data}
               selectedCustomer={customerName}
               setSelectedCustomer={setCustomerName}
               isModalOpen={customerModalVisible}
@@ -129,25 +159,39 @@ export default function Create() {
           </div>
           <div className="mb-4 w-full">
             <CustomDropdown
-              addresses={addresses}
+              addresses={customerLocation}
               title={address}
               setTitle={setAddress}
               isAddressModalVisible={isAddressModalVisible}
               setAddressModalVisible={setAddressModalVisible}
               isModalOpen={isModalOpen}
               setIsModalOpen={setIsModalOpen}
+              onViewMap={openMapModal}
             />
           </div>
+          <PhotoUpload
+            photo={photos}
+            setPhoto={setPhotos}
+            onePhoto={false}
+            filename="task_file"
+          />
           <div className="mb-4 w-full">
             <input
               type="button"
               value="Create Task"
-              className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-green-700"
+              className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
             />
           </div>
         </div>
         <div className="w-1/3"></div>
       </div>
+      {isMapModalVisible && mapCoordinates && (
+        <MapModal
+          lat={mapCoordinates.lat}
+          lng={mapCoordinates.lng}
+          onClose={() => setIsMapModalVisible(false)}
+        />
+      )}
     </DefaultLayout>
   );
 }

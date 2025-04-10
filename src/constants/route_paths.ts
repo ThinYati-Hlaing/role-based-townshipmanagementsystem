@@ -3,6 +3,7 @@ export const ROUTE_PATHs = {
   DASHBOARD: "/dashboard",
   WORKITEM: "/work-item",
   ANNOUNCEMENT: "/announcement",
+  MY_TASK: "/mytasks",
   TEAM_TASK: "/team-task",
   CREATE: "/create",
   SUGGESTION: "/suggestion",

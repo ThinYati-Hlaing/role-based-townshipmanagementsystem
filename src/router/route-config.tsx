@@ -8,6 +8,7 @@ import {
   TeamTask,
   Create,
   WorkItemPage,
+  MyTask,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -19,7 +20,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.DASHBOARD,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Dashboard " />
           <DashboardPage />
         </ProtectedRoute>
@@ -30,7 +38,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.WORKITEM,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="WORKITEM " />
           <WorkItemPage />
         </ProtectedRoute>
@@ -42,9 +57,34 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.ANNOUNCEMENT,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Anouncement" />
           <AnnouncementPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.MY_TASK,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="MyTask" />
+          <MyTask />
         </ProtectedRoute>
       </>
     ),
@@ -53,7 +93,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.TEAM_TASK,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="TeamTask" />
           <TeamTask />
         </ProtectedRoute>
@@ -64,7 +111,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.CREATE,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Create" />
           <Create />
         </ProtectedRoute>
@@ -75,7 +129,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.TASKDETAIL,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Task Detail" />
           <TaskDetail />
         </ProtectedRoute>
@@ -86,7 +147,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.CHECKAPPROVAL,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Check-in/out Approval" />
           <CheckoutApproval />
         </ProtectedRoute>
@@ -97,7 +165,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.CHECKAPPROVALDETAILS,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Check-in/out Approval Details" />
           <CheckApprovalDetail />
         </ProtectedRoute>
@@ -108,7 +183,14 @@ export const routeConfigLists = [
     path: ROUTE_PATHs.CHECKINOUT,
     element: (
       <>
-        <ProtectedRoute allowRoles={["admin", "supervisor", "area manager"]}>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
           <PageTitle title="Check In/Out" />
           <CheckInOutHistoryPage />
         </ProtectedRoute>

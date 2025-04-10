@@ -17,22 +17,25 @@ const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {
   return (
     <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
       <h6 className="body-1 mb-4 font-bold">{title}</h6>
+
       {tasks?.length > 0 ? (
-        tasks.map((task) => (
-          <div
-            key={task.id}
-            className="mt-4 mb-4 cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
-            onClick={() =>
-              navigate(`/task-detail`, { state: { task, townshipId } })
-            }
-          >
-            <p className="subtitle-1 leading-[30px]">{task.title}</p>
-            <p className="line-clamp-3 leading-[30px]">{task.description}</p>
-            <p className="subtitle-3 text-sm leading-[30px]">
-              Assign by : {task.assignor.name}
-            </p>
-          </div>
-        ))
+        <div className="grid grid-cols-1 gap-4">
+          {tasks.map((task) => (
+            <div
+              key={task.id}
+              className="cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
+              onClick={() =>
+                navigate(`/task-detail`, { state: { task, townshipId } })
+              }
+            >
+              <p className="subtitle-1 leading-[30px]">{task.title}</p>
+              <p className="line-clamp-3 leading-[30px]">{task.description}</p>
+              <p className="subtitle-3 text-sm leading-[30px]">
+                Assign by: {task.assignor.name}
+              </p>
+            </div>
+          ))}
+        </div>
       ) : (
         <p className="text-gray-500">No tasks available.</p>
       )}

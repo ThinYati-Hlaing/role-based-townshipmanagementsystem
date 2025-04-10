@@ -1,10 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
+import { set } from "react-hook-form";
+
+interface Option {
+  id: number;
+  name: string;
+  phone?: string;
+  [key: string]: any;
+}
 
 interface CustomDropdownProps {
-  options: string[];
-  selectedCustomer: string | null;
-  setSelectedCustomer: React.Dispatch<React.SetStateAction<string | null>>;
+  options: Option[];
+  selectedCustomer: number | null;
+  setSelectedCustomer: (id: number) => void;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
@@ -18,23 +26,34 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setIsModalOpen,
   setAddressModalVisible,
 }) => {
+  console.log(options, "options");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
-  const [filteredOptions, setFilteredOptions] = useState<string[]>(options);
+  const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
+
+  useEffect(() => {
+    if (options) {
+      setFilteredOptions(options);
+    }
+  }, [options]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
     setSearch(query);
     setFilteredOptions(
-      options.filter((option) =>
-        option.toLowerCase().includes(query.toLowerCase()),
+      options?.filter((option) =>
+        option?.name?.toLowerCase().includes(query.toLowerCase()),
       ),
     );
   };
 
-  const handleSelect = (option: string) => {
-    setSelectedCustomer(option);
-    // setIsModalOpen(false);
+  const handleSelect = (id: number) => {
+    setSelectedCustomer(id);
+    setIsModalOpen(false);
+  };
+
+  const handleRemove = (id: number) => {
+    setSelectedCustomer(id);
   };
 
   useEffect(() => {
@@ -58,6 +77,8 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     };
   }, [isModalOpen]);
 
+  const selectedOption = options?.find((opt) => opt.id === selectedCustomer);
+
   return (
     <div className="w-full" ref={dropdownRef}>
       {/* Selected Item Display */}
@@ -68,9 +89,17 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
           setAddressModalVisible(false);
         }}
       >
-        <div className="w-full">
-          {selectedCustomer ? (
-            <span className="text-gray-900">{selectedCustomer}</span>
+        <div>
+          {selectedOption ? (
+            <span className="body-3 flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-2 py-1">
+              {selectedOption.name}
+              <img
+                className="h-4 w-4 cursor-pointer"
+                src={LocalIcon.close}
+                alt=""
+                onClick={handleRemove}
+              />
+            </span>
           ) : (
             <span className="text-gray-500">Select Employee</span>
           )}
@@ -98,17 +127,24 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
           <div>
             {filteredOptions.map((option) => (
               <label
-                key={option}
-                className="flex cursor-pointer items-center border-b border-gray-200 p-2 hover:bg-green-100"
+                key={option.id}
+                className="flex cursor-pointer items-start gap-2 border-b border-gray-200 p-2 hover:bg-green-100"
               >
                 <input
                   type="radio"
                   name="employee"
-                  className="mr-2"
-                  checked={selectedCustomer === option}
-                  onChange={() => handleSelect(option)}
+                  className="mt-1"
+                  checked={selectedCustomer === option.id}
+                  onChange={() => handleSelect(option.id)}
                 />
-                {option}
+                <div className="flex flex-col">
+                  <span className="font-medium">{option.name}</span>
+                  {option.phone && (
+                    <span className="text-sm text-gray-500">
+                      {option.phone}
+                    </span>
+                  )}
+                </div>
               </label>
             ))}
           </div>

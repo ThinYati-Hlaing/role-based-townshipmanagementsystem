@@ -2,19 +2,23 @@ import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
 import AddressMap from "../Map/AddressMap";
 
-interface Address {
-  id: number;
-  address: string;
-}
-
 interface handleAddressSelectProps {
-  addresses: { id: number; address: string }[];
+  addresses: {
+    id: number;
+    location_name: string;
+    address: string;
+    latitude: number;
+    longitude: number;
+    village: string;
+    village_group: string;
+  }[];
   title: string;
   setTitle: React.Dispatch<React.SetStateAction<string>>;
   isAddressModalVisible: boolean;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  onViewMap?: (lat: number, lng: number) => void;
 }
 
 const CustomDropdown: React.FC<handleAddressSelectProps> = ({
@@ -24,22 +28,26 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   isAddressModalVisible,
   setAddressModalVisible,
   setIsModalOpen,
+  onViewMap,
 }) => {
+  console.log(addresses, "addressesssss");
   const [isFormVisible, setIsFormVisible] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingAddressId, setEditingAddressId] = useState<number | null>(null);
   const [formData, setFormData] = useState<{
-    title: string;
+    location_name: string;
     address: string;
-    map: string;
-    township: string;
-    province: string;
+    latitude: number;
+    longitude: number;
+    village: string;
+    village_group: string;
   }>({
-    title: "",
+    location_name: "",
     address: "",
-    map: "",
-    township: "",
-    province: "",
+    latitude: 0,
+    longitude: 0,
+    village: "",
+    village_group: "",
   });
 
   const handleInputChange = (field: keyof typeof formData, value: string) => {
@@ -54,30 +62,33 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
     setIsEditing(false);
     setEditingAddressId(null);
     setFormData({
-      title: "",
+      location_name: "",
       address: "",
-      map: "",
-      township: "",
-      province: "",
+      latitude: 0,
+      longitude: 0,
+      village: "",
+      village_group: "",
     });
     setIsFormVisible(true);
   };
 
-  const openEditForm = (id: number, address: string) => {
+  const openEditForm = (id: number, location_name: string) => {
     setIsEditing(true);
     setEditingAddressId(id);
     const selectedAddress = addresses.find((addr) => addr.id === id);
     if (selectedAddress) {
       setFormData({
-        title: selectedAddress.address, // Assuming title is address name
+        location_name: selectedAddress.location_name,
         address: selectedAddress.address,
-        map: "Sample Map", // Replace with actual data
-        township: "Sample Township",
-        province: "Sample Province",
+        latitude: 0,
+        longitude: 0,
+        village: "",
+        village_group: "",
       });
     }
     setIsFormVisible(true);
   };
+
   return (
     <>
       <div className="mb-4 w-full">
@@ -111,8 +122,10 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
               <div className="mb-4">
                 <input
                   type="text"
-                  value={formData.title}
-                  onChange={(e) => handleInputChange("title", e.target.value)}
+                  value={formData.location_name}
+                  onChange={(e) =>
+                    handleInputChange("location_name", e.target.value)
+                  }
                   className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
                   placeholder="Title *"
                 />
@@ -133,7 +146,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
               <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
                 <AddressMap
                   setMapLocation={(lat, lng) =>
-                    handleInputChange("map", `${lat}, ${lng}`)
+                    handleInputChange("latitude", `${lat}, ${lng}`)
                   }
                 />
               </div>
@@ -142,9 +155,9 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
               <div className="mb-4">
                 <input
                   type="text"
-                  value={formData.township}
+                  value={formData.village_group}
                   onChange={(e) =>
-                    handleInputChange("township", e.target.value)
+                    handleInputChange("village_group", e.target.value)
                   }
                   className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
                   placeholder="Township *"
@@ -155,10 +168,8 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
               <div className="mb-4">
                 <input
                   type="text"
-                  value={formData.province}
-                  onChange={(e) =>
-                    handleInputChange("province", e.target.value)
-                  }
+                  value={formData.village}
+                  onChange={(e) => handleInputChange("village", e.target.value)}
                   className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
                   placeholder="Province *"
                 />
@@ -191,12 +202,21 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
                   />
                   <img className="h-4 w-4" src={LocalIcon.deleteIcon} alt="" />
                 </div>
-                <li
-                  key={index}
-                  onClick={() => handleAddressSelect(address.address)}
-                  className="cursor-pointer hover:bg-gray-200"
-                >
-                  {address?.address}
+                <li key={index} className="flex cursor-pointer flex-col">
+                  <span onClick={() => handleAddressSelect(address.address)}>
+                    {address?.location_name}
+                  </span>
+                  <span className="text-sm text-[color:var(--color-gray-400)]">
+                    {address?.address}
+                  </span>
+                  <button
+                    className="text-start text-xs text-[color:var(--color-blue-400)] hover:underline"
+                    onClick={() =>
+                      onViewMap?.(address.latitude, address.longitude)
+                    }
+                  >
+                    View in map
+                  </button>
                 </li>
               </div>
             ))}
