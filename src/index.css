@@ -75,6 +75,13 @@
   color: var(--color-green-900) !important;
 }
 
+.hover\:bg-primary:hover {
+  background-color: var(--color-green-50) !important;
+}
+
+.hover\:text-secondary:hover {
+  color: var(--color-green-900) !important;
+}
 /* :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);

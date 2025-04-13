@@ -16,7 +16,7 @@ const CheckInOutApprovalDetail = () => {
       <div className="flex flex-col px-4">
         <div className="flex">
           <Link
-            to={`/checkapproval?status=${approvalDetail?.approval_status}`}
+            to={`/work-item/checkapproval?status=${approvalDetail?.approval_status}`}
             className="flex space-x-3"
           >
             <img src={backarrow} className="w-[10px]" alt="arrow" />

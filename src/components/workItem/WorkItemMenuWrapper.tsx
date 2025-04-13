@@ -25,6 +25,7 @@ const WorkItemMenuWrapper = ({
     const value = e.target.value;
     setSearchText(value);
   };
+  const { setCheckInOutTownshipId } = useTownshipStore();
 
   const handleRegionSelect = (region: string, id: number) => {
     setSelectedRegion(region); // Update the selected region
@@ -35,8 +36,6 @@ const WorkItemMenuWrapper = ({
       onRegionSelect(region); // Call the onRegionSelect function if provided
     }
   };
-
-  const { setCheckInOutTownshipId } = useTownshipStore();
 
   return (
     <>

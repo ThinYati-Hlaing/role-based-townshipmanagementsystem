@@ -5,7 +5,7 @@ import DefaultLayout from "@/layout/DefaultLayout";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
-  { label: "Team Tasks", path: "/team-tasks" },
+  { label: "Check in-out Approval", path: "" },
 ];
 
 const CheckoutApproval = () => {

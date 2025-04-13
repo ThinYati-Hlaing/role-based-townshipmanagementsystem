@@ -84,7 +84,7 @@ const CheckInOutApproval = () => {
                   </td>
                   <td className="border border-gray-300 text-center">
                     <Link
-                      to={`/checkapprovaldetails/${pendingreq?.id}?status=${status}`}
+                      to={`/work-item/checkapprovaldetails/${pendingreq?.id}?status=${status}`}
                       className="cursor-pointer text-(--color-info)"
                     >
                       detail

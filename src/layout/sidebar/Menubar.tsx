@@ -27,24 +27,28 @@ const Menubar = () => {
   });
 
   return (
-    <div className="max-w-[500px] lg:max-w-full  overflow-x-auto">
-      <div className="w-[1000px] lg:max-w-full flex items-center space-x-4 rounded-lg p-2">
+    <div
+      className="max-w-[400px] lg:max-w-full  overflow-x-auto"
+      style={{ scrollbarWidth: "thin" }}
+    >
+      <div className="max-w-full flex items-center space-x-4 rounded-lg p-2">
         {filteredMenuBarItems.map((item, index) => (
-          <NavLink
-            key={index}
-            to={item.route}
-            className={({ isActive }) =>
-              `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
-                isActive ? "bg-green-300 text-white" : "bg-green-50"
-              }`
-            }
-          >
-            {" "}
-            <div className=" flex items-center gap-2">
-              <img src={item.icon} alt={item.label} className="" />
-              {item.label}
-            </div>
-          </NavLink>
+          <div className="flex-shrink-0">
+            <NavLink
+              key={index}
+              to={item.route}
+              className={({ isActive }) =>
+                `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
+                  isActive ? "bg-green-300 text-white" : "bg-green-50"
+                }`
+              }
+            >
+              <div className=" flex items-center gap-2 whitespace-nowrap">
+                <img src={item.icon} alt={item.label} className="w-5 h-5" />
+                <div>{item.label}</div>
+              </div>
+            </NavLink>
+          </div>
         ))}
       </div>
     </div>
