@@ -3,9 +3,11 @@ import { useRef, useState } from "react";
 
 const AccordionWrapper = ({
   title,
+  total,
   children,
 }: {
   title: string;
+  total?: number;
   children: React.ReactNode;
 }) => {
   const [active, setActive] = useState<boolean>(false);
@@ -20,18 +22,23 @@ const AccordionWrapper = ({
         onClick={() => setActive((prev) => !prev)}
         type="button"
       >
-        <div>
+        <div className="flex justify-center items-center space-x-1">
           <h4
-            className={` text-left text-sm px-2 font-medium  ${
+            className={` text-left text-sm px-2 font-semibold${
               active ? "text-black" : ""
             }`}
           >
             {title}
           </h4>
+          {total && (
+            <div className="bg-[#33B874] text-xs w-6 h-6 flex items-center justify-center rounded-full text-white">
+              {total}
+            </div>
+          )}
         </div>
         <div
           className={`mb-1.5 flex h-8.5 w-full max-w-8.5 items-center justify-center rounded-md transition-all duration-300 ${
-            active ? `bg-softprimary` : `bg-[#cccccc]`
+            active ? `bg-softprimary` : ``
           } dark:bg-meta-4`}
         >
           <div

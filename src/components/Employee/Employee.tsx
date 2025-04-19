@@ -1,10 +1,16 @@
 import AccordionWrapper from "../Accordion/AccordionWrapper";
-import search from "../../assets/images/icon/search.svg";
+import search from "../../assets/images/icon/SearchIcon.svg";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
+import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
+import EmployeeInServiceTable from "./tableList/EmployeeInServiceTable";
 
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
+
+  const { data: regions } = useGetTownshipsQuery({
+    // keyword: debouncedSearchText,
+  });
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
@@ -34,6 +40,33 @@ const Employee = () => {
     },
   ];
 
+  const EmployeeResignedLists = [
+    {
+      id: 1,
+      name: "Name",
+      position: "Employee",
+      contact: "09888777444",
+      resignedDate: "12.2.2023",
+      action: "View Info",
+    },
+    {
+      id: 2,
+      name: "Name",
+      position: "Employee",
+      contact: "09888777444",
+      resignedDate: "12.2.2023",
+      action: "View Info",
+    },
+    {
+      id: 3,
+      name: "Name",
+      position: "Employee",
+      contact: "09888777444",
+      resignedDate: "12.2.2023",
+      action: "View Info",
+    },
+  ];
+
   return (
     <div className="py-2 px-2 space-y-2 bg-white">
       <h6 className="">Employee</h6>
@@ -56,120 +89,23 @@ const Employee = () => {
                 value={searchText}
                 onChange={handleSearchEmployee}
                 placeholder="Search"
-                className="w-full border-gray-300 px-2 py-1.5 text-sm focus:outline-none"
+                className="w-48 border-gray-300 px-2 py-1.5 text-sm focus:outline-none"
               />
             </div>
           </div>
         </div>
         <div className="bg-[#dddddd] px-3 py-2 space-y-4">
-          <AccordionWrapper title="All Employee">
-            <div className="overflow-x-auto ">
-              <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
-                <thead>
-                  <tr className="bg-[#FBE9B8] text-left">
-                    <th className="border border-gray-300 p-3 w-16">No</th>
-                    <th className="border border-gray-300 p-3 w-1/4">Name</th>
-                    <th className="border border-gray-300 p-3 w-1/4">
-                      Position
-                    </th>
-                    <th className="border border-gray-300 p-3 w-1/4">
-                      Contact
-                    </th>
-                    <th className="border border-gray-300 p-3 text-center">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {EmployeeLists.map((employeeList, index) => (
-                    <tr
-                      key={index}
-                      className="hover:bg-(--sidebar-primary-foreground)"
-                    >
-                      <td className="border border-gray-300 p-3 items-start">
-                        {employeeList.id}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.name}
-                        {/* <div className="text-gray-500">{pendingreq.type}</div> */}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.position}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.contact}
-                      </td>
-                      {/* <td className="border border-gray-300 p-3">
-                        {employeeList.action}
-                      </td> */}
-                      <td className="border border-gray-300 text-center">
-                        <Link
-                          to={""}
-                          className="cursor-pointer text-(--color-info)"
-                        >
-                          {employeeList.action}
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </AccordionWrapper>
-          <AccordionWrapper title="All Employee">
-            <div className="overflow-x-auto ">
-              <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
-                <thead>
-                  <tr className="bg-[#FBE9B8] text-left">
-                    <th className="border border-gray-300 p-3 w-16">No</th>
-                    <th className="border border-gray-300 p-3 w-1/4">Name</th>
-                    <th className="border border-gray-300 p-3 w-1/4">
-                      Position
-                    </th>
-                    <th className="border border-gray-300 p-3 w-1/4">
-                      Contact
-                    </th>
-                    <th className="border border-gray-300 p-3 text-center">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {EmployeeLists.map((employeeList, index) => (
-                    <tr
-                      key={index}
-                      className="hover:bg-(--sidebar-primary-foreground)"
-                    >
-                      <td className="border border-gray-300 p-3 items-start">
-                        {employeeList.id}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.name}
-                        {/* <div className="text-gray-500">{pendingreq.type}</div> */}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.position}
-                      </td>
-                      <td className="border border-gray-300 p-3">
-                        {employeeList.contact}
-                      </td>
-                      {/* <td className="border border-gray-300 p-3">
-                        {employeeList.action}
-                      </td> */}
-                      <td className="border border-gray-300 text-center">
-                        <Link
-                          to={""}
-                          className="cursor-pointer text-(--color-info)"
-                        >
-                          {employeeList.action}
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </AccordionWrapper>
+          {/* {regions?.data?.map((region, index) => (
+            <AccordionWrapper
+              title={region?.state?.state + ", " + region.township}
+              key={index}
+              total={EmployeeLists.length}
+            >
+              <EmployeeInServiceTable EmployeeLists={EmployeeLists} />
+            </AccordionWrapper>
+          ))} */}
+          <EmployeeResignedTable EmployeeResignedLists={EmployeeResignedLists} />
+
         </div>
       </div>
     </div>

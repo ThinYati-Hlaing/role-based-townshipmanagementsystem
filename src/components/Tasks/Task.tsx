@@ -4,12 +4,12 @@ import { useNavigate } from "react-router-dom";
 type CardTitleProps = {
   title: string;
   tasks: {
-    id: number;
-    title: string;
-    assignor: { name: string };
-    description: string;
+    id?: number;
+    title?: string;
+    assignor?: { name: string };
+    description?: string;
   }[];
-  townshipId: any;
+  townshipId?: any;
 };
 
 const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {
@@ -31,7 +31,7 @@ const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {
               <p className="subtitle-1 leading-[30px]">{task.title}</p>
               <p className="line-clamp-3 leading-[30px]">{task.description}</p>
               <p className="subtitle-3 text-sm leading-[30px]">
-                Assign by: {task.assignor.name}
+                Assign by: {task?.assignor?.name}
               </p>
             </div>
           ))}

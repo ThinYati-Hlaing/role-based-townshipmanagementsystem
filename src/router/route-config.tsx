@@ -15,6 +15,8 @@ import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
 import EmployeePage from "@/pages/Employee/Employee.page";
+import path from "path";
+import EmployeeProfile from "@/components/Employee/EmployeeProfile";
 
 export const routeConfigLists = [
   {
@@ -212,6 +214,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Employee" />
           <EmployeePage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.EMPLOYEEPROFILE,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Employee Profile" />
+          <EmployeeProfile />
         </ProtectedRoute>
       </>
     ),

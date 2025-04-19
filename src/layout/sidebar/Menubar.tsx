@@ -33,9 +33,8 @@ const Menubar = () => {
     >
       <div className="max-w-full flex items-center space-x-4 rounded-lg p-2">
         {filteredMenuBarItems.map((item, index) => (
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0" key={index}>
             <NavLink
-              key={index}
               to={item.route}
               className={({ isActive }) =>
                 `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${

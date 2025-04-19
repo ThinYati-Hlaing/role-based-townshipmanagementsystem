@@ -19,10 +19,10 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
   }, [pathname, menuItem.route]);
 
   return (
-    <li className="flex items-center w-full">
+    <li className="flex items-center w-full p-0 m-0 border-b border-[#DDDDDD]">
       <NavLink
         to={menuItem.route}
-        className={`flex items-center w-full px-4 py-4 gap-2 border-b border-[#DDDDDD] hover:bg-primary hover:text-secondary
+        className={`flex items-center w-full px-4 py-4 gap-2 hover:bg-primary hover:text-secondary
           ${isActiveRoute && " bg-primary text-secondary"} `}
         onMouseEnter={(e) => {
           const img = e.currentTarget.querySelector("img");
