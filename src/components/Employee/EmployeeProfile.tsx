@@ -1,5 +1,5 @@
 import { Breadcrumb, DefaultLayout } from "@/pages";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import backarrow from "../../assets/images/icon/backarrow.svg";
 import userProfile from "../../assets/images/icon/employeeProfile.svg";
 import phonecall from "../../assets/images/icon/phone.svg";
@@ -9,6 +9,7 @@ import customer from "../../assets/images/icon/people.svg";
 import checkdone from "../../assets/images/icon/checkdone.svg";
 import vehicle from "../../assets/images/icon/vehicle.svg";
 import Task from "../Tasks/Task";
+import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList.api";
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "Employee Profile", path: "" },
@@ -66,6 +67,12 @@ const Tasks = [
 ];
 
 const EmployeeProfile = () => {
+  const { employeeId } = useParams();
+  const { data: employeeProfile } = useGetEmployeeListDetailQuery({
+    id: employeeId,
+  });
+  console.log(employeeProfile);
+
   return (
     <DefaultLayout>
       <Breadcrumb items={breadcrumbItems} />
@@ -73,24 +80,30 @@ const EmployeeProfile = () => {
         <div className="flex m-4">
           <Link to={"/employee"} className="flex space-x-3">
             <img src={backarrow} className="w-2.5" alt="arrow" />
-            <span className=" font-semibold">U Win Naing's Profile</span>
+            <span className=" font-semibold">{`${employeeProfile?.name}'s Profile`}</span>
           </Link>
         </div>
 
         <div className=" flex justify-between align-center border border-[#888888] rounded-lg bg-white px-3 py-2 mx-4">
           <div className="flex flex-col">
             <div className="flex gap-3 mb-2">
-              <img src={userProfile} className="w-[80px]" alt="profile" />
+              <img
+                src={employeeProfile?.image}
+                className="w-[80px] rounded-full"
+                alt="profile"
+              />
               <div className="flex flex-col">
-                <p className="mb-2">U Win Naing (Employee) </p>
+                <p className="mb-2">
+                  {`${employeeProfile?.name} (${employeeProfile?.user_role?.name})`}
+                </p>
                 <div className="flex justify-center items-center space-x-4">
                   <div className="flex space-x-2">
                     <img src={phonecall} className="" alt="phonenumber" />
-                    <span>09689938493</span>
+                    <span>{employeeProfile?.phone}</span>
                   </div>
                   <div className="flex space-x-2">
                     <img src={email} className="" alt="email" />
-                    <span>employee@gmail.com</span>
+                    <span>{employeeProfile?.email}</span>
                   </div>
                 </div>
               </div>
@@ -103,35 +116,38 @@ const EmployeeProfile = () => {
 
               <div className="flex space-x-14">
                 <p className="font-semibold text-sm">Viber</p>
-                <p className="text-gray-700 text-sm">{"- " + "0912345678"}</p>
+                <p className="text-gray-700 text-sm">{`- ${employeeProfile?.viber}`}</p>
               </div>
               <div className="flex space-x-8">
                 <p className="font-semibold text-sm">Address</p>
                 <p className="text-gray-700 text-sm">
-                  {"- " +
-                    "Ward 5, Bayint Naung Street, Thanlyin Township, Yangon"}
+                  {`-  
+                  ${employeeProfile?.address}`}
                 </p>
               </div>
             </div>
           </div>
           <div className="flex flex-col px-4 py-2 gap-2">
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 rounded-xl cursor-pointer">
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={customer} alt="customer" />
-              <span className="text-sm text-[#00763A]">Customers</span>
+              <span className="text-md text-[#00763A]">Customers</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 rounded-xl cursor-pointer">
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={checkdone} alt="checkdone" />
-              <span>Customers</span>
+              <span className="text-md text-[#00763A]">Check-in/out</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 rounded-xl cursor-pointer">
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={vehicle} alt="vehicle" />
-              <span>Customers</span>
+              <span className="text-md text-[#00763A]">Vehicles</span>
             </button>
           </div>
         </div>
 
         <div className="px-3 py-2">
-          <AccordionWrapper title="Employee History">
+          <AccordionWrapper
+            title="Employee History"
+            total={EmployeeHistory.length || 0}
+          >
             <div className="overflow-x-auto ">
               <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
                 <thead>

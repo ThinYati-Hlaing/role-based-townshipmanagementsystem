@@ -4,6 +4,9 @@ type EmployeeListType = {
     image: string;
     phone: string;
     mobile: string;
+    position: string;
+    contact: string;
+    action: string;  
     viber_ph_no: string;
     user_role: {
         id: number;

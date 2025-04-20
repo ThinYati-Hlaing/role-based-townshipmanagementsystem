@@ -1,44 +1,19 @@
-import AccordionWrapper from "../Accordion/AccordionWrapper";
 import search from "../../assets/images/icon/SearchIcon.svg";
 import { useState } from "react";
 import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
-import EmployeeInServiceTable from "./tableList/EmployeeInServiceTable";
+import EmployeeTable from "./tableList/EmployeeTable";
 
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
 
-  const { data: regions } = useGetTownshipsQuery({
-    // keyword: debouncedSearchText,
-  });
+  // Fetch regions
+  const { data: regions } = useGetTownshipsQuery({});
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
   };
 
-  const EmployeeLists = [
-    {
-      id: 1,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      action: "View Info",
-    },
-    {
-      id: 2,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      action: "View Info",
-    },
-    {
-      id: 3,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      action: "View Info",
-    },
-  ];
 
   const EmployeeResignedLists = [
     {
@@ -95,17 +70,14 @@ const Employee = () => {
           </div>
         </div>
         <div className="bg-[#dddddd] px-3 py-2 space-y-4">
-          {/* {regions?.data?.map((region, index) => (
-            <AccordionWrapper
-              title={region?.state?.state + ", " + region.township}
+          {regions?.data?.map((region, index) => (
+            <EmployeeTable
               key={index}
-              total={EmployeeLists.length}
-            >
-              <EmployeeInServiceTable EmployeeLists={EmployeeLists} />
-            </AccordionWrapper>
-          ))} */}
-          <EmployeeResignedTable EmployeeResignedLists={EmployeeResignedLists} />
-
+              region={region}
+              searchText={searchText}
+            />
+          ))}{" "}
+          {/* <EmployeeResignedTable EmployeeResignedLists={EmployeeResignedLists} /> */}
         </div>
       </div>
     </div>

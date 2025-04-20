@@ -7,7 +7,7 @@ const AccordionWrapper = ({
   children,
 }: {
   title: string;
-  total?: number;
+  total: number;
   children: React.ReactNode;
 }) => {
   const [active, setActive] = useState<boolean>(false);
@@ -30,11 +30,9 @@ const AccordionWrapper = ({
           >
             {title}
           </h4>
-          {total && (
             <div className="bg-[#33B874] text-xs w-6 h-6 flex items-center justify-center rounded-full text-white">
               {total}
             </div>
-          )}
         </div>
         <div
           className={`mb-1.5 flex h-8.5 w-full max-w-8.5 items-center justify-center rounded-md transition-all duration-300 ${

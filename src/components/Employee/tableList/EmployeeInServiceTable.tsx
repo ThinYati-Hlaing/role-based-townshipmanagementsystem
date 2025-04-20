@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 
-interface Employee {
-  id: number;
-  name: string;
-  position: string;
-  contact: string;
-  action: string;
-}
+// interface Employee {
+//   id: number;
+//   name: string;
+//   position: string;
+//   contact: string;
+//   action: string;
+// }
 
 interface EmployeeInServiceTableProps {
-  EmployeeLists: Employee[];
+  EmployeeLists: EmployeeListType[];
 }
 
 const EmployeeInServiceTable = ({
@@ -28,26 +28,26 @@ const EmployeeInServiceTable = ({
           </tr>
         </thead>
         <tbody>
-          {EmployeeLists.map((employeeList, index) => (
+          {EmployeeLists?.map((employeeList, index) => (
             <tr key={index} className="hover:bg-(--sidebar-primary-foreground)">
               <td className="border border-gray-300 p-3 items-start">
-                {employeeList.id}
+                {index + 1}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.name}
+                {employeeList?.name}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.position}
+                {employeeList?.user_role?.name}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.contact}
+                {employeeList?.phone}
               </td>
               <td className="border border-gray-300 text-center">
                 <Link
-                  to={"/employee-profile"}
+                  to={`/employee-profile/${employeeList?.id}`}
                   className="cursor-pointer text-(--color-info)"
                 >
-                  {employeeList.action}
+                  View Info
                 </Link>
               </td>
             </tr>
