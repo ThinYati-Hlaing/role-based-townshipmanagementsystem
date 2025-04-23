@@ -1,7 +1,6 @@
 import { Breadcrumb, DefaultLayout } from "@/pages";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import backarrow from "../../assets/images/icon/backarrow.svg";
-import userProfile from "../../assets/images/icon/employeeProfile.svg";
 import phonecall from "../../assets/images/icon/phone.svg";
 import email from "../../assets/images/icon/email.svg";
 import AccordionWrapper from "../Accordion/AccordionWrapper";
@@ -10,6 +9,7 @@ import checkdone from "../../assets/images/icon/checkdone.svg";
 import vehicle from "../../assets/images/icon/vehicle.svg";
 import Task from "../Tasks/Task";
 import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList.api";
+import {  useState } from "react";
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "Employee Profile", path: "" },
@@ -68,10 +68,16 @@ const Tasks = [
 
 const EmployeeProfile = () => {
   const { employeeId } = useParams();
+
+  const [searchParams] = useSearchParams();
+  const statusParam = searchParams.get("status");
+
+  const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
+    null
+  );
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
   });
-  console.log(employeeProfile);
 
   return (
     <DefaultLayout>
@@ -89,7 +95,7 @@ const EmployeeProfile = () => {
             <div className="flex gap-3 mb-2">
               <img
                 src={employeeProfile?.image}
-                className="w-[80px] rounded-full"
+                className="w-[80px] h-[80px] rounded-full"
                 alt="profile"
               />
               <div className="flex flex-col">
@@ -111,7 +117,11 @@ const EmployeeProfile = () => {
             <div className="space-y-2">
               <div className="flex space-x-12">
                 <p className="font-semibold text-sm">Status</p>
-                <p className="text-gray-700 text-sm">{"- " + "In Service"}</p>
+                {statusParam === "InService" ? (
+                  <p className="text-gray-700 text-sm">{"- " + statusParam}</p>
+                ) : (
+                  <p className=" text-sm text-red-500">{"- " + statusParam}</p>
+                )}
               </div>
 
               <div className="flex space-x-14">
@@ -134,7 +144,7 @@ const EmployeeProfile = () => {
             </button>
             <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={checkdone} alt="checkdone" />
-              <span className="text-md text-[#00763A]">Check-in/out</span>
+              <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
             <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={vehicle} alt="vehicle" />
@@ -145,6 +155,11 @@ const EmployeeProfile = () => {
 
         <div className="px-3 py-2">
           <AccordionWrapper
+            // accordionId={1}
+            isOpen={activeAccordionId === 1}
+            onToggle={() =>
+              setActiveAccordionId((prev) => (prev === 1 ? null : 1))
+            }
             title="Employee History"
             total={EmployeeHistory.length || 0}
           >
@@ -171,7 +186,6 @@ const EmployeeProfile = () => {
                       </td>
                       <td className="border border-gray-300 px-3">
                         {history.position}
-                        {/* <div className="text-gray-500">{pendingreq.type}</div> */}
                       </td>
                       <td className="border border-gray-300 px-3">
                         {history.date}

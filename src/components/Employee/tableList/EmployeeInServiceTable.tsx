@@ -1,19 +1,20 @@
 import { Link } from "react-router-dom";
 
-// interface Employee {
-//   id: number;
-//   name: string;
-//   position: string;
-//   contact: string;
-//   action: string;
-// }
+interface EmployeeInServiceDetailsType {
+  id: number;
+  name: string;
+  position: string;
+  phone: string;
+}
 
 interface EmployeeInServiceTableProps {
-  EmployeeLists: EmployeeListType[];
+  EmployeeLists: EmployeeInServiceDetailsType[];
+  activeTab: "InService";
 }
 
 const EmployeeInServiceTable = ({
   EmployeeLists,
+  activeTab,
 }: EmployeeInServiceTableProps) => {
   return (
     <div className="overflow-x-auto ">
@@ -37,14 +38,14 @@ const EmployeeInServiceTable = ({
                 {employeeList?.name}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList?.user_role?.name}
+                {employeeList?.position}
               </td>
               <td className="border border-gray-300 p-3">
                 {employeeList?.phone}
               </td>
               <td className="border border-gray-300 text-center">
                 <Link
-                  to={`/employee-profile/${employeeList?.id}`}
+                  to={`/employee-profile/${employeeList?.id}?status=${activeTab}`}
                   className="cursor-pointer text-(--color-info)"
                 >
                   View Info

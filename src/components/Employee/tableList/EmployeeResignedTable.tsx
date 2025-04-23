@@ -1,23 +1,16 @@
 import { Link } from "react-router-dom";
 
-interface Employee {
-  id: number;
-  name: string;
-  position: string;
-  contact: string;
-  resignedDate: string;
-  action: string;
-}
-
-interface EmployeeResignedTableProps {
-  EmployeeResignedLists: Employee[];
-}
+type EmployeeResignedListResType = {
+  EmployeeResignedLists: EmployeeResignedListType[] | undefined;
+  activeTab: "Resigned";
+};
 
 const EmployeeResignedTable = ({
   EmployeeResignedLists,
-}: EmployeeResignedTableProps) => {
+  activeTab,
+}: EmployeeResignedListResType) => {
   return (
-    <div className="overflow-x-auto ">
+    <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
         <thead>
           <tr className="bg-[#FBE9B8] text-left">
@@ -30,29 +23,28 @@ const EmployeeResignedTable = ({
           </tr>
         </thead>
         <tbody>
-          {EmployeeResignedLists.map((employeeList, index) => (
+          {EmployeeResignedLists?.map((employeeList, index) => (
             <tr key={index} className="hover:bg-(--sidebar-primary-foreground)">
               <td className="border border-gray-300 p-3 items-start">
-                {employeeList.id}
+                {index + 1}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.name}
+                {employeeList?.employee}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.position}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.contact}
+                {employeeList?.phone}
               </td>
               <td className="border border-gray-300 p-3">
-                {employeeList.resignedDate}
+                {employeeList?.resigned_date}
               </td>
               <td className="border border-gray-300 text-center">
                 <Link
-                  to={"/employee-profile"}
+                  to={`/employee-profile/${employeeList?.id}?status=${activeTab}`}
                   className="cursor-pointer text-(--color-info)"
                 >
-                  {employeeList.action}
+                  View Info
                 </Link>
               </td>
             </tr>

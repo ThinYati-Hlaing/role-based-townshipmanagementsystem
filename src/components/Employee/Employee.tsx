@@ -1,46 +1,106 @@
 import search from "../../assets/images/icon/SearchIcon.svg";
 import { useState } from "react";
-import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
-import EmployeeTable from "./tableList/EmployeeTable";
+import {
+  useGetEmployeeListQuery,
+  useGetEmployeeResignedListQuery,
+} from "@/services/endpoints/employeeList.api";
+import { useDebounce } from "@/hooks/useDebounce";
+import AccordionWrapper from "../Accordion/AccordionWrapper";
+import EmployeeInServiceTable from "./tableList/EmployeeInServiceTable";
 
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
+  const [activeTab, setActiveTab] = useState<"InService" | "Resigned">(
+    "InService"
+  );
 
-  // Fetch regions
-  const { data: regions } = useGetTownshipsQuery({});
+  const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
+    null
+  );
+  const debouncedSearchText = useDebounce(searchText, 300);
+
+  const { data: employeeData } =
+    activeTab === "InService"
+      ? useGetEmployeeListQuery({
+          keyword: debouncedSearchText,
+        })
+      : { data: null };
+
+  const { data: EmployeeResignedLists } =
+    activeTab === "Resigned"
+      ? useGetEmployeeResignedListQuery({
+          keyword: debouncedSearchText,
+        })
+      : { data: null };
+
+  const regions = employeeData?.data.reduce(
+    (
+      acc: {
+        id: number;
+        name: string;
+        state: string;
+        employee: {
+          id: number;
+          name: string;
+          position: string;
+          phone: string;
+        }[];
+      }[],
+      item
+    ) => {
+      const existingTownship = acc.find((t) => t.id === item.township.id) as
+        | {
+            id: number;
+            name: string;
+            state: string;
+            employee: {
+              id: number;
+              name: string;
+              position: string;
+              phone: string;
+            }[];
+          }
+        | undefined;
+
+      if (existingTownship) {
+        existingTownship.employee.push({
+          id: item.id,
+          name: item.name,
+          position: item.user_role.name,
+          phone: item.phone,
+        });
+      } else {
+        acc.push({
+          id: item.township.id,
+          name: item.township.name,
+          state: item.state.name,
+          employee: [
+            {
+              id: item.id,
+              name: item.name,
+              position: item.user_role.name,
+              phone: item.phone,
+            },
+          ],
+        });
+      }
+      return acc;
+    },
+    []
+  );
+
+  console.log(regions, "groupByTownships");
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
   };
 
-
-  const EmployeeResignedLists = [
-    {
-      id: 1,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      resignedDate: "12.2.2023",
-      action: "View Info",
-    },
-    {
-      id: 2,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      resignedDate: "12.2.2023",
-      action: "View Info",
-    },
-    {
-      id: 3,
-      name: "Name",
-      position: "Employee",
-      contact: "09888777444",
-      resignedDate: "12.2.2023",
-      action: "View Info",
-    },
-  ];
+  const handleTabChange = (tab: "InService" | "Resigned") => {
+    setActiveTab(tab);
+    setSearchText("");
+    setActiveAccordionId(null);
+  };
 
   return (
     <div className="py-2 px-2 space-y-2 bg-white">
@@ -49,11 +109,25 @@ const Employee = () => {
         <div className=" bg-[#FEF8E8] p-2 ">
           <div className="flex justify-between">
             <div className="flex space-x-2">
-              <button className="border border-[#54C38A] bg-white rounded-md px-2 py-2 text-[14px] cursor-pointer">
+              <button
+                className={`border rounded-md px-2 py-2 bg-[#FFFFFF] text-[14px] cursor-pointer ${
+                  activeTab === "InService"
+                    ? "border-[#54C38A] border-2 text-black"
+                    : "border-gray-300  text-gray-600 shadow-md"
+                }`}
+                onClick={() => handleTabChange("InService")}
+              >
                 In Service (600)
               </button>
-              <button className="border border-gray-300 bg-white rounded-md px-2 py-2 text-[14px] cursor-pointer">
-                Resigned (100){" "}
+              <button
+                className={`border rounded-md px-2 py-2 bg-[#FFFFFF] text-[14px] cursor-pointer ${
+                  activeTab === "Resigned"
+                    ? "border-[#54C38A] border-2 text-black"
+                    : "border-gray-300 text-gray-600 shadow-md"
+                }`}
+                onClick={() => handleTabChange("Resigned")}
+              >
+                Resigned (100)
               </button>
             </div>
             <div className="flex items-center bg-white border-2 border-[#DDA718] rounded-md mr-2 ">
@@ -70,14 +144,31 @@ const Employee = () => {
           </div>
         </div>
         <div className="bg-[#dddddd] px-3 py-2 space-y-4">
-          {regions?.data?.map((region, index) => (
-            <EmployeeTable
-              key={index}
-              region={region}
-              searchText={searchText}
+          {activeTab === "InService" &&
+            regions?.map((region, index) => (
+              <AccordionWrapper
+                title={region?.state + ", " + region.name}
+                total={region?.employee?.length || 0}
+                key={index}
+                isOpen={activeAccordionId === region.id}
+                onToggle={() =>
+                  setActiveAccordionId((prev) =>
+                    prev === region.id ? null : region.id
+                  )
+                }
+              >
+                <EmployeeInServiceTable
+                  EmployeeLists={region?.employee || []}
+                  activeTab={activeTab}
+                />
+              </AccordionWrapper>
+            ))}
+          {activeTab === "Resigned" && (
+            <EmployeeResignedTable
+              EmployeeResignedLists={EmployeeResignedLists?.data}
+              activeTab={activeTab}
             />
-          ))}{" "}
-          {/* <EmployeeResignedTable EmployeeResignedLists={EmployeeResignedLists} /> */}
+          )}{" "}
         </div>
       </div>
     </div>

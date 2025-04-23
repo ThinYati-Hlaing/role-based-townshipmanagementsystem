@@ -1,29 +1,35 @@
-import AccordionWrapper from "@/components/Accordion/AccordionWrapper";
-import EmployeeInServiceTable from "./EmployeeInServiceTable";
-import { useGetEmployeeListQuery } from "@/services/endpoints/employeeList.api";
+// import AccordionWrapper from "@/components/Accordion/AccordionWrapper";
+// import EmployeeInServiceTable from "./EmployeeInServiceTable";
 
-interface Props {
-  region: any;
-  searchText: string;
-}
-const EmployeeTable = ({ region, searchText }: Props) => {
-  const { data: employeeData, isLoading } = useGetEmployeeListQuery({
-    keyword: searchText,
-    township_id: region.id,
-  });
+// interface Props {
+//   region: any;
+//   activeTab: "InService";
+//   accordionId: number;
+//   activeAccordionId: number | null;
+//   setActiveAccordionId: (id: number | null) => void;
+// }
+// const EmployeeTable = ({
+//   region,
+//   activeTab,
+//   accordionId,
+//   activeAccordionId,
+//   setActiveAccordionId,
+// }: Props) => {
 
-  return (
-    <AccordionWrapper
-      title={region?.state?.state + ", " + region.township}
-      total={employeeData?.data?.length || 0}
-    >
-      {isLoading ? (
-        <p>Loading...</p>
-      ) : (
-        <EmployeeInServiceTable EmployeeLists={employeeData?.data || []} />
-      )}
-    </AccordionWrapper>
-  );
-};
+//   return (
+//     <AccordionWrapper
+//       title={region?.state + ", " + region.name}
+//       total={region?.employee?.length || 0}
+//       accordionId={accordionId}
+//       activeAccordionId={activeAccordionId}
+//       setActiveAccordionId={setActiveAccordionId}
+//     >
+//       <EmployeeInServiceTable
+//         EmployeeLists={region?.employee || []}
+//         activeTab={activeTab}
+//       />
+//     </AccordionWrapper>
+//   );
+// };
 
-export default EmployeeTable;
+// export default EmployeeTable;
