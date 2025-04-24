@@ -3,6 +3,7 @@ import logoutIcon from "../../assets/images/icon/logout.svg";
 import { useLogoutMutation } from "@/services/endpoints/auth.api";
 import { useDispatch } from "react-redux";
 import { systemLogout } from "@/redux/slices/auth/auth.slice";
+import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
 const LogoutModal = ({
   isLogoutOpen,
   onLogoutClose,
@@ -15,6 +16,10 @@ const LogoutModal = ({
   const handleLogout = async () => {
     await logout({}).unwrap();
     dispatch(systemLogout());
+
+    useEmployeeAccordionIdStore.getState().clearActiveAccordionId();
+    useEmployeeAccordionIdStore.persist.clearStorage();
+    onLogoutClose(); // Close the modal after logout
   };
 
   return (

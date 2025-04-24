@@ -9,7 +9,7 @@ import checkdone from "../../assets/images/icon/checkdone.svg";
 import vehicle from "../../assets/images/icon/vehicle.svg";
 import Task from "../Tasks/Task";
 import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList.api";
-import {  useState } from "react";
+import { useState } from "react";
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "Employee Profile", path: "" },

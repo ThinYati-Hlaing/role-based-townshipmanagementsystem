@@ -1,5 +1,5 @@
 import search from "../../assets/images/icon/SearchIcon.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
 import {
   useGetEmployeeListQuery,
@@ -8,6 +8,7 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import AccordionWrapper from "../Accordion/AccordionWrapper";
 import EmployeeInServiceTable from "./tableList/EmployeeInServiceTable";
+import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
 
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
@@ -15,24 +16,22 @@ const Employee = () => {
     "InService"
   );
 
-  const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-    null
-  );
+  // const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
+  //   null
+  // );
+
+  const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
+    useEmployeeAccordionIdStore();
+
   const debouncedSearchText = useDebounce(searchText, 300);
 
-  const { data: employeeData } =
-    activeTab === "InService"
-      ? useGetEmployeeListQuery({
-          keyword: debouncedSearchText,
-        })
-      : { data: null };
+  const { data: employeeData } = useGetEmployeeListQuery({
+    keyword: debouncedSearchText,
+  });
 
-  const { data: EmployeeResignedLists } =
-    activeTab === "Resigned"
-      ? useGetEmployeeResignedListQuery({
-          keyword: debouncedSearchText,
-        })
-      : { data: null };
+  const { data: EmployeeResignedLists } = useGetEmployeeResignedListQuery({
+    keyword: debouncedSearchText,
+  });
 
   const regions = employeeData?.data.reduce(
     (
@@ -99,8 +98,22 @@ const Employee = () => {
   const handleTabChange = (tab: "InService" | "Resigned") => {
     setActiveTab(tab);
     setSearchText("");
-    setActiveAccordionId(null);
   };
+
+  const handleAccordionToggle = (id: number) => {
+    if (activeAccordionId === id) {
+      clearActiveAccordionId();
+    } else {
+      setActiveAccordionId(id);
+    }
+    console.log("id", id);
+  };
+
+  // useEffect(() => {
+  //   return () => {
+  //     clearActiveAccordionId();
+  //   };
+  // });
 
   return (
     <div className="py-2 px-2 space-y-2 bg-white">
@@ -117,7 +130,7 @@ const Employee = () => {
                 }`}
                 onClick={() => handleTabChange("InService")}
               >
-                In Service (600)
+                {`In Service (${employeeData?.data?.length})`}
               </button>
               <button
                 className={`border rounded-md px-2 py-2 bg-[#FFFFFF] text-[14px] cursor-pointer ${
@@ -127,7 +140,7 @@ const Employee = () => {
                 }`}
                 onClick={() => handleTabChange("Resigned")}
               >
-                Resigned (100)
+                {`Resigned (${EmployeeResignedLists?.data?.length})`}
               </button>
             </div>
             <div className="flex items-center bg-white border-2 border-[#DDA718] rounded-md mr-2 ">
@@ -151,11 +164,7 @@ const Employee = () => {
                 total={region?.employee?.length || 0}
                 key={index}
                 isOpen={activeAccordionId === region.id}
-                onToggle={() =>
-                  setActiveAccordionId((prev) =>
-                    prev === region.id ? null : region.id
-                  )
-                }
+                onToggle={() => handleAccordionToggle(region.id)}
               >
                 <EmployeeInServiceTable
                   EmployeeLists={region?.employee || []}
@@ -168,7 +177,7 @@ const Employee = () => {
               EmployeeResignedLists={EmployeeResignedLists?.data}
               activeTab={activeTab}
             />
-          )}{" "}
+          )}
         </div>
       </div>
     </div>

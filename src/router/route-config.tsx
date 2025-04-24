@@ -17,6 +17,8 @@ import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.p
 import EmployeePage from "@/pages/Employee/Employee.page";
 import path from "path";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
+import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
+import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
 
 export const routeConfigLists = [
   {
@@ -236,7 +238,24 @@ export const routeConfigLists = [
       </>
     ),
   },
-
+  {
+    path: ROUTE_PATHs.KNOWLEDGESHARING,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Knowledge Sharing" />
+          <KnowledgeSharingPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
   {
     path: ROUTE_PATHs.LOGIN,
     element: (

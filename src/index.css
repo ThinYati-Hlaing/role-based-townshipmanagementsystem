@@ -65,6 +65,9 @@
 .bg-secondary {
   background-color: var(--color-green-200) !important;
 }
+.bg-green {
+  background-color: #00a651 !important;
+}
 
 .text-primary {
   color: var(--color-neutral-1) !important;

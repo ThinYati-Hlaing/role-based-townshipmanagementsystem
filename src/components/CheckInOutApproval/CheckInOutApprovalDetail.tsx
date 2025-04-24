@@ -69,8 +69,8 @@ const CheckInOutApprovalDetail = () => {
                   <textarea
                     className="w-[400px] p-2 border border-(--color-green-300) rounded mt-1"
                     rows={3}
-                    // value={remarks}
-                    // onChange={(e) => setRemarks(e.target.value)}
+                    value={remarks}
+                    onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Remarks*"
                   />
                 </div>

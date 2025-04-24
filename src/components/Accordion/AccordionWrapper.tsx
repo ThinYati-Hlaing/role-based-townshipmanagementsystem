@@ -16,12 +16,10 @@ const AccordionWrapper = ({
 }) => {
   const contentEl = useRef<HTMLDivElement>(null);
   return (
-    <div
-      onClick={onToggle}
-      className="rounded-md border border-[#888888] px-0 py-1 dark:border-strokedark dark:shadow-none"
-    >
+    <div className="rounded-md border border-[#888888] px-0 py-1 dark:border-strokedark dark:shadow-none ">
       <button
-        className={`flex w-full items-center justify-between gap-1 ${
+        onClick={onToggle}
+        className={`flex w-full items-center justify-between gap-1 cursor-pointer ${
           isOpen && "border-natural-4"
         } py-0 sm:gap-3 xl:gap-6`}
         type="button"

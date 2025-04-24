@@ -1,0 +1,102 @@
+import { useState } from "react";
+import search from "../../assets/images/icon/SearchIcon.svg";
+import discussionIcon from "../../assets/images/icon/discussion.svg";
+import editIcon from "../../assets/images/icon/edit.svg";
+import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
+
+const KnowledgeSharing = () => {
+  const [searchText, setSearchText] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const { data: knowledgeLists } = useGetKnowledgeListQuery({
+    keyword: searchText,
+  });
+
+  const approvals = [
+    {
+      title: "Substainable Farming Practices",
+      date: "20-2-2025",
+    },
+    {
+      title: "Water Management",
+      date: "20-2-2025",
+    },
+    {
+      title: "Soil Health",
+      date: "20-2-2025",
+    },
+    {
+      title: "Crop Rotation",
+      date: "20-2-2025",
+    },
+    {
+      title: "Integrated Pest Management",
+      date: "20-2-2025",
+    },
+  ];
+  return (
+    <div className=" bg-[#FFFFFF] px-4 py-2 space-y-4">
+      <div className="flex justify-between">
+        <div className="flex  items-center bg-white border-2 border-[#DDA718] rounded-md mr-2 ">
+          <img
+            src={search}
+            alt="Search"
+            className="ml-3 h-4 w-4 align-middle"
+          />
+
+          <input
+            type="text"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Search"
+            className="w-sm border-gray-300 px-2 py-1.5 text-sm focus:outline-none"
+          />
+        </div>
+
+        <div className="flex px-2">
+          <button className="bg-green text-white px-4 py-2 rounded-md">
+            Create
+          </button>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="overflow-x-auto rounded-md">
+        <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
+          <thead>
+            <tr className="bg-[#FBE9B8] text-left">
+              <th className="border border-gray-300 p-3">Title</th>
+              <th className="border border-gray-300 p-3">Date</th>
+              <th className="border border-gray-300 p-3 text-center w-1/8">
+                Action
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {knowledgeLists?.data?.map((knowledgeList, index) => (
+              <tr
+                key={index}
+                className="hover:bg-(--sidebar-primary-foreground)"
+              >
+                <td className="border border-gray-300 p-3">
+                  {knowledgeList?.title}
+                </td>
+                <td className="border border-gray-300 p-3">
+                  {knowledgeList?.date}
+                </td>
+                <td className="border border-gray-300 text-center">
+                  <div className="flex justify-center items-center space-x-2">
+                    <img src={discussionIcon} alt="message" />
+                    <img src={editIcon} alt="edit" />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default KnowledgeSharing;
