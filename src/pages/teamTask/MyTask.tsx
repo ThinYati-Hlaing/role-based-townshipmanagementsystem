@@ -4,15 +4,17 @@ import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import { useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
 import Task from "@/components/Tasks/Task";
+import { townshipStore } from "@/store/townshipStore";
 
 export default function MyTask() {
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [selectedTownshipId, setSelectedTownshipId] = useState<
-    number | string
-  >();
-  const [selectedAddress, setSelectedAddress] = useState<string>("");
-  const [selectedState, setSelectedState] = useState<string>("");
   const debouncedSearchText = useDebounce(searchKeyword, 300);
+  const {
+    id: selectedTownshipId,
+    address: selectedAddress,
+    state: selectedState,
+    setTownship,
+  } = townshipStore();
 
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
@@ -24,10 +26,13 @@ export default function MyTask() {
     township: string;
     state: { id: number; state: string };
   }) => {
-    setSelectedTownshipId(selectedOption.id);
-    setSelectedAddress(selectedOption.township);
-    setSelectedState(selectedOption.state.state);
+    setTownship({
+      id: selectedOption.id,
+      address: selectedOption.township,
+      state: selectedOption.state.state,
+    });
   };
+
   const taskParams = {
     page_no: 1,
     per_page: 99999,
@@ -35,7 +40,7 @@ export default function MyTask() {
   };
   const { data: taskList } = useGetTaskListsQuery({
     params: taskParams,
-    id: 1,
+    id: selectedTownshipId ? selectedTownshipId : "all",
   });
   console.log(taskList, "taskList");
   const todoTasks = taskList?.data?.filter(

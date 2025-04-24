@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
-import { set } from "react-hook-form";
 
 interface Option {
   id: number;
@@ -11,8 +10,8 @@ interface Option {
 
 interface CustomDropdownProps {
   options: Option[];
-  selectedCustomer: number | null;
-  setSelectedCustomer: (id: number) => void;
+  selectedCustomer: any;
+  setSelectedCustomer: any;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
@@ -26,16 +25,23 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setIsModalOpen,
   setAddressModalVisible,
 }) => {
-  console.log(options, "options");
+  console.log(selectedCustomer, "selectedeeeeeee");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
 
+  // useEffect(() => {
+  //   if (options) {
+  //     setFilteredOptions(options);
+  //   }
+  // }, [options]);
   useEffect(() => {
-    if (options) {
-      setFilteredOptions(options);
-    }
-  }, [options]);
+    setFilteredOptions(
+      options?.filter((option: any) =>
+        option?.name?.toLowerCase().includes(search.toLowerCase()),
+      ),
+    );
+  }, [options, search]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
@@ -52,9 +58,9 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     setIsModalOpen(false);
   };
 
-  const handleRemove = (id: number) => {
-    setSelectedCustomer(id);
-  };
+  // const handleRemove = (id: number) => {
+  //   setSelectedCustomer(id);
+  // };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -97,11 +103,11 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
                 className="h-4 w-4 cursor-pointer"
                 src={LocalIcon.close}
                 alt=""
-                onClick={handleRemove}
+                onClick={() => handleSelect(0)}
               />
             </span>
           ) : (
-            <span className="text-gray-500">Select Employee</span>
+            <span className="text-gray-500">Select Customer</span>
           )}
         </div>
         <img className="absolute right-2" src={LocalIcon.smallDown} alt="" />

@@ -6,6 +6,7 @@ export const ROUTE_PATHs = {
   MY_TASK: "/mytasks",
   TEAM_TASK: "/team-task",
   CREATE: "/create",
+  UPDATETASK: "/update-task/:taskId",
   SUGGESTION: "/suggestion",
   KNOWLEDGESHARING: "/knowledge-sharing",
   EMPLOYEE: "/employee",

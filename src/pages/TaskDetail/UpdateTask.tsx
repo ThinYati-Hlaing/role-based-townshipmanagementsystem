@@ -1,0 +1,246 @@
+import { Link, useLocation } from "react-router-dom";
+import LocalIcon from "../../assets/index";
+import {
+  Breadcrumb,
+  CustomDropdown,
+  DefaultLayout,
+  MultipleSelect,
+  PhotoUpload,
+  SingleSelect,
+} from "../index";
+import {
+  useGetCustomerListsQuery,
+  useGetCustomerLocationQuery,
+} from "@/services/endpoints/customer.api";
+import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
+import { useEditTaskMutation } from "@/services/endpoints/task.api";
+import { useState } from "react";
+
+export default function UpdateTask() {
+  const location = useLocation();
+  const task = location.state?.task;
+  console.log(task, "taskkkk");
+  const townshipId = location.state?.townshipId;
+
+  // const [personName, setPersonName] = useState<any[]>(task?.assignee);
+  const [personName, setPersonName] = useState<number[]>(
+    task?.assignee?.map((a: any) => a.id) || [],
+  );
+  const [customerName, setCustomerName] = useState<any[]>(task?.customer?.id);
+  console.log(customerName, "customerName///");
+  const [address, setAddress] = useState<any>(
+    task?.customer?.location?.address,
+  );
+  console.log(address, "address///");
+  const [customerLocationId, setCustomerLocationId] = useState<number | null>(
+    task?.customer?.location?.id,
+  );
+
+  const [date, setDate] = useState<string>(() => {
+    if (!task?.create_date) return "";
+
+    const parts = task.create_date.split("/");
+    if (parts.length !== 3) return "";
+
+    const [day, month, year] = parts;
+    return `${year}-${month}-${day}`; // Format it for input type="date"
+  });
+
+  const [title, setTitle] = useState<string>(task?.title);
+  const [description, setDescription] = useState<string>(task?.description);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [customerModalVisible, setCustomerModalVisible] = useState(false);
+  const [isAddressModalVisible, setAddressModalVisible] = useState(false);
+  const [photos, setPhotos] = useState<File[]>(task?.attachment_ids || []);
+  console.log(photos, "photosssss");
+  const [isMapModalVisible, setIsMapModalVisible] = useState(false);
+  const [mapCoordinates, setMapCoordinates] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+
+  const openMapModal = (lat: number, lng: number) => {
+    setMapCoordinates({ lat, lng });
+    setIsMapModalVisible(true);
+  };
+
+  const { data: employeeList } = useGetEmployeeListsQuery({
+    keyword: "",
+    township_id: townshipId,
+    per_page: 9999,
+  });
+  console.log(employeeList, "employeeListtttt");
+
+  const customerParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
+  const { data: customerList } = useGetCustomerListsQuery({
+    params: customerParams,
+    township_id: townshipId ? townshipId : "all",
+  });
+
+  const customerLocationParams = {
+    page_no: 1,
+    per_page: 99999,
+  };
+  const { data: customerLocation } = useGetCustomerLocationQuery({
+    township_id: townshipId ? townshipId : "all",
+    params: customerLocationParams,
+  });
+  console.log(customerLocation, "customerLocation");
+
+  const [editTask] = useEditTaskMutation();
+
+  const handleEditTask = async () => {
+    try {
+      const response = await editTask({
+        id: task?.id,
+        data: {
+          status: task?.status,
+          title,
+          description,
+          township_id: townshipId,
+          assignee_ids: personName,
+          customer_id: customerName,
+          start_date: date,
+          attachment_ids: photos?.map((photo) => photo?.id),
+        },
+      }).unwrap();
+      console.log(response, "response");
+    } catch (error) {
+      console.error("Error creating plan:", error);
+    }
+  };
+
+  const breadcrumbItems = [
+    { label: "Work Items", path: "/work-item" },
+    { label: "My Tasks", path: "/mytasks" },
+    { label: "Taskdetail", path: "/task-detail" },
+    { label: "Taskupdate", path: "/update-task" },
+  ];
+  return (
+    <DefaultLayout>
+      <Breadcrumb items={breadcrumbItems} />
+      <>
+        <div className="flex flex-row items-center gap-4 p-4">
+          <Link to="/team-task">
+            <img
+              src={LocalIcon.back}
+              alt=""
+              width="10px"
+              height="18px"
+              className="cursor-pointer"
+            />
+          </Link>
+          <span>Update Task</span>
+        </div>
+        <div className="flex flex-row gap-4 p-4 pt-0">
+          <div className="w-2/3">
+            <div className="mb-4 rounded-lg shadow-md">
+              <div className="flex flex-row items-center gap-2">
+                <img src={LocalIcon.calendar_icon} alt="" />
+                <span>Date - {task?.create_date}</span>
+              </div>
+              <div className="flex flex-row items-center gap-2">
+                <img src={LocalIcon.map} alt="" />
+                <span>
+                  Address - {task?.region?.state?.name},{task?.region?.name}
+                </span>
+              </div>
+            </div>
+            <div className="mb-4">
+              <input
+                type="date"
+                name="date"
+                id="date"
+                placeholder="Start Date(Optional)"
+                className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
+                value={date}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                }}
+              />
+            </div>
+            <div className="mb-4">
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                type="text"
+                name="title"
+                id="title"
+                placeholder="Title *"
+                className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
+              />
+            </div>
+            <div className="mb-4">
+              <textarea
+                name="description"
+                id="description"
+                className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
+                placeholder="Tasks *"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              ></textarea>
+            </div>
+            <div className="mb-4 flex w-full flex-row gap-2">
+              <MultipleSelect
+                options={employeeList?.data}
+                selectedValues={personName}
+                setSelectedValues={setPersonName}
+                isModalOpen={isModalOpen}
+                setIsModalOpen={setIsModalOpen}
+                setAddressModalVisible={setAddressModalVisible}
+              />
+              <input
+                type="button"
+                value="Self Assign"
+                className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+              />
+            </div>
+            <div className="mb-4 w-full">
+              <SingleSelect
+                options={customerList?.data}
+                selectedCustomer={customerName}
+                setSelectedCustomer={setCustomerName}
+                isModalOpen={customerModalVisible}
+                setIsModalOpen={setCustomerModalVisible}
+                setAddressModalVisible={setAddressModalVisible}
+              />
+            </div>
+            <div className="mb-4 w-full">
+              <CustomDropdown
+                addresses={customerLocation}
+                title={address}
+                setTitle={(name: string, id: number) => {
+                  setAddress(name);
+                  setCustomerLocationId(id);
+                }}
+                isAddressModalVisible={isAddressModalVisible}
+                setAddressModalVisible={setAddressModalVisible}
+                isModalOpen={isModalOpen}
+                setIsModalOpen={setIsModalOpen}
+                onViewMap={openMapModal}
+              />
+            </div>
+            <PhotoUpload
+              photo={photos}
+              setPhoto={setPhotos}
+              onePhoto={false}
+              filename="task_file"
+            />
+            <div className="mb-4 w-full">
+              <input
+                type="button"
+                value="Edit Task"
+                className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+                onClick={handleEditTask}
+              />
+            </div>
+          </div>
+          <div className="w-1/3"></div>
+        </div>
+      </>
+    </DefaultLayout>
+  );
+}

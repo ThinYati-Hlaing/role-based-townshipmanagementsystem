@@ -1,9 +1,12 @@
 import { useState } from "react";
-import TasksDetail from "./TasksDetail";
-import PlansReportsDetail from "./PlansReportsDetail";
-import LinksDetail from "./LinksDetail";
-import MediaDetail from "./MediaDetail";
-import LogsDetail from "./LogsDetail";
+import {
+  TasksDetail,
+  PlansReportsDetail,
+  LinksDetail,
+  MediaDetail,
+  LogsDetail,
+} from "../../pages/index";
+import { useNavigate } from "react-router-dom";
 
 interface MenuDetailProps {
   task: any;
@@ -11,6 +14,7 @@ interface MenuDetailProps {
 }
 
 const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Tasks");
 
   return (
@@ -33,13 +37,21 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
           ))}
         </div>
         <div className="flex flex-row">
-          <button className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]">
+          <button
+            className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]"
+            onClick={() =>
+              navigate(`/update-task/${task.id}`, {
+                state: { task, townshipId },
+              })
+            }
+          >
             Update Task
           </button>
         </div>
       </div>
 
       {/* Content Section */}
+
       <div className="mt-4 rounded-lg p-4">
         {activeTab === "Tasks" && <TasksDetail selectedTask={task} />}
         {activeTab === "Plans & Reports" && (

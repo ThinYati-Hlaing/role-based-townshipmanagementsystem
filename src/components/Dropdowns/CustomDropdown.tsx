@@ -13,7 +13,7 @@ interface handleAddressSelectProps {
     village_group: string;
   }[];
   title: string;
-  setTitle: React.Dispatch<React.SetStateAction<string>>;
+  setTitle: any;
   isAddressModalVisible: boolean;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   isModalOpen: boolean;
@@ -30,7 +30,6 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   setIsModalOpen,
   onViewMap,
 }) => {
-  console.log(addresses, "addressesssss");
   const [isFormVisible, setIsFormVisible] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingAddressId, setEditingAddressId] = useState<number | null>(null);
@@ -54,9 +53,9 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleAddressSelect = (address: string): void => {
-    setTitle(address);
-    // setAddressModalVisible(false);
+  const handleAddressSelect = (name: string, id: number): void => {
+    setTitle(name, id); // now passes both to parent
+    setAddressModalVisible(false);
   };
   const openCreateForm = () => {
     setIsEditing(false);
@@ -203,7 +202,11 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
                   <img className="h-4 w-4" src={LocalIcon.deleteIcon} alt="" />
                 </div>
                 <li key={index} className="flex cursor-pointer flex-col">
-                  <span onClick={() => handleAddressSelect(address.address)}>
+                  <span
+                    onClick={() =>
+                      handleAddressSelect(address.address, address.id)
+                    }
+                  >
                     {address?.location_name}
                   </span>
                   <span className="text-sm text-[color:var(--color-gray-400)]">

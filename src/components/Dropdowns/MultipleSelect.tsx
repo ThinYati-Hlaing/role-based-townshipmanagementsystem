@@ -23,10 +23,12 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
   const [filteredOptions, setFilteredOptions] = useState<any[]>(options);
 
   useEffect(() => {
-    if (options) {
-      setFilteredOptions(options);
-    }
-  }, [options]);
+    setFilteredOptions(
+      options?.filter((option: any) =>
+        option?.name?.toLowerCase().includes(search.toLowerCase()),
+      ),
+    );
+  }, [options, search]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
@@ -83,6 +85,8 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
           {selectedValues?.length > 0 ? (
             selectedValues?.map((id) => {
               const user = options?.find((opt: any) => opt.id === id);
+              console.log(options, user, "optionssss");
+              console.log(selectedValues, id, "selectedValues");
               return (
                 <span
                   key={id}
@@ -127,7 +131,10 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
               <>
                 {" "}
                 {/* <label key={index} className="cursor-pointer"> */}
-                <div className="flex cursor-pointer flex-row items-center border-b border-gray-200 p-2">
+                <div
+                  className="flex cursor-pointer flex-row items-center border-b border-gray-200 p-2"
+                  onClick={() => handleSelect(option?.id)}
+                >
                   <input
                     type="checkbox"
                     className="mr-2 cursor-pointer"

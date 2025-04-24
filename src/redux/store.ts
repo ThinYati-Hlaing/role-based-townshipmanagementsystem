@@ -23,7 +23,7 @@ const reducers = {
 // Create the persisted reducer
 const persistedReducer = persistReducer(
   persistConfig,
-  combineReducers(reducers)
+  combineReducers(reducers),
 );
 
 // error handle
@@ -66,6 +66,10 @@ export const store = configureStore({
         ],
 
         // ignoredPaths: ["base.mutations", "base.mutations.error.meta.request"],
+        ignoredPaths: [
+          "base.queries.getProfile({}).error.meta.request",
+          "api.queries.getProfile.error.meta.request", // add this if your slice is named `api`
+        ],
       },
     }).concat(baseApi.middleware, rtkQueryErrorLogger as any),
   devTools: true,

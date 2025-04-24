@@ -18,6 +18,7 @@ import addButton from "./img/icons/addbutton.svg";
 import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
 import uploadFile from "./img/icons/uploadFile.svg";
+import cross from "./img/icons/cross.svg";
 
 // activeIcons
 import activeWorkItemIcon from "../assets/activeImg/active-workitem.svg";
@@ -27,6 +28,7 @@ import activeAnnouncementIcon from "../assets/activeImg/active-announcement.svg"
 import activeSuggestionIcon from "../assets/activeImg/active-suggests.svg";
 import activeKnowledgeIcon from "../assets/activeImg/active-knowledge.svg";
 import activeEmployeeIcon from "../assets/activeImg/active-employee.svg";
+import successalert from "../assets/images/icon/success_alert.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -56,6 +58,8 @@ interface Icons {
   activeKnowledgeIcon: string;
   activeEmployeeIcon: string;
   uploadFile: string;
+  successalert: string;
+  cross: string;
 }
 
 const icons: Icons = {
@@ -86,6 +90,8 @@ const icons: Icons = {
   activeKnowledgeIcon,
   activeEmployeeIcon,
   uploadFile,
+  successalert,
+  cross,
 };
 
 export default icons;

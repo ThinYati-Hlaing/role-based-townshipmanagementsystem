@@ -14,6 +14,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
+import UpdateTask from "@/pages/TaskDetail/UpdateTask";
 
 export const routeConfigLists = [
   {
@@ -139,6 +140,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Task Detail" />
           <TaskDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.UPDATETASK,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Update Task" />
+          <UpdateTask />
         </ProtectedRoute>
       </>
     ),

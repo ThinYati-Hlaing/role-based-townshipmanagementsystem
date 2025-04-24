@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import LocalIcon from "../../assets/index";
-import { DefaultLayout, HeaderDetail, MenuDetail } from "../index";
+import { Breadcrumb, DefaultLayout, HeaderDetail, MenuDetail } from "../index";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 
 const TaskDetail = () => {
@@ -18,8 +18,15 @@ const TaskDetail = () => {
     isError,
   } = useGetTaskDetailQuery({ id: task.id });
 
+  const breadcrumbItems = [
+    { label: "Work Items", path: "/work-item" },
+    { label: "My Tasks", path: "/team-task" },
+    // { label: "TeskDetail", path: "/task-detail" },
+  ];
+
   return (
     <DefaultLayout>
+      <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center gap-2 p-4 pb-0">
         <Link to="/team-task">
           {" "}
