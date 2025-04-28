@@ -1,5 +1,6 @@
 import { baseApi } from "@/api/baseApi";
 import { KnowledgeListsCreateType, KnowledgeListsDeleteType, KnowledgeListsDetailType, KnowledgeListsResType, KnowledgeListsUpdateType } from "@/types/knowledgeSharing";
+import { revalidate } from "../revalidate";
 
 const knowledgeApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -8,12 +9,14 @@ const knowledgeApi = baseApi.injectEndpoints({
         url: `knowledge?page_no=${page_no}&keyword=${keyword}&per_page=${per_page}`,
         method: "GET",
       }),
+      providesTags: [revalidate.knowledge],
     }),
     getKnowledgeListDetail: builder.query<KnowledgeListsDetailType, any>({
       query: ({ id }) => ({
         url: `/knowledge/${id}`,
         method: "GET",
       }),
+      providesTags: [revalidate.knowledge],
     }),
     createKnowledge: builder.mutation<KnowledgeListsCreateType, any>({
       query: (data) => ({
@@ -24,6 +27,7 @@ const knowledgeApi = baseApi.injectEndpoints({
           "access-token": data?.token,
         },
       }),
+      invalidatesTags: [revalidate.knowledge],
     }),
     updateKnowledge: builder.mutation<KnowledgeListsUpdateType,any>({
       query: (data) => ({
@@ -34,6 +38,7 @@ const knowledgeApi = baseApi.injectEndpoints({
           "access-token": data?.token,
         },
       }),
+      invalidatesTags: [revalidate.knowledge]
     }),
     deleteKnowledge: builder.mutation<KnowledgeListsDeleteType,any>({
       query: (data) => ({
@@ -44,6 +49,7 @@ const knowledgeApi = baseApi.injectEndpoints({
           "access-token": data?.token,
         },
       }),
+      invalidatesTags: [revalidate.knowledge],
     }),
   }),
 });

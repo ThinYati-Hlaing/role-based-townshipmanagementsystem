@@ -8,5 +8,6 @@ export default function useAuth() {
     role_id: user.role.id,
     role_type: user.role.name,
     isAuthenticated: auth.isAuthenticated,
+    accessToken: auth.accessToken,
   };
 }

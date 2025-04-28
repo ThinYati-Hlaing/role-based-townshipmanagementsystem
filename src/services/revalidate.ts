@@ -6,4 +6,5 @@ export const revalidate = {
   employee: "EMPLOYEE",
   township: "TOWNSHIP",
   tasks: "TASKS",
+  knowledge: "KNOWLEDGE",
 };

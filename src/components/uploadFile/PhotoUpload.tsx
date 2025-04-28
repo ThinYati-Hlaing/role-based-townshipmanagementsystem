@@ -79,17 +79,22 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
         photo.length > 0 ? (
           photo.map((data, index) => (
             <div key={index} className="relative">
-              <button
-                onClick={() => handleDelete(index, data)}
-                className="bg-red-2 z-10 cursor-pointer rounded-full p-1 text-white"
-              >
-                X
-              </button>
-              <img
-                src={data.image_url}
-                alt="upload"
-                className="h-[40%] w-[40%] object-cover"
-              />
+              <div className="border-2 border-gray-300 rounded-lg p-2 w-[40%] flex items-center justify-center">
+                <div className="absolute -top-2 right-58 z-10">
+                  <button
+                    onClick={() => handleDelete(index, data)}
+                    className="bg-red-2 z-10 w-5 h-5 absolute cursor-pointer text-sm flex items-center justify-center rounded-full p-1 text-white"
+                  >
+                    X
+                  </button>
+                </div>
+
+                <img
+                  src={data.image_url}
+                  alt="upload"
+                  className="w-full object-cover"
+                />
+              </div>
             </div>
           ))
         ) : (
@@ -102,7 +107,9 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               alt=""
               className="h-4 w-4 cursor-pointer"
             />
-            <button className="cursor-pointer">File Upload</button>
+            <button type="button" className="cursor-pointer">
+              File Upload
+            </button>
           </div>
         )
       ) : (

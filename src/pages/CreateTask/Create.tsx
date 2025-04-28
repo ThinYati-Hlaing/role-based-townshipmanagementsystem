@@ -32,7 +32,7 @@ export default function Create() {
     "Received townshipId:",
     townshipId,
     selectedAddress,
-    selectedState,
+    selectedState
   );
 
   const [personName, setPersonName] = React.useState<number[]>([]);

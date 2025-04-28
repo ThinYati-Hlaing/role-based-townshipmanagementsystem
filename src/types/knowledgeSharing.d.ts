@@ -1,11 +1,21 @@
 import { string } from "zod";
 
+type KnowledgeAttachmentIds = {
+    id: number;
+    image_url: string;
+    mimetype: string;
+    created_by: {
+        id: number;
+        name: string;
+    };
+}
 type KnowledgeListsType = {
     id: number;
     title: string;
     description: string;
     date: string;
-    attachment_ids: string[];
+    attachment_ids:KnowledgeAttachmentIds[];
+    create_date: string;
     created_by: {
         id: number;
         name: string;
@@ -25,12 +35,12 @@ type KnowledgeListsResType = {
     discussion_id: number;
     title: string;
     description: string;
-    created_date: string;
+    create_date: string;
     created_by: {
         id: number;
         name: string;
     };
-    attachment_ids: string[];
+    attachment_ids:KnowledgeAttachmentIds[];
  }
 
 type KnowledgeListsCreateType = {
