@@ -1,6 +1,6 @@
 import CheckInOutHistory from "@/components/CheckInOutHistory/CheckInOutHistory";
+import WorkItemMenuWrapper from "@/components/workItem/WorkItemMenuWrapper";
 import Breadcrumb from "@/layout/Breadcrumb";
-import DefaultLayout from "@/layout/DefaultLayout";
 
 const CheckInOutHistoryPage = () => {
   const breadcrumbItems = [
@@ -9,10 +9,12 @@ const CheckInOutHistoryPage = () => {
   ];
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
-      <CheckInOutHistory />
-    </DefaultLayout>
+      <WorkItemMenuWrapper>
+        <CheckInOutHistory />
+      </WorkItemMenuWrapper>
+    </>
   );
 };
 

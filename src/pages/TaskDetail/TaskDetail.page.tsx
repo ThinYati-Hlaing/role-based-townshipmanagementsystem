@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import LocalIcon from "../../assets/index";
-import { DefaultLayout, HeaderDetail, MenuDetail } from "../index";
+import { HeaderDetail, MenuDetail } from "../index";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 
 const TaskDetail = () => {
@@ -19,7 +19,7 @@ const TaskDetail = () => {
   } = useGetTaskDetailQuery({ id: task.id });
 
   return (
-    <DefaultLayout>
+    <>
       <div className="flex flex-row items-center gap-2 p-4 pb-0">
         <Link to="/team-task">
           {" "}
@@ -29,7 +29,7 @@ const TaskDetail = () => {
       </div>
       <HeaderDetail task={taskDetail} />
       <MenuDetail task={taskDetail} townshipId={townshipId} />
-    </DefaultLayout>
+    </>
   );
 };
 

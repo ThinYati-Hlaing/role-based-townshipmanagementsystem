@@ -1,6 +1,5 @@
 import Employee from "@/components/Employee/Employee";
 import Breadcrumb from "@/layout/Breadcrumb";
-import DefaultLayout from "@/layout/DefaultLayout";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
@@ -9,10 +8,10 @@ const breadcrumbItems = [
 
 const EmployeePage = () => {
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <Employee />
-    </DefaultLayout>
+    </>
   );
 };
 

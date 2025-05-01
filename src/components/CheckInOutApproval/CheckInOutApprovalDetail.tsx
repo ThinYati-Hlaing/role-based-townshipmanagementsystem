@@ -1,16 +1,50 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import userProfile from "../../assets/images/icon/profile.svg";
 import MapComponent from "../Map/AddressMap";
 import { useState } from "react";
 import backarrow from "../../assets/images/icon/backarrow.svg";
-import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
+import {
+  useCreateCheckInOutApprovalMutation,
+  useGetCheckInOutApprovalDetailQuery,
+} from "@/services/endpoints/checkInOutApproval.api";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 const CheckInOutApprovalDetail = () => {
   const [remarks, setRemarks] = useState("");
+  const [searchParams] = useSearchParams();
+  const statusParam = searchParams.get("status");
+
   const { checkapprovalId } = useParams();
   const { data: approvalDetail } = useGetCheckInOutApprovalDetailQuery(
     { id: checkapprovalId },
     { skip: !checkapprovalId }
   );
+
+  const [handleApprovealRequest] = useCreateCheckInOutApprovalMutation();
+
+  const { data: userFunctionAccess, isLoading } = useGetProfileQuery({});
+
+  const userPermission =
+    userFunctionAccess?.functional_access?.check_in_out_approval_permission;
+  console.log("userPermission", userPermission);
+
+  const handleApproval = async (permission: "approved" | "rejected") => {
+    const token = localStorage.getItem("token");
+    const data = {
+      permission: permission,
+      reason: remarks,
+    };
+    try {
+      const response = await handleApprovealRequest({
+        id: checkapprovalId,
+        data: data,
+        token: token,
+      }).unwrap(); // Assuming you want to pass the token in the request
+      setRemarks("");
+      console.log(response, "response");
+    } catch (error) {
+      console.error("Error approving request:", error);
+    }
+  };
   return (
     <div className="flex flex-col justify-between py-3">
       <div className="flex flex-col px-4">
@@ -65,24 +99,44 @@ const CheckInOutApprovalDetail = () => {
                   </p>
                 </div>
 
-                <div>
-                  <textarea
-                    className="w-[400px] p-2 border border-(--color-green-300) rounded mt-1"
-                    rows={3}
-                    value={remarks}
-                    onChange={(e) => setRemarks(e.target.value)}
-                    placeholder="Remarks*"
-                  />
-                </div>
-              </div>
+                {userPermission === true && statusParam === "pending" && (
+                  <div>
+                    <div>
+                      <textarea
+                        className="w-[400px] p-2 border border-(--color-green-300) rounded mt-1"
+                        rows={3}
+                        value={remarks}
+                        onChange={(e) => setRemarks(e.target.value)}
+                        placeholder="Remarks*"
+                      />
+                    </div>
+                    <div className="flex space-x-2 mt-1">
+                      <button
+                        onClick={() => handleApproval("rejected")}
+                        className=" w-[200px] px-4 text-(--color-danger) rounded border border-(--color-danger) cursor-pointer"
+                      >
+                        Reject
+                      </button>
+                      <button
+                        onClick={() => handleApproval("approved")}
+                        className=" w-[200px] px-4 text-(--color-green-300) rounded border border-(--color-green-300) cursor-pointer"
+                      >
+                        Approve
+                      </button>
+                    </div>
+                  </div>
+                )}
 
-              <div className="flex space-x-2 mt-1">
-                <button className=" w-[200px] px-4 text-(--color-danger) rounded border border-(--color-danger) cursor-pointer">
-                  Reject
-                </button>
-                <button className=" w-[200px] px-4 text-(--color-green-300) rounded border border-(--color-green-300) cursor-pointer">
-                  Approve
-                </button>
+                {userPermission === true &&
+                  (statusParam === "approved" ||
+                    statusParam === "rejected") && (
+                    <div className="flex space-x-17">
+                      <p className="font-semibold">Remark</p>
+                      <p className="text-gray-700">
+                        {"- " + approvalDetail?.approval_reason}
+                      </p>
+                    </div>
+                  )}
               </div>
             </div>
           </div>

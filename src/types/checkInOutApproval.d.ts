@@ -1,4 +1,34 @@
 import { CheckInOutApproval } from '@/components/CheckInOutApproval/CheckInOutApproval';
+
+type CheckInOutApproval = {
+    id: number;
+    employee:{
+        id:number;
+        name:string;
+        user_role: {
+         id: number;
+         name: string;
+        };
+    };
+    task: {
+        id: number;
+        name: string;
+    };
+    customer: {
+        id: number;
+        name: string;
+    };
+    type: string;
+    time: string;
+    with_approval: boolean;
+    approval_status: string;
+    latitude: number;
+    longitude: number;
+    reason_type: {
+        id: number;
+        name: string;
+    }
+}
 type CheckInOutApprovalResType = {
     per_page : number;
     month : number;
@@ -52,4 +82,5 @@ type CheckInOutApprovalType = {
         name: string;
     },
     reason: string;
+    approval_reason: string;
 }

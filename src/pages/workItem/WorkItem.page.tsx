@@ -1,5 +1,4 @@
 import Breadcrumb from "../../layout/Breadcrumb";
-import DefaultLayout from "../../layout/DefaultLayout";
 import WorkItems from "../../components/workItem/WorkItems";
 
 const breadcrumbItems = [
@@ -9,10 +8,10 @@ const breadcrumbItems = [
 
 const WorkItemPage = () => {
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <WorkItems />
-    </DefaultLayout>
+    </>
   );
 };
 

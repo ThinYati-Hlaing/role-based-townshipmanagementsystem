@@ -1,6 +1,7 @@
 import { PhotoUpload } from "@/pages";
 import {
   useCreateKnowledgeMutation,
+  useGetKnowledgeListDetailQuery,
   useUpdateKnowledgeMutation,
 } from "@/services/endpoints/knowledge.api";
 import {
@@ -14,14 +15,12 @@ import { useForm } from "react-hook-form";
 
 const KnowledgeSharingModal = ({
   mode,
-  initialData,
   onClose,
-  // onSubmit,
-  handleEditKnowledge,
+  knowledgeListId,
 }: {
   onClose: () => void;
   mode: "create" | "edit" | "view";
-  initialData: KnowledgeListsType | KnowledgeListsDetailType | null;
+  knowledgeListId: number | null;
   handleEditKnowledge?: (item: KnowledgeListsType) => void;
 }) => {
   const {
@@ -32,6 +31,18 @@ const KnowledgeSharingModal = ({
     formState: { errors },
   } = useForm<KnowledgeListsType>();
 
+  const { data: knowledgeListsDetails } = useGetKnowledgeListDetailQuery(
+    {
+      id: knowledgeListId,
+    },
+    {
+      skip: !knowledgeListId || mode === "create", // ✅ only fetch when editing or viewing
+      refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
+    }
+  );
+
+  const [modalOpen, setModalOpen] = useState(false);
+
   const [createKnowledge] = useCreateKnowledgeMutation();
   const [updateKnowledge] = useUpdateKnowledgeMutation();
 
@@ -41,41 +52,31 @@ const KnowledgeSharingModal = ({
       image_url: string;
     }[]
   >(
-    mode === "edit" && initialData?.attachment_ids
-      ? initialData?.attachment_ids.map((photo) => ({
+    mode === "edit" && knowledgeListsDetails?.attachment_ids
+      ? knowledgeListsDetails?.attachment_ids.map((photo) => ({
           id: photo.id,
           image_url: photo.image_url,
         }))
       : []
   );
 
-  // const onSubmit = async (data: KnowledgeListsCreateType) => {
-  //   try {
-  //     await createKnowledge({}).unwrap();
-  //     onClose();
-  //   } catch (error) {
-  //     console.error("failed to create knowledge lists", error);
-  //   }
-  // };
-
   useEffect(() => {
-    if (mode === "edit" && initialData) {
+    if (mode === "edit" && knowledgeListsDetails) {
       reset({
-        title: initialData.title,
-        description: initialData.description,
+        title: knowledgeListsDetails.title,
+        description: knowledgeListsDetails.description,
       });
       setPhotos(
-        initialData.attachment_ids?.map((photo) => ({
+        knowledgeListsDetails.attachment_ids?.map((photo) => ({
           id: photo.id,
           image_url: photo.image_url,
         })) || []
       );
     }
-  }, [initialData, mode, reset]);
+  }, [knowledgeListsDetails, mode, reset]);
 
   const onSubmit = async (formData: KnowledgeListsType) => {
     const token = localStorage.getItem("token");
-    // if (photos.length > 0) {
     try {
       if (mode === "create") {
         await createKnowledge({
@@ -89,7 +90,7 @@ const KnowledgeSharingModal = ({
         onClose();
       } else if (mode === "edit") {
         await updateKnowledge({
-          id: initialData?.id,
+          id: knowledgeListsDetails?.id,
           data: {
             title: formData.title,
             description: formData.description,
@@ -102,14 +103,7 @@ const KnowledgeSharingModal = ({
     } catch (error) {
       console.error("Failed to save knowledge list", error);
     }
-    // }
   };
-
-  // const handleFormSubmit = (formData: KnowledgeListsType) => {
-  //   if (photo.length > 0) {
-  //     onSubmit(formData, initialData?.id);
-  //   }
-  // };
 
   return (
     <>
@@ -136,16 +130,15 @@ const KnowledgeSharingModal = ({
                     {...register("title", { required: "Title is required" })}
                     placeholder="Title*"
                     className="w-full border-2 border-green rounded px-3 py-2"
-                    defaultValue={mode === "edit" ? initialData?.title : ""}
+                    defaultValue={
+                      mode === "edit" ? knowledgeListsDetails?.title : ""
+                    }
                   />
                   {errors.title && (
                     <p className="text-red-500 text-sm mt-1">
                       {errors.title.message}
                     </p>
                   )}
-                  {/* <div
-                            className={`absolute right-3 items-center transform -translate-y-1/2${errors.title ? " top-1/3" : " top-1/2"}`}
-                          ></div> */}
                 </div>
 
                 <div>
@@ -155,7 +148,7 @@ const KnowledgeSharingModal = ({
                     rows={4}
                     className="w-full border-2 border-green rounded px-3 py-2"
                     defaultValue={
-                      mode === "edit" ? initialData?.description : ""
+                      mode === "edit" ? knowledgeListsDetails?.description : ""
                     }
                   />
                 </div>
@@ -177,30 +170,32 @@ const KnowledgeSharingModal = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-2 py-2 w-1/2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 cursor-pointer"
+                    className={`px-2 py-2 w-1/2 ${mode === "create" ? "bg-green text-white" : "bg-yellow-500"} rounded-lg hover:bg-yellow-600 cursor-pointer`}
                     // disabled={isLoading}
                   >
-                    Save
+                    {mode === "create" ? "Save" : "Update"}
                   </button>
                 </div>
               </form>
             </div>
           ) : null}
-          {mode === "view" && initialData && (
+          {mode === "view" && knowledgeListsDetails && (
             <div className="bg-white px-4 py-0 space-y-2 w-[400px] rounded-lg shadow-lg">
               <div className=" flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibol">{initialData?.title}</h2>
+                <h2 className="text-lg font-semibol">
+                  {knowledgeListsDetails?.title}
+                </h2>
                 <button onClick={onClose}>
                   <X className="w-6 h-6 text-gray-500 hover:text-black cursor-pointer" />
                 </button>
               </div>
-              <p>{initialData?.description}</p>
-              <div>{`Created By - ${initialData?.created_by?.name}`}</div>
-              <div>{`Date - ${initialData?.create_date}`}</div>
+              <p>{knowledgeListsDetails?.description}</p>
+              <div>{`Created By - ${knowledgeListsDetails?.created_by?.name}`}</div>
+              <div>{`Date - ${knowledgeListsDetails?.create_date}`}</div>
               <div className="flex flex-col w-[20%] border border-gray-300  gap-2 mt-2 mb-4 rounded">
                 <img
                   className=" w-full object-cover"
-                  src={`${initialData?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
+                  src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
                   alt="image"
                 />
               </div>

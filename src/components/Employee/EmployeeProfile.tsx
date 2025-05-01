@@ -80,7 +80,7 @@ const EmployeeProfile = () => {
   });
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-col w-full">
         <div className="flex m-4">
@@ -210,7 +210,7 @@ const EmployeeProfile = () => {
           </div>
         </div>
       </div>
-    </DefaultLayout>
+    </>
   );
 };
 

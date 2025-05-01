@@ -11,7 +11,6 @@ import {
 import { data } from "react-router-dom";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
 import { KnowledgeListsType } from "@/types/knowledgeSharing";
-import { set } from "react-hook-form";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
@@ -19,57 +18,23 @@ const KnowledgeSharing = () => {
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
     "create"
   );
-  const [editItem, setEditItem] = useState<KnowledgeListsType | null>(null);
+  // const [editItem, setEditItem] = useState<KnowledgeListsType | null>(null);
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
 
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
     keyword: searchText,
   });
 
-  const { data: knowledgeListsDetails } = useGetKnowledgeListDetailQuery(
-    {
-      id: knowledgeListId,
-    },
-    { skip: !knowledgeListId }
-  );
-
   const handleCreateKnowledge = () => {
-    setEditItem(null);
     setModalOpen(true);
     setModalMode("create");
   };
 
   const handleEditKnowledge = (knowledgeListId: number) => {
-    // setEditItem(item);
     setKnowledgeListId(knowledgeListId);
     setModalMode("edit");
     setModalOpen(true);
   };
-
-  // const handleModalSubmit = async (
-  //   formData: KnowledgeListsType,
-  //   id?: number
-  // ) => {
-  //   const token = localStorage.getItem("token");
-  //   try {
-  //     if (id) {
-  //       await updateKnowledge({ id, data: formData, token: token }).unwrap();
-  //     } else {
-  //       await createKnowledge({
-  //         data: {
-  //           title: formData.title,
-  //           description: formData.description,
-  //           attachment_ids: photos.map((photo) => photo.id),
-  //         },
-  //         token: token,
-  //       }).unwrap();
-  //     }
-  //     setModalOpen(false);
-  //   } catch (error) {
-  //     console.error("Failed to save knowledge list", error);
-  //   }
-  // };
-
   return (
     <div className=" bg-[#FFFFFF] px-4 py-2 space-y-4">
       <div className="flex justify-between">
@@ -152,11 +117,9 @@ const KnowledgeSharing = () => {
       {modalOpen && (
         <KnowledgeSharingModal
           mode={modalMode}
-          initialData={knowledgeListsDetails || null}
-          // editItem={editItem}
+          knowledgeListId={knowledgeListId}
           onClose={() => {
             setModalOpen(false);
-            setKnowledgeListId(null);
           }}
         />
       )}

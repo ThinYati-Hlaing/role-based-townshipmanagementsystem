@@ -19,14 +19,24 @@ import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
 import uploadFile from "./img/icons/uploadFile.svg";
 
+// sidebarIcons
+import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
+import myTasksIcon from "../assets/sidebarIcon/myTasksIcon.svg";
+import teamTasks from "../assets/sidebarIcon/teamTasksIcon.svg";
+import announcementIcon from "../assets/sidebarIcon/announcementIcon.svg";
+import suggestionIcon from "../assets/sidebarIcon/suggestionIcon.svg";
+import knowledgeIcon from "../assets/sidebarIcon/knowledgeSharingIcon.svg";
+import employeeIcon from "../assets/sidebarIcon/employeeIcon.svg";
+import RulesIcon from "../assets/sidebarIcon/rules&RegulationsIcon.svg";
+
 // activeIcons
-import activeWorkItemIcon from "../assets/activeImg/active-workitem.svg";
-import activeMyTaskIcon from "../assets/activeImg/activeMyTask.svg";
-import activeTeamTaskIcon from "../assets/menubar/teamtasks.svg";
-import activeAnnouncementIcon from "../assets/activeImg/active-announcement.svg";
-import activeSuggestionIcon from "../assets/activeImg/active-suggests.svg";
-import activeKnowledgeIcon from "../assets/activeImg/active-knowledge.svg";
-import activeEmployeeIcon from "../assets/activeImg/active-employee.svg";
+import activeWorkItemIcon from "../assets/activeSidebarIcon/workItemsActiveIcon.svg";
+import activeMyTaskIcon from "../assets/activeSidebarIcon/myTasksActiveIcon.svg";
+import activeTeamTaskIcon from "../assets/activeSidebarIcon/teamTasksActiveIcon.svg";
+import activeAnnouncementIcon from "../assets/activeSidebarIcon/announcementActiveIcon.svg";
+import activeSuggestionIcon from "../assets/activeSidebarIcon/suggestionActiveIcon.svg";
+import activeKnowledgeIcon from "../assets/activeSidebarIcon/knowledgeSharingActiveIcon.svg";
+import activeEmployeeIcon from "../assets/activeSidebarIcon/employeeActiveIcon.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -56,6 +66,14 @@ interface Icons {
   activeKnowledgeIcon: string;
   activeEmployeeIcon: string;
   uploadFile: string;
+  workItemsIcon: string;
+  myTasksIcon: string;
+  teamTasks: string;
+  announcementIcon: string;
+  suggestionIcon: string;
+  knowledgeIcon: string;
+  employeeIcon: string;
+  RulesIcon: string;
 }
 
 const icons: Icons = {
@@ -86,6 +104,14 @@ const icons: Icons = {
   activeKnowledgeIcon,
   activeEmployeeIcon,
   uploadFile,
+  workItemsIcon,
+  myTasksIcon,
+  teamTasks,
+  announcementIcon,
+  suggestionIcon,
+  knowledgeIcon,
+  employeeIcon,
+  RulesIcon,
 };
 
 export default icons;

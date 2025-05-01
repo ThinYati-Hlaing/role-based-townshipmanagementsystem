@@ -27,6 +27,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   filename,
 }) => {
   console.log(photo, "photo");
+  const [isOnePhoto, setIsOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
   const access_token = localStorage.getItem("access-token") || "";
@@ -63,11 +64,10 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
     try {
       await deleteMedia({
         id: data.id,
-        data: { access_token },
+        token: access_token,
       }).unwrap();
       const updatedPhotos = photo.filter((_, i) => i !== index);
       setPhoto(updatedPhotos);
-      //   toast.success('Deleted successfully');
     } catch (err) {
       //   toast.error(err.response?.data?.message || 'Delete failed');
     }
@@ -75,20 +75,23 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
 
   return (
     <div className="flex flex-col gap-2">
-      {onePhoto ? (
+      {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (
             <div key={index} className="relative">
-              <div className="border-2 border-gray-300 rounded-lg p-2 w-[40%] flex items-center justify-center">
-                <div className="absolute -top-2 right-58 z-10">
+              <div className="border-2 border-gray-300 rounded-lg p-2 w-[30%] flex items-center justify-center">
+                <div className="absolute -top-2 right-66 z-10">
                   <button
-                    onClick={() => handleDelete(index, data)}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(index, data);
+                    }}
                     className="bg-red-2 z-10 w-5 h-5 absolute cursor-pointer text-sm flex items-center justify-center rounded-full p-1 text-white"
                   >
                     X
                   </button>
                 </div>
-
                 <img
                   src={data.image_url}
                   alt="upload"
@@ -98,19 +101,22 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
             </div>
           ))
         ) : (
-          <div
-            className="flex flex-col items-center justify-center"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <img
-              src={LocalIcon.uploadFile}
-              alt=""
-              className="h-4 w-4 cursor-pointer"
-            />
-            <button type="button" className="cursor-pointer">
-              File Upload
-            </button>
-          </div>
+          isOnePhoto ||
+          (photo.length === 0 && (
+            <div
+              className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <img
+                src={LocalIcon.uploadFile}
+                alt=""
+                className="h-4 w-4 cursor-pointer"
+              />
+              <button type="button" className="cursor-pointer">
+                File Upload
+              </button>
+            </div>
+          ))
         )
       ) : (
         <div className="flex flex-row gap-2">

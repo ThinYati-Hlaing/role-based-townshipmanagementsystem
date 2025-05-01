@@ -78,7 +78,7 @@ export default function Create() {
   console.log(customerLocation, "customerLocation");
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center gap-4 p-4">
         <Link to="/team-task">
@@ -192,6 +192,6 @@ export default function Create() {
           onClose={() => setIsMapModalVisible(false)}
         />
       )}
-    </DefaultLayout>
+    </>
   );
 }

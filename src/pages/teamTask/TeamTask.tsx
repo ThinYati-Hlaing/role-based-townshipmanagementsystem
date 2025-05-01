@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
 import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
-import DefaultLayout from "@/layout/DefaultLayout";
 import Breadcrumb from "@/layout/Breadcrumb";
 import Menubar from "@/layout/sidebar/Menubar";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -76,7 +75,7 @@ const TeamTask: FC = () => {
   ];
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center justify-start gap-2 p-4">
         <label>Region:</label>
@@ -131,7 +130,7 @@ const TeamTask: FC = () => {
           </div>
         </>
       )}
-    </DefaultLayout>
+    </>
   );
 };
 

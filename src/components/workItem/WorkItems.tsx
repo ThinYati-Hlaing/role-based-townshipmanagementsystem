@@ -1,9 +1,10 @@
-import { useState } from "react";
 import NoDataImg from "../notFound/NoDataImg";
 import WorkItemMenuWrapper from "./WorkItemMenuWrapper";
+import { useTownshipStore } from "@/store/useTownshipStore";
 
 const WorkItems = () => {
-  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const { setSelectedRegion, selectedRegion } = useTownshipStore();
+
   return (
     <>
       <WorkItemMenuWrapper

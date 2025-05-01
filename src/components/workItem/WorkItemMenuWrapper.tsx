@@ -19,13 +19,14 @@ const WorkItemMenuWrapper = ({
     keyword: debouncedSearchText,
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  // const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setSearchText(value);
   };
-  const { setCheckInOutTownshipId } = useTownshipStore();
+  const { setCheckInOutTownshipId, setSelectedRegion, selectedRegion } =
+    useTownshipStore();
 
   const handleRegionSelect = (region: string, id: number) => {
     setSelectedRegion(region); // Update the selected region

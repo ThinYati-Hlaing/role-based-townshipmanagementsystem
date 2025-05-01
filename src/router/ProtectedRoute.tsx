@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
+import { DefaultLayout } from "@/pages";
 
 type RouteProps = {
   children: ReactNode;
@@ -15,5 +16,5 @@ export default function ProtectedRoute({ children, allowRoles }: RouteProps) {
   if (!allowRoles.includes(String(role_type).toLowerCase())) {
     return <h5>Accept denied</h5>;
   }
-  return children;
+  return <DefaultLayout>{children}</DefaultLayout>;
 }

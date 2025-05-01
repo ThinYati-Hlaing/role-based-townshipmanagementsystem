@@ -13,12 +13,12 @@ export const photoApi = baseApi.injectEndpoints({
       }),
     }),
     deleteMedia: builder.mutation({
-      query: (data) => ({
-        url: `/delete/media/${data?.id}`,
+      query: ({id,token}) => ({
+        url: `/delete/media/${id}`,
         method: "DELETE",
-        body: data?.data,
+        // body: data?.data,
         headers: {
-          "access-token": data?.token,
+          "access-token":token,
         },
       }),
     }),
