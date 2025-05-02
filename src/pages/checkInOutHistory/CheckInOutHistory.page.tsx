@@ -9,10 +9,10 @@ const CheckInOutHistoryPage = () => {
   ];
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <CheckInOutHistory />
-    </DefaultLayout>
+    </>
   );
 };
 

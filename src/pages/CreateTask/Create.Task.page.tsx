@@ -1,13 +1,12 @@
 import LocalIcon from "../../assets/index";
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
+import { Breadcrumb } from "../index";
 import {
   CustomDropdown,
   MultipleSelect,
   SingleSelect,
-  DefaultLayout,
-  Breadcrumb,
   PhotoUpload,
-} from "../index";
+} from "../../components/index";
 import { Link, useLocation } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import {
@@ -17,6 +16,7 @@ import {
 import MapModal from "@/components/modal/MapModal";
 import { useCreateTaskMutation } from "@/services/endpoints/task.api";
 import { useNavigate } from "react-router-dom";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
@@ -29,7 +29,9 @@ export default function Create() {
   const townshipId = location.state?.townshipId;
   const selectedAddress = location.state?.address;
   const selectedState = location.state?.state;
-  const selectedDate = location.state?.date;
+
+  const { data: user } = useGetProfileQuery({});
+  console.log(user, "user");
 
   const [title, setTitle] = React.useState<string>("");
   const [description, setDescription] = React.useState<string>("");
@@ -38,7 +40,6 @@ export default function Create() {
   const [personName, setPersonName] = React.useState<number[]>([]);
   const [customerName, setCustomerName] = React.useState<any[] | []>([]);
   const [address, setAddress] = React.useState<any>();
-  console.log(address, "address....");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     null,
   );
@@ -46,10 +47,6 @@ export default function Create() {
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
   const [photos, setPhotos] = useState<File[]>([]);
-  // console.log(
-  //   photos?.map((photo) => photo.id),
-  //   "photos",
-  // );
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
   const [mapCoordinates, setMapCoordinates] = useState<{
     lat: number;
@@ -87,20 +84,30 @@ export default function Create() {
     township_id: townshipId ? townshipId : "all",
     params: customerLocationParams,
   });
+  console.log(customerLocation, "locationnnnn");
+
+  const filteredCustomerLocations = customerLocation?.filter(
+    (loc: any) => loc.customer?.id === customerName,
+  );
+
+  useEffect(() => {
+    if (filteredCustomerLocations?.length > 0) {
+      setAddress(filteredCustomerLocations[0].name);
+      setCustomerLocationId(filteredCustomerLocations[0].id);
+    } else {
+      setAddress(null);
+      setCustomerLocationId(null);
+    }
+  }, [customerName, customerLocation]);
+
+  const handleSelfAssign = () => {
+    if (user?.id && !personName.includes(user.id)) {
+      setPersonName([...personName, user.id]);
+    }
+  };
 
   const [createTask] = useCreateTaskMutation();
   const handleCreateTask = async () => {
-    // if (
-    //   !title ||
-    //   !description ||
-    //   !customerName ||
-    //   !customerLocationId ||
-    //   !townshipId
-    // ) {
-    //   alert("Please fill all required fields.");
-    //   return;
-    // }
-
     const body = {
       title,
       description,
@@ -128,7 +135,7 @@ export default function Create() {
   };
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center gap-4 p-4">
         <Link to="/team-task">
@@ -201,6 +208,7 @@ export default function Create() {
               type="button"
               value="Self Assign"
               className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+              onClick={handleSelfAssign}
             />
           </div>
           <div className="mb-4 w-full">
@@ -215,7 +223,7 @@ export default function Create() {
           </div>
           <div className="mb-4 w-full">
             <CustomDropdown
-              addresses={customerLocation}
+              addresses={filteredCustomerLocations}
               title={address}
               // setTitle={setAddress}
               setTitle={(name: string, id: number) => {
@@ -254,6 +262,6 @@ export default function Create() {
           onClose={() => setIsMapModalVisible(false)}
         />
       )}
-    </DefaultLayout>
+    </>
   );
 }

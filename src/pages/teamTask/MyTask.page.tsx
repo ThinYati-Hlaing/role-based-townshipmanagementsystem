@@ -1,4 +1,5 @@
-import { Breadcrumb, DefaultLayout, SearchableDropdown } from "../index";
+import { Breadcrumb, DefaultLayout } from "../index";
+import { SearchableDropdown } from "../../components/index";
 import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
 import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import { useState } from "react";
@@ -58,7 +59,7 @@ export default function MyTask() {
     { label: "Team Tasks", path: "/team-task" },
   ];
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="p-4">
         <div className="mb-4 flex flex-row items-center gap-4">
@@ -75,19 +76,25 @@ export default function MyTask() {
             title="To Do"
             tasks={todoTasks}
             townshipId={selectedTownshipId}
+            address={selectedAddress}
+            state={selectedState}
           />
           <Task
             title="In Progress"
             tasks={inProgressTasks}
             townshipId={selectedTownshipId}
+            address={selectedAddress}
+            state={selectedState}
           />
           <Task
             title="Done"
             tasks={doneTasks}
             townshipId={selectedTownshipId}
+            address={selectedAddress}
+            state={selectedState}
           />
         </div>
       </div>
-    </DefaultLayout>
+    </>
   );
 }

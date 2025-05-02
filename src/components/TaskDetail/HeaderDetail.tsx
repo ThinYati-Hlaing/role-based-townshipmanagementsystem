@@ -1,9 +1,45 @@
+import { useState } from "react";
 import LocalIcon from "../../assets/index";
+import localIcon from "../../assets/index";
+import { useEditTaskMutation } from "@/services/endpoints/task.api";
 interface HeaderDetailProps {
   task: any;
+  township: string;
+  state: string;
 }
 
-const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
+const HeaderDetail: React.FC<HeaderDetailProps> = ({
+  task,
+  township,
+  state,
+}) => {
+  console.log(task?.can_update, "task?.status");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedStatus, setSelectedStatus] = useState(task?.status);
+
+  const openModal = () => {
+    setModalOpen(true);
+  };
+
+  const [editTask, { isLoading }] = useEditTaskMutation();
+
+  const handleStatusUpdate = async () => {
+    try {
+      const response = await editTask({
+        id: task?.id,
+        data: { status: selectedStatus },
+      }).unwrap();
+      if (response?.success === true) {
+        console.log(response, "response");
+        setModalOpen(false);
+      } else {
+        setModalOpen(false);
+      }
+    } catch (error) {
+      console.error("Error creating plan:", error);
+    }
+  };
+
   return (
     <div>
       <div className="m-4 rounded-lg border border-gray-300 p-2 shadow-lg">
@@ -13,19 +49,73 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
         </div>
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.map} alt="" className="h-10 w-10" />
-          <span>Region - {task?.customer?.location?.name}</span>
+          <span>
+            Region - {township}, {state}
+          </span>
         </div>
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.status} alt="" className="h-10 w-10" />
           <span>
             Status - {task?.status}{" "}
-            {task?.can_update == "true" ? (
-              <a href="#" className="text-blue-600">
+            {task?.can_update ? (
+              <button
+                className="cursor-pointer text-blue-500"
+                onClick={openModal}
+              >
                 Status update
-              </a>
-            ) : null}
+              </button>
+            ) : (
+              ""
+            )}
           </span>
         </div>
+        {modalOpen && (
+          <div>
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"></div>
+            <div className="fixed inset-0 z-50 flex items-center justify-center">
+              <div className="w-[400px] rounded-lg bg-white p-4 shadow-lg">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="font-semibold">Task Status</span>
+                  <img
+                    src={localIcon.BlackClose}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="cursor-pointer"
+                    onClick={() => setModalOpen(false)}
+                  />
+                </div>
+                <div className="mb-4">
+                  <select
+                    id="status"
+                    name="status"
+                    value={selectedStatus}
+                    onChange={(e) => setSelectedStatus(e.target.value)}
+                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-none sm:text-sm"
+                  >
+                    {task?.can_update ? (
+                      <>
+                        <option value="to_do">To Do</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="done">Done</option>
+                      </>
+                    ) : (
+                      <option value={task?.status}>{task?.status}</option>
+                    )}
+                  </select>
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    className="w-full rounded-md bg-[var(--color-green-500)] px-4 py-2 text-white hover:bg-[var(--color-green-600)]"
+                    onClick={handleStatusUpdate}
+                  >
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

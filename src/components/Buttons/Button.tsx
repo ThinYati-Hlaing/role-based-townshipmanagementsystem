@@ -6,7 +6,6 @@ type ButtonProps = {
 };
 
 const Button: React.FC<ButtonProps> = ({ name, onClick }) => {
-  // Fix here
   return (
     <div>
       <button

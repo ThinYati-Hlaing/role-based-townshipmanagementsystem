@@ -34,7 +34,7 @@ export const townshipStore = create<TownshipState>()(
         }),
     }),
     {
-      name: "township-storage", // localStorage key
+      name: "township-storage",
     },
   ),
 );

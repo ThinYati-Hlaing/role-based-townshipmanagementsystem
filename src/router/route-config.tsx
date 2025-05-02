@@ -9,12 +9,15 @@ import {
   Create,
   WorkItemPage,
   MyTask,
+  Customers,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
-import UpdateTask from "@/pages/TaskDetail/UpdateTask";
+import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
+import CreateCustomer from "@/pages/customers/CreateCustomer.page";
+import CustomerDetail from "@/pages/customers/CustomerDetail.page";
 
 export const routeConfigLists = [
   {
@@ -72,6 +75,61 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.CUSTOMERS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Customers" />
+          <Customers />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CREATE_CUSTOMERS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="create-customer" />
+          <CreateCustomer />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CUSTOMER_DETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="create-customer" />
+          <CustomerDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.MY_TASK,
     element: (

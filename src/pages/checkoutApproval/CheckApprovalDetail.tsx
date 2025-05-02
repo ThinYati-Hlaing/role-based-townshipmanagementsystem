@@ -9,10 +9,10 @@ const breadcrumbItems = [
 
 const CheckApprovalDetail = () => {
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <CheckInOutApprovalDetail />
-    </DefaultLayout>
+    </>
   );
 };
 

@@ -1,4 +1,5 @@
 import React, { useRef, useState, FC } from "react";
+import useAuth from "@/hooks/useAuth";
 // import axios from 'axios';
 // import { toast } from 'react-toastify';
 // import "react-toastify/dist/ReactToastify.css";
@@ -29,7 +30,8 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   console.log(photo, "photo");
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
-  const access_token = localStorage.getItem("access-token") || "";
+  // const access_token = localStorage.getItem("access-token") || "";
+  const { access_token } = useAuth();
 
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);

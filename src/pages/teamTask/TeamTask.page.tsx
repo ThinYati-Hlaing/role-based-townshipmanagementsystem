@@ -100,7 +100,7 @@ const TeamTask: FC = () => {
   ];
 
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center justify-start gap-2 p-4">
         <label>Region:</label>
@@ -141,16 +141,22 @@ const TeamTask: FC = () => {
               title="To Do"
               tasks={todoTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
             <Task
               title="In Progress"
               tasks={inProgressTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
             <Task
               title="Done"
               tasks={doneTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
             {showSuccess && (
               <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
@@ -180,7 +186,7 @@ const TeamTask: FC = () => {
           </div>
         </>
       )}
-    </DefaultLayout>
+    </>
   );
 };
 

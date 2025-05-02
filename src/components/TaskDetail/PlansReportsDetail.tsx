@@ -11,18 +11,12 @@ interface PlansReportsDetailProps {
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import LocalIcon from "../../assets/index";
 import { useState } from "react";
-import {
-  CreatePlans,
-  CreateReports,
-  EditPlans,
-  EditReports,
-} from "../../pages/index";
+import { CreatePlans, CreateReports, EditPlans, EditReports } from "../index";
 
 const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
   selectedTask,
   townshipId,
 }) => {
-  console.log(selectedTask, "selectedTask");
   const [showCreatePlan, setShowCreatePlan] = useState(false);
   const [showCreateReport, setShowCreateReport] = useState(false);
   const [showEditPlan, setShowEditPlan] = useState(false);

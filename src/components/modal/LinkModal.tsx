@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import LinkUnlinkTasks from "../TaskDetail/LinkUnlinkTasks";
 import LocalIcon from "../../assets/index";
-
+import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
 type LinkModalProps = {
   onClick?: () => void;
   selectedTasks: number[];
@@ -14,12 +14,18 @@ const LinkModal: React.FC<LinkModalProps> = ({
   setSelectedTasks,
   onSave,
 }) => {
-  const tasks = [
-    { id: 1, title: "Fix the car", status: "to_do" },
-    { id: 2, title: "Fix the car", status: "to_do" },
-    { id: 3, title: "Fix the car", status: "in_progress" },
-    { id: 4, title: "Fix the car", status: "done" },
-  ];
+  const taskParams = {
+    // page_no: 1,
+    per_page: 99999,
+    employee_id: 8,
+  };
+
+  const { data: taskList } = useGetTaskListsQuery({
+    id: 1,
+    params: taskParams,
+  });
+  console.log(taskList, "taskList");
+  const tasks = taskList?.data;
 
   const toggleTask = (taskId: number): void => {
     if (setSelectedTasks) {
@@ -30,15 +36,22 @@ const LinkModal: React.FC<LinkModalProps> = ({
       );
     }
   };
-  const todoTasks = tasks.filter((task: any) => task.status === "to_do");
-  const inProgressTasks = tasks.filter(
+  const todoTasks = tasks?.filter((task: any) => task.status === "to_do");
+  const inProgressTasks = tasks?.filter(
     (task: any) => task.status === "in_progress",
   );
-  const doneTasks = tasks.filter((task: any) => task.status === "done");
+  const doneTasks = tasks?.filter((task: any) => task.status === "done");
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
   return (
     <div>
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div className="w-[80%] rounded-lg bg-white p-4 shadow-lg">
+        <div className="max-h-screen w-[80%] rounded-lg bg-white p-4 shadow-lg">
           <div className="mb-2 flex flex-row items-center justify-between">
             <input
               type="search"
@@ -56,7 +69,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
           </div>
           <div className="mb-4 flex flex-wrap gap-2 rounded-lg border border-dashed border-[color:var(--color-neutral-300)] p-2">
             {selectedTasks.map((taskId) => {
-              const task = tasks.find((t) => t.id === taskId);
+              const task = tasks.find((t: any) => t.id === taskId);
               return (
                 <div
                   key={taskId}

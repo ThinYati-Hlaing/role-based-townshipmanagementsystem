@@ -105,7 +105,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
         />
       </div>
       {isAddressModalVisible && (
-        <div className="custom-scrollbar absolute top-32 right-[2%] max-h-screen w-[25%] overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-32 max-h-screen overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[23%] lg:right-[2%] lg:w-[25%]">
           <div className="mb-4 flex items-center justify-between">
             <span className="subtitle-3">Address</span>
             <button
@@ -191,7 +191,10 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
 
           <ul className="space-y-2">
             {addresses.map((address, index) => (
-              <div className="cursor-pointer rounded-md bg-white p-2 shadow">
+              <div
+                className="cursor-pointer rounded-md bg-white p-2 shadow"
+                key={index}
+              >
                 <div className="flex flex-row items-center justify-end gap-4">
                   <img
                     className="h-4 w-4"

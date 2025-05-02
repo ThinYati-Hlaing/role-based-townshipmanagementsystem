@@ -1,0 +1,86 @@
+import { useState } from "react";
+
+interface Option {
+  label: string;
+  value: any;
+}
+
+interface CustomDropdownProps {
+  options: Option[];
+  selected: Option | null;
+  onSelect: (option: Option) => void;
+  onRemove: () => void;
+  placeholder?: string;
+}
+
+export default function OneSelect({
+  options,
+  selected,
+  onSelect,
+  onRemove,
+  placeholder,
+}: CustomDropdownProps) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative w-48">
+      <div
+        className={`flex cursor-pointer items-center rounded-md border border-[var(--color-green-500)] px-3 py-2 focus:outline-none`}
+        onClick={() => setOpen(!open)}
+      >
+        {selected ? (
+          <div className="flex w-full items-center justify-between">
+            <span className="text-black">{selected.label}</span>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove();
+              }}
+              className="cursor-pointer text-gray-400"
+            >
+              ✕
+            </button>
+          </div>
+        ) : (
+          <div className="flex w-full items-center justify-between">
+            <span className="text-gray-400">{placeholder}</span>
+            <svg
+              className="h-4 w-4 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      {open && (
+        <div className="absolute z-10 mt-1 w-full rounded border border-[var(--color-green-500)] bg-white shadow">
+          {options.length > 0 ? (
+            options.map((option) => (
+              <div
+                key={option.value}
+                className="cursor-pointer px-4 py-2 hover:bg-[var(--color-yellow-100)]"
+                onClick={() => {
+                  onSelect(option);
+                  setOpen(false);
+                }}
+              >
+                {option.label}
+              </div>
+            ))
+          ) : (
+            <div className="px-4 py-2 text-gray-400">No options available</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

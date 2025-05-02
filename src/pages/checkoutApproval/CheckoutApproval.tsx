@@ -10,12 +10,12 @@ const breadcrumbItems = [
 
 const CheckoutApproval = () => {
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <WorkItemMenuWrapper>
         <CheckInOutApproval />
       </WorkItemMenuWrapper>
-    </DefaultLayout>
+    </>
   );
 };
 

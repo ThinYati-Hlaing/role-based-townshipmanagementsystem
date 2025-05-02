@@ -10,11 +10,10 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
   selectedTasks,
   toggleTask,
 }) => {
-  console.log(title, "titleeeee");
   return (
-    <>
-      <div>{status}</div>
-      <div className="rounded-lg p-2 shadow-md">
+    <div className="custom-scrollbar h-[calc(100vh-200px)] overflow-y-auto rounded-lg bg-[#f5f5f5] p-2 shadow-md">
+      <div className="subtitle-1 p-2">{status}</div>
+      <div className="rounded-lg p-2">
         {title?.length > 0 ? (
           title.map((task: any) => (
             <div
@@ -27,13 +26,15 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
               }`}
             >
               <p className="subtitle-1 leading-[30px]">{task.title}</p>
+              <p className="line-clamp-3 leading-[30px]">{task.description}</p>
+              <p>Assign by: {task.assignor.name}</p>
             </div>
           ))
         ) : (
           <p className="text-gray-500">No tasks available.</p>
         )}
       </div>
-    </>
+    </div>
   );
 };
 export default LinkUnlinkTasks;

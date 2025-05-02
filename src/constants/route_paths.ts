@@ -24,6 +24,8 @@ export const ROUTE_PATHs = {
   TEAMTASKS: "/team-task",
   VEHICLES: "/vehicles",
   CUSTOMERS: "/customers",
+  CUSTOMER_DETAIL: "/customers/:id",
+  CREATE_CUSTOMERS: "/create-customer",
   CASHCOLLECTION: "/cashcollection",
   CHECKINOUT: "/checkinout",
   CHECKAPPROVAL: "/checkapproval",

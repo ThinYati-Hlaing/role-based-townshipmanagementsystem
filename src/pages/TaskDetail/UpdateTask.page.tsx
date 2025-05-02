@@ -1,17 +1,17 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import LocalIcon from "../../assets/index";
+import { Breadcrumb, DefaultLayout } from "../index";
 import {
-  Breadcrumb,
   CustomDropdown,
-  DefaultLayout,
   MultipleSelect,
   PhotoUpload,
   SingleSelect,
-} from "../index";
+} from "../../components/index";
 import {
   useGetCustomerListsQuery,
   useGetCustomerLocationQuery,
 } from "@/services/endpoints/customer.api";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useEditTaskMutation } from "@/services/endpoints/task.api";
 import { useState } from "react";
@@ -19,19 +19,18 @@ import { useState } from "react";
 export default function UpdateTask() {
   const location = useLocation();
   const task = location.state?.task;
-  console.log(task, "taskkkk");
   const townshipId = location.state?.townshipId;
+
+  const navigate = useNavigate();
 
   // const [personName, setPersonName] = useState<any[]>(task?.assignee);
   const [personName, setPersonName] = useState<number[]>(
     task?.assignee?.map((a: any) => a.id) || [],
   );
   const [customerName, setCustomerName] = useState<any[]>(task?.customer?.id);
-  console.log(customerName, "customerName///");
   const [address, setAddress] = useState<any>(
     task?.customer?.location?.address,
   );
-  console.log(address, "address///");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     task?.customer?.location?.id,
   );
@@ -58,11 +57,14 @@ export default function UpdateTask() {
     lat: number;
     lng: number;
   } | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const openMapModal = (lat: number, lng: number) => {
     setMapCoordinates({ lat, lng });
     setIsMapModalVisible(true);
   };
+
+  const { data: user } = useGetProfileQuery({});
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: "",
@@ -88,9 +90,17 @@ export default function UpdateTask() {
     township_id: townshipId ? townshipId : "all",
     params: customerLocationParams,
   });
-  console.log(customerLocation, "customerLocation");
+  const filteredCustomerLocations = customerLocation?.filter(
+    (loc: any) => loc.customer?.id === customerName,
+  );
 
-  const [editTask] = useEditTaskMutation();
+  const handleSelfAssign = () => {
+    if (user?.id && !personName.includes(user.id)) {
+      setPersonName([...personName, user.id]);
+    }
+  };
+
+  const [editTask, { isLoading }] = useEditTaskMutation();
 
   const handleEditTask = async () => {
     try {
@@ -100,14 +110,17 @@ export default function UpdateTask() {
           status: task?.status,
           title,
           description,
-          township_id: townshipId,
           assignee_ids: personName,
           customer_id: customerName,
           start_date: date,
           attachment_ids: photos?.map((photo) => photo?.id),
         },
       }).unwrap();
-      console.log(response, "response");
+      if (response?.success === true) {
+        navigate("/team-task", { state: { showSuccess: true } });
+      } else {
+        setShowSuccessModal(false);
+      }
     } catch (error) {
       console.error("Error creating plan:", error);
     }
@@ -120,7 +133,7 @@ export default function UpdateTask() {
     { label: "Taskupdate", path: "/update-task" },
   ];
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <>
         <div className="flex flex-row items-center gap-4 p-4">
@@ -196,6 +209,7 @@ export default function UpdateTask() {
                 type="button"
                 value="Self Assign"
                 className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+                onClick={handleSelfAssign}
               />
             </div>
             <div className="mb-4 w-full">
@@ -210,7 +224,7 @@ export default function UpdateTask() {
             </div>
             <div className="mb-4 w-full">
               <CustomDropdown
-                addresses={customerLocation}
+                addresses={filteredCustomerLocations}
                 title={address}
                 setTitle={(name: string, id: number) => {
                   setAddress(name);
@@ -235,12 +249,13 @@ export default function UpdateTask() {
                 value="Edit Task"
                 className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
                 onClick={handleEditTask}
+                disabled={isLoading}
               />
             </div>
           </div>
           <div className="w-1/3"></div>
         </div>
       </>
-    </DefaultLayout>
+    </>
   );
 }

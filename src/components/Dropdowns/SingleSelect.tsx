@@ -30,11 +30,6 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
 
-  // useEffect(() => {
-  //   if (options) {
-  //     setFilteredOptions(options);
-  //   }
-  // }, [options]);
   useEffect(() => {
     setFilteredOptions(
       options?.filter((option: any) =>
@@ -57,10 +52,6 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     setSelectedCustomer(id);
     setIsModalOpen(false);
   };
-
-  // const handleRemove = (id: number) => {
-  //   setSelectedCustomer(id);
-  // };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -87,7 +78,6 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
 
   return (
     <div className="w-full" ref={dropdownRef}>
-      {/* Selected Item Display */}
       <div
         className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
         onClick={() => {
@@ -114,7 +104,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-30 right-[2%] mt-2 ml-4 max-h-screen w-[25%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-30 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg sm:right-[-1%] md:right-0 md:w-[23%] lg:right-[2%] lg:w-[25%]">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img

@@ -5,7 +5,7 @@ import {
   LinksDetail,
   MediaDetail,
   LogsDetail,
-} from "../../pages/index";
+} from "../index";
 import { useNavigate } from "react-router-dom";
 
 interface MenuDetailProps {
@@ -16,13 +16,14 @@ interface MenuDetailProps {
 const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Tasks");
+  const menuNames = ["Tasks", "Plans & Reports", "Link", "Media", "Logs"];
 
   return (
     <div className="m-4">
       {/* Buttons */}
       <div className="flex flex-row items-center justify-between">
         <div className="flex flex-row gap-4">
-          {["Tasks", "Plans & Reports", "Link", "Media", "Logs"].map((tab) => (
+          {menuNames.map((tab) => (
             <button
               key={tab}
               className={`cursor-pointer rounded-lg px-4 py-2 shadow-md ${
@@ -57,7 +58,7 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
         {activeTab === "Plans & Reports" && (
           <PlansReportsDetail selectedTask={task} townshipId={townshipId} />
         )}
-        {activeTab === "Link" && <LinksDetail />}
+        {activeTab === "Link" && <LinksDetail selectedTask={task} />}
         {activeTab === "Media" && <MediaDetail selectedTask={task} />}
         {activeTab === "Logs" && <LogsDetail selectedTask={task} />}
       </div>

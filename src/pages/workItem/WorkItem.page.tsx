@@ -9,10 +9,10 @@ const breadcrumbItems = [
 
 const WorkItemPage = () => {
   return (
-    <DefaultLayout>
+    <>
       <Breadcrumb items={breadcrumbItems} />
       <WorkItems />
-    </DefaultLayout>
+    </>
   );
 };
 

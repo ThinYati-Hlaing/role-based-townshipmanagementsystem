@@ -19,6 +19,7 @@ import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
 import uploadFile from "./img/icons/uploadFile.svg";
 import cross from "./img/icons/cross.svg";
+import Simplification from "./img/icons/Simplification.svg";
 
 // activeIcons
 import activeWorkItemIcon from "../assets/activeImg/active-workitem.svg";
@@ -29,6 +30,12 @@ import activeSuggestionIcon from "../assets/activeImg/active-suggests.svg";
 import activeKnowledgeIcon from "../assets/activeImg/active-knowledge.svg";
 import activeEmployeeIcon from "../assets/activeImg/active-employee.svg";
 import successalert from "../assets/images/icon/success_alert.svg";
+
+import link from "../assets/img/icons/icons-in-map/link.svg";
+import phone from "../assets/img/icons/icons-in-map/phone.svg";
+import plant from "../assets/img/icons/icons-in-map/plant.svg";
+import location from "../assets/img/icons/icons-in-map/location.svg";
+import customMarker from "../assets/img/icons/icons-in-map/customMarker.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -60,6 +67,12 @@ interface Icons {
   uploadFile: string;
   successalert: string;
   cross: string;
+  Simplification: string;
+  link: string;
+  phone: string;
+  plant: string;
+  location: string;
+  customMarker: string;
 }
 
 const icons: Icons = {
@@ -92,6 +105,12 @@ const icons: Icons = {
   uploadFile,
   successalert,
   cross,
+  Simplification,
+  link,
+  phone,
+  plant,
+  location,
+  customMarker,
 };
 
 export default icons;
