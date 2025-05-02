@@ -23,10 +23,12 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
   const [filteredOptions, setFilteredOptions] = useState<any[]>(options);
 
   useEffect(() => {
-    if (options) {
-      setFilteredOptions(options);
-    }
-  }, [options]);
+    setFilteredOptions(
+      options?.filter((option: any) =>
+        option?.name?.toLowerCase().includes(search.toLowerCase()),
+      ),
+    );
+  }, [options, search]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
@@ -83,6 +85,8 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
           {selectedValues?.length > 0 ? (
             selectedValues?.map((id) => {
               const user = options?.find((opt: any) => opt.id === id);
+              console.log(options, user, "optionssss");
+              console.log(selectedValues, id, "selectedValues");
               return (
                 <span
                   key={id}
@@ -106,7 +110,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-30 right-[2%] mt-2 ml-4 max-h-screen w-[25%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-30 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[22%] lg:right-[2%] lg:w-[25%]">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img
@@ -126,8 +130,10 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
             {filteredOptions?.map((option) => (
               <>
                 {" "}
-                {/* <label key={index} className="cursor-pointer"> */}
-                <div className="flex cursor-pointer flex-row items-center border-b border-gray-200 p-2">
+                <div
+                  className="flex cursor-pointer flex-row items-center border-b border-gray-200 p-2"
+                  onClick={() => handleSelect(option?.id)}
+                >
                   <input
                     type="checkbox"
                     className="mr-2 cursor-pointer"
@@ -144,7 +150,6 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
                     )}
                   </div>
                 </div>
-                {/* </label> */}
               </>
             ))}
           </div>

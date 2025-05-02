@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
-import { set } from "react-hook-form";
 
 interface Option {
   id: number;
@@ -11,8 +10,8 @@ interface Option {
 
 interface CustomDropdownProps {
   options: Option[];
-  selectedCustomer: number | null;
-  setSelectedCustomer: (id: number) => void;
+  selectedCustomer: any;
+  setSelectedCustomer: any;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
@@ -26,16 +25,18 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setIsModalOpen,
   setAddressModalVisible,
 }) => {
-  console.log(options, "options");
+  console.log(selectedCustomer, "selectedeeeeeee");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
 
   useEffect(() => {
-    if (options) {
-      setFilteredOptions(options);
-    }
-  }, [options]);
+    setFilteredOptions(
+      options?.filter((option: any) =>
+        option?.name?.toLowerCase().includes(search.toLowerCase()),
+      ),
+    );
+  }, [options, search]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const query = event.target.value;
@@ -50,10 +51,6 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   const handleSelect = (id: number) => {
     setSelectedCustomer(id);
     setIsModalOpen(false);
-  };
-
-  const handleRemove = (id: number) => {
-    setSelectedCustomer(id);
   };
 
   useEffect(() => {
@@ -81,7 +78,6 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
 
   return (
     <div className="w-full" ref={dropdownRef}>
-      {/* Selected Item Display */}
       <div
         className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
         onClick={() => {
@@ -97,18 +93,18 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
                 className="h-4 w-4 cursor-pointer"
                 src={LocalIcon.close}
                 alt=""
-                onClick={handleRemove}
+                onClick={() => handleSelect(0)}
               />
             </span>
           ) : (
-            <span className="text-gray-500">Select Employee</span>
+            <span className="text-gray-500">Select Customer</span>
           )}
         </div>
         <img className="absolute right-2" src={LocalIcon.smallDown} alt="" />
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-30 right-[2%] mt-2 ml-4 max-h-screen w-[25%] overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-30 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg sm:right-[-1%] md:right-0 md:w-[23%] lg:right-[2%] lg:w-[25%]">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img

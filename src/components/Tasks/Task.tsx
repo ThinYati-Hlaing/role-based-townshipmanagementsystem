@@ -10,9 +10,17 @@ type CardTitleProps = {
     description?: string;
   }[];
   townshipId?: any;
+  address: string;
+  state: string;
 };
 
-const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {
+const Task: React.FC<CardTitleProps> = ({
+  title,
+  tasks,
+  townshipId,
+  address,
+  state,
+}) => {
   const navigate = useNavigate();
   return (
     <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
@@ -25,7 +33,9 @@ const Task: React.FC<CardTitleProps> = ({ title, tasks, townshipId }) => {
               key={task.id}
               className="cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
               onClick={() =>
-                navigate(`/task-detail`, { state: { task, townshipId } })
+                navigate(`/task-detail`, {
+                  state: { task, townshipId, address, state },
+                })
               }
             >
               <p className="subtitle-1 leading-[30px]">{task.title}</p>

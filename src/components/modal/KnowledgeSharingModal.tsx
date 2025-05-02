@@ -1,4 +1,5 @@
-import { PhotoUpload } from "@/pages";
+// import { PhotoUpload } from "@/pages";
+import PhotoUpload from "../uploadFile/PhotoUpload";
 import {
   useCreateKnowledgeMutation,
   useGetKnowledgeListDetailQuery,
@@ -38,7 +39,7 @@ const KnowledgeSharingModal = ({
     {
       skip: !knowledgeListId || mode === "create", // ✅ only fetch when editing or viewing
       refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
-    }
+    },
   );
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -57,7 +58,7 @@ const KnowledgeSharingModal = ({
           id: photo.id,
           image_url: photo.image_url,
         }))
-      : []
+      : [],
   );
 
   useEffect(() => {
@@ -70,7 +71,7 @@ const KnowledgeSharingModal = ({
         knowledgeListsDetails.attachment_ids?.map((photo) => ({
           id: photo.id,
           image_url: photo.image_url,
-        })) || []
+        })) || [],
       );
     }
   }, [knowledgeListsDetails, mode, reset]);
@@ -108,11 +109,11 @@ const KnowledgeSharingModal = ({
   return (
     <>
       <div className="">
-        <div className="fixed inset-0 bg-black opacity-50 z-30"></div>
-        <div className="fixed inset-0 flex items-center justify-center z-40">
+        <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
+        <div className="fixed inset-0 z-40 flex items-center justify-center">
           {mode === "create" || mode === "edit" ? (
-            <div className="bg-white px-5 py-3 w-[400px] rounded-lg shadow-lg">
-              <div className=" flex justify-between items-center mb-2">
+            <div className="w-[400px] rounded-lg bg-white px-5 py-3 shadow-lg">
+              <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-lg font-semibold">
                   Knowledge Sharing
                   {/* {mode === "view"
@@ -120,7 +121,7 @@ const KnowledgeSharingModal = ({
                             : " Knowledge Sharing"} */}
                 </h2>
                 <button onClick={onClose}>
-                  <X className="w-6 h-6 text-gray-500 hover:text-black cursor-pointer" />
+                  <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -129,13 +130,13 @@ const KnowledgeSharingModal = ({
                   <input
                     {...register("title", { required: "Title is required" })}
                     placeholder="Title*"
-                    className="w-full border-2 border-green rounded px-3 py-2"
+                    className="border-green w-full rounded border-2 px-3 py-2"
                     defaultValue={
                       mode === "edit" ? knowledgeListsDetails?.title : ""
                     }
                   />
                   {errors.title && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p className="mt-1 text-sm text-red-500">
                       {errors.title.message}
                     </p>
                   )}
@@ -146,7 +147,7 @@ const KnowledgeSharingModal = ({
                     {...register("description")}
                     placeholder="Text"
                     rows={4}
-                    className="w-full border-2 border-green rounded px-3 py-2"
+                    className="border-green w-full rounded border-2 px-3 py-2"
                     defaultValue={
                       mode === "edit" ? knowledgeListsDetails?.description : ""
                     }
@@ -160,17 +161,17 @@ const KnowledgeSharingModal = ({
                   filename="task_file"
                 />
                 {/* Buttons */}
-                <div className="flex justify-between gap-4 mb-2">
+                <div className="mb-2 flex justify-between gap-4">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-2 py-2 w-1/2 border rounded-lg hover:bg-gray-100 cursor-pointer"
+                    className="w-1/2 cursor-pointer rounded-lg border px-2 py-2 hover:bg-gray-100"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className={`px-2 py-2 w-1/2 ${mode === "create" ? "bg-green text-white" : "bg-yellow-500"} rounded-lg hover:bg-yellow-600 cursor-pointer`}
+                    className={`w-1/2 px-2 py-2 ${mode === "create" ? "bg-green text-white" : "bg-yellow-500"} cursor-pointer rounded-lg hover:bg-yellow-600`}
                     // disabled={isLoading}
                   >
                     {mode === "create" ? "Save" : "Update"}
@@ -180,21 +181,21 @@ const KnowledgeSharingModal = ({
             </div>
           ) : null}
           {mode === "view" && knowledgeListsDetails && (
-            <div className="bg-white px-4 py-0 space-y-2 w-[400px] rounded-lg shadow-lg">
-              <div className=" flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibol">
+            <div className="w-[400px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="font-semibol text-lg">
                   {knowledgeListsDetails?.title}
                 </h2>
                 <button onClick={onClose}>
-                  <X className="w-6 h-6 text-gray-500 hover:text-black cursor-pointer" />
+                  <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
               <p>{knowledgeListsDetails?.description}</p>
               <div>{`Created By - ${knowledgeListsDetails?.created_by?.name}`}</div>
               <div>{`Date - ${knowledgeListsDetails?.create_date}`}</div>
-              <div className="flex flex-col w-[20%] border border-gray-300  gap-2 mt-2 mb-4 rounded">
+              <div className="mt-2 mb-4 flex w-[20%] flex-col gap-2 rounded border border-gray-300">
                 <img
-                  className=" w-full object-cover"
+                  className="w-full object-cover"
                   src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
                   alt="image"
                 />

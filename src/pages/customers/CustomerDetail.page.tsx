@@ -1,0 +1,179 @@
+import { useParams } from "react-router-dom";
+import { useGetCustomerDetailQuery } from "@/services/endpoints/customer.api";
+import localIcon from "../../assets/index";
+import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
+import { useState } from "react";
+import {
+  CreateAddressModal,
+  CustomerDetailBanner,
+  CustomerRelatedTasks,
+  EditAddressModal,
+} from "@/components/index";
+
+export default function CustomerDetail() {
+  const { id } = useParams();
+  const [customerDeleteModal, setCustomerDeleteModal] = useState(false);
+  const [showAddressTable, setShowAddressTable] = useState(false);
+  const [createAddressModal, setCreateAddressModal] = useState(false);
+  const [editAddressModal, setEditAddressModal] = useState(false);
+
+  const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
+
+  const taskParams = {
+    // page_no: 1,
+    per_page: 99999,
+    customer_id: id,
+  };
+
+  const { data: taskList } = useGetTaskListsQuery({
+    id: "all",
+    params: taskParams,
+  });
+  console.log(taskList?.data, "taskList....");
+
+  const todoTasks = taskList?.data?.filter(
+    (task: any) => task.status === "to_do",
+  );
+  const inProgressTasks = taskList?.data?.filter(
+    (task: any) => task.status === "in_progress",
+  );
+  const doneTasks = taskList?.data?.filter(
+    (task: any) => task.status === "done",
+  );
+
+  const customerDeleteHandler = () => {
+    setCustomerDeleteModal(true);
+  };
+
+  const handleCreateAddressModal = () => {
+    setShowAddressTable(false);
+    setCreateAddressModal(true);
+  };
+
+  return (
+    <div className="p-4">
+      <div className="mb-2 flex flex-row items-center justify-start gap-4">
+        <img
+          src={localIcon.back}
+          onClick={() => window.history.back()}
+          className="cursor-pointer"
+        />
+        <span>Customer Information</span>
+      </div>
+      <div className="mb-4">
+        <CustomerDetailBanner
+          customerDetail={customerDetail}
+          customerDeleteModal={customerDeleteModal}
+          setCustomerDeleteModal={setCustomerDeleteModal}
+          customerDeleteHandler={customerDeleteHandler}
+        />
+      </div>
+      <div
+        className="mb-2 flex cursor-pointer flex-row items-center justify-between gap-4 rounded-md border border-gray-100 p-2 shadow"
+        onClick={() => setShowAddressTable(!showAddressTable)}
+      >
+        <span>Address</span>
+        <div className="flex flex-row items-center justify-end gap-2">
+          <button
+            className="cursor-pointer rounded bg-[var(--color-green-500)] px-2 py-1 text-white"
+            onClick={handleCreateAddressModal}
+          >
+            Add New
+          </button>
+          <img src={localIcon.smallDown} />
+        </div>
+      </div>
+      {showAddressTable && (
+        <div className="mb-4 overflow-x-auto">
+          <table className="w-full min-w-[500px] table-auto shadow-md">
+            <thead className="bg-[color:var(--color-yellow-100)] px-4 py-4">
+              <tr>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
+                  No
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
+                  Name
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
+                  Address
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
+                  Action
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {customerDetail?.location?.length > 0 ? (
+                customerDetail?.location?.map(
+                  (location: any, index: number) => (
+                    <tr key={location.id}>
+                      <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
+                        {index + 1}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {location?.title}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {location?.address}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        <div className="flex flex-row items-center justify-start gap-4">
+                          <img
+                            src={localIcon.customerLocation}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                          />
+                          <img
+                            src={localIcon.customerAddressEdit}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                            onClick={() => setEditAddressModal(true)}
+                          />
+                          <img
+                            src={localIcon.customerAddressDelete}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  ),
+                )
+              ) : (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="border border-[#DDDDDD] px-4 py-2 text-center"
+                  >
+                    No Address available.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {createAddressModal && (
+        <CreateAddressModal setCreateAddressModal={setCreateAddressModal} />
+      )}
+      {editAddressModal && (
+        <EditAddressModal setEditAddressModal={setEditAddressModal} />
+      )}
+      <span className="sub-title-3 font-bold">Customer Tasks</span>
+      <div className="mt-4 flex flex-row gap-4">
+        <div className="w-full">
+          <CustomerRelatedTasks tasks={todoTasks} title="To Do" />
+        </div>
+        <div className="w-full">
+          <CustomerRelatedTasks tasks={inProgressTasks} title="In Progress" />
+        </div>
+        <div className="w-full">
+          <CustomerRelatedTasks tasks={doneTasks} title="Done" />
+        </div>
+      </div>
+    </div>
+  );
+}

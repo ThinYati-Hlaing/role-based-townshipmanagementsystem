@@ -9,6 +9,7 @@ import {
   Create,
   WorkItemPage,
   MyTask,
+  Customers,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -19,6 +20,9 @@ import path from "path";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
 import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
+import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
+import CreateCustomer from "@/pages/customers/CreateCustomer.page";
+import CustomerDetail from "@/pages/customers/CustomerDetail.page";
 
 export const routeConfigLists = [
   {
@@ -76,6 +80,61 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.CUSTOMERS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Customers" />
+          <Customers />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CREATE_CUSTOMERS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="create-customer" />
+          <CreateCustomer />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CUSTOMER_DETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="create-customer" />
+          <CustomerDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.MY_TASK,
     element: (
@@ -144,6 +203,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Task Detail" />
           <TaskDetail />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.UPDATETASK,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Update Task" />
+          <UpdateTask />
         </ProtectedRoute>
       </>
     ),

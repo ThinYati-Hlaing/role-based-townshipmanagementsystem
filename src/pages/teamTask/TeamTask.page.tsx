@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, use, useEffect, useState } from "react";
 import SearchableDropdown from "../../components/Dropdowns/SearchableDropdown";
 import Button from "../../components/Buttons/Button";
 import Task from "../../components/Tasks/Task";
@@ -9,15 +9,25 @@ import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import Breadcrumb from "@/layout/Breadcrumb";
 import Menubar from "@/layout/sidebar/Menubar";
 import { useDebounce } from "@/hooks/useDebounce";
+import { townshipStore } from "@/store/townshipStore";
+import { useLocation } from "react-router-dom";
+import localIcon from "../../assets/index";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [showSuccess, setShowSuccess] = useState(
+    location.state?.showSuccess || false,
+  );
+
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [selectedTownshipId, setSelectedTownshipId] = useState<
-    number | string
-  >();
-  const [selectedAddress, setSelectedAddress] = useState<string>("");
-  const [selectedState, setSelectedState] = useState<string>("");
+
+  const {
+    id: selectedTownshipId,
+    address: selectedAddress,
+    state: selectedState,
+    setTownship,
+  } = townshipStore();
   const [employeeId, setEmployeeId] = useState<number | null>(null);
 
   // const [originTaskId, setOriginTaskId] = useState<number | null>(null);
@@ -28,7 +38,8 @@ const TeamTask: FC = () => {
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
-    township_id: "",
+    township_id: selectedTownshipId,
+    per_page: 99999,
   });
   const taskParams = {
     page_no: 1,
@@ -46,6 +57,16 @@ const TeamTask: FC = () => {
     }
   }, [debouncedSearchText]);
 
+  useEffect(() => {
+    if (showSuccess) {
+      const timer = setTimeout(() => {
+        setShowSuccess(false);
+      }, 2000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [showSuccess]);
+
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do"
   );
@@ -59,14 +80,17 @@ const TeamTask: FC = () => {
   const handleSelect = (selectedOption: { id: number; name: string }) => {
     setEmployeeId(selectedOption.id);
   };
+
   const townshipSelect = (selectedOption: {
     id: number;
     township: string;
     state: { id: number; state: string };
   }) => {
-    setSelectedTownshipId(selectedOption.id);
-    setSelectedAddress(selectedOption.township);
-    setSelectedState(selectedOption.state.state);
+    setTownship({
+      id: selectedOption.id,
+      address: selectedOption.township,
+      state: selectedOption.state.state,
+    });
   };
 
   const breadcrumbItems = [
@@ -116,17 +140,48 @@ const TeamTask: FC = () => {
               title="To Do"
               tasks={todoTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
             <Task
               title="In Progress"
               tasks={inProgressTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
             <Task
               title="Done"
               tasks={doneTasks}
               townshipId={selectedTownshipId}
+              address={selectedAddress}
+              state={selectedState}
             />
+            {showSuccess && (
+              <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
+                <div className="m-4 w-[300px] rounded-lg border-b-[10px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-start space-x-4">
+                      <img src={localIcon.successalert} alt="success" />
+                      <p className="text-lg text-[color:var(--color-green-500)]">
+                        Success
+                      </p>
+                    </div>
+                    <div>
+                      <img
+                        src={localIcon.cross}
+                        alt="close"
+                        className="h-5 w-5 cursor-pointer"
+                        onClick={() => setShowSuccess(false)}
+                      />
+                    </div>
+                  </div>
+                  <p className="text-[14px]">
+                    You have been saved successfully!
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </>
       )}

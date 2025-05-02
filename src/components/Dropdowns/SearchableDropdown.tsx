@@ -12,7 +12,7 @@ type Option = {
 };
 
 type DropdownProps = {
-  options: Option[];
+  options: any;
   onSelect: (option: Option) => void;
   placeholder: string;
   searchKeyword: string;
@@ -37,7 +37,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
     if (setSearchKeyword) setSearchKeyword("");
   };
 
-  const filteredOptions = (options ?? []).filter((option) => {
+  const filteredOptions = (options ?? []).filter((option: any) => {
     let name = option?.name || option?.township;
     return name?.toLowerCase()?.includes(searchKeyword?.toLowerCase());
   });
@@ -71,7 +71,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
               />
             </div>
             {filteredOptions?.length > 0 ? (
-              filteredOptions?.map((option) => (
+              filteredOptions?.map((option: any) => (
                 <li
                   key={option.id}
                   className="cursor-pointer p-2 hover:bg-gray-200"

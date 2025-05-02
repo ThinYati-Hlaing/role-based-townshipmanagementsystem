@@ -2,8 +2,8 @@ import React, { useState, useCallback } from "react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
-  width: "400px",
-  height: "200px",
+  width: "100%",
+  height: "100px",
 };
 
 const defaultCenter = {
@@ -31,7 +31,7 @@ const MapComponent: React.FC<MapComponentProps> = ({ setMapLocation }) => {
         setMapLocation(newLocation.lat, newLocation.lng);
       }
     },
-    [setMapLocation]
+    [setMapLocation],
   );
 
   return (

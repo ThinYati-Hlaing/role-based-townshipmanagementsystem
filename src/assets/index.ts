@@ -18,6 +18,11 @@ import addButton from "./img/icons/addbutton.svg";
 import BlackClose from "./img/icons/BlackClose.svg";
 import deleteCircle from "./img/icons/deleteCircle.svg";
 import uploadFile from "./img/icons/uploadFile.svg";
+import cross from "./img/icons/cross.svg";
+import Simplification from "./img/icons/Simplification.svg";
+import customerLocation from "./img/icons/customer-location.svg";
+import customerAddressEdit from "./img/icons/customer-address-edit.svg";
+import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 
 // sidebarIcons
 import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
@@ -38,6 +43,14 @@ import activeSuggestionIcon from "../assets/activeSidebarIcon/suggestionActiveIc
 import activeKnowledgeIcon from "../assets/activeSidebarIcon/knowledgeSharingActiveIcon.svg";
 import activeEmployeeIcon from "../assets/activeSidebarIcon/employeeActiveIcon.svg";
 import activeRulesIcon from "../assets/activeSidebarIcon/ruleIcon.svg";
+import successalert from "../assets/images/icon/success_alert.svg";
+import deleteCustomer from "../assets/img/icons/deleteCustomer.svg";
+
+import link from "../assets/img/icons/icons-in-map/link.svg";
+import phone from "../assets/img/icons/icons-in-map/phone.svg";
+import plant from "../assets/img/icons/icons-in-map/plant.svg";
+import location from "../assets/img/icons/icons-in-map/location.svg";
+import customMarker from "../assets/img/icons/icons-in-map/customMarker.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -76,6 +89,18 @@ interface Icons {
   knowledgeIcon: string;
   employeeIcon: string;
   RulesIcon: string;
+  successalert: string;
+  cross: string;
+  Simplification: string;
+  link: string;
+  phone: string;
+  plant: string;
+  location: string;
+  customMarker: string;
+  deleteCustomer: string;
+  customerLocation: string;
+  customerAddressEdit: string;
+  customerAddressDelete: string;
 }
 
 const icons: Icons = {
@@ -115,6 +140,18 @@ const icons: Icons = {
   knowledgeIcon,
   employeeIcon,
   RulesIcon,
+  successalert,
+  cross,
+  Simplification,
+  link,
+  phone,
+  plant,
+  location,
+  customMarker,
+  deleteCustomer,
+  customerLocation,
+  customerAddressEdit,
+  customerAddressDelete,
 };
 
 export default icons;

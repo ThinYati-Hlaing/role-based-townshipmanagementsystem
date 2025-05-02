@@ -1,9 +1,12 @@
 import { useState } from "react";
-import TasksDetail from "./TasksDetail";
-import PlansReportsDetail from "./PlansReportsDetail";
-import LinksDetail from "./LinksDetail";
-import MediaDetail from "./MediaDetail";
-import LogsDetail from "./LogsDetail";
+import {
+  TasksDetail,
+  PlansReportsDetail,
+  LinksDetail,
+  MediaDetail,
+  LogsDetail,
+} from "../index";
+import { useNavigate } from "react-router-dom";
 
 interface MenuDetailProps {
   task: any;
@@ -11,14 +14,16 @@ interface MenuDetailProps {
 }
 
 const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Tasks");
+  const menuNames = ["Tasks", "Plans & Reports", "Link", "Media", "Logs"];
 
   return (
     <div className="m-4">
       {/* Buttons */}
       <div className="flex flex-row items-center justify-between">
         <div className="flex flex-row gap-4">
-          {["Tasks", "Plans & Reports", "Link", "Media", "Logs"].map((tab) => (
+          {menuNames.map((tab) => (
             <button
               key={tab}
               className={`cursor-pointer rounded-lg px-4 py-2 shadow-md ${
@@ -33,19 +38,27 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
           ))}
         </div>
         <div className="flex flex-row">
-          <button className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]">
+          <button
+            className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]"
+            onClick={() =>
+              navigate(`/update-task/${task.id}`, {
+                state: { task, townshipId },
+              })
+            }
+          >
             Update Task
           </button>
         </div>
       </div>
 
       {/* Content Section */}
+
       <div className="mt-4 rounded-lg p-4">
         {activeTab === "Tasks" && <TasksDetail selectedTask={task} />}
         {activeTab === "Plans & Reports" && (
           <PlansReportsDetail selectedTask={task} townshipId={townshipId} />
         )}
-        {activeTab === "Link" && <LinksDetail />}
+        {activeTab === "Link" && <LinksDetail selectedTask={task} />}
         {activeTab === "Media" && <MediaDetail selectedTask={task} />}
         {activeTab === "Logs" && <LogsDetail selectedTask={task} />}
       </div>

@@ -5,22 +5,10 @@ export { default as AnnouncementPage } from "./announcement/Announcement.page";
 export { default as WorkItemPage } from "./workItem/WorkItem.page";
 export { default as DefaultLayout } from "../layout/DefaultLayout";
 export { default as Breadcrumb } from "../layout/Breadcrumb";
-
-//Dropdowns
-export { default as CustomDropdown } from "../components/Dropdowns/CustomDropdown";
-export { default as MultipleSelect } from "../components/Dropdowns/MultipleSelect";
-export { default as SearchableDropdown } from "../components/Dropdowns/SearchableDropdown";
-export { default as SingleSelect } from "../components/Dropdowns/SingleSelect";
-
-// Tasks
-export { default as Create } from "./CreateTask/Create";
-
-//TaskDetails
-export { default as MyTask } from "./teamTask/MyTask";
-export { default as TeamTask } from "./teamTask/TeamTask";
-export { default as HeaderDetail } from "../components/TaskDetail/HeaderDetail";
-export { default as MenuDetail } from "../components/TaskDetail/MenuDetail";
-export { default as CreatePlansReports } from "../components/TaskDetail/CreatePlansReports";
-
-//PhotoUpload
-export { default as PhotoUpload } from "../components/uploadFile/PhotoUpload";
+export { default as Menubar } from "../layout/sidebar/Menubar";
+export { default as Create } from "./CreateTask/Create.Task.page";
+export { default as UpdateTask } from "./TaskDetail/UpdateTask.page";
+export { default as MyTask } from "./teamTask/MyTask.page";
+export { default as TeamTask } from "./teamTask/TeamTask.page";
+export { default as Customers } from "./customers/Customers.page";
+export { default as CreateCustomer } from "./customers/CreateCustomer.page";

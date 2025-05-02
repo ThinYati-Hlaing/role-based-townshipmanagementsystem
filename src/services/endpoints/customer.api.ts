@@ -9,6 +9,18 @@ export const customerApi = baseApi.injectEndpoints({
         params: data?.params,
       }),
     }),
+    getCustomerTypeLists: builder.query({
+      query: () => ({
+        url: `/customer/type`,
+        method: "GET",
+      }),
+    }),
+    getCropLists: builder.query({
+      query: () => ({
+        url: `customer/type_of_crop`,
+        method: "GET",
+      }),
+    }),
     getCustomerLocation: builder.query({
       query: (data) => ({
         url: `work/township/${data?.township_id}/customer-location`,
@@ -16,8 +28,20 @@ export const customerApi = baseApi.injectEndpoints({
         params: data?.params,
       }),
     }),
+    getCustomerDetail: builder.query({
+      query: (data) => ({
+        url: `customer/${data?.id}`,
+        method: "GET",
+        params: data?.params,
+      }),
+    }),
   }),
 });
 
-export const { useGetCustomerListsQuery, useGetCustomerLocationQuery } =
-  customerApi;
+export const {
+  useGetCustomerListsQuery,
+  useGetCustomerTypeListsQuery,
+  useGetCropListsQuery,
+  useGetCustomerLocationQuery,
+  useGetCustomerDetailQuery,
+} = customerApi;

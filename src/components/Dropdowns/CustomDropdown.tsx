@@ -13,7 +13,7 @@ interface handleAddressSelectProps {
     village_group: string;
   }[];
   title: string;
-  setTitle: React.Dispatch<React.SetStateAction<string>>;
+  setTitle: any;
   isAddressModalVisible: boolean;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   isModalOpen: boolean;
@@ -30,7 +30,6 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   setIsModalOpen,
   onViewMap,
 }) => {
-  console.log(addresses, "addressesssss");
   const [isFormVisible, setIsFormVisible] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingAddressId, setEditingAddressId] = useState<number | null>(null);
@@ -54,9 +53,9 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleAddressSelect = (address: string): void => {
-    setTitle(address);
-    // setAddressModalVisible(false);
+  const handleAddressSelect = (name: string, id: number): void => {
+    setTitle(name, id); // now passes both to parent
+    setAddressModalVisible(false);
   };
   const openCreateForm = () => {
     setIsEditing(false);
@@ -106,7 +105,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
         />
       </div>
       {isAddressModalVisible && (
-        <div className="custom-scrollbar absolute top-32 right-[2%] max-h-screen w-[25%] overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg">
+        <div className="custom-scrollbar absolute top-32 max-h-screen overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[23%] lg:right-[2%] lg:w-[25%]">
           <div className="mb-4 flex items-center justify-between">
             <span className="subtitle-3">Address</span>
             <button
@@ -192,7 +191,10 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
 
           <ul className="space-y-2">
             {addresses.map((address, index) => (
-              <div className="cursor-pointer rounded-md bg-white p-2 shadow">
+              <div
+                className="cursor-pointer rounded-md bg-white p-2 shadow"
+                key={index}
+              >
                 <div className="flex flex-row items-center justify-end gap-4">
                   <img
                     className="h-4 w-4"
@@ -203,7 +205,11 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
                   <img className="h-4 w-4" src={LocalIcon.deleteIcon} alt="" />
                 </div>
                 <li key={index} className="flex cursor-pointer flex-col">
-                  <span onClick={() => handleAddressSelect(address.address)}>
+                  <span
+                    onClick={() =>
+                      handleAddressSelect(address.address, address.id)
+                    }
+                  >
                     {address?.location_name}
                   </span>
                   <span className="text-sm text-[color:var(--color-gray-400)]">

@@ -23,7 +23,7 @@ const reducers = {
 // Create the persisted reducer
 const persistedReducer = persistReducer(
   persistConfig,
-  combineReducers(reducers)
+  combineReducers(reducers),
 );
 
 // error handle
@@ -52,21 +52,26 @@ export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: [
-          FLUSH,
-          REHYDRATE,
-          PAUSE,
-          PERSIST,
-          PURGE,
-          REGISTER,
-          "base/executeMutation/pending",
-          "base/executeMutation/fulfilled",
-          "base/executeMutation/rejected",
-        ],
+      // serializableCheck: {
+      //   ignoredActions: [
+      //     FLUSH,
+      //     REHYDRATE,
+      //     PAUSE,
+      //     PERSIST,
+      //     PURGE,
+      //     REGISTER,
+      //     "base/executeMutation/pending",
+      //     "base/executeMutation/fulfilled",
+      //     "base/executeMutation/rejected",
+      //   ],
 
-        // ignoredPaths: ["base.mutations", "base.mutations.error.meta.request"],
-      },
+      //   // ignoredPaths: ["base.mutations", "base.mutations.error.meta.request"],
+      //   // ignoredPaths: [
+      //   //   "base.queries.getProfile({}).error.meta.request",
+      //   //   "api.queries.getProfile.error.meta.request", // add this if your slice is named `api`
+      //   // ],
+      // },
+      serializableCheck: false,
     }).concat(baseApi.middleware, rtkQueryErrorLogger as any),
   devTools: true,
 });
