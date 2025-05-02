@@ -37,6 +37,7 @@ import activeAnnouncementIcon from "../assets/activeSidebarIcon/announcementActi
 import activeSuggestionIcon from "../assets/activeSidebarIcon/suggestionActiveIcon.svg";
 import activeKnowledgeIcon from "../assets/activeSidebarIcon/knowledgeSharingActiveIcon.svg";
 import activeEmployeeIcon from "../assets/activeSidebarIcon/employeeActiveIcon.svg";
+import activeRulesIcon from "../assets/activeSidebarIcon/ruleIcon.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -65,6 +66,7 @@ interface Icons {
   activeSuggestionIcon: string;
   activeKnowledgeIcon: string;
   activeEmployeeIcon: string;
+  activeRulesIcon: string;
   uploadFile: string;
   workItemsIcon: string;
   myTasksIcon: string;
@@ -103,6 +105,7 @@ const icons: Icons = {
   activeSuggestionIcon,
   activeKnowledgeIcon,
   activeEmployeeIcon,
+  activeRulesIcon,
   uploadFile,
   workItemsIcon,
   myTasksIcon,

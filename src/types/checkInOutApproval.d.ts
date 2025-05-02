@@ -84,3 +84,13 @@ type CheckInOutApprovalType = {
     reason: string;
     approval_reason: string;
 }
+type CheckInOutApprovalParams = {
+    township_id?: number | null;
+    approval_status?: string;
+    my_attendance?: boolean;
+    page_no?: number;
+    per_page?: number;
+    month?: number;
+    year?: number;
+    with_approval?: boolean;
+}

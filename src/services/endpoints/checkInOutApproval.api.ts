@@ -1,12 +1,22 @@
- import { CheckInOutApprovalResType, CheckInOutApprovalType } from "@/types/checkInOutApproval";
+ import { CheckInOutApprovalParams, CheckInOutApprovalResType, CheckInOutApprovalType } from "@/types/checkInOutApproval";
 import { baseApi } from "../../api/baseApi";
  
  const checkInOutApprovalApi = baseApi.injectEndpoints({
    endpoints: (builder) => ({
-     getCheckInOutApproval: builder.query<CheckInOutApprovalResType, any>({
-       query: ({ township_id, approval_status,page_no = 1, per_page = 10, month,year }) => ({
-         url: `/attendance?page_no=${page_no}&per_page=${per_page}&month=${month}&year=${year}&my_attendance=true&with_approval=true&approval_status=${approval_status}&township_id=${township_id}`,
+     getCheckInOutApproval: builder.query<CheckInOutApprovalResType, CheckInOutApprovalParams>({
+       query: (params) => ({
+         url: `/attendance`,
          method: "GET",
+         params: {
+            township_id: params.township_id,
+            approval_status: params.approval_status,
+            my_attendance: params.my_attendance,
+            with_approval: params.with_approval,
+            page_no : params.page_no,
+            per_page : params.per_page,
+            month: params.month,
+            year: params.year,
+         }
        }),
      }),
 

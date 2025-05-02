@@ -68,7 +68,9 @@
 .bg-green {
   background-color: #00a651 !important;
 }
-
+.bg-yellow {
+  background-color: var(--color-yellow-50) !important;
+}
 .border-green {
   border-color: var(--color-green-300) !important;
 }

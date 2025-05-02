@@ -1,7 +1,26 @@
 import { useGetCheckInOutApprovalQuery } from "@/services/endpoints/checkInOutApproval.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import React, { useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
+import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
+import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
+import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
+
+const mapContainerStyle = {
+  width: "400px",
+  height: "200px",
+};
+
+const defaultCenter = {
+  lat: 16.8409, // Default latitude (Yangon, Myanmar)
+  lng: 96.1735,
+};
+
+interface MapComponentProps {
+  setMapLocation: (lat: number, lng: number) => void;
+}
+
+const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
@@ -20,17 +39,30 @@ const months = [
 ];
 const CheckInOutHistory = () => {
   const { checkInOuttownshipId } = useTownshipStore();
+  console.log("checkInOuttownshipId", checkInOuttownshipId);
 
   const currentDate = new Date();
   const [year, setYear] = useState(currentDate.getFullYear());
-  const [month, setMonth] = useState(currentDate.getMonth() + 1);
+  const [month, setMonth] = useState(3); // Months are zero-based in JavaScript
 
-  const { data: approvals } = useGetCheckInOutApprovalQuery({
-    township_id: checkInOuttownshipId,
-    approval_status: "pending",
-    month: month,
-    year: year,
-  });
+  // const [modalOpen, setModalOpen] = useState(false);
+
+  const { modalOpen, setModalToggle, data, setModalData } =
+    useCheckInOutHistoryModal();
+  console.log("month", month);
+  console.log("year", year);
+
+  const { data: approvals } = useGetCheckInOutApprovalQuery(
+    {
+      township_id: checkInOuttownshipId,
+      my_attendance: true,
+      month: month,
+      year: year,
+    },
+    {
+      skip: !checkInOuttownshipId,
+    }
+  );
 
   console.log("approvals", approvals);
 
@@ -84,6 +116,15 @@ const CheckInOutHistory = () => {
   //     action: "Location",
   //   },
   // ];
+
+  const handleOpenModal = (data: any) => {
+    setModalToggle(modalOpen);
+    setModalData(data);
+  };
+
+  // const hanldeCloseModal = () => {
+  //   setModalOpen(false);
+  // };
   return (
     <div className="flex flex-col gap-2 bg-[#F5F5F5] p-2 mx-3 rounded-md shadow-md">
       {/* Header */}
@@ -93,8 +134,10 @@ const CheckInOutHistory = () => {
         </div>
         <div>
           <select
-            name=""
-            id=""
+            name="year"
+            id=" year"
+            onChange={(e) => setYear(parseInt(e.target.value))}
+            value={year}
             className="border border-green-300 px-4 py-1 rounded-md mr-2"
           >
             {years.map((year) => (
@@ -105,8 +148,10 @@ const CheckInOutHistory = () => {
           </select>
 
           <select
-            name=""
-            id=""
+            name="month"
+            id="month"
+            value={month}
+            onChange={(e) => setMonth(Number(e.target.value))}
             className="border border-green-300 px-4 py-1 rounded-md mr-2"
           >
             {months.map((month, index) => (
@@ -148,30 +193,33 @@ const CheckInOutHistory = () => {
                   </div>
                 </td>
                 <td className="border border-gray-300 p-3">
-                  {pendingreq?.task}
+                  {pendingreq?.task?.name}
                 </td>
                 <td className="border border-gray-300 p-3">
                   {pendingreq?.type}
                 </td>
                 <td className="border border-gray-300 p-3">
-                  {pendingreq?.status}
+                  {pendingreq?.approval_status}
                 </td>
                 <td className="border border-gray-300 p-3">
                   {pendingreq?.time}
                 </td>
                 <td className="border border-gray-300 text-center">
-                  <Link
-                    to={`/work-item/checkapprovaldetails/${pendingreq?.id}?status=${status}`}
-                    className="cursor-pointer text-(--color-info)"
+                  <div
+                    onClick={() => {
+                      handleOpenModal(pendingreq);
+                    }}
+                    className="cursor-pointer text-(--color-info) underline"
                   >
                     Location
-                  </Link>
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <CheckInOutHistoryModal />
     </div>
   );
 };

@@ -4,7 +4,6 @@ type TownshipState = {
     setCheckInOutTownshipId: (id:number) => void;
     selectedRegion: string | null;
     setSelectedRegion: (region: string | null) => void;
-
 }
 
 export const useTownshipStore  = create<TownshipState>((set) => ({
@@ -12,5 +11,4 @@ export const useTownshipStore  = create<TownshipState>((set) => ({
     setCheckInOutTownshipId: (id) => set({ checkInOuttownshipId: id }),
     selectedRegion: null,
     setSelectedRegion: (region) => set({ selectedRegion: region }),
-
 }))

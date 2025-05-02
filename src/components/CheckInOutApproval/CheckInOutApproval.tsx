@@ -13,6 +13,7 @@ const CheckInOutApproval = () => {
     {
       township_id: checkInOuttownshipId,
       approval_status: status,
+      with_approval: true,
     },
     {
       skip: !checkInOuttownshipId,

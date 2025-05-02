@@ -58,6 +58,7 @@ export const menuItems: MenuItem[] = [
       {
         id: 8,
         icon: Icons.RulesIcon,
+        activeIcon:ActiveIcon.activeRulesIcon,
         label: 'Rules and Regulations',
         route: ROUTE_PATHs.RULESANDREGULATIONS,
       }
