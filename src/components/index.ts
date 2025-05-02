@@ -19,3 +19,9 @@ export { default as LinksDetail } from "./TaskDetail/LinksDetail";
 
 //PhotoUpload
 export { default as PhotoUpload } from "./uploadFile/PhotoUpload";
+
+//Customer
+export { default as CustomerDetailBanner } from "../components/Customers/CustomerDetailBanner";
+export { default as CustomerRelatedTasks } from "../components/Customers/CustomerRelatedTasks";
+export { default as CreateAddressModal } from "./modal/CreateAddressModal";
+export { default as EditAddressModal } from "./modal/EditAddressModal";

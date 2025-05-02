@@ -21,12 +21,14 @@ interface bannerProps {
     ];
   };
   customerDeleteModal: boolean;
+  setCustomerDeleteModal: React.Dispatch<React.SetStateAction<boolean>>;
   customerDeleteHandler: () => void;
 }
 
 const CustomerDetailBanner: React.FC<bannerProps> = ({
   customerDetail,
   customerDeleteModal,
+  setCustomerDeleteModal,
   customerDeleteHandler,
 }) => {
   if (!customerDetail) return null;
@@ -89,7 +91,46 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
           <span>{remark}</span>
         </div>
       </div>
-      {customerDeleteModal && <div>delete modal</div>}
+      {customerDeleteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+          <div className="m-4 w-[350px] rounded-lg border-l-[5px] border-[color:var(--color-red-700)] bg-white p-4 shadow-md">
+            <div className="mb-4 flex flex-row items-center justify-start gap-2">
+              <img
+                src={localIcon.deleteCustomer}
+                alt="delete-customer"
+                width={30}
+                height={30}
+              />
+              <span>Delete Customer Profile</span>
+            </div>
+            <div>
+              <p className="text-sm">
+                Are you sure you want to delete this customer profile?
+              </p>
+              <textarea
+                name="reason"
+                id="reason"
+                className="mt-2 h-[100px] w-full rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
+                placeholder="Reason for customer profile deletion"
+              ></textarea>
+            </div>
+            <div className="mt-2 flex w-full flex-row items-center justify-center gap-2">
+              <button
+                className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-300)] px-4 py-2 shadow-md"
+                onClick={() => setCustomerDeleteModal(false)}
+              >
+                Cancel
+              </button>
+              <button
+                className="w-full cursor-pointer rounded-md border bg-[color:var(--color-red-700)] px-4 py-2 text-white shadow-md"
+                onClick={customerDeleteHandler}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };

@@ -20,6 +20,9 @@ import deleteCircle from "./img/icons/deleteCircle.svg";
 import uploadFile from "./img/icons/uploadFile.svg";
 import cross from "./img/icons/cross.svg";
 import Simplification from "./img/icons/Simplification.svg";
+import customerLocation from "./img/icons/customer-location.svg";
+import customerAddressEdit from "./img/icons/customer-address-edit.svg";
+import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 
 // activeIcons
 import activeWorkItemIcon from "../assets/activeImg/active-workitem.svg";
@@ -30,6 +33,7 @@ import activeSuggestionIcon from "../assets/activeImg/active-suggests.svg";
 import activeKnowledgeIcon from "../assets/activeImg/active-knowledge.svg";
 import activeEmployeeIcon from "../assets/activeImg/active-employee.svg";
 import successalert from "../assets/images/icon/success_alert.svg";
+import deleteCustomer from "../assets/img/icons/deleteCustomer.svg";
 
 import link from "../assets/img/icons/icons-in-map/link.svg";
 import phone from "../assets/img/icons/icons-in-map/phone.svg";
@@ -73,6 +77,10 @@ interface Icons {
   plant: string;
   location: string;
   customMarker: string;
+  deleteCustomer: string;
+  customerLocation: string;
+  customerAddressEdit: string;
+  customerAddressDelete: string;
 }
 
 const icons: Icons = {
@@ -111,6 +119,10 @@ const icons: Icons = {
   plant,
   location,
   customMarker,
+  deleteCustomer,
+  customerLocation,
+  customerAddressEdit,
+  customerAddressDelete,
 };
 
 export default icons;
