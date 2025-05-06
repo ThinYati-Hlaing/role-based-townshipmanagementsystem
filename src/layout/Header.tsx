@@ -7,7 +7,7 @@ import dropdownIcon from "../assets/images/icon/headerdropdown.svg";
 import userProfile from "../assets/images/icon/userprofile.svg";
 import changePsssword from "../assets/images/icon/changepassword.svg";
 import logout from "../assets/images/icon/logout.svg";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import ChangePasswordModal from "../components/modal/ChangePasswordModal";
 import LogoutModal from "../components/modal/LogoutModal";
 export const Header = () => {
@@ -32,36 +32,36 @@ export const Header = () => {
     }
   };
   return (
-    <header className="relative bg-[#FFFFFF] text-[#000000] h-[68px] p-4 shadow-md flex justify-between items-center">
+    <header className="relative flex h-[68px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md">
       {modalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black opacity-60 z-30"></div>
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
       )}
       {logoutModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black opacity-60 z-30"></div>
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
       )}
       <div className="flex items-center">
-        <img src={logo} alt="Logo" className="w-12 h-12 mr-2" />
+        <img src={logo} alt="Logo" className="mr-2 h-12 w-12" />
         <h6 className="size-[18px} font-[400]">Mingalar Hninthar</h6>
       </div>
 
-      <div className="flex items-center mr-4">
+      <div className="mr-4 flex items-center">
         <div
-          className=" border-2 border-[#54C38A] rounded-md shadow-sm px-4 py-1.5 cursor-pointer mr-4 flex items-center"
+          className="mr-4 flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
           onClick={toggleLanguageIcon}
         >
-          <img src={languageIcon} alt="Language Change" className="w-6 h-6" />
+          <img src={languageIcon} alt="Language Change" className="h-6 w-6" />
           <span className="ml-2 text-sm font-semibold select-none">
             {languageText}
           </span>
         </div>
-        <div className=" flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <img src={profile} alt="profile" />
         </div>
-        <div className="text-left ml-2 mr-4">
+        <div className="mr-4 ml-2 text-left">
           <p className="font-semibold">U Win Naing</p>
           <p className="text-sm">Employee</p>
         </div>
-        <div className=" cursor-pointer" onClick={toggleDropdown}>
+        <div className="cursor-pointer" onClick={toggleDropdown}>
           <img
             src={dropdownIcon}
             alt="Dropdown Icon"
@@ -69,21 +69,21 @@ export const Header = () => {
           />
         </div>
         {dropdownOpen && (
-          <div className="absolute right-2 top-17 bg-white border border-gray-200 rounded-md shadow-lg w-48">
+          <div className="absolute top-17 right-2 w-48 rounded-md border border-gray-200 bg-white shadow-lg">
             <ul className="py-1.5">
-              <li className="py-1 border-b-1 border-b-[#DDDDDD]">
-                <div className="w-full text-left px-3 py-1 cursor-pointer">
+              <li className="border-b-1 border-b-[#DDDDDD] py-1">
+                <div className="w-full cursor-pointer px-3 py-1 text-left">
                   <img
                     src={userProfile}
                     alt="Change Password"
-                    className="w-6 h-6 inline-block"
+                    className="inline-block h-6 w-6"
                   />
                   <span className="ml-2">Profile</span>
                 </div>
               </li>
-              <li className="py-1 border-b-1 border-b-[#DDDDDD]">
+              <li className="border-b-1 border-b-[#DDDDDD] py-1">
                 <div
-                  className="w-full flex text-left px-3 py-1 cursor-pointer"
+                  className="flex w-full cursor-pointer px-3 py-1 text-left"
                   onClick={() => {
                     setModalOpen(true), setDropdownOpen(false);
                   }}
@@ -91,14 +91,14 @@ export const Header = () => {
                   <img
                     src={changePsssword}
                     alt="Change Password"
-                    className="w-5 h-5 inline-block"
+                    className="inline-block h-5 w-5"
                   />
                   <span className="ml-2">Change Password</span>
                 </div>
               </li>
               <li className="py-1">
                 <div
-                  className="w-full text-left px-3 py-1 cursor-pointer"
+                  className="w-full cursor-pointer px-3 py-1 text-left"
                   onClick={() => {
                     setLogoutModalOpen(true), setDropdownOpen(false);
                   }}
@@ -106,7 +106,7 @@ export const Header = () => {
                   <img
                     src={logout}
                     alt="Logout"
-                    className="w-4 h-4 inline-block"
+                    className="inline-block h-4 w-4"
                   />
                   <span className="ml-2">Logout</span>
                 </div>

@@ -1,6 +1,18 @@
 import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
-import AddressMap from "../Map/AddressMap";
+import CreateAddressModal from "../modal/CreateAddressModal";
+import EditAddressModal from "../modal/EditAddressModal";
+
+interface CustomerLocation {
+  id: number;
+  location_name: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  village: string;
+  village_group: string;
+  geofencing_radius: number;
+}
 
 interface handleAddressSelectProps {
   addresses: {
@@ -11,6 +23,18 @@ interface handleAddressSelectProps {
     longitude: number;
     village: string;
     village_group: string;
+    geofencing_radius: number;
+    customer: {
+      id: number;
+      name: string;
+      type: { id: number; type_name: string };
+      crop: [{ id: number; crop_name: string }];
+      create_uid: {
+        id: number;
+        name: string;
+      };
+      phone: string;
+    };
   }[];
   title: string;
   setTitle: any;
@@ -30,62 +54,18 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   setIsModalOpen,
   onViewMap,
 }) => {
-  const [isFormVisible, setIsFormVisible] = useState<boolean>(false);
-  const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [editingAddressId, setEditingAddressId] = useState<number | null>(null);
-  const [formData, setFormData] = useState<{
-    location_name: string;
-    address: string;
-    latitude: number;
-    longitude: number;
-    village: string;
-    village_group: string;
-  }>({
-    location_name: "",
-    address: "",
-    latitude: 0,
-    longitude: 0,
-    village: "",
-    village_group: "",
-  });
-
-  const handleInputChange = (field: keyof typeof formData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
+  console.log(addresses, "addresses in custom dropdown");
+  const customerId = addresses?.map((address) => address.customer?.id)[0];
+  const [showCreateAddressModal, setShowCreateAddressModal] =
+    useState<boolean>(false);
+  const [showEditAddressModal, setShowEditAddressModal] =
+    useState<boolean>(false);
+  const [selectedAddress, setSelectedAddress] =
+    useState<CustomerLocation | null>(null);
 
   const handleAddressSelect = (name: string, id: number): void => {
     setTitle(name, id); // now passes both to parent
     setAddressModalVisible(false);
-  };
-  const openCreateForm = () => {
-    setIsEditing(false);
-    setEditingAddressId(null);
-    setFormData({
-      location_name: "",
-      address: "",
-      latitude: 0,
-      longitude: 0,
-      village: "",
-      village_group: "",
-    });
-    setIsFormVisible(true);
-  };
-
-  const openEditForm = (id: number, location_name: string) => {
-    setIsEditing(true);
-    setEditingAddressId(id);
-    const selectedAddress = addresses.find((addr) => addr.id === id);
-    if (selectedAddress) {
-      setFormData({
-        location_name: selectedAddress.location_name,
-        address: selectedAddress.address,
-        latitude: 0,
-        longitude: 0,
-        village: "",
-        village_group: "",
-      });
-    }
-    setIsFormVisible(true);
   };
 
   return (
@@ -110,83 +90,23 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
             <span className="subtitle-3">Address</span>
             <button
               className="body-3 cursor-pointer rounded-lg bg-green-500 px-2 py-2 text-white"
-              onClick={openCreateForm}
+              onClick={() => setShowCreateAddressModal(true)}
             >
               Create
             </button>
           </div>
-          {isFormVisible && (
-            <div className="mb-4 w-full rounded-lg bg-white p-6 shadow-lg">
-              {/* Title Input */}
-              <div className="mb-4">
-                <input
-                  type="text"
-                  value={formData.location_name}
-                  onChange={(e) =>
-                    handleInputChange("location_name", e.target.value)
-                  }
-                  className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-                  placeholder="Title *"
-                />
-              </div>
-
-              {/* Address Input */}
-              <div className="mb-4">
-                <input
-                  type="text"
-                  value={formData.address}
-                  onChange={(e) => handleInputChange("address", e.target.value)}
-                  className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-                  placeholder="Address *"
-                />
-              </div>
-
-              {/* Map Input */}
-              <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
-                <AddressMap
-                  setMapLocation={(lat, lng) =>
-                    handleInputChange("latitude", `${lat}, ${lng}`)
-                  }
-                />
-              </div>
-
-              {/* Township Input */}
-              <div className="mb-4">
-                <input
-                  type="text"
-                  value={formData.village_group}
-                  onChange={(e) =>
-                    handleInputChange("village_group", e.target.value)
-                  }
-                  className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-                  placeholder="Township *"
-                />
-              </div>
-
-              {/* Province Input */}
-              <div className="mb-4">
-                <input
-                  type="text"
-                  value={formData.village}
-                  onChange={(e) => handleInputChange("village", e.target.value)}
-                  className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-                  placeholder="Province *"
-                />
-              </div>
-
-              {/* Form Buttons */}
-              <div className="flex justify-end gap-2">
-                <button
-                  className="w-full cursor-pointer rounded-lg border border-[color:var(--color-neutral-3)] bg-white px-4 py-2 shadow-lg"
-                  onClick={() => setIsFormVisible(false)}
-                >
-                  Cancel
-                </button>
-                <button className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg">
-                  {isEditing ? "Update" : "Save"}
-                </button>
-              </div>
-            </div>
+          {showCreateAddressModal && (
+            <CreateAddressModal
+              setCreateAddressModal={setShowCreateAddressModal}
+              customerId={customerId}
+            />
+          )}
+          {showEditAddressModal && (
+            <EditAddressModal
+              setEditAddressModal={setShowEditAddressModal}
+              address={selectedAddress}
+              setAddress={setSelectedAddress}
+            />
           )}
 
           <ul className="space-y-2">
@@ -200,7 +120,10 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
                     className="h-4 w-4"
                     src={LocalIcon.edit}
                     alt=""
-                    onClick={() => openEditForm(address.id, address.address)}
+                    onClick={() => {
+                      setShowEditAddressModal(true);
+                      setSelectedAddress(address);
+                    }}
                   />
                   <img className="h-4 w-4" src={LocalIcon.deleteIcon} alt="" />
                 </div>

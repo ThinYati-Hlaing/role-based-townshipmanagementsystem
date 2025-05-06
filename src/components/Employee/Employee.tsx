@@ -1,5 +1,5 @@
 import search from "../../assets/images/icon/SearchIcon.svg";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
 import {
   useGetEmployeeListQuery,
@@ -13,7 +13,7 @@ import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState<"InService" | "Resigned">(
-    "InService"
+    "InService",
   );
 
   // const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
@@ -46,7 +46,7 @@ const Employee = () => {
           phone: string;
         }[];
       }[],
-      item
+      item,
     ) => {
       const existingTownship = acc.find((t) => t.id === item.township.id) as
         | {
@@ -86,7 +86,7 @@ const Employee = () => {
       }
       return acc;
     },
-    []
+    [],
   );
 
   console.log(regions, "groupByTownships");
@@ -116,26 +116,26 @@ const Employee = () => {
   // });
 
   return (
-    <div className="py-2 px-2 space-y-2 bg-white">
+    <div className="space-y-2 bg-white px-2 py-2">
       <h6 className="">Employee</h6>
       <div className=" ">
-        <div className=" bg-[#FEF8E8] p-2 ">
+        <div className="bg-[#FEF8E8] p-2">
           <div className="flex justify-between">
             <div className="flex space-x-2">
               <button
-                className={`border rounded-md px-2 py-2 bg-[#FFFFFF] text-[14px] cursor-pointer ${
+                className={`cursor-pointer rounded-md border bg-[#FFFFFF] px-2 py-2 text-[14px] ${
                   activeTab === "InService"
-                    ? "border-[#54C38A] border-2 text-black"
-                    : "border-gray-300  text-gray-600 shadow-md"
+                    ? "border-2 border-[#54C38A] text-black"
+                    : "border-gray-300 text-gray-600 shadow-md"
                 }`}
                 onClick={() => handleTabChange("InService")}
               >
                 {`In Service (${employeeData?.data?.length})`}
               </button>
               <button
-                className={`border rounded-md px-2 py-2 bg-[#FFFFFF] text-[14px] cursor-pointer ${
+                className={`cursor-pointer rounded-md border bg-[#FFFFFF] px-2 py-2 text-[14px] ${
                   activeTab === "Resigned"
-                    ? "border-[#54C38A] border-2 text-black"
+                    ? "border-2 border-[#54C38A] text-black"
                     : "border-gray-300 text-gray-600 shadow-md"
                 }`}
                 onClick={() => handleTabChange("Resigned")}
@@ -143,8 +143,8 @@ const Employee = () => {
                 {`Resigned (${EmployeeResignedLists?.data?.length})`}
               </button>
             </div>
-            <div className="flex items-center bg-white border-2 border-[#DDA718] rounded-md mr-2 ">
-              <img src={search} alt="Search" className="ml-3 h-4 w-4 " />
+            <div className="mr-2 flex items-center rounded-md border-2 border-[#DDA718] bg-white">
+              <img src={search} alt="Search" className="ml-3 h-4 w-4" />
 
               <input
                 type="text"
@@ -156,7 +156,7 @@ const Employee = () => {
             </div>
           </div>
         </div>
-        <div className="bg-[#dddddd] px-3 py-2 space-y-4">
+        <div className="space-y-4 bg-[#dddddd] px-3 py-2">
           {activeTab === "InService" &&
             regions?.map((region, index) => (
               <AccordionWrapper

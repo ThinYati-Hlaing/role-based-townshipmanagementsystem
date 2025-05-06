@@ -2,7 +2,6 @@ import { useDispatch } from "react-redux";
 import { systemLogout } from "../../redux/slices/auth/auth.slice";
 import useAccessMenu from "../../hooks/useAccessMenu";
 import { useLogoutMutation } from "../../services/endpoints/auth.api";
-import localIcon from "../../assets/index";
 
 export default function DashboardPage() {
   const [logout, { isLoading }] = useLogoutMutation();

@@ -1,32 +1,39 @@
 interface handleAddressEditProps {
   setEditAddressModal: React.Dispatch<React.SetStateAction<boolean>>;
+  address: any;
+  setAddress: any;
 }
-import { useState } from "react";
 import localIcon from "../../assets/index";
 import AddressMap from "../Map/AddressMap";
+import { useUpdateCustomerLocationMutation } from "../../services/endpoints/customer.api";
 
-const CreateAddressModal: React.FC<handleAddressEditProps> = ({
+const EditAddressModal: React.FC<handleAddressEditProps> = ({
   setEditAddressModal,
+  address,
+  setAddress,
 }) => {
-  const [formData, setFormData] = useState<{
-    location_name: string;
-    address: string;
-    latitude: number;
-    longitude: number;
-    village: string;
-    village_group: string;
-  }>({
-    location_name: "",
-    address: "",
-    latitude: 0,
-    longitude: 0,
-    village: "",
-    village_group: "",
-  });
+  console.log(address, "addressss");
 
-  const handleInputChange = (field: keyof typeof formData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+  const [updateAddress] = useUpdateCustomerLocationMutation();
+
+  const handleUpdateAddress = async () => {
+    try {
+      const response = await updateAddress({
+        id: address?.id,
+        data: address,
+      }).unwrap();
+      if (response?.success === true) {
+        console.log(response, "response");
+        setEditAddressModal(false);
+      } else {
+        setEditAddressModal(false);
+        console.log(response, "responseeee");
+      }
+    } catch (error) {
+      console.error("Error creating plan:", error);
+    }
   };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
       <div className="mb-4 w-1/3 rounded-lg bg-white p-6 shadow-lg">
@@ -41,58 +48,60 @@ const CreateAddressModal: React.FC<handleAddressEditProps> = ({
             height={30}
           />
         </div>
-        {/* Title Input */}
         <div className="mb-4">
           <input
+            value={address?.location_name || address?.title}
+            onChange={(e) => setAddress({ ...address, title: e.target.value })}
             type="text"
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Title *"
           />
         </div>
 
-        {/* Address Input */}
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.address}
-            //   onChange={(e) => handleInputChange("address", e.target.value)}
+            value={address?.address}
+            onChange={(e) =>
+              setAddress({ ...address, address: e.target.value })
+            }
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Address *"
           />
         </div>
 
-        {/* Map Input */}
         <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
           <AddressMap
-            setMapLocation={(lat, lng) =>
-              handleInputChange("latitude", `${lat}, ${lng}`)
+            setMapLocation={(lat: any, lng: any) =>
+              setAddress("latitude", `${lat}, ${lng}`)
             }
           />
         </div>
 
-        {/* Township Input */}
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.village_group}
-            //   onChange={(e) => handleInputChange("village_group", e.target.value)}
+            value={address?.village_group}
+            onChange={(e) =>
+              setAddress({ ...address, village_group: e.target.value })
+            }
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Township *"
           />
         </div>
 
-        {/* Province Input */}
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.village}
-            //   onChange={(e) => handleInputChange("village", e.target.value)}
+            value={address?.village}
+            onChange={(e) =>
+              setAddress({ ...address, village: e.target.value })
+            }
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Province *"
           />
         </div>
 
-        {/* Form Buttons */}
         <div className="flex justify-end gap-2">
           <button
             className="w-full cursor-pointer rounded-lg border border-[color:var(--color-neutral-3)] bg-white px-4 py-2 shadow-lg"
@@ -100,7 +109,10 @@ const CreateAddressModal: React.FC<handleAddressEditProps> = ({
           >
             Cancel
           </button>
-          <button className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg">
+          <button
+            className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg"
+            onClick={handleUpdateAddress}
+          >
             Save
           </button>
         </div>
@@ -108,4 +120,4 @@ const CreateAddressModal: React.FC<handleAddressEditProps> = ({
     </div>
   );
 };
-export default CreateAddressModal;
+export default EditAddressModal;

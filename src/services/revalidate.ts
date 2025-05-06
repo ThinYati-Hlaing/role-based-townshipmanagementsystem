@@ -8,4 +8,5 @@ export const revalidate = {
   knowledge: "KNOWLEDGE",
   task: "TASKS",
   planreport: "PLAN_REPORT",
+  customer: "CUSTOMER",
 };

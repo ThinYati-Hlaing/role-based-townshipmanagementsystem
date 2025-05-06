@@ -1,22 +1,27 @@
 interface handleAddressCreateProps {
   setCreateAddressModal: React.Dispatch<React.SetStateAction<boolean>>;
+  customerId: string | number | undefined;
 }
 import { useState } from "react";
 import localIcon from "../../assets/index";
 import AddressMap from "../Map/AddressMap";
+import { useCreateCustomerLocationMutation } from "../../services/endpoints/customer.api";
 
 const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
   setCreateAddressModal,
+  customerId,
 }) => {
+  const [createCustomerLocation] = useCreateCustomerLocationMutation();
+
   const [formData, setFormData] = useState<{
-    location_name: string;
+    title: string;
     address: string;
     latitude: number;
     longitude: number;
     village: string;
     village_group: string;
   }>({
-    location_name: "",
+    title: "",
     address: "",
     latitude: 0,
     longitude: 0,
@@ -24,8 +29,31 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
     village_group: "",
   });
 
-  const handleInputChange = (field: keyof typeof formData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+  const handleInputChange = (
+    field: keyof typeof formData,
+    value: string | number,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+  const handleCreateAddress = async () => {
+    try {
+      const response = await createCustomerLocation({
+        id: customerId,
+        data: { ...formData },
+      }).unwrap();
+      if (response?.success === true) {
+        console.log(response, "response");
+        setCreateAddressModal(false);
+      } else {
+        setCreateAddressModal(false);
+        console.log(response, "responseeee");
+      }
+    } catch (error) {
+      console.error("Error creating plan:", error);
+    }
   };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
@@ -45,6 +73,8 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
         <div className="mb-4">
           <input
             type="text"
+            value={formData.title}
+            onChange={(e) => handleInputChange("title", e.target.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Title *"
           />
@@ -54,8 +84,8 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.address}
-            //   onChange={(e) => handleInputChange("address", e.target.value)}
+            value={formData.address}
+            onChange={(e) => handleInputChange("address", e.target.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Address *"
           />
@@ -64,9 +94,13 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
         {/* Map Input */}
         <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
           <AddressMap
-            setMapLocation={(lat, lng) =>
-              handleInputChange("latitude", `${lat}, ${lng}`)
-            }
+            setMapLocation={(lat: number, lng: number) => {
+              setFormData((prev) => ({
+                ...prev,
+                latitude: lat,
+                longitude: lng,
+              }));
+            }}
           />
         </div>
 
@@ -74,8 +108,8 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.village_group}
-            //   onChange={(e) => handleInputChange("village_group", e.target.value)}
+            value={formData.village_group}
+            onChange={(e) => handleInputChange("village_group", e.target.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Township *"
           />
@@ -85,8 +119,8 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
         <div className="mb-4">
           <input
             type="text"
-            //   value={formData.village}
-            //   onChange={(e) => handleInputChange("village", e.target.value)}
+            value={formData.village}
+            onChange={(e) => handleInputChange("village", e.target.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
             placeholder="Province *"
           />
@@ -100,7 +134,10 @@ const CreateAddressModal: React.FC<handleAddressCreateProps> = ({
           >
             Cancel
           </button>
-          <button className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg">
+          <button
+            className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg"
+            onClick={handleCreateAddress}
+          >
             Save
           </button>
         </div>

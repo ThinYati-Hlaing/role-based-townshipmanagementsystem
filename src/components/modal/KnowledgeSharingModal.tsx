@@ -6,8 +6,8 @@ import {
   useUpdateKnowledgeMutation,
 } from "@/services/endpoints/knowledge.api";
 import {
-  KnowledgeListsCreateType,
-  KnowledgeListsDetailType,
+  // KnowledgeListsCreateType,
+  // KnowledgeListsDetailType,
   KnowledgeListsType,
 } from "@/types/knowledgeSharing";
 import { X } from "lucide-react";
@@ -28,7 +28,7 @@ const KnowledgeSharingModal = ({
     register,
     handleSubmit,
     reset,
-    watch,
+    // watch,
     formState: { errors },
   } = useForm<KnowledgeListsType>();
 
@@ -42,7 +42,7 @@ const KnowledgeSharingModal = ({
     },
   );
 
-  const [modalOpen, setModalOpen] = useState(false);
+  // const [modalOpen, setModalOpen] = useState(false);
 
   const [createKnowledge] = useCreateKnowledgeMutation();
   const [updateKnowledge] = useUpdateKnowledgeMutation();

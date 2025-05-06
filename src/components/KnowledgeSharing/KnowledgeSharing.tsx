@@ -3,20 +3,20 @@ import search from "../../assets/images/icon/SearchIcon.svg";
 import discussionIcon from "../../assets/images/icon/discussion.svg";
 import editIcon from "../../assets/images/icon/edit.svg";
 import {
-  useCreateKnowledgeMutation,
-  useGetKnowledgeListDetailQuery,
+  // useCreateKnowledgeMutation,
+  // useGetKnowledgeListDetailQuery,
   useGetKnowledgeListQuery,
-  useUpdateKnowledgeMutation,
+  // useUpdateKnowledgeMutation,
 } from "@/services/endpoints/knowledge.api";
-import { data } from "react-router-dom";
+// import { data } from "react-router-dom";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
-import { KnowledgeListsType } from "@/types/knowledgeSharing";
+// import { KnowledgeListsType } from "@/types/knowledgeSharing";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
-    "create"
+    "create",
   );
   // const [editItem, setEditItem] = useState<KnowledgeListsType | null>(null);
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
@@ -36,9 +36,9 @@ const KnowledgeSharing = () => {
     setModalOpen(true);
   };
   return (
-    <div className=" bg-[#FFFFFF] px-4 py-2 space-y-4">
+    <div className="space-y-4 bg-[#FFFFFF] px-4 py-2">
       <div className="flex justify-between">
-        <div className="flex  items-center bg-white border-2 border-[#DDA718] rounded-md mr-2 ">
+        <div className="mr-2 flex items-center rounded-md border-2 border-[#DDA718] bg-white">
           <img
             src={search}
             alt="Search"
@@ -57,7 +57,7 @@ const KnowledgeSharing = () => {
         {/* <div className="flex px-2 "> */}
         <button
           onClick={handleCreateKnowledge}
-          className="bg-green text-white px-4 py-2 rounded-md cursor-pointer"
+          className="bg-green cursor-pointer rounded-md px-4 py-2 text-white"
         >
           Create
         </button>
@@ -71,7 +71,7 @@ const KnowledgeSharing = () => {
             <tr className="bg-[#FBE9B8] text-left">
               <th className="border border-gray-300 p-3">Title</th>
               <th className="border border-gray-300 p-3">Date</th>
-              <th className="border border-gray-300 p-3 text-center w-1/8">
+              <th className="w-1/8 border border-gray-300 p-3 text-center">
                 Action
               </th>
             </tr>
@@ -88,7 +88,7 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="border border-gray-300 p-3 cursor-pointer"
+                  className="cursor-pointer border border-gray-300 p-3"
                 >
                   {knowledgeList?.title}
                 </td>
@@ -96,7 +96,7 @@ const KnowledgeSharing = () => {
                   {knowledgeList?.date}
                 </td>
                 <td className="border border-gray-300 text-center">
-                  <div className="flex justify-center items-center space-x-2">
+                  <div className="flex items-center justify-center space-x-2">
                     <img src={discussionIcon} alt="message" />
                     <img
                       src={editIcon}

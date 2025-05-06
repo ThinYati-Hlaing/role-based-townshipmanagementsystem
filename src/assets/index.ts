@@ -52,6 +52,8 @@ import plant from "../assets/img/icons/icons-in-map/plant.svg";
 import location from "../assets/img/icons/icons-in-map/location.svg";
 import customMarker from "../assets/img/icons/icons-in-map/customMarker.svg";
 
+import profile from "../assets/img/icons/customer/profile.svg";
+
 interface Icons {
   // noPhoto: string;
   largeDown: string;
@@ -101,6 +103,7 @@ interface Icons {
   customerLocation: string;
   customerAddressEdit: string;
   customerAddressDelete: string;
+  profile: string;
 }
 
 const icons: Icons = {
@@ -152,6 +155,7 @@ const icons: Icons = {
   customerLocation,
   customerAddressEdit,
   customerAddressDelete,
+  profile,
 };
 
 export default icons;
