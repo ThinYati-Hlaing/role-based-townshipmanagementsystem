@@ -42,6 +42,7 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
     suppliers,
     type,
   } = customerDetail;
+  console.log(attachment_ids, "attachment_ids");
 
   return (
     <>

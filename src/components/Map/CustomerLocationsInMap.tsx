@@ -24,7 +24,7 @@ interface CustomerLocation {
     };
     phone: string;
   };
-  location_name: string;
+  title: string;
   address: string;
   latitude: number;
   longitude: number;

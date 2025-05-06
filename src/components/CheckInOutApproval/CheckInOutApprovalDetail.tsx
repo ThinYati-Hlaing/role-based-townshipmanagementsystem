@@ -16,12 +16,12 @@ const CheckInOutApprovalDetail = () => {
   const { checkapprovalId } = useParams();
   const { data: approvalDetail } = useGetCheckInOutApprovalDetailQuery(
     { id: checkapprovalId },
-    { skip: !checkapprovalId }
+    { skip: !checkapprovalId },
   );
 
   const [handleApprovealRequest] = useCreateCheckInOutApprovalMutation();
 
-  const { data: userFunctionAccess, isLoading } = useGetProfileQuery({});
+  const { data: userFunctionAccess } = useGetProfileQuery({});
 
   const userPermission =
     userFunctionAccess?.functional_access?.check_in_out_approval_permission;
@@ -57,15 +57,15 @@ const CheckInOutApprovalDetail = () => {
             <span>Check In/Out Approval</span>
           </Link>
         </div>
-        <div className="flex justify-start mt-4">
+        <div className="mt-4 flex justify-start">
           <div className="w-[100px]">
             <p className="">Form Details</p>
           </div>
           <div className="flex flex-col px-4">
-            <div className="flex space-x-2 mb-4">
+            <div className="mb-4 flex space-x-2">
               <img
                 src={userProfile}
-                className="w-[50px] h-[50px]"
+                className="h-[50px] w-[50px]"
                 alt="profile"
               />
               <div>
@@ -77,7 +77,7 @@ const CheckInOutApprovalDetail = () => {
             <div className="">
               <div className="space-y-0">
                 <div className="flex space-x-22">
-                  <p className="font-semibold ">Task</p>
+                  <p className="font-semibold">Task</p>
                   <p className="text-gray-700">
                     {"- " + approvalDetail?.task?.name}
                   </p>
@@ -103,23 +103,23 @@ const CheckInOutApprovalDetail = () => {
                   <div>
                     <div>
                       <textarea
-                        className="w-[400px] p-2 border border-(--color-green-300) rounded mt-1"
+                        className="mt-1 w-[400px] rounded border border-(--color-green-300) p-2"
                         rows={3}
                         value={remarks}
                         onChange={(e) => setRemarks(e.target.value)}
                         placeholder="Remarks*"
                       />
                     </div>
-                    <div className="flex space-x-2 mt-1">
+                    <div className="mt-1 flex space-x-2">
                       <button
                         onClick={() => handleApproval("rejected")}
-                        className=" w-[200px] px-4 text-(--color-danger) rounded border border-(--color-danger) cursor-pointer"
+                        className="w-[200px] cursor-pointer rounded border border-(--color-danger) px-4 text-(--color-danger)"
                       >
                         Reject
                       </button>
                       <button
                         onClick={() => handleApproval("approved")}
-                        className=" w-[200px] px-4 text-(--color-green-300) rounded border border-(--color-green-300) cursor-pointer"
+                        className="w-[200px] cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
                       >
                         Approve
                       </button>

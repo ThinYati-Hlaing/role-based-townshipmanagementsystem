@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { access } from "fs";
 import { useSelector } from "react-redux";
 
 export default function useAuth() {

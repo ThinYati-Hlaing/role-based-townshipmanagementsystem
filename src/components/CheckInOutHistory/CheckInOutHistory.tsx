@@ -1,26 +1,26 @@
 import { useGetCheckInOutApprovalQuery } from "@/services/endpoints/checkInOutApproval.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+// import { Link } from "react-router-dom";
 import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
-import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
+// import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 
-const mapContainerStyle = {
-  width: "400px",
-  height: "200px",
-};
+// const mapContainerStyle = {
+//   width: "400px",
+//   height: "200px",
+// };
 
-const defaultCenter = {
-  lat: 16.8409, // Default latitude (Yangon, Myanmar)
-  lng: 96.1735,
-};
+// const defaultCenter = {
+//   lat: 16.8409, // Default latitude (Yangon, Myanmar)
+//   lng: 96.1735,
+// };
 
-interface MapComponentProps {
-  setMapLocation: (lat: number, lng: number) => void;
-}
+// interface MapComponentProps {
+//   setMapLocation: (lat: number, lng: number) => void;
+// }
 
-const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
+// const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
@@ -59,7 +59,7 @@ const CheckInOutHistory = () => {
     },
     {
       skip: !checkInOuttownshipId,
-    }
+    },
   );
 
   const handleOpenModal = (data: any) => {
@@ -68,9 +68,9 @@ const CheckInOutHistory = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2 bg-[#F5F5F5] p-2 mx-3 rounded-md shadow-md">
+    <div className="mx-3 flex flex-col gap-2 rounded-md bg-[#F5F5F5] p-2 shadow-md">
       {/* Header */}
-      <div className=" flex justify-between items-center py-2">
+      <div className="flex items-center justify-between py-2">
         <div>
           <p>Check In/Out History</p>
         </div>
@@ -80,7 +80,7 @@ const CheckInOutHistory = () => {
             id=" year"
             onChange={(e) => setYear(parseInt(e.target.value))}
             value={year}
-            className="border border-green-300 px-4 py-1 rounded-md mr-2"
+            className="mr-2 rounded-md border border-green-300 px-4 py-1"
           >
             {years.map((year) => (
               <option key={year} value={year}>
@@ -94,7 +94,7 @@ const CheckInOutHistory = () => {
             id="month"
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
-            className="border border-green-300 px-4 py-1 rounded-md mr-2"
+            className="mr-2 rounded-md border border-green-300 px-4 py-1"
           >
             {months.map((month, index) => (
               <option key={index} value={index + 1}>

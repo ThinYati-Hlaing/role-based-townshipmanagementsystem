@@ -61,23 +61,23 @@ const CheckInOutHistoryModal = () => {
         setMapLocation(newLocation);
       }
     },
-    [setMapLocation]
+    [setMapLocation],
   );
 
   return (
     <>
       {modalOpen && (
         <div>
-          <div className="fixed inset-0 bg-black opacity-50 z-30"></div>
-          <div className="fixed inset-0 flex items-center justify-center z-40">
-            <div className="bg-white px-5 w-[550px] rounded-lg shadow-lg">
-              <div className=" flex justify-between items-center mb-2">
-                <h2 className="text-sm ">Check In/Out Location</h2>
+          <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
+          <div className="fixed inset-0 z-40 flex items-center justify-center">
+            <div className="w-[550px] rounded-lg bg-white px-5 shadow-lg">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-sm">Check In/Out Location</h2>
                 <button type="button" onClick={() => setModalToggle(modalOpen)}>
-                  <X className="w-6 h-6 text-gray-500 hover:text-black cursor-pointer" />
+                  <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
-              <div className="flex flex-col items-center justify-center mb-2">
+              <div className="mb-2 flex flex-col items-center justify-center">
                 <LoadScript googleMapsApiKey={googleMapsApiKey}>
                   <GoogleMap
                     mapContainerStyle={mapContainerStyle}
@@ -94,14 +94,14 @@ const CheckInOutHistoryModal = () => {
                   </GoogleMap>
                 </LoadScript>
               </div>
-              <div className="flex flex-col justify-center mb-2">
+              <div className="mb-2 flex flex-col justify-center">
                 <p className="text-sm text-gray-500">
                   {`Lat: ${mapLocation.lat}`} {`Lng: ${mapLocation.lng}`}
                 </p>
               </div>
 
               {data?.with_approval === false && (
-                <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
+                <div className="bg-yellow mb-3 space-y-2 px-2 py-2">
                   <div className="flex space-x-24">
                     <p className=" ">Type</p>
                     <p className="text-gray-700">{"- " + data?.type}</p>
@@ -115,7 +115,7 @@ const CheckInOutHistoryModal = () => {
               )}
 
               {data?.with_approval === true && (
-                <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
+                <div className="bg-yellow mb-3 space-y-2 px-2 py-2">
                   <div className="flex space-x-24">
                     <p className=" ">Type</p>
                     <p className="text-gray-700">{"- " + data?.type}</p>

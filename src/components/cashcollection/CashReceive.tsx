@@ -257,11 +257,11 @@ const customersReceive = [
 const perPage = 5; // Number of items per page
 
 const CashReceive = () => {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage] = useState(1);
 
   const paginatedCustomers = customersReceive.slice(
     (currentPage - 1) * perPage,
-    currentPage * perPage
+    currentPage * perPage,
   );
 
   return (

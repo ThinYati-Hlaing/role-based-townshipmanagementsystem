@@ -3,7 +3,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
   width: "100%",
-  height: "100px",
+  height: "150px",
 };
 
 const defaultCenter = {
@@ -12,7 +12,7 @@ const defaultCenter = {
 };
 
 interface MapComponentProps {
-  setMapLocation: (lat: number, lng: number) => void | undefined;
+  setMapLocation: any;
 }
 
 const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key

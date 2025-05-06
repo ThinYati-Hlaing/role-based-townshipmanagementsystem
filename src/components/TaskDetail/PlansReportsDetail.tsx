@@ -22,11 +22,7 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
   const [showEditPlan, setShowEditPlan] = useState(false);
   const [showEditReport, setShowEditReport] = useState(false);
 
-  // const {
-  //   data: plans,
-  //   isLoading,
-  //   isError,
-  // } = useGetPlansReportsQuery({ id: townshipId });
+  console.log(townshipId, "townshipId");
 
   const { data: user } = useGetProfileQuery({});
   console.log(user, "user");

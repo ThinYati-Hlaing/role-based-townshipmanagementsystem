@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import LinkUnlinkTasks from "../TaskDetail/LinkUnlinkTasks";
 import LocalIcon from "../../assets/index";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";

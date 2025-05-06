@@ -1,4 +1,4 @@
-import { useState, FC } from "react";
+import { useState } from "react";
 import LinkModal from "../modal/LinkModal";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 import LinkUnlinkTasks from "./LinkUnlinkTasks";
@@ -12,7 +12,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
   const [showLinkModal, setShowLinkModal] = useState<boolean>(false);
   const [linkedTasks, setLinkedTasks] = useState<number[]>([]);
   const [selectedTasks, setSelectedTasks] = useState<number[]>([]);
-  console.log(linkedTasks, "linkedTasks");
+  console.log(selectedTasks, "selectedTasks");
 
   const { data: taskDetail } = useGetTaskDetailQuery({ id: selectedTask?.id });
   const tasks = taskDetail?.related_tasks?.data;

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 import ConfigProvider from "./providers/ConfigProvider.tsx";
-import { Toaster } from "react-hot-toast";
+// import { Toaster } from "react-hot-toast";
 
 createRoot(document.getElementById("root")!).render(
   // <StrictMode>
@@ -21,6 +21,6 @@ createRoot(document.getElementById("root")!).render(
         width: "100vw",
       }}
     /> */}
-  </ConfigProvider>
+  </ConfigProvider>,
   // </StrictMode>
 );

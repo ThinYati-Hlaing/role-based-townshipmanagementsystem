@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import LocalIcon from "../../assets/index";
-import { Breadcrumb, DefaultLayout } from "../index";
+import { Breadcrumb } from "../index";
 import { HeaderDetail, MenuDetail } from "../../components/index";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 
@@ -15,11 +15,7 @@ const TaskDetail = () => {
     return <p className="text-red-500">Task data not found!</p>;
   }
 
-  const {
-    data: taskDetail,
-    isLoading,
-    isError,
-  } = useGetTaskDetailQuery({ id: task.id });
+  const { data: taskDetail } = useGetTaskDetailQuery({ id: task.id });
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },

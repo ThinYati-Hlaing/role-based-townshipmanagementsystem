@@ -1,28 +1,33 @@
 import LocalIcon from "../../assets/index";
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Breadcrumb } from "../index";
 import {
   CustomDropdown,
   MultipleSelect,
   SingleSelect,
   PhotoUpload,
+  MapModal,
 } from "../../components/index";
 import { Link, useLocation } from "react-router-dom";
-import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
+import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 import {
   useGetCustomerListsQuery,
   useGetCustomerLocationQuery,
-} from "@/services/endpoints/customer.api";
-import MapModal from "@/components/modal/MapModal";
-import { useCreateTaskMutation } from "@/services/endpoints/task.api";
+} from "../../services/endpoints/customer.api";
+import { useCreateTaskMutation } from "../../services/endpoints/task.api";
 import { useNavigate } from "react-router-dom";
-import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "My Tasks", path: "/team-task" },
   { label: "Create", path: "/create" },
 ];
+
+type UploadedPhoto = {
+  file: File;
+  id: string;
+};
 
 export default function Create() {
   const location = useLocation();
@@ -46,13 +51,14 @@ export default function Create() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
-  const [photos, setPhotos] = useState<File[]>([]);
+  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
   const [mapCoordinates, setMapCoordinates] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  console.log(showSuccessModal, "showSuccessModal");
   const navigate = useNavigate();
 
   const openMapModal = (lat: number, lng: number) => {
