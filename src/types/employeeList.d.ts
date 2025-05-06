@@ -46,6 +46,10 @@ type EmployeeListType = {
         id : number;
         name : string
     };
+    township: {
+      id: number;
+      name : string
+    };
     phone : string;
     viber : string;
     email : string;

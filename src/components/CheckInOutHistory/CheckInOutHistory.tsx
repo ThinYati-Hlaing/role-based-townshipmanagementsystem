@@ -45,9 +45,7 @@ const CheckInOutHistory = () => {
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(3); // Months are zero-based in JavaScript
 
-  // const [modalOpen, setModalOpen] = useState(false);
-
-  const { modalOpen, setModalToggle, data, setModalData } =
+  const { modalOpen, setModalToggle, setModalData } =
     useCheckInOutHistoryModal();
   console.log("month", month);
   console.log("year", year);
@@ -64,67 +62,11 @@ const CheckInOutHistory = () => {
     }
   );
 
-  console.log("approvals", approvals);
-
-  // const approvals = [
-  //   {
-  //     id: 1,
-  //     customer: {
-  //       name: "John Doe",
-  //       type: "Customer",
-  //     },
-  //     task: "Task 1",
-  //     type: "Check In",
-  //     status: "Pending",
-  //     time: "2023-10-01 (10:00 AM)",
-  //     action: "Location",
-  //   },
-  //   {
-  //     id: 2,
-  //     customer: {
-  //       name: "John Doe",
-  //       type: "Customer",
-  //     },
-  //     task: "Task 1",
-  //     type: "Check In",
-  //     status: "Pending",
-  //     time: "2023-10-01 (10:00 AM)",
-  //     action: "Location",
-  //   },
-  //   {
-  //     id: 3,
-  //     customer: {
-  //       name: "John Doe",
-  //       type: "Customer",
-  //     },
-  //     task: "Task 1",
-  //     type: "Check In",
-  //     status: "Pending",
-  //     time: "2023-10-01 (10:00 AM)",
-  //     action: "Location",
-  //   },
-  //   {
-  //     id: 4,
-  //     customer: {
-  //       name: "John Doe",
-  //       type: "Customer",
-  //     },
-  //     task: "Task 1",
-  //     type: "Check In",
-  //     status: "Pending",
-  //     time: "2023-10-01 (10:00 AM)",
-  //     action: "Location",
-  //   },
-  // ];
-
   const handleOpenModal = (data: any) => {
     setModalToggle(modalOpen);
     setModalData(data);
   };
 
-  // const hanldeCloseModal = () => {
-  //   setModalOpen(false);
-  // };
   return (
     <div className="flex flex-col gap-2 bg-[#F5F5F5] p-2 mx-3 rounded-md shadow-md">
       {/* Header */}

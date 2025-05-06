@@ -10,8 +10,8 @@ type CardTitleProps = {
     description?: string;
   }[];
   townshipId?: any;
-  address: string;
-  state: string;
+  address?: string;
+  state?: string;
 };
 
 const Task: React.FC<CardTitleProps> = ({

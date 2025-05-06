@@ -12,7 +12,7 @@ const defaultCenter = {
 };
 
 interface MapComponentProps {
-  setMapLocation: (lat: number, lng: number) => void;
+  setMapLocation: (lat: number, lng: number) => void | undefined;
 }
 
 const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key

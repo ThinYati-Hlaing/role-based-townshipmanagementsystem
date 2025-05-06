@@ -33,7 +33,6 @@ const CheckInOutApproval = () => {
     <div className="flex flex-col w-full px-3">
       <div className="flex flex-col justify-center bg-[#F5F5F5] px-3">
         {/* Header */}
-        {/* <div className="flex pb-3"> */}
         <div className="flex items-center">
           {Object.entries(statusMapping)?.map(([key, value], index) => (
             <div className="flex py-2" key={index}>
@@ -46,7 +45,6 @@ const CheckInOutApproval = () => {
             </div>
           ))}
         </div>
-        {/* </div> */}
 
         {/* Table */}
         <div className="overflow-x-auto">

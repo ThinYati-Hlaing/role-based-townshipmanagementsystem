@@ -7,15 +7,20 @@ import dropdownIcon from "../assets/images/icon/headerdropdown.svg";
 import userProfile from "../assets/images/icon/userprofile.svg";
 import changePsssword from "../assets/images/icon/changepassword.svg";
 import logout from "../assets/images/icon/logout.svg";
-import { Link } from "react-router-dom";
 import ChangePasswordModal from "../components/modal/ChangePasswordModal";
 import LogoutModal from "../components/modal/LogoutModal";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import { useNavigate } from "react-router-dom";
 export const Header = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [languageIcon, setLanguageIcon] = useState(myanmar);
   const [languageText, setLanguageText] = useState("MM");
   const [modalOpen, setModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+
+  const navigate = useNavigate();
+
+  const { data: profileData } = useGetProfileQuery({});
 
   const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen);
@@ -30,6 +35,11 @@ export const Header = () => {
       setLanguageIcon(myanmar); // Default language icon
       setLanguageText("MM"); // Change text to "MM"
     }
+  };
+
+  const handleProfileClick = () => {
+    navigate(`/user-profile/${profileData?.id}`);
+    setDropdownOpen(false);
   };
   return (
     <header className="relative bg-[#FFFFFF] text-[#000000] h-[68px] p-4 shadow-md flex justify-between items-center">
@@ -54,12 +64,12 @@ export const Header = () => {
             {languageText}
           </span>
         </div>
-        <div className=" flex items-center justify-center">
-          <img src={profile} alt="profile" />
+        <div className=" rounded-full w-10 h-10 flex items-center justify-center">
+          <img className="w-10 h-10" src={profileData?.image} alt="profile" />
         </div>
         <div className="text-left ml-2 mr-4">
-          <p className="font-semibold">U Win Naing</p>
-          <p className="text-sm">Employee</p>
+          <p className="font-semibold">{profileData?.name}</p>
+          <p className="text-sm">{profileData?.user_role?.name}</p>
         </div>
         <div className=" cursor-pointer" onClick={toggleDropdown}>
           <img
@@ -72,7 +82,10 @@ export const Header = () => {
           <div className="absolute right-2 top-17 bg-white border border-gray-200 rounded-md shadow-lg w-48">
             <ul className="py-1.5">
               <li className="py-1 border-b-1 border-b-[#DDDDDD]">
-                <div className="w-full text-left px-3 py-1 cursor-pointer">
+                <div
+                  onClick={handleProfileClick}
+                  className="w-full text-left px-3 py-1 cursor-pointer"
+                >
                   <img
                     src={userProfile}
                     alt="Change Password"

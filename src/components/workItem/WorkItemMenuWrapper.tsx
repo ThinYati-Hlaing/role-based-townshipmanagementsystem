@@ -46,9 +46,12 @@ const WorkItemMenuWrapper = ({
             Region:
           </label>
           <div className="">
-            <div className="flex w-[350px] cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none">
+            <div
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="flex w-[350px] cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
+            >
               {selectedRegion || "Select Region"}
-              <div onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+              <div>
                 <img src={dropdownIcon} alt="select region" />
               </div>
             </div>

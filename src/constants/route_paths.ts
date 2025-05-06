@@ -11,6 +11,7 @@ export const ROUTE_PATHs = {
   KNOWLEDGESHARING: "/knowledge-sharing",
   EMPLOYEE: "/employee",
   EMPLOYEEPROFILE: "/employee-profile/:employeeId",
+  USERPROFILE: "/user-profile/:userId",
   PROFILE: "/profile",
   RULESANDREGULATIONS: "/rules-and-regulations",
   TASKDETAIL: "/task-detail",

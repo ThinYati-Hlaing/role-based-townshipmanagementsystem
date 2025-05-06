@@ -23,6 +23,7 @@ import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page
 import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
 import CreateCustomer from "@/pages/customers/CreateCustomer.page";
 import CustomerDetail from "@/pages/customers/CustomerDetail.page";
+import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 
 export const routeConfigLists = [
   {
@@ -333,6 +334,25 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.USERPROFILE,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="User Profile" />
+          <UserProfilePage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.LOGIN,
     element: (

@@ -1,4 +1,4 @@
-import { Breadcrumb, DefaultLayout } from "@/pages";
+import { Breadcrumb } from "@/pages";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import backarrow from "../../assets/images/icon/backarrow.svg";
 import phonecall from "../../assets/images/icon/phone.svg";
@@ -7,40 +7,43 @@ import AccordionWrapper from "../Accordion/AccordionWrapper";
 import customer from "../../assets/images/icon/people.svg";
 import checkdone from "../../assets/images/icon/checkdone.svg";
 import vehicle from "../../assets/images/icon/vehicle.svg";
-import Task from "../Tasks/Task";
 import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList.api";
 import { useState } from "react";
+import Task from "@/components/Tasks/Task";
+import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "Employee Profile", path: "" },
 ];
 
-const EmployeeHistory = [
-  {
-    id: 1,
-    position: "Employee",
-    date: "12.2.2023",
-    region: "Yangon, Mingalaton",
-  },
-  {
-    id: 2,
-    position: "Employee",
-    date: "12.2.2023",
-    region: "Yangon, Mingalaton",
-  },
-  {
-    id: 3,
-    position: "Employee",
-    date: "12.2.2023",
-    region: "Yangon, Mingalaton",
-  },
-  {
-    id: 4,
-    position: "Employee",
-    date: "12.2.2023",
-    region: "Yangon, Mingalaton",
-  },
-];
+// const EmployeeHistory = [
+//   {
+//     id: 1,
+//     position: "Employee",
+//     date: "12.2.2023",
+//     region: "Yangon, Mingalaton",
+//   },
+//   {
+//     id: 2,
+//     position: "Employee",
+//     date: "12.2.2023",
+//     region: "Yangon, Mingalaton",
+//   },
+//   {
+//     id: 3,
+//     position: "Employee",
+//     date: "12.2.2023",
+//     region: "Yangon, Mingalaton",
+//   },
+//   {
+//     id: 4,
+//     position: "Employee",
+//     date: "12.2.2023",
+//     region: "Yangon, Mingalaton",
+//   },
+// ];
 
 const Tasks = [
   {
@@ -78,6 +81,25 @@ const EmployeeProfile = () => {
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
   });
+
+  const { data: profileData } = useGetProfileQuery({});
+
+  const { data: taskList } = useGetTaskListsQuery({
+    id: profileData?.township?.id,
+    employee_id: employeeId,
+  });
+
+  const todoTasks = taskList?.data?.filter(
+    (task: any) => task.status === "to_do"
+  );
+
+  const inProgressTasks = taskList?.data?.filter(
+    (task: any) => task.status === "in_progress"
+  );
+
+  const doneTasks = taskList?.data?.filter(
+    (task: any) => task.status === "done"
+  );
 
   return (
     <>
@@ -161,7 +183,7 @@ const EmployeeProfile = () => {
               setActiveAccordionId((prev) => (prev === 1 ? null : 1))
             }
             title="Employee History"
-            total={EmployeeHistory.length || 0}
+            total={employeeProfile?.history?.length || 0}
           >
             <div className="overflow-x-auto ">
               <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
@@ -176,25 +198,37 @@ const EmployeeProfile = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {EmployeeHistory.map((history, index) => (
-                    <tr
-                      key={index}
-                      className="hover:bg-(--sidebar-primary-foreground)"
-                    >
-                      <td className=" border border-gray-300 px-3 py-3 items-start">
-                        {history.id}
-                      </td>
-                      <td className="border border-gray-300 px-3">
-                        {history.position}
-                      </td>
-                      <td className="border border-gray-300 px-3">
-                        {history.date}
-                      </td>
-                      <td className="border border-gray-300 px-3">
-                        {history.region}
-                      </td>
-                    </tr>
-                  ))}
+                  {(employeeProfile?.history?.length ?? 0) > 0 &&
+                    employeeProfile?.history?.map(
+                      (
+                        history: {
+                          id: string;
+                          user_role: { name: string };
+                          effective_date: string;
+                          state: string;
+                          township: { name: string };
+                        },
+                        index
+                      ) => (
+                        <tr
+                          key={index}
+                          className="hover:bg-(--sidebar-primary-foreground)"
+                        >
+                          <td className=" border border-gray-300 px-3 py-3 items-start">
+                            {index + 1}
+                          </td>
+                          <td className="border border-gray-300 px-3">
+                            {history?.user_role.name}
+                          </td>
+                          <td className="border border-gray-300 px-3">
+                            {history?.effective_date}
+                          </td>
+                          <td className="border border-gray-300 px-3">
+                            {`${history?.state},${history?.township?.name}`}
+                          </td>
+                        </tr>
+                      )
+                    )}
                 </tbody>
               </table>
             </div>
@@ -204,9 +238,13 @@ const EmployeeProfile = () => {
         <div className="flex flex-col gap-4">
           <h6 className="px-2">Tasks</h6>
           <div className="flex flex-row gap-4">
-            <Task title="To Do" tasks={Tasks} townshipId={Tasks[0].id} />
-            <Task title="In Progress" tasks={Tasks} townshipId={Tasks[1].id} />
-            <Task title="Done" tasks={Tasks} townshipId={Tasks[2].id} />
+            <Task title="To Do" tasks={todoTasks} townshipId={Tasks[0].id} />
+            <Task
+              title="In Progress"
+              tasks={inProgressTasks}
+              townshipId={Tasks[1].id}
+            />
+            <Task title="Done" tasks={doneTasks} townshipId={Tasks[2].id} />
           </div>
         </div>
       </div>

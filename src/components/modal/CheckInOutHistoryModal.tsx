@@ -1,8 +1,8 @@
 import { X } from "lucide-react";
-import MapComponent from "../Map/AddressMap";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import { useCallback, useState } from "react";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
+import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
 
 const mapContainerStyle = {
   width: "500px",
@@ -14,19 +14,39 @@ const defaultCenter = {
   lng: 96.1735,
 };
 
-// interface MapComponentProps {
-//   setMapLocation: (lat: number, lng: number) => void;
-// }
+interface CheckInOutHistoryModalProps {
+  id: number;
+  customer: {
+    id: number;
+    name: string;
+    // type: { id: number; type_name: string };
+    // crop: [{ id: number; crop_name: string }];
+    create_uid: {
+      id: number;
+      name: string;
+    };
+    phone: string;
+  };
+  location_name: string;
+  address: string;
+  latitude: number | undefined;
+  longitude: number | undefined;
+}
 
 const CheckInOutHistoryModal = () => {
-  const { modalOpen, setModalToggle, data, setModalData } =
-    useCheckInOutHistoryModal();
+  const { modalOpen, setModalToggle, data } = useCheckInOutHistoryModal();
 
   const [markerPosition, setMarkerPosition] = useState(defaultCenter);
   const [mapLocation, setMapLocation] = useState({
     lat: 16.8409,
     lng: 96.1735,
   });
+
+  const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery({
+    id: data?.id,
+  });
+
+  console.log("checkInOutData", checkInOutData?.latitude);
 
   const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
@@ -65,7 +85,12 @@ const CheckInOutHistoryModal = () => {
                     center={markerPosition}
                     onClick={handleMapClick}
                   >
-                    <Marker position={markerPosition} />
+                    <Marker
+                      position={{
+                        lat: mapLocation.lat,
+                        lng: mapLocation.lng,
+                      }}
+                    />
                   </GoogleMap>
                 </LoadScript>
               </div>
@@ -75,46 +100,44 @@ const CheckInOutHistoryModal = () => {
                 </p>
               </div>
 
-              <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
-                <div className="flex space-x-24">
-                  <p className=" ">Type</p>
-                  <p className="text-gray-700">{"- " + "Check In"}</p>
-                </div>
+              {data?.with_approval === false && (
+                <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
+                  <div className="flex space-x-24">
+                    <p className=" ">Type</p>
+                    <p className="text-gray-700">{"- " + data?.type}</p>
+                  </div>
 
-                <div className="flex space-x-4">
-                  <p className="">Check Out Time</p>
-                  <p className="text-gray-700">
-                    {"- " + "20.2.2025 (11:00 am)"}
-                  </p>
+                  <div className="flex space-x-4">
+                    <p className="">Check Out Time</p>
+                    <p className="text-gray-700">{"- " + data?.time}</p>
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
-                <div className="flex space-x-24">
-                  <p className=" ">Type</p>
-                  <p className="text-gray-700">
-                    {"- " + "Check Out (With Approval)"}
-                  </p>
-                </div>
+              {data?.with_approval === true && (
+                <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
+                  <div className="flex space-x-24">
+                    <p className=" ">Type</p>
+                    <p className="text-gray-700">{"- " + data?.type}</p>
+                  </div>
 
-                <div className="flex space-x-4">
-                  <p className="">Check Out Time</p>
-                  <p className="text-gray-700">
-                    {"- " + "20.2.2025 (11:00 am)"}
-                  </p>
-                </div>
-                <div className="flex space-x-24">
-                  <p className="">Type</p>
-                  <p className="text-gray-700">{"- " + "Location Error"}</p>
-                </div>
+                  <div className="flex space-x-4">
+                    <p className="">Check Out Time</p>
+                    <p className="text-gray-700">{"- " + data?.time}</p>
+                  </div>
+                  <div className="flex space-x-24">
+                    <p className="">Type</p>
+                    <p className="text-gray-700">
+                      {"- " + data?.reason_type?.name}
+                    </p>
+                  </div>
 
-                <div className="flex space-x-19">
-                  <p className="">Reason</p>
-                  <p className="text-gray-700">
-                    {"- " + "Lorem ipsum dolor sit amet consectetur"}
-                  </p>
+                  <div className="flex space-x-19">
+                    <p className="">Reason</p>
+                    <p className="text-gray-700">{"- " + data?.reason}</p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

@@ -39,7 +39,7 @@ const KnowledgeSharingModal = ({
     {
       skip: !knowledgeListId || mode === "create", // ✅ only fetch when editing or viewing
       refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
-    },
+    }
   );
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -58,7 +58,7 @@ const KnowledgeSharingModal = ({
           id: photo.id,
           image_url: photo.image_url,
         }))
-      : [],
+      : []
   );
 
   useEffect(() => {
@@ -71,7 +71,7 @@ const KnowledgeSharingModal = ({
         knowledgeListsDetails.attachment_ids?.map((photo) => ({
           id: photo.id,
           image_url: photo.image_url,
-        })) || [],
+        })) || []
       );
     }
   }, [knowledgeListsDetails, mode, reset]);
