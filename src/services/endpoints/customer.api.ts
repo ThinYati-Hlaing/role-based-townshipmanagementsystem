@@ -19,6 +19,13 @@ export const customerApi = baseApi.injectEndpoints({
         params: data?.params,
       }),
     }),
+    deleteCustomer: builder.mutation({
+      query: () => ({
+        url: `/customer/delete_request`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [revalidate.customer],
+    }),
     getCustomerTypeLists: builder.query({
       query: () => ({
         url: `/customer/type`,
@@ -75,6 +82,7 @@ export const customerApi = baseApi.injectEndpoints({
 export const {
   useCreateCustomerMutation,
   useGetCustomerListsQuery,
+  useDeleteCustomerMutation,
   useGetCustomerTypeListsQuery,
   useGetCropListsQuery,
   useGetCustomerLocationQuery,

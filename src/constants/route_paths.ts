@@ -28,6 +28,7 @@ export const ROUTE_PATHs = {
   CUSTOMERS: "/customers",
   CUSTOMER_DETAIL: "/customers/:id",
   CREATE_CUSTOMERS: "/create-customer",
+  UPDATE_CUSTOMER: "/update-customer/:id",
   CASHCOLLECTION: "/cashcollection",
   CHECKINOUT: "/checkinout",
   CHECKAPPROVAL: "/work-item/checkapproval",
