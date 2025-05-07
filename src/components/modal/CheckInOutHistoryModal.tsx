@@ -1,8 +1,15 @@
 import { X } from "lucide-react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
+import MapComponent from "../Map/AddressMap";
+import { map } from "zod";
+import localIcon from "../../assets/index";
+import {
+  CheckInOutApprovalResType,
+  CheckInOutApprovalType,
+} from "@/types/checkInOutApproval";
 
 const mapContainerStyle = {
   width: "500px",
@@ -19,8 +26,8 @@ interface CheckInOutHistoryModalProps {
   customer: {
     id: number;
     name: string;
-    // type: { id: number; type_name: string };
-    // crop: [{ id: number; crop_name: string }];
+    type: { id: number; type_name: string };
+    crop: [{ id: number; crop_name: string }];
     create_uid: {
       id: number;
       name: string;
@@ -33,22 +40,41 @@ interface CheckInOutHistoryModalProps {
   longitude: number | undefined;
 }
 
-const CheckInOutHistoryModal = () => {
+const CheckInOutHistoryModal = ({
+  checkInOutData,
+}: {
+  checkInOutData: CheckInOutApprovalType | undefined;
+}) => {
+  console.log(checkInOutData, "checkInOutData");
   const { modalOpen, setModalToggle, data } = useCheckInOutHistoryModal();
+  // const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery(
+  //   {
+  //     id: data?.id,
+  //   },
+  //   {
+  //     skip: !modalOpen,
+  //   }
+  // );
 
-  const [markerPosition, setMarkerPosition] = useState(defaultCenter);
+  console.log(data, "data");
+
+  // const [markerPosition, setMarkerPosition] = useState(defaultCenter);
   const [mapLocation, setMapLocation] = useState({
-    lat: 16.8409,
-    lng: 96.1735,
+    lat: checkInOutData?.latitude as number,
+    lng: checkInOutData?.longitude as number,
   });
 
-  const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery({
-    id: data?.id,
-  });
+  // const [customerLocation, setCustomerLocation] = useState({
+  //   lat: checkInOutData?.customer_location?.latitude as number,
+  //   lng: checkInOutData?.customer_location?.longitude as number,
+  // });
 
-  console.log("checkInOutData", checkInOutData?.latitude);
+  const [customerLocation, setCustomerLocation] = useState<
+    { lat: number; lng: number }[]
+  >([]);
+  console.log("customerLocation", customerLocation);
 
-  const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
+  console.log("mapLocation", mapLocation);
 
   const handleMapClick = useCallback(
     (event: google.maps.MapMouseEvent) => {
@@ -118,7 +144,9 @@ const CheckInOutHistoryModal = () => {
                 <div className="bg-yellow mb-3 space-y-2 px-2 py-2">
                   <div className="flex space-x-24">
                     <p className=" ">Type</p>
-                    <p className="text-gray-700">{"- " + data?.type}</p>
+                    <p className="text-gray-700">
+                      {"- " + data?.type + " (\With Approval\)"}
+                    </p>
                   </div>
 
                   <div className="flex space-x-4">

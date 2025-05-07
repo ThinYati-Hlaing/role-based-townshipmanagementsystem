@@ -51,6 +51,10 @@ import phone from "../assets/img/icons/icons-in-map/phone.svg";
 import plant from "../assets/img/icons/icons-in-map/plant.svg";
 import location from "../assets/img/icons/icons-in-map/location.svg";
 import customMarker from "../assets/img/icons/icons-in-map/customMarker.svg";
+import approveLocationMapMarker from "../assets/images/icon/approveLocationMap.svg";
+import approveCustomerLocationMapMarker from "../assets/images/icon/approveCustomerLocationMap.svg";
+import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApprovalLocationMap.svg";
+import circleLocationMapMarker from "../assets/images/icon/circle.svg";
 
 import profile from "../assets/img/icons/customer/profile.svg";
 
