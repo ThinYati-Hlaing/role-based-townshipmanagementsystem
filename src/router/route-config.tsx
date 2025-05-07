@@ -10,6 +10,7 @@ import {
   WorkItemPage,
   MyTask,
   Customers,
+  UpdateCustomer,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -135,7 +136,24 @@ export const routeConfigLists = [
       </>
     ),
   },
-
+  {
+    path: ROUTE_PATHs.UPDATE_CUSTOMER,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="update-customer" />
+          <UpdateCustomer />
+        </ProtectedRoute>
+      </>
+    ),
+  },
   {
     path: ROUTE_PATHs.MY_TASK,
     element: (

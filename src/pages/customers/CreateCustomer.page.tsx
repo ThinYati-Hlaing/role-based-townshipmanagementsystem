@@ -13,6 +13,12 @@ import { useState } from "react";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 import AddressMap from "../../components/Map/AddressMap";
+// import { PhotoUpload } from "@/components";
+
+// interface UploadedPhoto {
+//   file: File;
+//   id: number;
+// }
 
 export default function CreateCustomer() {
   const navigate = useNavigate();
@@ -145,7 +151,7 @@ export default function CreateCustomer() {
         <span>Profile Picture</span>
         <div className="flex flex-row items-center">
           <img src={localIcon.profile} width={60} height={60} />
-          <button className="ml-4 rounded-md border border-[var(--color-neutral-300)] px-4 py-2 shadow-md">
+          <button className="ml-4 cursor-pointer rounded-md border border-[var(--color-neutral-300)] px-4 py-2 shadow-md">
             Upload Profile Picture
           </button>
         </div>
@@ -177,7 +183,7 @@ export default function CreateCustomer() {
                 selected={nrcListSelected}
                 onSelect={(option) => {
                   setNrcListSelected(option);
-                  setNrcTownshipSelected(null); // reset township if state changes
+                  setNrcTownshipSelected(null);
                 }}
                 onRemove={() => {
                   setNrcListSelected(null);

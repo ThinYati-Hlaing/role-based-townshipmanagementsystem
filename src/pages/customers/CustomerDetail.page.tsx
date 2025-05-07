@@ -1,6 +1,9 @@
 import { useParams } from "react-router-dom";
 import localIcon from "../../assets/index";
-import { useGetCustomerDetailQuery } from "../../services/endpoints/customer.api";
+import {
+  useGetCustomerDetailQuery,
+  useDeleteCustomerMutation,
+} from "../../services/endpoints/customer.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
 
 import { useState } from "react";
@@ -29,7 +32,7 @@ export default function CustomerDetail() {
   const [createAddressModal, setCreateAddressModal] = useState(false);
   const [editAddressModal, setEditAddressModal] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<CustomerLocation>();
-
+  const [reason, setReason] = useState("");
   const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
   const customerLocations = customerDetail?.location?.map((loc: any) => loc);
   console.log(customerDetail, customerLocations, "customerDetail");
@@ -55,8 +58,23 @@ export default function CustomerDetail() {
     (task: any) => task.status === "done",
   );
 
-  const customerDeleteHandler = () => {
-    setCustomerDeleteModal(true);
+  const [deleteCustomer] = useDeleteCustomerMutation();
+
+  const customerDeleteHandler = async () => {
+    try {
+      const response = await deleteCustomer({
+        reason,
+        customer_id: customerDetail.id,
+      }).unwrap();
+
+      if (response?.success) {
+        setCustomerDeleteModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
   };
 
   const handleCreateAddressModal = () => {

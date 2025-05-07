@@ -43,7 +43,8 @@ export default function Create() {
   const [date, startDate] = React.useState<string>("");
 
   const [personName, setPersonName] = React.useState<number[]>([]);
-  const [customerName, setCustomerName] = React.useState<any[] | []>([]);
+  const [customerName, setCustomerName] = React.useState<number>();
+  console.log(customerName, "customerName");
   const [address, setAddress] = React.useState<any>();
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     null,
@@ -80,7 +81,6 @@ export default function Create() {
     params: customerParams,
     township_id: townshipId ? townshipId : "all",
   });
-  console.log(customerList, "customerList");
 
   const customerLocationParams = {
     page_no: 1,
@@ -90,7 +90,6 @@ export default function Create() {
     township_id: townshipId ? townshipId : "all",
     params: customerLocationParams,
   });
-  console.log(customerLocation, "locationnnnn");
 
   const filteredCustomerLocations = customerLocation?.filter(
     (loc: any) => loc.customer?.id === customerName,
@@ -230,8 +229,8 @@ export default function Create() {
           <div className="mb-4 w-full">
             <CustomDropdown
               addresses={filteredCustomerLocations}
+              customerId={customerName}
               title={address}
-              // setTitle={setAddress}
               setTitle={(name: string, id: number) => {
                 setAddress(name);
                 setCustomerLocationId(id);

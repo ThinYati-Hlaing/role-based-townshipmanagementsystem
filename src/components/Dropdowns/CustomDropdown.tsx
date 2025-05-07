@@ -36,6 +36,7 @@ interface handleAddressSelectProps {
       phone: string;
     };
   }[];
+  customerId?: number;
   title: string;
   setTitle: any;
   isAddressModalVisible: boolean;
@@ -47,6 +48,7 @@ interface handleAddressSelectProps {
 
 const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   addresses,
+  customerId,
   title,
   setTitle,
   isAddressModalVisible,
@@ -55,7 +57,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   onViewMap,
 }) => {
   console.log(addresses, "addresses in custom dropdown");
-  const customerId = addresses?.map((address) => address.customer?.id)[0];
+
   const [showCreateAddressModal, setShowCreateAddressModal] =
     useState<boolean>(false);
   const [showEditAddressModal, setShowEditAddressModal] =

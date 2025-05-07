@@ -1,8 +1,10 @@
 import React from "react";
 import localIcon from "../../assets/index";
+import { useNavigate } from "react-router-dom";
 
 interface bannerProps {
   customerDetail: {
+    id: number;
     name: string;
     land_acre: string;
     crops: {
@@ -32,7 +34,9 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
   customerDeleteHandler,
 }) => {
   if (!customerDetail) return null;
+
   const {
+    id,
     name,
     land_acre,
     crops,
@@ -43,6 +47,8 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
     type,
   } = customerDetail;
   console.log(attachment_ids, "attachment_ids");
+
+  const navigate = useNavigate();
 
   return (
     <>
@@ -62,12 +68,19 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <button className="cursor-pointer rounded-md border border-[color:var(--color-yellow-500)] px-2 py-2 text-[color:var(--color-yellow-500)] shadow-md">
+            <button
+              className="cursor-pointer rounded-md border border-[color:var(--color-yellow-500)] px-2 py-2 text-[color:var(--color-yellow-500)] shadow-md"
+              onClick={() =>
+                navigate(`/update-customer/${customerDetail?.id}`, {
+                  state: customerDetail,
+                })
+              }
+            >
               Update
             </button>
             <button
               className="cursor-pointer rounded-md border border-[color:var(--color-red-500)] px-2 py-2 text-[color:var(--color-red-500)] shadow-md"
-              onClick={customerDeleteHandler}
+              onClick={() => setCustomerDeleteModal(true)}
             >
               Delete
             </button>
