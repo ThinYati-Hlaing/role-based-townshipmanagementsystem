@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
+import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
 
 const mapContainerStyle = {
   width: "400px",
@@ -45,7 +46,7 @@ const CheckInOutHistory = () => {
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(3); // Months are zero-based in JavaScript
 
-  const { modalOpen, setModalToggle, setModalData } =
+  const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
   console.log("month", month);
   console.log("year", year);
@@ -61,6 +62,17 @@ const CheckInOutHistory = () => {
       skip: !checkInOuttownshipId,
     }
   );
+
+  const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery(
+    {
+      id: data?.id,
+    },
+    {
+      skip: !data?.id,
+    }
+  );
+
+  console.log("checkInOutData", checkInOutData);
 
   const handleOpenModal = (data: any) => {
     setModalToggle(modalOpen);
@@ -161,7 +173,9 @@ const CheckInOutHistory = () => {
           </tbody>
         </table>
       </div>
-      <CheckInOutHistoryModal />
+      {checkInOutData && (
+        <CheckInOutHistoryModal checkInOutData={checkInOutData} />
+      )}
     </div>
   );
 };

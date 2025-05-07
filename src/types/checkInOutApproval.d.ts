@@ -46,8 +46,8 @@ type CustomerLocation = {
     id: number;
     title: string;
     address: string;
-    latitude: number;
-    longitude: number;
+    latitude: number | undefined;
+    longitude: number | undefined;
     village: string;
     village_group: string;
     geofencing_radius: number;
@@ -75,8 +75,8 @@ type CheckInOutApprovalType = {
     time: string;
     with_approval: boolean;
     approval_status: string;
-    latitude: number;
-    longitude: number;
+    latitude: number | undefined;
+    longitude: number | undefined;
     reason_type:{
         id: number;
         name: string;

@@ -1,8 +1,15 @@
 import { X } from "lucide-react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
+import MapComponent from "../Map/AddressMap";
+import { map } from "zod";
+import localIcon from "../../assets/index";
+import {
+  CheckInOutApprovalResType,
+  CheckInOutApprovalType,
+} from "@/types/checkInOutApproval";
 
 const mapContainerStyle = {
   width: "500px",
@@ -19,8 +26,8 @@ interface CheckInOutHistoryModalProps {
   customer: {
     id: number;
     name: string;
-    // type: { id: number; type_name: string };
-    // crop: [{ id: number; crop_name: string }];
+    type: { id: number; type_name: string };
+    crop: [{ id: number; crop_name: string }];
     create_uid: {
       id: number;
       name: string;
@@ -33,36 +40,82 @@ interface CheckInOutHistoryModalProps {
   longitude: number | undefined;
 }
 
-const CheckInOutHistoryModal = () => {
+const CheckInOutHistoryModal = ({
+  checkInOutData,
+}: {
+  checkInOutData: CheckInOutApprovalType | undefined;
+}) => {
+  console.log(checkInOutData, "checkInOutData");
   const { modalOpen, setModalToggle, data } = useCheckInOutHistoryModal();
+  // const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery(
+  //   {
+  //     id: data?.id,
+  //   },
+  //   {
+  //     skip: !modalOpen,
+  //   }
+  // );
 
-  const [markerPosition, setMarkerPosition] = useState(defaultCenter);
+  console.log(data, "data");
+
+  // const [markerPosition, setMarkerPosition] = useState(defaultCenter);
   const [mapLocation, setMapLocation] = useState({
-    lat: 16.8409,
-    lng: 96.1735,
+    lat: checkInOutData?.latitude as number,
+    lng: checkInOutData?.longitude as number,
   });
 
-  const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery({
-    id: data?.id,
-  });
+  // const [customerLocation, setCustomerLocation] = useState({
+  //   lat: checkInOutData?.customer_location?.latitude as number,
+  //   lng: checkInOutData?.customer_location?.longitude as number,
+  // });
 
-  console.log("checkInOutData", checkInOutData?.latitude);
+  const [customerLocation, setCustomerLocation] = useState<
+    { lat: number; lng: number }[]
+  >([]);
+  console.log("customerLocation", customerLocation);
 
-  const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
+  console.log("mapLocation", mapLocation);
 
-  const handleMapClick = useCallback(
-    (event: google.maps.MapMouseEvent) => {
-      if (event.latLng) {
-        const newLocation = {
-          lat: event.latLng.lat(),
-          lng: event.latLng.lng(),
-        };
-        setMarkerPosition(newLocation);
-        setMapLocation(newLocation);
-      }
-    },
-    [setMapLocation]
-  );
+  useEffect(() => {
+    if (checkInOutData?.latitude && checkInOutData?.longitude) {
+      setMapLocation({
+        lat: checkInOutData.latitude as number,
+        lng: checkInOutData.longitude as number,
+      });
+    }
+  }, [checkInOutData]);
+
+  useEffect(() => {
+    if (Array.isArray(checkInOutData?.customer_location)) {
+      const locations = checkInOutData.customer_location.map((location) => ({
+        lat: location.latitude as number,
+        lng: location.longitude as number,
+      }));
+      setCustomerLocation(locations);
+    } else {
+      setCustomerLocation([]);
+    }
+  }, [checkInOutData?.customer_location]);
+  console.log(customerLocation, "customerLocation");
+  // console.log("checkInOutData", checkInOutData?.longitude);
+
+  const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE";
+
+  if (!modalOpen) return null;
+
+  // const handleMapClick = useCallback(
+  //   (event: google.maps.MapMouseEvent) => {
+  //     if (event.latLng) {
+  //       const newLocation = {
+  //         lat: event.latLng.lat(),
+  //         lng: event.latLng.lng(),
+  //       };
+  //       setMarkerPosition(newLocation);
+  //       setMapLocation(newLocation);
+  //     }
+  //   },
+  //   [setMapLocation]
+  // );
 
   return (
     <>
@@ -78,21 +131,48 @@ const CheckInOutHistoryModal = () => {
                 </button>
               </div>
               <div className="flex flex-col items-center justify-center mb-2">
-                <LoadScript googleMapsApiKey={googleMapsApiKey}>
-                  <GoogleMap
-                    mapContainerStyle={mapContainerStyle}
-                    zoom={10}
-                    center={markerPosition}
-                    onClick={handleMapClick}
-                  >
-                    <Marker
-                      position={{
-                        lat: mapLocation.lat,
-                        lng: mapLocation.lng,
-                      }}
-                    />
-                  </GoogleMap>
-                </LoadScript>
+                {checkInOutData && (
+                  <LoadScript googleMapsApiKey={googleMapsApiKey}>
+                    <GoogleMap
+                      mapContainerStyle={mapContainerStyle}
+                      zoom={10}
+                      center={defaultCenter}
+                    >
+                      {/* {checkInOutData?.latitude !== undefined &&
+                                      checkInOutData?.longitude !== undefined && ( */}
+                      <Marker
+                        position={{
+                          lat: defaultCenter.lat,
+                          lng: defaultCenter.lng,
+                        }}
+                        icon={{
+                          url: localIcon.approveCustomerLocationMapMarker,
+                        }}
+                      />
+
+                      {customerLocation.map((location, index) => (
+                        <Marker
+                          key={index}
+                          position={{
+                            lat: location.lat,
+                            lng: location.lng,
+                          }}
+                          // icon={{
+                          //   url: localIcon.approveLocationMapMarker,
+                          // }}
+                          icon={{
+                            url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+                              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+                                <circle cx="40" cy="40" r="40" fill="rgba(138,214,175,0.5)" />
+                                <image href="${localIcon.approveLocationMapMarker}" x="30" y="30" height="20" width="20" />
+                              </svg>
+                            `)}`,
+                          }}
+                        />
+                      ))}
+                    </GoogleMap>
+                  </LoadScript>
+                )}
               </div>
               <div className="flex flex-col justify-center mb-2">
                 <p className="text-sm text-gray-500">
@@ -118,7 +198,9 @@ const CheckInOutHistoryModal = () => {
                 <div className=" bg-yellow px-2 py-2 space-y-2 mb-3 ">
                   <div className="flex space-x-24">
                     <p className=" ">Type</p>
-                    <p className="text-gray-700">{"- " + data?.type}</p>
+                    <p className="text-gray-700">
+                      {"- " + data?.type + " (\With Approval\)"}
+                    </p>
                   </div>
 
                   <div className="flex space-x-4">
