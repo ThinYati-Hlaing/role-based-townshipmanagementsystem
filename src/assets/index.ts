@@ -108,6 +108,10 @@ interface Icons {
   customerAddressEdit: string;
   customerAddressDelete: string;
   profile: string;
+  approveLocationMapMarker: string;
+  approveCustomerLocationMapMarker: string;
+  WithApprovalCustomerLocationMapMarker: string;
+  circleLocationMapMarker: string;
 }
 
 const icons: Icons = {
@@ -160,6 +164,10 @@ const icons: Icons = {
   customerAddressEdit,
   customerAddressDelete,
   profile,
+  approveLocationMapMarker,
+  approveCustomerLocationMapMarker,
+  WithApprovalCustomerLocationMapMarker,
+  circleLocationMapMarker,
 };
 
 export default icons;

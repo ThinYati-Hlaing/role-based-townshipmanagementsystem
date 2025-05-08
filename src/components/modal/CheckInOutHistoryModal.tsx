@@ -76,19 +76,46 @@ const CheckInOutHistoryModal = ({
 
   console.log("mapLocation", mapLocation);
 
-  const handleMapClick = useCallback(
-    (event: google.maps.MapMouseEvent) => {
-      if (event.latLng) {
-        const newLocation = {
-          lat: event.latLng.lat(),
-          lng: event.latLng.lng(),
-        };
-        setMarkerPosition(newLocation);
-        setMapLocation(newLocation);
-      }
-    },
-    [setMapLocation],
-  );
+  useEffect(() => {
+    if (checkInOutData?.latitude && checkInOutData?.longitude) {
+      setMapLocation({
+        lat: checkInOutData.latitude as number,
+        lng: checkInOutData.longitude as number,
+      });
+    }
+  }, [checkInOutData]);
+
+  useEffect(() => {
+    if (Array.isArray(checkInOutData?.customer_location)) {
+      const locations = checkInOutData.customer_location.map((location) => ({
+        lat: location.latitude as number,
+        lng: location.longitude as number,
+      }));
+      setCustomerLocation(locations);
+    } else {
+      setCustomerLocation([]);
+    }
+  }, [checkInOutData?.customer_location]);
+  console.log(customerLocation, "customerLocation");
+  // console.log("checkInOutData", checkInOutData?.longitude);
+
+  const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE";
+
+  if (!modalOpen) return null;
+
+  // const handleMapClick = useCallback(
+  //   (event: google.maps.MapMouseEvent) => {
+  //     if (event.latLng) {
+  //       const newLocation = {
+  //         lat: event.latLng.lat(),
+  //         lng: event.latLng.lng(),
+  //       };
+  //       setMarkerPosition(newLocation);
+  //       setMapLocation(newLocation);
+  //     }
+  //   },
+  //   [setMapLocation]
+  // );
 
   return (
     <>
@@ -104,21 +131,48 @@ const CheckInOutHistoryModal = ({
                 </button>
               </div>
               <div className="mb-2 flex flex-col items-center justify-center">
-                <LoadScript googleMapsApiKey={googleMapsApiKey}>
-                  <GoogleMap
-                    mapContainerStyle={mapContainerStyle}
-                    zoom={10}
-                    center={markerPosition}
-                    onClick={handleMapClick}
-                  >
-                    <Marker
-                      position={{
-                        lat: mapLocation.lat,
-                        lng: mapLocation.lng,
-                      }}
-                    />
-                  </GoogleMap>
-                </LoadScript>
+                {checkInOutData && (
+                  <LoadScript googleMapsApiKey={googleMapsApiKey}>
+                    <GoogleMap
+                      mapContainerStyle={mapContainerStyle}
+                      zoom={10}
+                      center={defaultCenter}
+                    >
+                      {/* {checkInOutData?.latitude !== undefined &&
+                                      checkInOutData?.longitude !== undefined && ( */}
+                      <Marker
+                        position={{
+                          lat: defaultCenter.lat,
+                          lng: defaultCenter.lng,
+                        }}
+                        icon={{
+                          url: localIcon.approveCustomerLocationMapMarker,
+                        }}
+                      />
+
+                      {customerLocation.map((location, index) => (
+                        <Marker
+                          key={index}
+                          position={{
+                            lat: location.lat,
+                            lng: location.lng,
+                          }}
+                          // icon={{
+                          //   url: localIcon.approveLocationMapMarker,
+                          // }}
+                          icon={{
+                            url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+                              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+                                <circle cx="40" cy="40" r="40" fill="rgba(138,214,175,0.5)" />
+                                <image href="${localIcon.approveLocationMapMarker}" x="30" y="30" height="20" width="20" />
+                              </svg>
+                            `)}`,
+                          }}
+                        />
+                      ))}
+                    </GoogleMap>
+                  </LoadScript>
+                )}
               </div>
               <div className="mb-2 flex flex-col justify-center">
                 <p className="text-sm text-gray-500">
