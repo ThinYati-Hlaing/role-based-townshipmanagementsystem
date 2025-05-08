@@ -62,6 +62,7 @@ export default function CreateCustomer() {
     { label: string; value: number }[]
   >([]);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
   console.log(showSuccessModal, "showSuccessModal");
 
   const { data: customerTypeList } = useGetCustomerTypeListQuery({});
@@ -103,6 +104,25 @@ export default function CreateCustomer() {
 
   const [createCustomer] = useCreateCustomerMutation();
   const handleCreateCustomer = async () => {
+    const newErrors: { [key: string]: string } = {};
+
+    if (!customerName.trim())
+      newErrors.customerName = "Customer name is required.";
+    if (!customerTypeSelected)
+      newErrors.customerType = "Customer type is required.";
+    if (!nrcListSelected) newErrors.nrcState = "State is required.";
+    if (!nrcTownshipSelected)
+      newErrors.nrcTownship = "Township code is required.";
+    if (!nrcTypeSelected) newErrors.nrcType = "NRC type is required.";
+    if (!nrcNumber.trim()) newErrors.nrcNumber = "NRC number is required.";
+    if (!phone1.trim()) newErrors.phone1 = "Phone number 1 is required.";
+    if (!addressTitle.trim())
+      newErrors.addressTitle = "Address title is required.";
+    if (!address.trim()) newErrors.address = "Address is required.";
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) return;
     const payload = {
       name: customerName,
       type_id: customerTypeSelected?.value,
@@ -137,6 +157,17 @@ export default function CreateCustomer() {
     }
   };
 
+  const isFormValid =
+    customerName.trim() !== "" &&
+    customerTypeSelected !== null &&
+    nrcListSelected !== null &&
+    nrcTownshipSelected !== null &&
+    nrcTypeSelected !== null &&
+    nrcNumber.trim() !== "" &&
+    phone1.trim() !== "" &&
+    addressTitle.trim() !== "" &&
+    address.trim() !== "";
+
   return (
     <div className="p-4">
       <div className="mb-2 flex flex-row items-center justify-start gap-4">
@@ -167,7 +198,11 @@ export default function CreateCustomer() {
             id="name"
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             placeholder="Name *"
+            required
           />
+          {errors.customerName && (
+            <p className="text-sm text-red-500">{errors.customerName}</p>
+          )}
           <OneSelect
             placeholder="Customer Type"
             options={customerTypeOptions}
@@ -175,6 +210,9 @@ export default function CreateCustomer() {
             onSelect={handleTypeSelect}
             onRemove={() => setCustomerTypeSelected(null)}
           />
+          {errors.customerType && (
+            <p className="text-sm text-red-500">{errors.customerType}</p>
+          )}
           <div className="mt-2 mb-2 flex w-full flex-row items-center space-x-4">
             <div className="w-[15%]">
               <OneSelect
@@ -190,6 +228,9 @@ export default function CreateCustomer() {
                   setNrcTownshipSelected(null);
                 }}
               />
+              {errors.nrcState && (
+                <p className="text-sm text-red-500">{errors.nrcState}</p>
+              )}
             </div>
             <div className="w-[30%]">
               <OneSelect
@@ -208,6 +249,9 @@ export default function CreateCustomer() {
                 onSelect={setNrcTownshipSelected}
                 onRemove={() => setNrcTownshipSelected(null)}
               />
+              {errors.nrcTownship && (
+                <p className="text-sm text-red-500">{errors.nrcTownship}</p>
+              )}
             </div>
             <div className="w-[20%]">
               <OneSelect
@@ -217,27 +261,41 @@ export default function CreateCustomer() {
                 onSelect={handleNrcTypeSelect}
                 onRemove={() => setNrcTypeSelected(null)}
               />
+              {errors.nrcType && (
+                <p className="text-sm text-red-500">{errors.nrcType}</p>
+              )}
             </div>
-            <input
-              type="text"
-              value={nrcNumber}
-              onChange={(e) => setNrcNumber(e.target.value)}
-              name="nrc_number"
-              id="nrc_number"
-              className="w-[35%] rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="NRC Number"
-            />
+            <div className="flex flex-col">
+              {" "}
+              <input
+                type="text"
+                value={nrcNumber}
+                onChange={(e) => setNrcNumber(e.target.value)}
+                name="nrc_number"
+                id="nrc_number"
+                className="w-[35%] rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
+                placeholder="NRC Number"
+              />
+              {errors.nrcNumber && (
+                <p className="text-sm text-red-500">{errors.nrcNumber}</p>
+              )}
+            </div>
           </div>
           <div className="m flex flex-row items-center space-x-4">
-            <input
-              type="text"
-              value={phone1}
-              onChange={(e) => setPhone1(e.target.value)}
-              name="phone_1"
-              id="phone_1"
-              className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="Phone Number 1 *"
-            />
+            <div>
+              <input
+                type="text"
+                value={phone1}
+                onChange={(e) => setPhone1(e.target.value)}
+                name="phone_1"
+                id="phone_1"
+                className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
+                placeholder="Phone Number 1 *"
+              />
+              {errors.phone1 && (
+                <p className="text-sm text-red-500">{errors.phone1}</p>
+              )}
+            </div>
             <input
               type="text"
               value={phone2}
@@ -267,11 +325,14 @@ export default function CreateCustomer() {
               name="acre"
               id="acre"
               className="mb-2 w-[10%] rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="Acre"
+              placeholder="Acre *"
             />
+            {errors.acre && (
+              <p className="text-sm text-red-500">{errors.acre}</p>
+            )}
             <div className="mb-2 w-[90%]">
               <MultipleDropdown
-                placeholder="Crop Type"
+                placeholder="Crop Type *"
                 options={cropOptions}
                 selected={cropSelected}
                 onSelect={(option) =>
@@ -287,6 +348,9 @@ export default function CreateCustomer() {
                   )
                 }
               />
+              {errors.crops && (
+                <p className="text-sm text-red-500">{errors.crops}</p>
+              )}
             </div>
           </div>
           <div>
@@ -313,6 +377,9 @@ export default function CreateCustomer() {
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             placeholder="Title *"
           />
+          {errors.addressTitle && (
+            <p className="text-sm text-red-500">{errors.addressTitle}</p>
+          )}
           <input
             type="text"
             value={address}
@@ -322,6 +389,9 @@ export default function CreateCustomer() {
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             placeholder="Address *"
           />
+          {errors.address && (
+            <p className="text-sm text-red-500">{errors.address}</p>
+          )}
           <div className="mb-2 rounded-md border border-[var(--color-green-400)]">
             <AddressMap
               setMapLocation={(lat: number, lng: number) =>
@@ -348,8 +418,9 @@ export default function CreateCustomer() {
             placeholder="Province (optional)"
           />
           <button
-            className="cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white"
+            className={`rounded-md ${isFormValid ? "cursor-pointer bg-[var(--color-green-400)]" : "cursor-not-allowed bg-[var(--color-green-300)] opacity-50"} px-4 py-2 text-white`}
             onClick={handleCreateCustomer}
+            disabled={!isFormValid}
           >
             Save
           </button>

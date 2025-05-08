@@ -21,10 +21,20 @@ interface bannerProps {
         type_name: string;
       },
     ];
+    township: {
+      id: number;
+      township: string;
+      state: {
+        id: number;
+        state: string;
+      };
+    };
   };
   customerDeleteModal: boolean;
   setCustomerDeleteModal: React.Dispatch<React.SetStateAction<boolean>>;
   customerDeleteHandler: () => void;
+  reason: string;
+  setReason: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const CustomerDetailBanner: React.FC<bannerProps> = ({
@@ -32,7 +42,10 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
   customerDeleteModal,
   setCustomerDeleteModal,
   customerDeleteHandler,
+  reason,
+  setReason,
 }) => {
+  console.log(customerDetail, "customerDetail");
   if (!customerDetail) return null;
 
   const {
@@ -45,8 +58,9 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
     phone,
     suppliers,
     type,
+    township,
   } = customerDetail;
-  console.log(attachment_ids, "attachment_ids");
+  console.log(attachment_ids, township, "attachment_ids");
 
   const navigate = useNavigate();
 
@@ -72,7 +86,7 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
               className="cursor-pointer rounded-md border border-[color:var(--color-yellow-500)] px-2 py-2 text-[color:var(--color-yellow-500)] shadow-md"
               onClick={() =>
                 navigate(`/update-customer/${customerDetail?.id}`, {
-                  state: customerDetail,
+                  state: { customerDetail, townshipId: township?.id },
                 })
               }
             >
@@ -123,6 +137,8 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
               </p>
               <textarea
                 name="reason"
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
                 id="reason"
                 className="mt-2 h-[100px] w-full rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
                 placeholder="Reason for customer profile deletion"

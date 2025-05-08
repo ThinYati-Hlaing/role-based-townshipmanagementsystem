@@ -72,7 +72,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
 
   return (
     <>
-      <div className="mb-4 w-full">
+      <div className="w-full">
         {" "}
         <input
           type="text"
