@@ -55,6 +55,7 @@ import approveLocationMapMarker from "../assets/images/icon/approveLocationMap.s
 import approveCustomerLocationMapMarker from "../assets/images/icon/approveCustomerLocationMap.svg";
 import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApprovalLocationMap.svg";
 import circleLocationMapMarker from "../assets/images/icon/circle.svg"
+import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
 interface Icons {
   // noPhoto: string;
@@ -108,6 +109,7 @@ interface Icons {
   approveLocationMapMarker: string;
   approveCustomerLocationMapMarker: string;
   WithApprovalCustomerLocationMapMarker: string;
+  approvelLocationMapMarker: string;
   circleLocationMapMarker: string;
 }
 
@@ -163,6 +165,7 @@ const icons: Icons = {
   approveLocationMapMarker,
   approveCustomerLocationMapMarker,
   WithApprovalCustomerLocationMapMarker,
+  approvelLocationMapMarker,
   circleLocationMapMarker
 };
 

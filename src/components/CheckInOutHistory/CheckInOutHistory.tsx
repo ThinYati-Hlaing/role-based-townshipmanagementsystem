@@ -1,27 +1,10 @@
 import { useGetCheckInOutApprovalQuery } from "@/services/endpoints/checkInOutApproval.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
-import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
 
-const mapContainerStyle = {
-  width: "400px",
-  height: "200px",
-};
-
-const defaultCenter = {
-  lat: 16.8409, // Default latitude (Yangon, Myanmar)
-  lng: 96.1735,
-};
-
-interface MapComponentProps {
-  setMapLocation: (lat: number, lng: number) => void;
-}
-
-const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
@@ -77,6 +60,22 @@ const CheckInOutHistory = () => {
   const handleOpenModal = (data: any) => {
     setModalToggle(modalOpen);
     setModalData(data);
+  };
+
+  const formatDateTime = (dateTimeString: string | undefined): string => {
+    if (!dateTimeString) return "";
+
+    const date = new Date(dateTimeString);
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are 0-indexed
+    const year = date.getFullYear();
+
+    let hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, "0");
+    const ampm = hours >= 12 ? "pm" : "am";
+    hours = hours % 12 || 12; // Convert to 12-hour format
+
+    return `${day}.${month}.${year} (${hours}:${minutes} ${ampm})`;
   };
 
   return (
@@ -150,13 +149,28 @@ const CheckInOutHistory = () => {
                   {pendingreq?.task?.name}
                 </td>
                 <td className="border border-gray-300 p-3">
-                  {pendingreq?.type}
+                  {(pendingreq?.type
+                    ?.replace(/_/g, " ")
+                    .replace(/\b\w/g, (char: string) => char.toUpperCase()) ||
+                    "") + (pendingreq?.with_approval ? " (with approval)" : "")}
+                </td>
+                <td className="border border-gray-300 p-3 flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      pendingreq?.approval_status === "approved"
+                        ? "bg-green-500"
+                        : pendingreq?.approval_status === "pending"
+                          ? "bg-orange-400"
+                          : "bg-red-600"
+                    }`}
+                  ></span>
+                  {pendingreq?.approval_status?.replace(
+                    /\b\w/g,
+                    (char: string) => char.toUpperCase()
+                  )}
                 </td>
                 <td className="border border-gray-300 p-3">
-                  {pendingreq?.approval_status}
-                </td>
-                <td className="border border-gray-300 p-3">
-                  {pendingreq?.time}
+                  {formatDateTime(pendingreq?.time)}
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div

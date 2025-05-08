@@ -2,15 +2,8 @@ import { useState } from "react";
 import search from "../../assets/images/icon/SearchIcon.svg";
 import discussionIcon from "../../assets/images/icon/discussion.svg";
 import editIcon from "../../assets/images/icon/edit.svg";
-import {
-  useCreateKnowledgeMutation,
-  useGetKnowledgeListDetailQuery,
-  useGetKnowledgeListQuery,
-  useUpdateKnowledgeMutation,
-} from "@/services/endpoints/knowledge.api";
-import { data } from "react-router-dom";
+import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
-import { KnowledgeListsType } from "@/types/knowledgeSharing";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
@@ -18,7 +11,6 @@ const KnowledgeSharing = () => {
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
     "create"
   );
-  // const [editItem, setEditItem] = useState<KnowledgeListsType | null>(null);
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
 
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
@@ -61,7 +53,6 @@ const KnowledgeSharing = () => {
         >
           Create
         </button>
-        {/* </div> */}
       </div>
 
       {/* Table */}

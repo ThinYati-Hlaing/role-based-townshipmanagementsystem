@@ -29,6 +29,22 @@ const CheckInOutApproval = () => {
     setSearchParams({ status });
   }, [status, setSearchParams]);
 
+  const formatDateTime = (dateTimeString: string | undefined): string => {
+    if (!dateTimeString) return "";
+
+    const date = new Date(dateTimeString);
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are 0-indexed
+    const year = date.getFullYear();
+
+    let hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, "0");
+    const ampm = hours >= 12 ? "pm" : "am";
+    hours = hours % 12 || 12; // Convert to 12-hour format
+
+    return `${day}.${month}.${year} (${hours}:${minutes} ${ampm})`;
+  };
+
   return (
     <div className="flex flex-col w-full px-3">
       <div className="flex flex-col justify-center bg-[#F5F5F5] px-3">
@@ -70,16 +86,20 @@ const CheckInOutApproval = () => {
                   <td className="border border-gray-300 p-3">{index + 1}</td>
                   <td className="border border-gray-300 p-3">
                     {pendingreq?.employee?.name}
-                    <div className="text-gray-500">{pendingreq.type}</div>
+                    <div className="text-gray-500 text-sm">
+                      {pendingreq?.employee?.user_role?.name}
+                    </div>
                   </td>
                   <td className="border border-gray-300 p-3">
                     {pendingreq?.customer?.name}
                   </td>
                   <td className="border border-gray-300 p-3">
-                    {pendingreq?.type}
+                    {pendingreq?.type
+                      ?.replace(/_/g, " ")
+                      .replace(/\b\w/g, (char: string) => char.toUpperCase())}
                   </td>
                   <td className="border border-gray-300 p-3">
-                    {pendingreq?.time}
+                    {formatDateTime(pendingreq?.time)}
                   </td>
                   <td className="border border-gray-300 text-center">
                     <Link

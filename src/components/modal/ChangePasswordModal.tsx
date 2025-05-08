@@ -103,7 +103,7 @@ const ChangePasswordModal = ({
                   })}
                 />
                 <div
-                  className={`absolute right-3 items-center transform -translate-y-1/2${errors.currentPassword ? " top-1/3" : " top-1/2"}`}
+                  className={`absolute right-3 items-center transform -translate-y-1/2 ${errors.currentPassword ? " top-1/3" : " top-1/2"}`}
                 >
                   {showCurrentPassword ? (
                     <Eye
