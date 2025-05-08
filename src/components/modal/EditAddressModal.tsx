@@ -73,7 +73,11 @@ const EditAddressModal: React.FC<handleAddressEditProps> = ({
         <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
           <AddressMap
             setMapLocation={(lat: any, lng: any) =>
-              setAddress("latitude", `${lat}, ${lng}`)
+              setAddress({
+                ...address,
+                latitude: lat,
+                longitude: lng,
+              })
             }
           />
         </div>

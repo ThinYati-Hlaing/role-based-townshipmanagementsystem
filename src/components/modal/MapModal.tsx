@@ -8,6 +8,7 @@ interface MapModalProps {
 }
 
 const MapModal: React.FC<MapModalProps> = ({ lat, lng, onClose }) => {
+  console.log(lat, lng, "latlng");
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
       <div className="relative h-[90vh] w-[70vw] rounded-lg bg-white p-2 shadow-lg">

@@ -3,6 +3,7 @@ import localIcon from "../../assets/index";
 import {
   useGetCustomerDetailQuery,
   useDeleteCustomerMutation,
+  useDeleteCustomerLocationMutation,
 } from "../../services/endpoints/customer.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
 
@@ -12,6 +13,8 @@ import {
   CustomerDetailBanner,
   CustomerRelatedTasks,
   EditAddressModal,
+  DeleteAddressModal,
+  MapModal,
 } from "../../components/index";
 
 interface CustomerLocation {
@@ -31,11 +34,14 @@ export default function CustomerDetail() {
   const [showAddressTable, setShowAddressTable] = useState(false);
   const [createAddressModal, setCreateAddressModal] = useState(false);
   const [editAddressModal, setEditAddressModal] = useState(false);
+  const [deleteAddressModal, setDeleteAddressModal] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<CustomerLocation>();
+  const [viewAddressModal, setViewAddressModal] = useState(false);
+
   const [reason, setReason] = useState("");
   const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
   const customerLocations = customerDetail?.location?.map((loc: any) => loc);
-  console.log(customerDetail, customerLocations, "customerDetail");
+  console.log(customerDetail?.id, customerLocations, "customerDetail");
 
   const taskParams = {
     // page_no: 1,
@@ -61,11 +67,13 @@ export default function CustomerDetail() {
   const [deleteCustomer] = useDeleteCustomerMutation();
 
   const customerDeleteHandler = async () => {
+    const body = {
+      reason,
+      customer_id: customerDetail.id,
+    };
+    console.log(body, "body");
     try {
-      const response = await deleteCustomer({
-        reason,
-        customer_id: customerDetail.id,
-      }).unwrap();
+      const response = await deleteCustomer({ data: body }).unwrap();
 
       if (response?.success) {
         setCustomerDeleteModal(false);
@@ -76,12 +84,26 @@ export default function CustomerDetail() {
       console.error("Delete error:", err);
     }
   };
-
   const handleCreateAddressModal = () => {
     setShowAddressTable(false);
     setCreateAddressModal(true);
   };
+  const [deleteCustomerLocation] = useDeleteCustomerLocationMutation();
 
+  const handleAddressDelete = async () => {
+    try {
+      const response = await deleteCustomerLocation({
+        id: selectedAddress?.id,
+      }).unwrap();
+      if (response?.success) {
+        setDeleteAddressModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
+  };
   return (
     <div className="p-4">
       <div className="mb-2 flex flex-row items-center justify-start gap-4">
@@ -98,6 +120,8 @@ export default function CustomerDetail() {
           customerDeleteModal={customerDeleteModal}
           setCustomerDeleteModal={setCustomerDeleteModal}
           customerDeleteHandler={customerDeleteHandler}
+          reason={reason}
+          setReason={setReason}
         />
       </div>
       <div
@@ -154,6 +178,9 @@ export default function CustomerDetail() {
                           width={20}
                           height={20}
                           className="cursor-pointer"
+                          onClick={() => {
+                            setViewAddressModal(true);
+                          }}
                         />
                         <img
                           src={localIcon.customerAddressEdit}
@@ -170,6 +197,10 @@ export default function CustomerDetail() {
                           width={20}
                           height={20}
                           className="cursor-pointer"
+                          onClick={() => {
+                            setDeleteAddressModal(true);
+                            setSelectedAddress(location);
+                          }}
                         />
                       </div>
                     </td>
@@ -214,6 +245,21 @@ export default function CustomerDetail() {
           <CustomerRelatedTasks tasks={doneTasks} title="Done" />
         </div>
       </div>
+      {deleteAddressModal && (
+        <DeleteAddressModal
+          title="Delete address"
+          description="Are you sure you want to delete this address?"
+          setDeleteAddressModal={setDeleteAddressModal}
+          handleAddressDelete={handleAddressDelete}
+        />
+      )}
+      {viewAddressModal && (
+        <MapModal
+          lat={customerLocations?.map((loc: any) => loc.latitude)}
+          lng={customerLocations?.map((loc: any) => loc.longitude)}
+          onClose={() => setViewAddressModal(false)}
+        />
+      )}
     </div>
   );
 }

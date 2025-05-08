@@ -1,4 +1,3 @@
-import { CreateCustomer } from "@/pages";
 import { baseApi } from "../../api/baseApi";
 import { revalidate } from "../../services/revalidate";
 
@@ -12,17 +11,28 @@ export const customerApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [revalidate.customer],
     }),
+    updateCustomer: builder.mutation({
+      query: (data) => ({
+        url: `/customer/${data?.id}`,
+        method: "PUT",
+        body: data?.data,
+      }),
+      invalidatesTags: [revalidate.customer],
+    }),
     getCustomerLists: builder.query({
       query: (data) => ({
         url: `/work/township/${data?.township_id}/customer`,
         method: "GET",
         params: data?.params,
       }),
+      providesTags: [revalidate.customer],
     }),
+
     deleteCustomer: builder.mutation({
-      query: () => ({
+      query: (data) => ({
         url: `/customer/delete_request`,
-        method: "DELETE",
+        method: "POST",
+        body: data?.data,
       }),
       invalidatesTags: [revalidate.customer],
     }),
@@ -31,12 +41,14 @@ export const customerApi = baseApi.injectEndpoints({
         url: `/customer/type`,
         method: "GET",
       }),
+      providesTags: [revalidate.customer],
     }),
     getCropLists: builder.query({
       query: () => ({
         url: `customer/type_of_crop`,
         method: "GET",
       }),
+      providesTags: [revalidate.customer],
     }),
     getCustomerLocation: builder.query({
       query: (data) => ({
@@ -62,6 +74,13 @@ export const customerApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [revalidate.customer],
     }),
+    deleteCustomerLocation: builder.mutation({
+      query: (data) => ({
+        url: `customer/location/${data?.id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [revalidate.customer],
+    }),
     getCustomerDetail: builder.query({
       query: (data) => ({
         url: `customer/${data?.id}`,
@@ -75,12 +94,14 @@ export const customerApi = baseApi.injectEndpoints({
         url: `customer/type`,
         method: "GET",
       }),
+      providesTags: [revalidate.customer],
     }),
   }),
 });
 
 export const {
   useCreateCustomerMutation,
+  useUpdateCustomerMutation,
   useGetCustomerListsQuery,
   useDeleteCustomerMutation,
   useGetCustomerTypeListsQuery,
@@ -88,6 +109,7 @@ export const {
   useGetCustomerLocationQuery,
   useCreateCustomerLocationMutation,
   useUpdateCustomerLocationMutation,
+  useDeleteCustomerLocationMutation,
   useGetCustomerDetailQuery,
   useGetCustomerTypeListQuery,
 } = customerApi;

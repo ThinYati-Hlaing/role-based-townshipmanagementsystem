@@ -67,13 +67,11 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       }).unwrap();
       const updatedPhotos = photo.filter((_, i) => i !== index);
       setPhoto(updatedPhotos);
-    } catch (err) {
-      //   toast.error(err.response?.data?.message || 'Delete failed');
-    }
+    } catch (err) {}
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="mt-4 mb-4 flex flex-col gap-2">
       {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (

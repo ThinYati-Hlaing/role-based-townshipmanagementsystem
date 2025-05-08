@@ -122,6 +122,7 @@ export default function Customers() {
   });
 
   const customerData = customerList?.data;
+  console.log(customerData, "customerData");
 
   const { data: customerTypeList } = useGetCustomerTypeListsQuery({});
   const typeOptions =
@@ -302,8 +303,20 @@ export default function Customers() {
                     height={40}
                   />
                   <div key={customer.id}>
-                    <div>
-                      {customer?.name} ({customer?.type?.name})
+                    <div className="flex flex-row items-center space-x-8">
+                      <div>
+                        <span>{customer?.name}</span>
+                        <span>({customer?.type?.name})</span>
+                      </div>
+
+                      {customer?.delete_request_status === true && (
+                        <div className="flex flex-row items-center gap-2">
+                          <div className="h-2 w-3 rounded-full bg-[var(--color-red-500)]"></div>
+                          <span className="body-3 text-sm text-[var(--color-neutral-500)]">
+                            Delete Requested
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div>{customer?.phone}</div>
                     <p>

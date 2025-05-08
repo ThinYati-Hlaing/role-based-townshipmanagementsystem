@@ -3,6 +3,7 @@ import localIcon from "../../assets/index";
 import {
   useGetCustomerTypeListQuery,
   useGetCropListsQuery,
+  useUpdateCustomerMutation,
 } from "../../services/endpoints/customer.api";
 import {
   useGetNrcTypeQuery,
@@ -23,9 +24,7 @@ import AddressMap from "../../components/Map/AddressMap";
 export default function UpdateCustomer() {
   const navigate = useNavigate();
   const location = useLocation();
-  const customerDetail = location.state;
-  console.log(customerDetail, "customerDetail in update customer");
-  //   const townshipId = location.state?.townshipId;
+  const customerDetail = location.state?.customerDetail;
 
   const [customerName, setCustomerName] = useState<string>(
     customerDetail?.name,
@@ -61,16 +60,28 @@ export default function UpdateCustomer() {
     | undefined
   >({ lat: Number(latitude), lng: Number(longitude) });
 
-  const [customerTypeSelected, setCustomerTypeSelected] = useState<
-    { label: string; value: number }[]
-  >(
+  // const [customerTypeSelected, setCustomerTypeSelected] = useState<
+  //   { label: string; value: number }[]
+  // >(
+  //   customerDetail?.type?.length
+  //     ? customerDetail.type.map((t: any) => ({
+  //         label: t.type_name,
+  //         value: t.id,
+  //       }))
+  //     : [],
+  // );
+  const [customerTypeSelected, setCustomerTypeSelected] = useState<{
+    label: string;
+    value: number;
+  } | null>(
     customerDetail?.type?.length
-      ? customerDetail.type.map((t: any) => ({
-          label: t.type_name,
-          value: t.id,
-        }))
-      : [],
+      ? {
+          label: customerDetail.type[0].type_name,
+          value: customerDetail.type[0].id,
+        }
+      : null,
   );
+
   const [nrcTypeSelected, setNrcTypeSelected] = useState<{
     label: string;
     value: number;
@@ -152,6 +163,65 @@ export default function UpdateCustomer() {
       value: crop.id,
     })) || [];
 
+  const [updateCustomer] = useUpdateCustomerMutation();
+
+  const handleUpdateCustomer = async () => {
+    // const payload = {
+    //   // id: customerDetail?.id,
+    //   name: customerName,
+    //   type_id: customerTypeSelected?.value,
+    //   nrc_type_id: nrcTypeSelected?.value,
+    //   township_code_id: nrcTownshipSelected?.value,
+    //   state_code_id: nrcListSelected?.value,
+    //   nrc_no: parseInt(nrcNumber),
+    //   phone: phone1,
+    //   phone_2: phone2,
+    //   supplier: supplierCompanies,
+    //   land_area: acre,
+    //   crops: cropSelected.map((item) => item.value),
+    //   remark: remark,
+    //   // location_title: addressTitle,
+    //   // location_address: address,
+    //   // location_latitude: mapLocation?.lat?.toString() || "0.0",
+    //   // location_longitude: mapLocation?.lng?.toString() || "0.0",
+    //   // village_group: town,
+    //   // village: province,
+    //   // township_id: townshipId,
+    // };
+    try {
+      const response = await updateCustomer({
+        id: customerDetail?.id,
+        data: {
+          name: customerName,
+          type_id: customerTypeSelected?.value,
+          nrc_type_id: nrcTypeSelected?.value,
+          township_code_id: nrcTownshipSelected?.value,
+          state_code_id: nrcListSelected?.value,
+          nrc_no: parseInt(nrcNumber),
+          phone: phone1,
+          phone_2: phone2,
+          supplier: supplierCompanies,
+          land_area: acre,
+          crops: cropSelected.map((item) => item.value),
+          remark: remark,
+          location_title: addressTitle,
+          location_address: address,
+          location_latitude: mapLocation?.lat?.toString() || "0.0",
+          location_longitude: mapLocation?.lng?.toString() || "0.0",
+          village_group: town,
+          village: province,
+        },
+      }).unwrap();
+      if (response?.success === true) {
+        navigate("/customers");
+      } else {
+        console.log(response, "responseeee");
+      }
+    } catch (error) {
+      console.error("Error creating plan:", error);
+    }
+  };
+
   return (
     <div className="p-4">
       <div className="mb-2 flex flex-row items-center justify-start gap-4">
@@ -191,9 +261,9 @@ export default function UpdateCustomer() {
           <OneSelect
             placeholder="Customer Type"
             options={customerTypeOptions}
-            selected={customerTypeSelected[0] || null}
+            selected={customerTypeSelected || null}
             onSelect={handleTypeSelect}
-            onRemove={() => setCustomerTypeSelected([])}
+            onRemove={() => setCustomerTypeSelected(null)}
           />
           <div className="mt-2 mb-2 flex w-full flex-row items-center space-x-4">
             <div className="w-[15%]">
@@ -368,7 +438,10 @@ export default function UpdateCustomer() {
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             placeholder="Province (optional)"
           />
-          <button className="cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white">
+          <button
+            className="cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white"
+            onClick={handleUpdateCustomer}
+          >
             Save
           </button>
         </div>
