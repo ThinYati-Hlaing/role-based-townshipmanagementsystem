@@ -12,11 +12,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import useAuth from "../../hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import { useState } from "react";
-// import toast from "react-hot-toast";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
+
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const { isAuthenticated } = useAuth();
   const [login] = useLazyLoginQuery();
@@ -39,8 +40,16 @@ export default function LoginPage() {
       if (res) {
         await getUser({}).unwrap();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
+      if (
+        error?.error?.status === 400 &&
+        error?.error?.data?.success === false
+      ) {
+        setErrorMessage("Username or password is incorrect.");
+      } else {
+        setErrorMessage("An unexpected error occurred. Please try again.");
+      }
     }
   };
   if (isAuthenticated) {
@@ -59,6 +68,9 @@ export default function LoginPage() {
             onSubmit={handleSubmit(handleLogin)}
             className="w-full max-w-sm"
           >
+            {errorMessage && (
+              <p className="mb-3 text-center text-red-500">{errorMessage}</p>
+            )}
             <input
               type="text"
               placeholder="Username"
@@ -100,6 +112,7 @@ export default function LoginPage() {
             <div className="mt-3 text-center text-gray-600">
               Forgot password?
               <button
+                type="button"
                 onClick={() => setForgotPasswordModal(true)}
                 className="ml-1 cursor-pointer text-[#0000F4] underline"
               >
@@ -123,6 +136,7 @@ export default function LoginPage() {
               </a>
             </p>
             <button
+              type="button"
               onClick={() => setForgotPasswordModal(false)}
               className="mt-3 w-full cursor-pointer rounded-md border-2 border-[#DDDDDD] px-4 py-2 shadow-md"
             >

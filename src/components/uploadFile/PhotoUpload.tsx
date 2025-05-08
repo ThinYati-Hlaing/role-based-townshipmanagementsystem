@@ -31,10 +31,8 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
-  // const access_token = localStorage.getItem("access-token") || "";
   const { access_token } = useAuth();
 
-  // const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -57,7 +55,6 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       setPhoto(onePhoto ? [newPhoto] : [...(photo || []), newPhoto]);
       // toast.success(response.message);
     } catch (err) {
-      // toast.error("Upload failed");
       console.error("Upload failed", err);
     }
   };
@@ -135,6 +132,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               }}
             >
               <button
+                type="button"
                 onClick={() => handleDelete(index, data)}
                 style={{
                   position: "absolute",
@@ -173,7 +171,9 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               alt=""
               className="h-6 w-6 cursor-pointer"
             />
-            <button className="cursor-pointer">File Upload</button>
+            <button type="button" className="cursor-pointer">
+              File Upload
+            </button>
           </div>
         </div>
       )}

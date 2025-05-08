@@ -57,6 +57,8 @@ import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApp
 import circleLocationMapMarker from "../assets/images/icon/circle.svg";
 
 import profile from "../assets/img/icons/customer/profile.svg";
+// import circleLocationMapMarker from "../assets/images/icon/circle.svg"
+import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
 interface Icons {
   // noPhoto: string;

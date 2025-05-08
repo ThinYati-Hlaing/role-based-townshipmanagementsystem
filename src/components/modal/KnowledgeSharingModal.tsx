@@ -120,7 +120,7 @@ const KnowledgeSharingModal = ({
                             ? " ${initialData.title}"
                             : " Knowledge Sharing"} */}
                 </h2>
-                <button onClick={onClose}>
+                <button type="button" onClick={onClose}>
                   <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
@@ -157,7 +157,7 @@ const KnowledgeSharingModal = ({
                 <PhotoUpload
                   photo={photos}
                   setPhoto={setPhotos}
-                  onePhoto={true}
+                  onePhoto={true || false}
                   filename="task_file"
                 />
                 {/* Buttons */}
@@ -181,21 +181,23 @@ const KnowledgeSharingModal = ({
             </div>
           ) : null}
           {mode === "view" && knowledgeListsDetails && (
-            <div className="w-[400px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
-              <div className="mb-2 flex items-center justify-between">
-                <h2 className="font-semibol text-lg">
+            <div className="w-[400px] h-[450px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+              <div className="mb-2 flex items-center justify-between mt-3">
+                <p className="text-lg font-semibold ">
                   {knowledgeListsDetails?.title}
-                </h2>
-                <button onClick={onClose}>
+                </p>
+                <button type="button" onClick={onClose} className="self-start">
                   <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
-              <p>{knowledgeListsDetails?.description}</p>
+              <div className="max-h-40 overflow-y-auto">
+                {knowledgeListsDetails?.description}
+              </div>
               <div>{`Created By - ${knowledgeListsDetails?.created_by?.name}`}</div>
               <div>{`Date - ${knowledgeListsDetails?.create_date}`}</div>
               <div className="mt-2 mb-4 flex w-[20%] flex-col gap-2 rounded border border-gray-300">
                 <img
-                  className="w-full object-cover"
+                  className="w-full h-20 object-cover"
                   src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
                   alt="image"
                 />
