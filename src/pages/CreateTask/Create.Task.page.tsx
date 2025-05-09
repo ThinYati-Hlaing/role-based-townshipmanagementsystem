@@ -1,28 +1,33 @@
 import LocalIcon from "../../assets/index";
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Breadcrumb } from "../index";
 import {
   CustomDropdown,
   MultipleSelect,
   SingleSelect,
   PhotoUpload,
+  MapModal,
 } from "../../components/index";
 import { Link, useLocation } from "react-router-dom";
-import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
+import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 import {
   useGetCustomerListsQuery,
   useGetCustomerLocationQuery,
-} from "@/services/endpoints/customer.api";
-import MapModal from "@/components/modal/MapModal";
-import { useCreateTaskMutation } from "@/services/endpoints/task.api";
+} from "../../services/endpoints/customer.api";
+import { useCreateTaskMutation } from "../../services/endpoints/task.api";
 import { useNavigate } from "react-router-dom";
-import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "My Tasks", path: "/team-task" },
   { label: "Create", path: "/create" },
 ];
+
+type UploadedPhoto = {
+  file: File;
+  id: string;
+};
 
 export default function Create() {
   const location = useLocation();
@@ -38,7 +43,8 @@ export default function Create() {
   const [date, startDate] = React.useState<string>("");
 
   const [personName, setPersonName] = React.useState<number[]>([]);
-  const [customerName, setCustomerName] = React.useState<any[] | []>([]);
+  const [customerName, setCustomerName] = React.useState<number>();
+  console.log(customerName, "customerName");
   const [address, setAddress] = React.useState<any>();
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     null,
@@ -46,13 +52,16 @@ export default function Create() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
-  const [photos, setPhotos] = useState<File[]>([]);
+  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
   const [mapCoordinates, setMapCoordinates] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  console.log(showSuccessModal, "showSuccessModal");
+
   const navigate = useNavigate();
 
   const openMapModal = (lat: number, lng: number) => {
@@ -74,7 +83,6 @@ export default function Create() {
     params: customerParams,
     township_id: townshipId ? townshipId : "all",
   });
-  console.log(customerList, "customerList");
 
   const customerLocationParams = {
     page_no: 1,
@@ -84,7 +92,6 @@ export default function Create() {
     township_id: townshipId ? townshipId : "all",
     params: customerLocationParams,
   });
-  console.log(customerLocation, "locationnnnn");
 
   const filteredCustomerLocations = customerLocation?.filter(
     (loc: any) => loc.customer?.id === customerName,
@@ -108,6 +115,32 @@ export default function Create() {
 
   const [createTask] = useCreateTaskMutation();
   const handleCreateTask = async () => {
+    const newErrors: { [key: string]: string } = {};
+
+    if (!title) {
+      newErrors.title = "Title is required";
+    }
+    if (!description) {
+      newErrors.description = "Description is required";
+    }
+    if (!date) {
+      newErrors.date = "Date is required";
+    }
+    if (!personName.length) {
+      newErrors.personName = "Assignee is required";
+    }
+    if (!customerName) {
+      newErrors.customerName = "Customer is required";
+    }
+    if (!address) {
+      newErrors.address = "Address is required";
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     const body = {
       title,
       description,
@@ -133,6 +166,13 @@ export default function Create() {
       console.error("Task creation failed:", error);
     }
   };
+  const isFormValid =
+    title.trim() !== "" &&
+    description.trim() !== "" &&
+    date.trim() !== "" &&
+    personName.length > 0 &&
+    !!customerName &&
+    address?.trim() !== "";
 
   return (
     <>
@@ -173,6 +213,7 @@ export default function Create() {
               placeholder="Start Date(Optional)"
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
+            {errors.date && <span className="text-red-500">{errors.date}</span>}
           </div>
           <div className="mb-4">
             <input
@@ -184,6 +225,9 @@ export default function Create() {
               placeholder="Title *"
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
+            {errors.title && (
+              <span className="text-red-500">{errors.title}</span>
+            )}
           </div>
           <div className="mb-4">
             <textarea
@@ -194,23 +238,32 @@ export default function Create() {
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
               placeholder="Tasks *"
             ></textarea>
+            {errors.description && (
+              <span className="text-red-500">{errors.description}</span>
+            )}
           </div>
-          <div className="mb-4 flex w-full flex-row gap-2">
-            <MultipleSelect
-              options={employeeList?.data}
-              selectedValues={personName}
-              setSelectedValues={setPersonName}
-              isModalOpen={isModalOpen}
-              setIsModalOpen={setIsModalOpen}
-              setAddressModalVisible={setAddressModalVisible}
-            />
-            <input
-              type="button"
-              value="Self Assign"
-              className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
-              onClick={handleSelfAssign}
-            />
+          <div className="mb-4">
+            <div className="flex w-full flex-row gap-2">
+              <MultipleSelect
+                options={employeeList?.data}
+                selectedValues={personName}
+                setSelectedValues={setPersonName}
+                isModalOpen={isModalOpen}
+                setIsModalOpen={setIsModalOpen}
+                setAddressModalVisible={setAddressModalVisible}
+              />
+              <input
+                type="button"
+                value="Self Assign"
+                className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+                onClick={handleSelfAssign}
+              />
+            </div>
+            {errors.personName && (
+              <span className="text-red-500">{errors.personName}</span>
+            )}
           </div>
+
           <div className="mb-4 w-full">
             <SingleSelect
               options={customerList?.data}
@@ -220,12 +273,15 @@ export default function Create() {
               setIsModalOpen={setCustomerModalVisible}
               setAddressModalVisible={setAddressModalVisible}
             />
+            {errors.customerName && (
+              <span className="text-red-500">{errors.customerName}</span>
+            )}
           </div>
-          <div className="mb-4 w-full">
+          <div className="w-full">
             <CustomDropdown
               addresses={filteredCustomerLocations}
+              customerId={customerName}
               title={address}
-              // setTitle={setAddress}
               setTitle={(name: string, id: number) => {
                 setAddress(name);
                 setCustomerLocationId(id);
@@ -237,6 +293,9 @@ export default function Create() {
               onViewMap={openMapModal}
             />
           </div>
+          {errors.address && (
+            <span className="text-red-500">{errors.address}</span>
+          )}
           <PhotoUpload
             photo={photos}
             setPhoto={setPhotos}
@@ -247,8 +306,9 @@ export default function Create() {
             <input
               type="button"
               value="Create Task"
+              disabled={!isFormValid}
               onClick={handleCreateTask}
-              className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
+              className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
             />
           </div>
         </div>

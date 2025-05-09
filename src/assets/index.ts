@@ -54,7 +54,10 @@ import customMarker from "../assets/img/icons/icons-in-map/customMarker.svg";
 import approveLocationMapMarker from "../assets/images/icon/approveLocationMap.svg";
 import approveCustomerLocationMapMarker from "../assets/images/icon/approveCustomerLocationMap.svg";
 import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApprovalLocationMap.svg";
-import circleLocationMapMarker from "../assets/images/icon/circle.svg"
+import circleLocationMapMarker from "../assets/images/icon/circle.svg";
+
+import profile from "../assets/img/icons/customer/profile.svg";
+// import circleLocationMapMarker from "../assets/images/icon/circle.svg"
 import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
 interface Icons {
@@ -106,10 +109,10 @@ interface Icons {
   customerLocation: string;
   customerAddressEdit: string;
   customerAddressDelete: string;
+  profile: string;
   approveLocationMapMarker: string;
   approveCustomerLocationMapMarker: string;
   WithApprovalCustomerLocationMapMarker: string;
-  approvelLocationMapMarker: string;
   circleLocationMapMarker: string;
 }
 
@@ -162,11 +165,11 @@ const icons: Icons = {
   customerLocation,
   customerAddressEdit,
   customerAddressDelete,
+  profile,
   approveLocationMapMarker,
   approveCustomerLocationMapMarker,
   WithApprovalCustomerLocationMapMarker,
-  approvelLocationMapMarker,
-  circleLocationMapMarker
+  circleLocationMapMarker,
 };
 
 export default icons;

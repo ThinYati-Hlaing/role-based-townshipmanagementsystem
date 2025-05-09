@@ -1,14 +1,32 @@
 import { useParams } from "react-router-dom";
-import { useGetCustomerDetailQuery } from "@/services/endpoints/customer.api";
 import localIcon from "../../assets/index";
-import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
+import {
+  useGetCustomerDetailQuery,
+  useDeleteCustomerMutation,
+  useDeleteCustomerLocationMutation,
+} from "../../services/endpoints/customer.api";
+import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
+
 import { useState } from "react";
 import {
   CreateAddressModal,
   CustomerDetailBanner,
   CustomerRelatedTasks,
   EditAddressModal,
-} from "@/components/index";
+  DeleteAddressModal,
+  MapModal,
+} from "../../components/index";
+
+interface CustomerLocation {
+  id: number;
+  location_name: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  village: string;
+  village_group: string;
+  geofencing_radius: number;
+}
 
 export default function CustomerDetail() {
   const { id } = useParams();
@@ -16,8 +34,14 @@ export default function CustomerDetail() {
   const [showAddressTable, setShowAddressTable] = useState(false);
   const [createAddressModal, setCreateAddressModal] = useState(false);
   const [editAddressModal, setEditAddressModal] = useState(false);
+  const [deleteAddressModal, setDeleteAddressModal] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState<CustomerLocation>();
+  const [viewAddressModal, setViewAddressModal] = useState(false);
 
+  const [reason, setReason] = useState("");
   const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
+  const customerLocations = customerDetail?.location?.map((loc: any) => loc);
+  console.log(customerDetail?.id, customerLocations, "customerDetail");
 
   const taskParams = {
     // page_no: 1,
@@ -29,7 +53,6 @@ export default function CustomerDetail() {
     id: "all",
     params: taskParams,
   });
-  console.log(taskList?.data, "taskList....");
 
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do",
@@ -41,15 +64,46 @@ export default function CustomerDetail() {
     (task: any) => task.status === "done",
   );
 
-  const customerDeleteHandler = () => {
-    setCustomerDeleteModal(true);
-  };
+  const [deleteCustomer] = useDeleteCustomerMutation();
 
+  const customerDeleteHandler = async () => {
+    const body = {
+      reason,
+      customer_id: customerDetail.id,
+    };
+    console.log(body, "body");
+    try {
+      const response = await deleteCustomer({ data: body }).unwrap();
+
+      if (response?.success) {
+        setCustomerDeleteModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
+  };
   const handleCreateAddressModal = () => {
     setShowAddressTable(false);
     setCreateAddressModal(true);
   };
+  const [deleteCustomerLocation] = useDeleteCustomerLocationMutation();
 
+  const handleAddressDelete = async () => {
+    try {
+      const response = await deleteCustomerLocation({
+        id: selectedAddress?.id,
+      }).unwrap();
+      if (response?.success) {
+        setDeleteAddressModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
+  };
   return (
     <div className="p-4">
       <div className="mb-2 flex flex-row items-center justify-start gap-4">
@@ -66,6 +120,8 @@ export default function CustomerDetail() {
           customerDeleteModal={customerDeleteModal}
           setCustomerDeleteModal={setCustomerDeleteModal}
           customerDeleteHandler={customerDeleteHandler}
+          reason={reason}
+          setReason={setReason}
         />
       </div>
       <div
@@ -103,45 +159,53 @@ export default function CustomerDetail() {
               </tr>
             </thead>
             <tbody>
-              {customerDetail?.location?.length > 0 ? (
-                customerDetail?.location?.map(
-                  (location: any, index: number) => (
-                    <tr key={location.id}>
-                      <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
-                        {index + 1}
-                      </td>
-                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                        {location?.title}
-                      </td>
-                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                        {location?.address}
-                      </td>
-                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                        <div className="flex flex-row items-center justify-start gap-4">
-                          <img
-                            src={localIcon.customerLocation}
-                            width={20}
-                            height={20}
-                            className="cursor-pointer"
-                          />
-                          <img
-                            src={localIcon.customerAddressEdit}
-                            width={20}
-                            height={20}
-                            className="cursor-pointer"
-                            onClick={() => setEditAddressModal(true)}
-                          />
-                          <img
-                            src={localIcon.customerAddressDelete}
-                            width={20}
-                            height={20}
-                            className="cursor-pointer"
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  ),
-                )
+              {customerLocations?.length > 0 ? (
+                customerLocations.map((location: any, index: number) => (
+                  <tr key={location.id}>
+                    <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
+                      {index + 1}
+                    </td>
+                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                      {location?.title}
+                    </td>
+                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                      {location?.address}
+                    </td>
+                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                      <div className="flex flex-row items-center justify-start gap-4">
+                        <img
+                          src={localIcon.customerLocation}
+                          width={20}
+                          height={20}
+                          className="cursor-pointer"
+                          onClick={() => {
+                            setViewAddressModal(true);
+                          }}
+                        />
+                        <img
+                          src={localIcon.customerAddressEdit}
+                          width={20}
+                          height={20}
+                          className="cursor-pointer"
+                          onClick={() => {
+                            setEditAddressModal(true);
+                            setSelectedAddress(location);
+                          }}
+                        />
+                        <img
+                          src={localIcon.customerAddressDelete}
+                          width={20}
+                          height={20}
+                          className="cursor-pointer"
+                          onClick={() => {
+                            setDeleteAddressModal(true);
+                            setSelectedAddress(location);
+                          }}
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))
               ) : (
                 <tr>
                   <td
@@ -157,10 +221,17 @@ export default function CustomerDetail() {
         </div>
       )}
       {createAddressModal && (
-        <CreateAddressModal setCreateAddressModal={setCreateAddressModal} />
+        <CreateAddressModal
+          setCreateAddressModal={setCreateAddressModal}
+          customerId={id}
+        />
       )}
       {editAddressModal && (
-        <EditAddressModal setEditAddressModal={setEditAddressModal} />
+        <EditAddressModal
+          setEditAddressModal={setEditAddressModal}
+          address={selectedAddress}
+          setAddress={setSelectedAddress}
+        />
       )}
       <span className="sub-title-3 font-bold">Customer Tasks</span>
       <div className="mt-4 flex flex-row gap-4">
@@ -174,6 +245,21 @@ export default function CustomerDetail() {
           <CustomerRelatedTasks tasks={doneTasks} title="Done" />
         </div>
       </div>
+      {deleteAddressModal && (
+        <DeleteAddressModal
+          title="Delete address"
+          description="Are you sure you want to delete this address?"
+          setDeleteAddressModal={setDeleteAddressModal}
+          handleAddressDelete={handleAddressDelete}
+        />
+      )}
+      {viewAddressModal && (
+        <MapModal
+          lat={customerLocations?.map((loc: any) => loc.latitude)}
+          lng={customerLocations?.map((loc: any) => loc.longitude)}
+          onClose={() => setViewAddressModal(false)}
+        />
+      )}
     </div>
   );
 }

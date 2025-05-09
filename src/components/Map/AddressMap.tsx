@@ -3,7 +3,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
   width: "100%",
-  height: "100px",
+  height: "150px",
 };
 
 const defaultCenter = {
@@ -12,13 +12,28 @@ const defaultCenter = {
 };
 
 interface MapComponentProps {
-  setMapLocation: (lat: number, lng: number | undefined) => void;
+  initialLocation?: { lat: number; lng: number };
+  setMapLocation: any;
+  // setMapLocation: (lat: number, lng: number | undefined) => void;
 }
 
 const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
-const MapComponent: React.FC<MapComponentProps> = ({ setMapLocation }) => {
-  const [markerPosition, setMarkerPosition] = useState(defaultCenter);
+const MapComponent: React.FC<MapComponentProps> = ({
+  setMapLocation,
+  initialLocation,
+}) => {
+  console.log(initialLocation, "initialLocation");
+  const parsedLocation =
+    initialLocation &&
+    !isNaN(Number(initialLocation.lat)) &&
+    !isNaN(Number(initialLocation.lng))
+      ? {
+          lat: Number(initialLocation.lat),
+          lng: Number(initialLocation.lng),
+        }
+      : defaultCenter;
+  const [markerPosition, setMarkerPosition] = useState(parsedLocation);
 
   const handleMapClick = useCallback(
     (event: google.maps.MapMouseEvent) => {
@@ -39,7 +54,7 @@ const MapComponent: React.FC<MapComponentProps> = ({ setMapLocation }) => {
       <GoogleMap
         mapContainerStyle={mapContainerStyle}
         zoom={10}
-        center={markerPosition}
+        center={parsedLocation}
         onClick={handleMapClick}
       >
         <Marker position={markerPosition} />

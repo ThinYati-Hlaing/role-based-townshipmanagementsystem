@@ -27,7 +27,7 @@ const customBaseQuery = fetchBaseQuery({
   },
 });
 
-const status_codes = [200, 201, 204, 400, 401, 403, 500];
+const status_codes = [200, 201, 204, 400, 401, 500];
 
 const baseQuery = retry(
   async (args, api, extraOptions) => {
@@ -47,7 +47,7 @@ const baseQuery = retry(
   },
   {
     maxRetries: 5, // Retry for up to 5 attempts for network or server errors
-  }
+  },
 );
 
 // Function to refresh the access token using the refreshToken mutation
@@ -100,7 +100,7 @@ const baseQuery = retry(
 export const baseQueryWithErrorHandling = async (
   args: BaseQueryArgs[0],
   api: BaseQueryArgs[1],
-  extraOptions: BaseQueryArgs[2]
+  extraOptions: BaseQueryArgs[2],
 ): Promise<any> => {
   const result = await baseQuery(args, api, extraOptions);
   // console.log(result, "result");
@@ -109,7 +109,8 @@ export const baseQueryWithErrorHandling = async (
     const errorStatus = result.error as any;
     console.log(errorStatus, "errorStatus");
 
-    if (errorStatus.error.status === 401 || errorStatus.error.status === 403) {
+    if (errorStatus.error.status === 401) {
+      // || errorStatus.error.status === 403
       //   hasRefreshed = true; // Prevent multiple refresh attempts
 
       //   const newAccessToken = await refreshAccessToken(api);
@@ -137,7 +138,7 @@ export const baseQueryWithErrorHandling = async (
           type: "error",
           message: "Network error (Please try again)",
           status: 500,
-        })
+        }),
       );
     }
   }

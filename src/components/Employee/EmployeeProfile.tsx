@@ -56,7 +56,7 @@ const EmployeeProfile = () => {
   const statusParam = searchParams.get("status");
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-    null
+    null,
   );
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
@@ -78,41 +78,41 @@ const EmployeeProfile = () => {
   console.log("taskList", taskList);
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do"
+    (task: any) => task.status === "to_do",
   );
 
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress"
+    (task: any) => task.status === "in_progress",
   );
 
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done"
+    (task: any) => task.status === "done",
   );
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-      <div className="flex flex-col w-full">
-        <div className="flex m-4">
+      <div className="flex w-full flex-col">
+        <div className="m-4 flex">
           <Link to={"/employee"} className="flex space-x-3">
             <img src={backarrow} className="w-2.5" alt="arrow" />
-            <span className=" font-semibold">{`${employeeProfile?.name}'s Profile`}</span>
+            <span className="font-semibold">{`${employeeProfile?.name}'s Profile`}</span>
           </Link>
         </div>
 
-        <div className=" flex justify-between align-center border border-[#888888] rounded-lg bg-white px-3 py-2 mx-4">
+        <div className="align-center mx-4 flex justify-between rounded-lg border border-[#888888] bg-white px-3 py-2">
           <div className="flex flex-col">
-            <div className="flex gap-3 mb-2">
+            <div className="mb-2 flex gap-3">
               <img
                 src={employeeProfile?.image}
-                className="w-[80px] h-[80px] rounded-full"
+                className="h-[80px] w-[80px] rounded-full"
                 alt="profile"
               />
               <div className="flex flex-col">
                 <p className="mb-2">
                   {`${employeeProfile?.name} (${employeeProfile?.user_role?.name})`}
                 </p>
-                <div className="flex justify-center items-center space-x-4">
+                <div className="flex items-center justify-center space-x-4">
                   <div className="flex space-x-2">
                     <img src={phonecall} className="" alt="phonenumber" />
                     <span>{employeeProfile?.phone}</span>
@@ -126,21 +126,21 @@ const EmployeeProfile = () => {
             </div>
             <div className="space-y-2">
               <div className="flex space-x-12">
-                <p className="font-semibold text-sm">Status</p>
+                <p className="text-sm font-semibold">Status</p>
                 {statusParam === "InService" ? (
-                  <p className="text-gray-700 text-sm">{"- " + statusParam}</p>
+                  <p className="text-sm text-gray-700">{"- " + statusParam}</p>
                 ) : (
-                  <p className=" text-sm text-red-500">{"- " + statusParam}</p>
+                  <p className="text-sm text-red-500">{"- " + statusParam}</p>
                 )}
               </div>
 
               <div className="flex space-x-14">
-                <p className="font-semibold text-sm">Viber</p>
-                <p className="text-gray-700 text-sm">{`- ${employeeProfile?.viber}`}</p>
+                <p className="text-sm font-semibold">Viber</p>
+                <p className="text-sm text-gray-700">{`- ${employeeProfile?.viber}`}</p>
               </div>
               <div className="flex space-x-8">
-                <p className="font-semibold text-sm">Address</p>
-                <p className="text-gray-700 text-sm">
+                <p className="text-sm font-semibold">Address</p>
+                <p className="text-sm text-gray-700">
                   {`-  
                   ${employeeProfile?.address}`}
                 </p>
@@ -155,10 +155,7 @@ const EmployeeProfile = () => {
               <img src={customer} alt="customer" />
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
-            <button
-              onClick={() => navigate("/checkInOut")}
-              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
-            >
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={checkdone} alt="checkdone" />
               <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
@@ -181,16 +178,16 @@ const EmployeeProfile = () => {
             title="Employee History"
             total={employeeProfile?.history?.length || 0}
           >
-            <div className="overflow-x-auto ">
+            <div className="overflow-x-auto">
               <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
                 <thead>
                   <tr className="bg-[#FBE9B8] text-left">
-                    <th className="border border-gray-300 p-3 w-32">No</th>
-                    <th className="border border-gray-300 p-3 w-2/4">
+                    <th className="w-32 border border-gray-300 p-3">No</th>
+                    <th className="w-2/4 border border-gray-300 p-3">
                       Position
                     </th>
-                    <th className="border border-gray-300 p-3 w-1/3">Date</th>
-                    <th className="border border-gray-300 p-3 w-4/4">Region</th>
+                    <th className="w-1/3 border border-gray-300 p-3">Date</th>
+                    <th className="w-4/4 border border-gray-300 p-3">Region</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -204,13 +201,13 @@ const EmployeeProfile = () => {
                           state: string;
                           township: { name: string };
                         },
-                        index
+                        index,
                       ) => (
                         <tr
                           key={index}
                           className="hover:bg-(--sidebar-primary-foreground)"
                         >
-                          <td className=" border border-gray-300 px-3 py-3 items-start">
+                          <td className="items-start border border-gray-300 px-3 py-3">
                             {index + 1}
                           </td>
                           <td className="border border-gray-300 px-3">
@@ -223,7 +220,7 @@ const EmployeeProfile = () => {
                             {`${history?.state},${history?.township?.name}`}
                           </td>
                         </tr>
-                      )
+                      ),
                     )}
                 </tbody>
               </table>

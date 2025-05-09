@@ -10,20 +10,19 @@ import {
   WorkItemPage,
   MyTask,
   Customers,
+  UpdateCustomer,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
 import EmployeePage from "@/pages/employee/Employee.page";
-import path from "path";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
-import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
 import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
 import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
 import CreateCustomer from "@/pages/customers/CreateCustomer.page";
 import CustomerDetail from "@/pages/customers/CustomerDetail.page";
-import UserProfilePage from "@/pages/userProfile/UserProfile.page";
+import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
 
 export const routeConfigLists = [
@@ -136,7 +135,24 @@ export const routeConfigLists = [
       </>
     ),
   },
-
+  {
+    path: ROUTE_PATHs.UPDATE_CUSTOMER,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="update-customer" />
+          <UpdateCustomer />
+        </ProtectedRoute>
+      </>
+    ),
+  },
   {
     path: ROUTE_PATHs.MY_TASK,
     element: (

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { X, Eye, EyeOff } from "lucide-react";
 import { useChangePasswordMutation } from "@/services/endpoints/auth.api";
 import { useForm } from "react-hook-form";
-import ChangePasswordSuccessModal from "./ChangePasswordSuccessModal";
+// import ChangePasswordSuccessModal from "./ChangePasswordSuccessModal";
 import toast from "react-hot-toast";
 import sucessAlert from "../../assets/images/icon/success_alert.svg";
 
@@ -12,7 +12,7 @@ type ChangePasswordFormValues = {
   confirmPassword: string;
 };
 const ChangePasswordModal = ({
-  isOpen,
+  // isOpen,
   onClose,
 }: {
   isOpen: boolean;
@@ -50,22 +50,22 @@ const ChangePasswordModal = ({
             style={{
               backgroundColor: "rgba(0, 0, 0, 0.5)",
             }}
-            className="fixed w-full h-screen top-0 right-0 flex justify-end items-start transition-opacity duration-200 "
+            className="fixed top-0 right-0 flex h-screen w-full items-start justify-end transition-opacity duration-200"
           >
-            <div className="mt-16 mr-7 z-50">
-              <div className="flex flex-col w-[300px] bg-gray-300 px-2 rounded-md border-b-4 border-green-300">
-                <div className="flex justify-between mb-4">
+            <div className="z-50 mt-16 mr-7">
+              <div className="flex w-[300px] flex-col rounded-md border-b-4 border-green-300 bg-gray-300 px-2">
+                <div className="mb-4 flex justify-between">
                   <div className="flex items-center space-x-2">
-                    <img src={sucessAlert} alt="success" className="w-4 h-4" />
-                    <h6 className="text-green-600 text-sm font-semibold">
+                    <img src={sucessAlert} alt="success" className="h-4 w-4" />
+                    <h6 className="text-sm font-semibold text-green-600">
                       Success
                     </h6>
                   </div>
                   <button onClick={() => toast.dismiss(t.id)}>
-                    <X className="w-5 h-5 text-gray-500 hover:text-black cursor-pointer" />
+                    <X className="h-5 w-5 cursor-pointer text-gray-500 hover:text-black" />
                   </button>
                 </div>
-                <div className="ml-6 text-sm mt-1">
+                <div className="mt-1 ml-6 text-sm">
                   <p>You have successfully changed password</p>
                 </div>
               </div>
@@ -82,13 +82,13 @@ const ChangePasswordModal = ({
   return (
     <>
       <div className="">
-        <div className="fixed inset-0 bg-black opacity-50 z-30"></div>
-        <div className="fixed inset-0 flex items-center justify-center z-40">
-          <div className="bg-white px-5 py-3 w-[400px] rounded-lg shadow-lg">
-            <div className=" flex justify-between items-center mb-2">
+        <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
+        <div className="fixed inset-0 z-40 flex items-center justify-center">
+          <div className="w-[400px] rounded-lg bg-white px-5 py-3 shadow-lg">
+            <div className="mb-2 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Change Password</h2>
               <button onClick={onClose}>
-                <X className="w-6 h-6 text-gray-500 hover:text-black cursor-pointer" />
+                <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
               </button>
             </div>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -97,28 +97,28 @@ const ChangePasswordModal = ({
                 <input
                   type={showCurrentPassword ? "text" : "password"}
                   placeholder="Current Password"
-                  className="w-full p-2 border border-green-500 rounded-lg focus:outline-none"
+                  className="w-full rounded-lg border border-green-500 p-2 focus:outline-none"
                   {...register("currentPassword", {
                     required: "Current Password is required",
                   })}
                 />
                 <div
-                  className={`absolute right-3 items-center transform -translate-y-1/2 ${errors.currentPassword ? " top-1/3" : " top-1/2"}`}
+                  className={`absolute right-3 -translate-y-1/2 transform items-center ${errors.currentPassword ? "top-1/3" : "top-1/2"}`}
                 >
                   {showCurrentPassword ? (
                     <Eye
-                      className="w-6 h-6 text-gray-500 hover:text-black "
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowCurrentPassword(false)}
                     />
                   ) : (
                     <EyeOff
-                      className="w-6 h-6 text-gray-500 hover:text-black"
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowCurrentPassword(true)}
                     />
                   )}
                 </div>
                 {errors.currentPassword && (
-                  <p className="  text-red-500 text-sm mt-1">
+                  <p className="mt-1 text-sm text-red-500">
                     {errors.currentPassword.message}
                   </p>
                 )}
@@ -129,7 +129,7 @@ const ChangePasswordModal = ({
                 <input
                   type={showNewPassword ? "text" : "password"}
                   placeholder="New Password"
-                  className="w-full p-2 border border-green-500 rounded-lg focus:outline-none"
+                  className="w-full rounded-lg border border-green-500 p-2 focus:outline-none"
                   {...register("newPassword", {
                     required: "New Password is required",
                     minLength: {
@@ -143,18 +143,18 @@ const ChangePasswordModal = ({
                 >
                   {showNewPassword ? (
                     <Eye
-                      className="w-6 h-6 text-gray-500 hover:text-black"
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowNewPassword(false)}
                     />
                   ) : (
                     <EyeOff
-                      className="w-6 h-6 text-gray-500 hover:text-black"
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowNewPassword(true)}
                     />
                   )}
                 </div>
                 {errors.newPassword && (
-                  <p className=" text-red-500 text-sm mt-1">
+                  <p className="mt-1 text-sm text-red-500">
                     {errors.newPassword.message}
                   </p>
                 )}
@@ -165,7 +165,7 @@ const ChangePasswordModal = ({
                 <input
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder="Confirm Password"
-                  className="w-full p-2 border border-green-500 rounded-lg focus:outline-none"
+                  className="w-full rounded-lg border border-green-500 p-2 focus:outline-none"
                   {...register("confirmPassword", {
                     required: "Confirm Password is required",
                     validate: (value) =>
@@ -178,35 +178,35 @@ const ChangePasswordModal = ({
                 >
                   {showConfirmPassword ? (
                     <Eye
-                      className="w-6 h-6 text-gray-500 hover:text-black"
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowConfirmPassword(false)}
                     />
                   ) : (
                     <EyeOff
-                      className="w-6 h-6 text-gray-500 hover:text-black"
+                      className="h-6 w-6 text-gray-500 hover:text-black"
                       onClick={() => setShowConfirmPassword(true)}
                     />
                   )}
                 </div>
                 {errors.confirmPassword && (
-                  <p className=" text-red-500 text-sm mt-1">
+                  <p className="mt-1 text-sm text-red-500">
                     {errors.confirmPassword.message}
                   </p>
                 )}
               </div>
 
               {/* Buttons */}
-              <div className="flex justify-between gap-4 mb-2">
+              <div className="mb-2 flex justify-between gap-4">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-2 py-2 w-1/2 border rounded-lg hover:bg-gray-100 cursor-pointer"
+                  className="w-1/2 cursor-pointer rounded-lg border px-2 py-2 hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-2 py-2 w-1/2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 cursor-pointer"
+                  className="w-1/2 cursor-pointer rounded-lg bg-yellow-500 px-2 py-2 text-white hover:bg-yellow-600"
                   disabled={isLoading}
                 >
                   Change

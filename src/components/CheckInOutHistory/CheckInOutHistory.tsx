@@ -5,7 +5,6 @@ import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
 
-
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
   "January",
@@ -43,7 +42,7 @@ const CheckInOutHistory = () => {
     },
     {
       skip: !checkInOuttownshipId,
-    }
+    },
   );
 
   const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery(
@@ -52,7 +51,7 @@ const CheckInOutHistory = () => {
     },
     {
       skip: !data?.id,
-    }
+    },
   );
 
   console.log("checkInOutData", checkInOutData);
@@ -79,9 +78,9 @@ const CheckInOutHistory = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2 bg-[#F5F5F5] p-2 mx-3 rounded-md shadow-md">
+    <div className="mx-3 flex flex-col gap-2 rounded-md bg-[#F5F5F5] p-2 shadow-md">
       {/* Header */}
-      <div className=" flex justify-between items-center py-2">
+      <div className="flex items-center justify-between py-2">
         <div>
           <p>Check In/Out History</p>
         </div>
@@ -91,7 +90,7 @@ const CheckInOutHistory = () => {
             id=" year"
             onChange={(e) => setYear(parseInt(e.target.value))}
             value={year}
-            className="border border-green-300 px-4 py-1 rounded-md mr-2"
+            className="mr-2 rounded-md border border-green-300 px-4 py-1"
           >
             {years.map((year) => (
               <option key={year} value={year}>
@@ -105,7 +104,7 @@ const CheckInOutHistory = () => {
             id="month"
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
-            className="border border-green-300 px-4 py-1 rounded-md mr-2"
+            className="mr-2 rounded-md border border-green-300 px-4 py-1"
           >
             {months.map((month, index) => (
               <option key={index} value={index + 1}>
@@ -154,9 +153,9 @@ const CheckInOutHistory = () => {
                     .replace(/\b\w/g, (char: string) => char.toUpperCase()) ||
                     "") + (pendingreq?.with_approval ? " (with approval)" : "")}
                 </td>
-                <td className="border border-gray-300 p-3 flex items-center gap-2">
+                <td className="flex items-center gap-2 border border-gray-300 p-3">
                   <span
-                    className={`w-2 h-2 rounded-full ${
+                    className={`h-2 w-2 rounded-full ${
                       pendingreq?.approval_status === "approved"
                         ? "bg-green-500"
                         : pendingreq?.approval_status === "pending"
@@ -166,7 +165,7 @@ const CheckInOutHistory = () => {
                   ></span>
                   {pendingreq?.approval_status?.replace(
                     /\b\w/g,
-                    (char: string) => char.toUpperCase()
+                    (char: string) => char.toUpperCase(),
                   )}
                 </td>
                 <td className="border border-gray-300 p-3">

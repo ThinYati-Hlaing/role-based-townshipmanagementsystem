@@ -12,7 +12,7 @@ import { townshipStore } from "@/store/townshipStore";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import OneSelect from "@/components/Dropdowns/OneSelect";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import CustomerLocationsInMap from "@/components/Map/CustomerLocationsInMap";
 import Button from "@/components/Buttons/Button";
 
@@ -29,7 +29,7 @@ interface CustomerLocation {
     };
     phone: string;
   };
-  location_name: string;
+  title: string;
   address: string;
   latitude: number;
   longitude: number;
@@ -41,6 +41,7 @@ export default function Customers() {
     { label: "Customers", path: "/customers" },
   ];
   const navigate = useNavigate();
+  const location = useLocation();
   const [typeSelected, setTypeSelected] = useState<{
     label: string;
     value: number;
@@ -54,16 +55,28 @@ export default function Customers() {
     value: number;
   } | null>(null);
   const [open, setOpen] = useState(false);
+  console.log(open, "open");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
-  const {
-    id: selectedTownshipId,
-    address: selectedAddress,
-    state: selectedState,
-    setTownship,
-  } = townshipStore();
+  const [showSuccess, setShowSuccess] = useState(
+    location.state?.showSuccessModal || false,
+  );
+
+  useEffect(() => {
+    if (showSuccess) {
+      const timer = setTimeout(() => {
+        setShowSuccess(false);
+      }, 2000);
+
+      navigate("/customers", { replace: true });
+
+      return () => clearTimeout(timer);
+    }
+  }, [showSuccess, navigate]);
+
+  const { id: selectedTownshipId, setTownship } = townshipStore();
 
   const debouncedSearchText = useDebounce(searchKeyword, 300);
   const debouncedSearchCustomerText = useDebounce(searchCustomerKeyword, 300);
@@ -109,6 +122,7 @@ export default function Customers() {
   });
 
   const customerData = customerList?.data;
+  console.log(customerData, "customerData");
 
   const { data: customerTypeList } = useGetCustomerTypeListsQuery({});
   const typeOptions =
@@ -233,7 +247,7 @@ export default function Customers() {
             className="ml-4 w-64 rounded-md border border-[color:var(--color-yellow-500)] px-8 py-2 focus:outline-none"
           />
         </div>
-        <div>
+        <div className="w-48">
           <OneSelect
             placeholder="Farmer Type"
             options={typeOptions}
@@ -242,7 +256,7 @@ export default function Customers() {
             onRemove={handleTypeRemove}
           />
         </div>
-        <div>
+        <div className="w-48">
           <OneSelect
             placeholder="Crop Type"
             options={cropOptions}
@@ -251,7 +265,7 @@ export default function Customers() {
             onRemove={handleCropRemove}
           />
         </div>
-        <div>
+        <div className="w-48">
           <OneSelect
             placeholder="Task Creator"
             options={createdByOptions}
@@ -263,7 +277,9 @@ export default function Customers() {
         <div>
           <Button
             onClick={() => {
-              navigate("/create-customer");
+              navigate("/create-customer", {
+                state: { townshipId: selectedTownshipId },
+              });
             }}
             name="Create"
           />
@@ -287,8 +303,20 @@ export default function Customers() {
                     height={40}
                   />
                   <div key={customer.id}>
-                    <div>
-                      {customer?.name} ({customer?.type?.name})
+                    <div className="flex flex-row items-center space-x-8">
+                      <div>
+                        <span>{customer?.name}</span>
+                        <span>({customer?.type?.name})</span>
+                      </div>
+
+                      {customer?.delete_request_status === true && (
+                        <div className="flex flex-row items-center gap-2">
+                          <div className="h-2 w-3 rounded-full bg-[var(--color-red-500)]"></div>
+                          <span className="body-3 text-sm text-[var(--color-neutral-500)]">
+                            Delete Requested
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div>{customer?.phone}</div>
                     <p>
@@ -317,6 +345,29 @@ export default function Customers() {
           />
         </div>
       </div>
+      {showSuccess && (
+        <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
+          <div className="m-4 w-[300px] rounded-lg border-b-[5px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center justify-start space-x-4">
+                <img src={localIcon.successalert} alt="success" />
+                <p className="text-lg text-[color:var(--color-green-500)]">
+                  Success
+                </p>
+              </div>
+              <div>
+                <img
+                  src={localIcon.cross}
+                  alt="close"
+                  className="h-5 w-5 cursor-pointer"
+                  onClick={() => setShowSuccess(false)}
+                />
+              </div>
+            </div>
+            <p className="text-[14px]">Profile created successfully!</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

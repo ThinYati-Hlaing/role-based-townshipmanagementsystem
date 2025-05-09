@@ -32,10 +32,10 @@ const Menubar = () => {
 
   return (
     <div
-      className="max-w-[400px] lg:max-w-full  overflow-x-auto"
+      className="max-w-[400px] overflow-x-auto lg:max-w-full"
       style={{ scrollbarWidth: "thin" }}
     >
-      <div className="max-w-full flex items-center space-x-4 rounded-lg p-2">
+      <div className="flex max-w-full items-center space-x-4 rounded-lg p-2">
         {filteredMenuBarItems.map((item, index) => (
           <div className="flex-shrink-0" key={index}>
             <NavLink
@@ -46,8 +46,8 @@ const Menubar = () => {
                 }`
               }
             >
-              <div className=" flex items-center gap-2 whitespace-nowrap">
-                <img src={item.icon} alt={item.label} className="w-5 h-5" />
+              <div className="flex items-center gap-2 whitespace-nowrap">
+                <img src={item.icon} alt={item.label} className="h-5 w-5" />
                 <div>{item.label}</div>
               </div>
             </NavLink>

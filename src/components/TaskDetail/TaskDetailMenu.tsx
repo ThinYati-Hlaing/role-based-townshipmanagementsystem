@@ -7,6 +7,7 @@ import {
   LogsDetail,
 } from "../index";
 import { useNavigate } from "react-router-dom";
+import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 
 interface MenuDetailProps {
   task: any;
@@ -14,7 +15,11 @@ interface MenuDetailProps {
 }
 
 const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
+  console.log(task, "task");
   const navigate = useNavigate();
+  const { data: profile } = useGetProfileQuery({});
+  const myTask = task?.assignor?.id === profile?.id;
+
   const [activeTab, setActiveTab] = useState("Tasks");
   const menuNames = ["Tasks", "Plans & Reports", "Link", "Media", "Logs"];
 
@@ -38,16 +43,18 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
           ))}
         </div>
         <div className="flex flex-row">
-          <button
-            className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]"
-            onClick={() =>
-              navigate(`/update-task/${task.id}`, {
-                state: { task, townshipId },
-              })
-            }
-          >
-            Update Task
-          </button>
+          {myTask && (
+            <button
+              className="cursor-pointer rounded-lg bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]"
+              onClick={() =>
+                navigate(`/update-task/${task.id}`, {
+                  state: { task, townshipId },
+                })
+              }
+            >
+              Update Task
+            </button>
+          )}
         </div>
       </div>
 

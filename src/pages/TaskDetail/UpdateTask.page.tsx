@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import LocalIcon from "../../assets/index";
-import { Breadcrumb, DefaultLayout } from "../index";
+import { Breadcrumb } from "../index";
 import {
   CustomDropdown,
   MultipleSelect,
@@ -10,15 +10,21 @@ import {
 import {
   useGetCustomerListsQuery,
   useGetCustomerLocationQuery,
-} from "@/services/endpoints/customer.api";
-import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+} from "../../services/endpoints/customer.api";
+import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
-import { useEditTaskMutation } from "@/services/endpoints/task.api";
+import { useEditTaskMutation } from "../../services/endpoints/task.api";
 import { useState } from "react";
+
+type UploadedPhoto = {
+  file: File;
+  id: string;
+};
 
 export default function UpdateTask() {
   const location = useLocation();
   const task = location.state?.task;
+  console.log(task?.customer?.id, "task in update task");
   const townshipId = location.state?.townshipId;
 
   const navigate = useNavigate();
@@ -34,6 +40,7 @@ export default function UpdateTask() {
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     task?.customer?.location?.id,
   );
+  // console.log(customerLocationId, "customerLocationId");
 
   const [date, setDate] = useState<string>(() => {
     if (!task?.create_date) return "";
@@ -42,7 +49,7 @@ export default function UpdateTask() {
     if (parts.length !== 3) return "";
 
     const [day, month, year] = parts;
-    return `${year}-${month}-${day}`; // Format it for input type="date"
+    return `${year}-${month}-${day}`;
   });
 
   const [title, setTitle] = useState<string>(task?.title);
@@ -50,13 +57,17 @@ export default function UpdateTask() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
-  const [photos, setPhotos] = useState<File[]>(task?.attachment_ids || []);
+  const [photos, setPhotos] = useState<UploadedPhoto[]>(
+    task?.attachment_ids || [],
+  );
   console.log(photos, "photosssss");
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
+  console.log(isMapModalVisible, "isMapModalVisible");
   const [mapCoordinates, setMapCoordinates] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
+
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const openMapModal = (lat: number, lng: number) => {

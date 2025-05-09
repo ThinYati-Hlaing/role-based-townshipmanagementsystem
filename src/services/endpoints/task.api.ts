@@ -1,3 +1,4 @@
+import { access } from "fs";
 import { baseApi } from "../../api/baseApi";
 import { revalidate } from "../../services/revalidate";
 
@@ -16,6 +17,10 @@ export const taskApi = baseApi.injectEndpoints({
         url: `/task/${data?.id}`,
         method: "PUT",
         body: data.data,
+        headers: {
+          "Content-Type": "application/json",
+          access_token: data?.access_token,
+        },
       }),
       invalidatesTags: [revalidate.task],
     }),

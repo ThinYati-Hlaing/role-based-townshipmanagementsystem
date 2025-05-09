@@ -59,9 +59,9 @@ export default function LoginPage() {
     <>
       <div className="relative">
         {forgotPasswordModal && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black opacity-60 z-30"></div>
+          <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
         )}
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-white ">
+        <div className="relative flex min-h-screen flex-col items-center justify-center bg-white">
           <img src={logo} alt="Logo" className="h-32 w-32" />
           <h1 className="text-2xl font-semibold">Mingalar Hninthar</h1>
           <form
@@ -69,7 +69,7 @@ export default function LoginPage() {
             className="w-full max-w-sm"
           >
             {errorMessage && (
-              <p className="mb-3 text-red-500 text-center">{errorMessage}</p>
+              <p className="mb-3 text-center text-red-500">{errorMessage}</p>
             )}
             <input
               type="text"
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
               <div
                 onClick={() => setShowPassword(!showPassword)}
-                className={`absolute right-3 items-center transform -translate-y-1/2 cursor-pointer ${errors.password ? " top-1/3" : " top-1/2"}`}
+                className={`absolute right-3 -translate-y-1/2 transform cursor-pointer items-center ${errors.password ? "top-1/3" : "top-1/2"}`}
               >
                 {showPassword ? (
                   <img src={psw} alt="Show Password" />
@@ -105,7 +105,7 @@ export default function LoginPage() {
             </div>
             <button
               type="submit"
-              className="mt-4 w-full rounded-lg bg-green-600 py-3 text-white hover:bg-green-700 cursor-pointer"
+              className="mt-4 w-full cursor-pointer rounded-lg bg-green-600 py-3 text-white hover:bg-green-700"
             >
               Login
             </button>
@@ -123,8 +123,8 @@ export default function LoginPage() {
         </div>
       </div>
       {forgotPasswordModal && (
-        <div className="fixed inset-0 flex items-center justify-center z-40">
-          <div className="bg-white border-l-4 border-[#0066ff] px-5 py-3 w-[350px] rounded-lg shadow-lg z-40">
+        <div className="fixed inset-0 z-40 flex items-center justify-center">
+          <div className="z-40 w-[350px] rounded-lg border-l-4 border-[#0066ff] bg-white px-5 py-3 shadow-lg">
             <div className="flex items-center space-x-2">
               <img src={forgotPassword} className="h-8 w-8" />
               <h6 className="font-semibold">Forgot Password</h6>

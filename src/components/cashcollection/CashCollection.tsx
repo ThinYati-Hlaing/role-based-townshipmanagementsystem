@@ -261,7 +261,7 @@ const CashCollection = () => {
 
   const paginatedCustomers = customersReceive.slice(
     (currentPage - 1) * perPage,
-    currentPage * perPage
+    currentPage * perPage,
   );
 
   return (

@@ -8,7 +8,7 @@ interface Task {
 }
 
 interface CreatProps {
-  setShowCreatePlan: (show: boolean) => void;
+  setShowCreatePlan: any;
   // setShowCreateReport: (show: boolean) => void;
   selectedTask: Task | null;
 }
@@ -30,9 +30,10 @@ const CreatePlans: React.FC<CreatProps> = ({
     try {
       const response = await createPlan(data).unwrap();
       console.log(response, "response");
-      setShowCreatePlan(false);
     } catch (error) {
       console.error("Error creating plan:", error);
+    } finally {
+      setShowCreatePlan(null);
     }
   };
   return (
@@ -53,7 +54,7 @@ const CreatePlans: React.FC<CreatProps> = ({
           <button
             className="w-full cursor-pointer rounded-lg border border-[color:var(--color-neutral-300)] py-2 shadow-lg"
             onClick={() => {
-              setShowCreatePlan(false);
+              setShowCreatePlan(null);
             }}
           >
             Cancel

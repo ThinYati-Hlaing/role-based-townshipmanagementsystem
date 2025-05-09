@@ -28,7 +28,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   filename,
 }) => {
   console.log(photo, "photo");
-  const [isOnePhoto, setIsOnePhoto] = useState(false);
+  const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
   const { access_token } = useAuth();
@@ -67,18 +67,16 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       }).unwrap();
       const updatedPhotos = photo.filter((_, i) => i !== index);
       setPhoto(updatedPhotos);
-    } catch (err) {
-      //   toast.error(err.response?.data?.message || 'Delete failed');
-    }
+    } catch (err) {}
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="mt-4 mb-4 flex flex-col gap-2">
       {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (
             <div key={index} className="relative">
-              <div className=" border-2 border-gray-300 rounded-lg p-2 w-[30%] flex items-center justify-center">
+              <div className="flex w-[30%] items-center justify-center rounded-lg border-2 border-gray-300 p-2">
                 <div className="absolute -top-2 right-66 z-10">
                   <button
                     type="button"
@@ -86,7 +84,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
                       e.stopPropagation();
                       handleDelete(index, data);
                     }}
-                    className="bg-red-2 z-10 w-5 h-5 absolute cursor-pointer text-sm flex items-center justify-center rounded-full p-1 text-white"
+                    className="bg-red-2 absolute z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full p-1 text-sm text-white"
                   >
                     X
                   </button>

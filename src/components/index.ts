@@ -20,6 +20,13 @@ export { default as LinksDetail } from "./TaskDetail/LinksDetail";
 //PhotoUpload
 export { default as PhotoUpload } from "./uploadFile/PhotoUpload";
 
+//Map
+export { default as MapComponent } from "./Map/AddressMap";
+export { default as MapModal } from "./modal/MapModal";
+
+//Modal
+export { default as DeleteAddressModal } from "./modal/DeleteAddressModal";
+
 //Customer
 export { default as CustomerDetailBanner } from "../components/Customers/CustomerDetailBanner";
 export { default as CustomerRelatedTasks } from "../components/Customers/CustomerRelatedTasks";

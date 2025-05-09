@@ -26,7 +26,7 @@ export default function MultiSelectDropdown({
     selected.some((item) => item.value === option.value);
 
   return (
-    <div className="relative w-48">
+    <div className="relative">
       <div
         className="flex cursor-pointer items-center rounded-md border border-[var(--color-green-500)] px-3 py-2"
         onClick={() => setOpen(!open)}
@@ -70,7 +70,7 @@ export default function MultiSelectDropdown({
       </div>
 
       {open && (
-        <div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded border border-[var(--color-green-500)] bg-white shadow">
+        <div className="custom-scrollbar absolute z-10 mt-1 max-h-50 w-full overflow-y-auto rounded border border-[var(--color-green-500)] bg-white shadow">
           {options.length > 0 ? (
             options.map((option) => (
               <div

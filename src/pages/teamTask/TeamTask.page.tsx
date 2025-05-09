@@ -1,4 +1,4 @@
-import { FC, use, useEffect, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import SearchableDropdown from "../../components/Dropdowns/SearchableDropdown";
 import Button from "../../components/Buttons/Button";
 import Task from "../../components/Tasks/Task";
@@ -68,13 +68,13 @@ const TeamTask: FC = () => {
   }, [showSuccess]);
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do"
+    (task: any) => task.status === "to_do",
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress"
+    (task: any) => task.status === "in_progress",
   );
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done"
+    (task: any) => task.status === "done",
   );
 
   const handleSelect = (selectedOption: { id: number; name: string }) => {

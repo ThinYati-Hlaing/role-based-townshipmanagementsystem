@@ -21,7 +21,7 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({
     setModalOpen(true);
   };
 
-  const [editTask, { isLoading }] = useEditTaskMutation();
+  const [editTask] = useEditTaskMutation();
 
   const handleStatusUpdate = async () => {
     try {

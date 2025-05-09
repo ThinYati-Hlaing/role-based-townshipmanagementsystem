@@ -1,11 +1,11 @@
-import { Breadcrumb, DefaultLayout } from "../index";
+import { Breadcrumb } from "../index";
 import { SearchableDropdown } from "../../components/index";
-import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
-import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
+import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
+import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import { useState } from "react";
-import { useDebounce } from "@/hooks/useDebounce";
-import Task from "@/components/Tasks/Task";
-import { townshipStore } from "@/store/townshipStore";
+import { useDebounce } from "../../hooks/useDebounce";
+import Task from "../../components/Tasks/Task";
+import { townshipStore } from "../../store/townshipStore";
 
 export default function MyTask() {
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -20,7 +20,6 @@ export default function MyTask() {
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
   });
-  console.log(regions, "regions");
 
   const townshipSelect = (selectedOption: {
     id: number;

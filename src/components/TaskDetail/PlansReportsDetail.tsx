@@ -17,35 +17,49 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
   selectedTask,
   townshipId,
 }) => {
-  const [showCreatePlan, setShowCreatePlan] = useState(false);
-  const [showCreateReport, setShowCreateReport] = useState(false);
-  const [showEditPlan, setShowEditPlan] = useState(false);
-  const [showEditReport, setShowEditReport] = useState(false);
+  const [creatingPlanUserId, setCreatingPlanUserId] = useState<number | null>(
+    null,
+  );
+  const [editingPlanUserId, setEditingPlanUserId] = useState<number | null>(
+    null,
+  );
+  const [creatingReportUserId, setCreatingReportUserId] = useState<
+    number | null
+  >(null);
+  const [editingReportUserId, setEditingReportUserId] = useState<number | null>(
+    null,
+  );
 
-  // const {
-  //   data: plans,
-  //   isLoading,
-  //   isError,
-  // } = useGetPlansReportsQuery({ id: townshipId });
+  console.log(townshipId, "townshipId");
 
   const { data: user } = useGetProfileQuery({});
   console.log(user, "user");
+  const handlePlanCreate = (userId: number) => setCreatingPlanUserId(userId);
+  const handleReportCreate = (userId: number) =>
+    setCreatingReportUserId(userId);
+  const handlePlanEdit = (userId: number) => setEditingPlanUserId(userId);
+  const handleReportEdit = (userId: number) => setEditingReportUserId(userId);
 
-  const handlePlanCreate = () => {
-    setShowCreatePlan(true);
-  };
+  const handleCancelPlanCreate = () => setCreatingPlanUserId(null);
+  const handleCancelReportCreate = () => setCreatingReportUserId(null);
+  const handleCancelPlanEdit = () => setEditingPlanUserId(null);
+  const handleCancelReportEdit = () => setEditingReportUserId(null);
 
-  const handleReportCreate = () => {
-    setShowCreateReport(true);
-  };
+  // const handlePlanCreate = () => {
+  //   setShowCreatePlan(true);
+  // };
 
-  const handlePlanEdit = () => {
-    setShowEditPlan(true);
-  };
+  // const handleReportCreate = () => {
+  //   setShowCreateReport(true);
+  // };
 
-  const handleReportEdit = () => {
-    setShowEditReport(true);
-  };
+  // const handlePlanEdit = () => {
+  //   setShowEditPlan(true);
+  // };
+
+  // const handleReportEdit = () => {
+  //   setShowEditReport(true);
+  // };
 
   return (
     <div>
@@ -55,6 +69,11 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
             const isCurrentUser = plan?.employee?.id === user?.id;
             const hasEmptyPlan = !plan?.plan?.description;
             const hasEmptyReport = !plan?.report?.description;
+
+            const isCreatingPlan = creatingPlanUserId === plan.employee.id;
+            const isEditingPlan = editingPlanUserId === plan.employee.id;
+            const isCreatingReport = creatingReportUserId === plan.employee.id;
+            const isEditingReport = editingReportUserId === plan.employee.id;
 
             return (
               <Accordion className="p-2 pt-0" key={`other-${index}`}>
@@ -75,9 +94,9 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                   <div className="w-full rounded-lg bg-[color:var(--color-blue-50)] p-4 shadow-md">
                     <div className="flex flex-row justify-between"></div>
                     <AccordionDetails style={{ padding: "0" }}>
-                      {isCurrentUser && hasEmptyPlan && !showCreatePlan ? (
+                      {isCurrentUser && hasEmptyPlan && !isCreatingPlan ? (
                         <div
-                          onClick={handlePlanCreate}
+                          onClick={() => handlePlanCreate(plan?.employee?.id)}
                           className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-400 p-4 text-center text-gray-500"
                         >
                           <img src={LocalIcon.addButton} alt="add-plan" />
@@ -87,7 +106,7 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                         <>
                           {/* <p>{plan?.plan?.description}</p>
                           <p className="text-xs">{plan?.plan?.create_date}</p> */}
-                          {!showEditPlan && !hasEmptyPlan && (
+                          {!isEditingPlan && !hasEmptyPlan && (
                             <>
                               <div className="flex flex-row justify-between">
                                 <p className="font-bold">Plan</p>
@@ -97,7 +116,9 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                                     src={LocalIcon.edit}
                                     alt="edit-plan"
                                     className="cursor-pointer"
-                                    onClick={handlePlanEdit}
+                                    onClick={() =>
+                                      handlePlanEdit(plan?.employee?.id)
+                                    }
                                   />
                                 )}
                               </div>
@@ -110,25 +131,27 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                               </div>
                             </>
                           )}
-                          {!showEditPlan && !showCreatePlan && hasEmptyPlan && (
-                            <div className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-gray-400 p-4 text-center text-gray-500">
-                              <p>There is no plan.</p>
-                            </div>
-                          )}
+                          {!isEditingPlan &&
+                            !isCreatingPlan &&
+                            hasEmptyPlan && (
+                              <div className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-gray-400 p-4 text-center text-gray-500">
+                                <p>There is no plan.</p>
+                              </div>
+                            )}
                         </>
                       )}
 
-                      {showCreatePlan && (
+                      {isCreatingPlan && (
                         <CreatePlans
-                          setShowCreatePlan={setShowCreatePlan}
+                          setShowCreatePlan={handleCancelPlanCreate}
                           selectedTask={selectedTask}
                         />
                       )}
-                      {showEditPlan && (
+                      {isEditingPlan && (
                         <EditPlans
-                          setShowEditPlan={setShowEditPlan}
+                          setShowEditPlan={handleCancelPlanEdit}
                           plan={plan?.plan}
-                          taskId={selectedTask?.id}
+                          // taskId={selectedTask?.id}
                         />
                       )}
                     </AccordionDetails>
@@ -137,9 +160,9 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                   {/* --- REPORT SECTION --- */}
                   <div className="w-full rounded-lg bg-[color:var(--color-green-50)] p-4 shadow-md">
                     <AccordionDetails style={{ padding: "0" }}>
-                      {isCurrentUser && hasEmptyReport && !showCreateReport ? (
+                      {isCurrentUser && hasEmptyReport && !isCreatingReport ? (
                         <div
-                          onClick={handleReportCreate}
+                          onClick={() => handleReportCreate(plan?.employee?.id)}
                           className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-400 p-4 text-center text-gray-500"
                         >
                           <img src={LocalIcon.addButton} alt="add-report" />
@@ -147,7 +170,7 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                         </div>
                       ) : (
                         <>
-                          {!showEditReport && !hasEmptyReport && (
+                          {!isEditingReport && !hasEmptyReport && (
                             <>
                               <div className="flex flex-row justify-between">
                                 <p className="font-bold">Report</p>
@@ -156,7 +179,9 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                                     src={LocalIcon.edit}
                                     alt="edit-report"
                                     className="cursor-pointer"
-                                    onClick={handleReportEdit}
+                                    onClick={() =>
+                                      handleReportEdit(plan?.employee?.id)
+                                    }
                                   />
                                 )}
                               </div>
@@ -169,8 +194,8 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                               </div>
                             </>
                           )}
-                          {!showEditReport &&
-                            !showCreateReport &&
+                          {!isEditingReport &&
+                            !isCreatingReport &&
                             hasEmptyReport && (
                               <div className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-gray-400 p-4 text-center text-gray-500">
                                 <p>There is no report.</p>
@@ -178,15 +203,15 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
                             )}
                         </>
                       )}
-                      {showCreateReport && (
+                      {isCreatingReport && (
                         <CreateReports
-                          setShowCreateReport={setShowCreateReport}
+                          setShowCreateReport={handleCancelReportCreate}
                           selectedTask={selectedTask}
                         />
                       )}
-                      {showEditReport && (
+                      {isEditingReport && (
                         <EditReports
-                          setShowEditReport={setShowEditReport}
+                          setShowEditReport={handleCancelReportEdit}
                           plan={plan?.report}
                           taskId={selectedTask?.id}
                         />
