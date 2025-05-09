@@ -13,7 +13,7 @@ import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState<"InService" | "Resigned">(
-    "InService",
+    "InService"
   );
 
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
@@ -44,7 +44,7 @@ const Employee = () => {
           phone: string;
         }[];
       }[],
-      item,
+      item
     ) => {
       const existingTownship = acc.find((t) => t.id === item.township.id) as
         | {
@@ -84,7 +84,7 @@ const Employee = () => {
       }
       return acc;
     },
-    [],
+    []
   );
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,7 +144,7 @@ const Employee = () => {
             </div>
           </div>
         </div>
-        <div className=" px-3 py-2 space-y-4">
+        <div className="bg-[#dddddd] px-3 py-2 space-y-4">
           {activeTab === "InService" &&
             regions?.map((region, index) => (
               <AccordionWrapper

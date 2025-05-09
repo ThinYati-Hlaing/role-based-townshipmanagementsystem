@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 
 const Menubar = () => {
   const { data: userProfile } = useGetProfileQuery({});
-
   const ALWAYS_VISIBLE = ["Cash Collection"];
 
   // Filter menu items based on menu_access

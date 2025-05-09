@@ -148,21 +148,15 @@ const EmployeeProfile = () => {
             </div>
           </div>
           <div className="flex flex-col px-4 py-2 gap-2">
-            <button
-              onClick={() => navigate("/customers")}
-              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
-            >
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={customer} alt="customer" />
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+            <button className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5">
               <img src={checkdone} alt="checkdone" />
               <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
-            <button
-              onClick={() => navigate("/vehicle")}
-              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
-            >
+            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
               <img src={vehicle} alt="vehicle" />
               <span className="text-md text-[#00763A]">Vehicles</span>
             </button>
