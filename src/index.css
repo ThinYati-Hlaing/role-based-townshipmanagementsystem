@@ -75,6 +75,10 @@
   border-color: var(--color-green-300) !important;
 }
 
+.border-gray {
+  border-color: var(--color-neutral-3) !important;
+}
+
 .text-primary {
   color: var(--color-neutral-1) !important;
 }

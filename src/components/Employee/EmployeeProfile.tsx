@@ -1,5 +1,10 @@
 import { Breadcrumb } from "@/pages";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import backarrow from "../../assets/images/icon/backarrow.svg";
 import phonecall from "../../assets/images/icon/phone.svg";
 import email from "../../assets/images/icon/email.svg";
@@ -17,33 +22,6 @@ const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
   { label: "Employee Profile", path: "" },
 ];
-
-// const EmployeeHistory = [
-//   {
-//     id: 1,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 2,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 3,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 4,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-// ];
 
 const Tasks = [
   {
@@ -70,7 +48,9 @@ const Tasks = [
 ];
 
 const EmployeeProfile = () => {
-  const { employeeId } = useParams();
+  const navigate = useNavigate();
+
+  const { employeeId, regionId } = useParams();
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
@@ -82,12 +62,20 @@ const EmployeeProfile = () => {
     id: employeeId,
   });
 
+  console.log("employeeProfile", employeeProfile);
+
   const { data: profileData } = useGetProfileQuery({});
 
   const { data: taskList } = useGetTaskListsQuery({
-    id: profileData?.township?.id,
-    employee_id: employeeId,
+    id: regionId,
+    params: { employee_id: employeeId },
   });
+
+  console.log("id", regionId);
+  console.log("employeeId", employeeId);
+
+  console.log(profileData, "profileData");
+  console.log("taskList", taskList);
 
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do"
@@ -160,15 +148,24 @@ const EmployeeProfile = () => {
             </div>
           </div>
           <div className="flex flex-col px-4 py-2 gap-2">
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+            <button
+              onClick={() => navigate("/customers")}
+              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
+            >
               <img src={customer} alt="customer" />
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+            <button
+              onClick={() => navigate("/checkInOut")}
+              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
+            >
               <img src={checkdone} alt="checkdone" />
               <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+            <button
+              onClick={() => navigate("/vehicle")}
+              className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
+            >
               <img src={vehicle} alt="vehicle" />
               <span className="text-md text-[#00763A]">Vehicles</span>
             </button>
@@ -177,7 +174,6 @@ const EmployeeProfile = () => {
 
         <div className="px-3 py-2">
           <AccordionWrapper
-            // accordionId={1}
             isOpen={activeAccordionId === 1}
             onToggle={() =>
               setActiveAccordionId((prev) => (prev === 1 ? null : 1))

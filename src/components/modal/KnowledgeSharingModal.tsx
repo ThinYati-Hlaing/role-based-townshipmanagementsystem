@@ -157,7 +157,8 @@ const KnowledgeSharingModal = ({
                 <PhotoUpload
                   photo={photos}
                   setPhoto={setPhotos}
-                  onePhoto={true || false}
+                  // onePhoto={true}
+                  onePhoto={false}
                   filename="task_file"
                 />
                 {/* Buttons */}

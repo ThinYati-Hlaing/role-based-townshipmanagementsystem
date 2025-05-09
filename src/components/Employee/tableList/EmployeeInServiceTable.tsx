@@ -10,11 +10,13 @@ interface EmployeeInServiceDetailsType {
 interface EmployeeInServiceTableProps {
   EmployeeLists: EmployeeInServiceDetailsType[];
   activeTab: "InService";
+  regionId: number;
 }
 
 const EmployeeInServiceTable = ({
   EmployeeLists,
   activeTab,
+  regionId,
 }: EmployeeInServiceTableProps) => {
   return (
     <div className="overflow-x-auto ">
@@ -34,7 +36,7 @@ const EmployeeInServiceTable = ({
               <td className="border border-gray-300 p-3 items-start">
                 {index + 1}
               </td>
-              <td className="border border-gray-300 p-3">
+              <td className="border border-gray-300 p-3 ">
                 {employeeList?.name}
               </td>
               <td className="border border-gray-300 p-3">
@@ -45,7 +47,7 @@ const EmployeeInServiceTable = ({
               </td>
               <td className="border border-gray-300 text-center">
                 <Link
-                  to={`/employee-profile/${employeeList?.id}?status=${activeTab}`}
+                  to={`/employee-profile/${employeeList?.id}/${regionId}?status=${activeTab}`}
                   className="cursor-pointer text-(--color-info)"
                 >
                   View Info

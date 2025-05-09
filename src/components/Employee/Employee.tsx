@@ -1,5 +1,5 @@
 import search from "../../assets/images/icon/SearchIcon.svg";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import EmployeeResignedTable from "./tableList/EmployeeResignedTable";
 import {
   useGetEmployeeListQuery,
@@ -16,10 +16,6 @@ const Employee = () => {
     "InService"
   );
 
-  // const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-  //   null
-  // );
-
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
     useEmployeeAccordionIdStore();
 
@@ -28,6 +24,8 @@ const Employee = () => {
   const { data: employeeData } = useGetEmployeeListQuery({
     keyword: debouncedSearchText,
   });
+
+  console.log(employeeData, "employeeData");
 
   const { data: EmployeeResignedLists } = useGetEmployeeResignedListQuery({
     keyword: debouncedSearchText,
@@ -89,8 +87,6 @@ const Employee = () => {
     []
   );
 
-  console.log(regions, "groupByTownships");
-
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
   };
@@ -106,19 +102,11 @@ const Employee = () => {
     } else {
       setActiveAccordionId(id);
     }
-    console.log("id", id);
   };
-
-  // useEffect(() => {
-  //   return () => {
-  //     clearActiveAccordionId();
-  //   };
-  // });
-
   return (
     <div className="py-2 px-2 space-y-2 bg-white">
       <h6 className="">Employee</h6>
-      <div className=" ">
+      <div className="border border-gray rounded-lg">
         <div className=" bg-[#FEF8E8] p-2 ">
           <div className="flex justify-between">
             <div className="flex space-x-2">
@@ -156,7 +144,7 @@ const Employee = () => {
             </div>
           </div>
         </div>
-        <div className="bg-[#dddddd] px-3 py-2 space-y-4">
+        <div className=" px-3 py-2 space-y-4">
           {activeTab === "InService" &&
             regions?.map((region, index) => (
               <AccordionWrapper
@@ -167,6 +155,7 @@ const Employee = () => {
                 onToggle={() => handleAccordionToggle(region.id)}
               >
                 <EmployeeInServiceTable
+                  regionId={region.id}
                   EmployeeLists={region?.employee || []}
                   activeTab={activeTab}
                 />

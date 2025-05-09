@@ -79,7 +79,7 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="border border-gray-300 p-3 cursor-pointer"
+                  className="border border-gray-300 text-blue-700 p-3 cursor-pointer"
                 >
                   {knowledgeList?.title}
                 </td>

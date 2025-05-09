@@ -256,7 +256,7 @@ const customersReceive = [
 // Pagination settings
 const perPage = 5; // Number of items per page
 
-const CashReceive = () => {
+const CashCollection = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   const paginatedCustomers = customersReceive.slice(
@@ -335,4 +335,4 @@ const CashReceive = () => {
   );
 };
 
-export default CashReceive;
+export default CashCollection;

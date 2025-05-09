@@ -10,7 +10,7 @@ export const ROUTE_PATHs = {
   SUGGESTION: "/suggestion",
   KNOWLEDGESHARING: "/knowledge-sharing",
   EMPLOYEE: "/employee",
-  EMPLOYEEPROFILE: "/employee-profile/:employeeId",
+  EMPLOYEEPROFILE: "/employee-profile/:employeeId/:regionId",
   USERPROFILE: "/user-profile/:userId",
   PROFILE: "/profile",
   RULESANDREGULATIONS: "/rules-and-regulations",

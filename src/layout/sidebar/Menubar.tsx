@@ -3,7 +3,9 @@ import { menubar } from "../../constants/menubar";
 import { NavLink } from "react-router-dom";
 
 const Menubar = () => {
-  const { data: userProfile, isLoading } = useGetProfileQuery({});
+  const { data: userProfile } = useGetProfileQuery({});
+
+  const ALWAYS_VISIBLE = ["Cash Collection"];
 
   // Filter menu items based on menu_access
   const MENUBAR_PERMISSION_MAP: Record<
@@ -20,6 +22,8 @@ const Menubar = () => {
   };
 
   const filteredMenuBarItems = menubar.filter((menu) => {
+    if (ALWAYS_VISIBLE.includes(menu.label)) return true;
+
     // Get the corresponding permission key from the map
     const permissionKey = MENUBAR_PERMISSION_MAP[menu.label];
 

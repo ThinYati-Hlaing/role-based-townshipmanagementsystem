@@ -139,7 +139,7 @@ const ChangePasswordModal = ({
                   })}
                 />
                 <div
-                  className={`absolute right-3 items-center transform -translate-y-1/2${errors.newPassword ? " top-1/3" : " top-1/2"}`}
+                  className={`absolute right-3 items-center transform -translate-y-1/2 ${errors.newPassword ? " top-1/3" : " top-1/2"}`}
                 >
                   {showNewPassword ? (
                     <Eye
@@ -174,7 +174,7 @@ const ChangePasswordModal = ({
                   })}
                 />
                 <div
-                  className={`absolute right-3 items-center transform -translate-y-1/2${errors.confirmPassword ? " top-1/3" : " top-1/2"}`}
+                  className={`absolute right-3 items-center transform -translate-y-1/2 ${errors.confirmPassword ? " top-1/3" : " top-1/2"}`}
                 >
                   {showConfirmPassword ? (
                     <Eye

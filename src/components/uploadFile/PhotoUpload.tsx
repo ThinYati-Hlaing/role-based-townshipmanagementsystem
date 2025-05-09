@@ -132,7 +132,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               }}
             >
               <button
-              type="button"
+                type="button"
                 onClick={() => handleDelete(index, data)}
                 style={{
                   position: "absolute",
@@ -171,7 +171,9 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               alt=""
               className="h-6 w-6 cursor-pointer"
             />
-            <button type="button"  className="cursor-pointer">File Upload</button>
+            <button type="button" className="cursor-pointer">
+              File Upload
+            </button>
           </div>
         </div>
       )}
