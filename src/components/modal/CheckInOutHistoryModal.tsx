@@ -10,11 +10,6 @@ const mapContainerStyle = {
   height: "200px",
 };
 
-const defaultCenter = {
-  lat: 16.8409, // Default latitude (Yangon, Myanmar)
-  lng: 96.1735,
-};
-
 const CheckInOutHistoryModal = ({
   checkInOutData,
 }: {
@@ -125,7 +120,7 @@ const CheckInOutHistoryModal = ({
                             url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
                               <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">
                                 <circle cx="40" cy="40" r="40" fill="rgba(138,214,175,0.5)" />
-                                 <image href="${localIcon.approveLocationMapMarker}" x="30" y="30" height="20" width="20" />
+                                 <image  href="${localIcon.approveLocationMapMarker}" x="30" y="30" height="20" width="20" />
                               </svg>
                             `)}`,
                           }}
@@ -150,7 +145,7 @@ const CheckInOutHistoryModal = ({
                         (data?.type
                           ?.replace(/_/g, " ")
                           .replace(/\b\w/g, (char: string) =>
-                            char.toUpperCase(),
+                            char.toUpperCase()
                           ) || "")}
                     </p>
                   </div>
@@ -173,7 +168,7 @@ const CheckInOutHistoryModal = ({
                         (data?.type
                           ?.replace(/_/g, " ")
                           .replace(/\b\w/g, (char: string) =>
-                            char.toUpperCase(),
+                            char.toUpperCase()
                           ) || "") +
                         " (With Approval)"}
                     </p>

@@ -25,6 +25,8 @@ import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
 import CreateCustomer from "@/pages/customers/CreateCustomer.page";
 import CustomerDetail from "@/pages/customers/CustomerDetail.page";
 import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
+import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
+import CashCollectionDetailPage from "@/pages/cashCollection/CashCollectionDetail.page";
 
 export const routeConfigLists = [
   {
@@ -352,6 +354,43 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.CASHCOLLECTION,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Collection" />
+          <CashCollectionPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHCOLLECTIONDETAILS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Collection Detail" />
+          <CashCollectionDetailPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.USERPROFILE,
     element: (

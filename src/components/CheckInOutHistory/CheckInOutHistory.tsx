@@ -42,7 +42,7 @@ const CheckInOutHistory = () => {
     },
     {
       skip: !checkInOuttownshipId,
-    },
+    }
   );
 
   const { data: checkInOutData } = useGetCheckInOutApprovalDetailQuery(
@@ -51,7 +51,7 @@ const CheckInOutHistory = () => {
     },
     {
       skip: !data?.id,
-    },
+    }
   );
 
   console.log("checkInOutData", checkInOutData);
@@ -165,7 +165,7 @@ const CheckInOutHistory = () => {
                   ></span>
                   {pendingreq?.approval_status?.replace(
                     /\b\w/g,
-                    (char: string) => char.toUpperCase(),
+                    (char: string) => char.toUpperCase()
                   )}
                 </td>
                 <td className="border border-gray-300 p-3">

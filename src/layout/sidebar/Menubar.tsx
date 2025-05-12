@@ -19,7 +19,11 @@ const Menubar = () => {
     "Check-in/out Approval": "show_check_in_out_approval_menu",
   };
 
+  const ALWAYS_VISIBLE = ["Cash Collection"];
+
   const filteredMenuBarItems = menubar.filter((menu) => {
+    if (ALWAYS_VISIBLE.includes(menu.label)) return true;
+
     // Get the corresponding permission key from the map
     const permissionKey = MENUBAR_PERMISSION_MAP[menu.label];
 

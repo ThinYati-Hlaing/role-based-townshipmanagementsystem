@@ -17,7 +17,7 @@ const CheckInOutApprovalDetail = () => {
   const { checkapprovalId } = useParams();
   const { data: approvalDetail } = useGetCheckInOutApprovalDetailQuery(
     { id: checkapprovalId },
-    { skip: !checkapprovalId },
+    { skip: !checkapprovalId }
   );
 
   const [handleApprovealRequest] = useCreateCheckInOutApprovalMutation();
@@ -27,13 +27,8 @@ const CheckInOutApprovalDetail = () => {
   const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE"; // Replace with your API key
 
   const mapContainerStyle = {
-    width: "500px",
-    height: "200px",
-  };
-
-  const defaultCenter = {
-    lat: 16.8409, // Default latitude (Yangon, Myanmar)
-    lng: 96.1735,
+    width: "680px",
+    height: "300px",
   };
 
   const userPermission =
@@ -108,20 +103,20 @@ const CheckInOutApprovalDetail = () => {
   return (
     <div className="flex flex-col justify-between py-3">
       <div className="flex flex-col px-4">
-        <div className="flex">
+        <div className="flex py-1">
           <Link
             to={`/work-item/checkapproval?status=${approvalDetail?.approval_status}`}
             className="flex space-x-3"
           >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
-            <span>Check In/Out Approval</span>
+            <span className="font-semibold">Check In/Out Approval</span>
           </Link>
         </div>
-        <div className="mt-4 flex justify-start">
-          <div className="w-[100px]">
-            <p className="">Form Details</p>
+        <div className="mt-4 flex">
+          <div className="w-[100px] ">
+            <p className="font-[600]">Form Details</p>
           </div>
-          <div className="flex flex-col px-4">
+          <div className="flex flex-col px-4 ml-16">
             <div className="mb-4 flex space-x-2">
               <img
                 src={userProfile}
@@ -174,9 +169,14 @@ const CheckInOutApprovalDetail = () => {
                 </GoogleMap>
               </LoadScript>
             )}
+            <div className="flex flex-col mt-2 justify-center">
+              <p className="text-sm text-gray-500">
+                {`Lat: ${mapLocation.lat}`} {`Lng: ${mapLocation.lng}`}
+              </p>
+            </div>
 
             <div className="mt-4">
-              <div className="space-y-0">
+              <div className="space-y-1">
                 <div className="flex space-x-22">
                   <p className="font-semibold">Task</p>
                   <p className="text-gray-700">

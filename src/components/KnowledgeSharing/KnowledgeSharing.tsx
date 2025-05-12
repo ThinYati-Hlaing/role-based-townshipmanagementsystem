@@ -4,18 +4,31 @@ import discussionIcon from "../../assets/images/icon/discussion.svg";
 import editIcon from "../../assets/images/icon/edit.svg";
 import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
-    "create",
+    "create"
   );
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
 
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
     keyword: searchText,
   });
+
+  const { data: profileData } = useGetProfileQuery({});
+  console.log(profileData, "profileData");
+  const formatDateTime = (dateTimeString: string | undefined): string => {
+    if (!dateTimeString) return "";
+
+    const date = new Date(dateTimeString);
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are 0-indexed
+    const year = date.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
 
   const handleCreateKnowledge = () => {
     setModalOpen(true);
@@ -79,24 +92,27 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="cursor-pointer border border-gray-300 p-3"
+                  className="cursor-pointer text-blue-700 border border-gray-300 p-3"
                 >
                   {knowledgeList?.title}
                 </td>
                 <td className="border border-gray-300 p-3">
-                  {knowledgeList?.date}
+                  {/* {knowledgeList?.date} */}
+                  {formatDateTime(knowledgeList?.date)}
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div className="flex items-center justify-center space-x-2">
                     <img src={discussionIcon} alt="message" />
-                    <img
-                      src={editIcon}
-                      alt="edit"
-                      className="cursor-pointer"
-                      onClick={() => {
-                        handleEditKnowledge(knowledgeList.id);
-                      }}
-                    />
+                    {profileData?.id === knowledgeList?.created_by?.id && (
+                      <img
+                        src={editIcon}
+                        alt="edit"
+                        className="cursor-pointer"
+                        onClick={() => {
+                          handleEditKnowledge(knowledgeList.id);
+                        }}
+                      />
+                    )}
                   </div>
                 </td>
               </tr>
