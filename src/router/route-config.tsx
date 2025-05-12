@@ -9,8 +9,12 @@ import {
   Create,
   WorkItemPage,
   MyTask,
+  UpdateTask,
   Customers,
   UpdateCustomer,
+  VehiclesPage,
+  CreateCustomer,
+  CustomerDetail,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -21,9 +25,6 @@ import EmployeePage from "@/pages/Employee/Employee.page";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
 // import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
-import UpdateTask from "@/pages/TaskDetail/UpdateTask.page";
-import CreateCustomer from "@/pages/customers/CreateCustomer.page";
-import CustomerDetail from "@/pages/customers/CustomerDetail.page";
 import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 
 export const routeConfigLists = [
@@ -240,6 +241,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Update Task" />
           <UpdateTask />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.VEHICLES,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Vehicles List" />
+          <VehiclesPage />
         </ProtectedRoute>
       </>
     ),

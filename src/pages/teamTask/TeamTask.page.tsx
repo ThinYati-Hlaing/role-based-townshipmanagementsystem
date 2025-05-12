@@ -5,40 +5,41 @@ import Task from "../../components/Tasks/Task";
 import { useNavigate } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
-import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
-import Breadcrumb from "@/layout/Breadcrumb";
-import Menubar from "@/layout/sidebar/Menubar";
+// import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
+import Breadcrumb from "../../layout/Breadcrumb";
+// import Menubar from "@/layout/sidebar/Menubar";
 import { useDebounce } from "@/hooks/useDebounce";
-import { townshipStore } from "@/store/townshipStore";
+import { useTownshipStore } from "../../store/useTownshipStore";
 import { useLocation } from "react-router-dom";
 import localIcon from "../../assets/index";
+import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { checkInOuttownshipId } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
     location.state?.showSuccess || false,
   );
 
   const [searchKeyword, setSearchKeyword] = useState("");
 
-  const {
-    id: selectedTownshipId,
-    address: selectedAddress,
-    state: selectedState,
-    setTownship,
-  } = townshipStore();
+  // const {
+  //   id: selectedTownshipId,
+  //   address: selectedAddress,
+  //   state: selectedState,
+  // } = townshipStore();
   const [employeeId, setEmployeeId] = useState<number | null>(null);
 
   // const [originTaskId, setOriginTaskId] = useState<number | null>(null);
   const debouncedSearchText = useDebounce(searchKeyword, 300);
-  const { data: regions } = useGetTownshipsQuery({
-    keyword: debouncedSearchText,
-  });
+  // const { data: regions } = useGetTownshipsQuery({
+  //   keyword: debouncedSearchText,
+  // });
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
-    township_id: selectedTownshipId,
+    township_id: checkInOuttownshipId,
     per_page: 99999,
   });
   const taskParams = {
@@ -48,7 +49,7 @@ const TeamTask: FC = () => {
   };
 
   const { data: taskList } = useGetTaskListsQuery({
-    id: selectedTownshipId ? selectedTownshipId : "all",
+    id: checkInOuttownshipId ? checkInOuttownshipId : "all",
     params: taskParams,
   });
   useEffect(() => {
@@ -81,17 +82,17 @@ const TeamTask: FC = () => {
     setEmployeeId(selectedOption.id);
   };
 
-  const townshipSelect = (selectedOption: {
-    id: number;
-    township: string;
-    state: { id: number; state: string };
-  }) => {
-    setTownship({
-      id: selectedOption.id,
-      address: selectedOption.township,
-      state: selectedOption.state.state,
-    });
-  };
+  // const townshipSelect = (selectedOption: {
+  //   id: number;
+  //   township: string;
+  //   state: { id: number; state: string };
+  // }) => {
+  //   setTownship({
+  //     id: selectedOption.id,
+  //     address: selectedOption.township,
+  //     state: selectedOption.state.state,
+  //   });
+  // };
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
@@ -101,7 +102,7 @@ const TeamTask: FC = () => {
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-      <div className="flex flex-row items-center justify-start gap-2 p-4">
+      {/* <div className="flex flex-row items-center justify-start gap-2 p-4">
         <label>Region:</label>
         <SearchableDropdown
           options={regions?.data}
@@ -110,81 +111,82 @@ const TeamTask: FC = () => {
           searchKeyword={searchKeyword}
           setSearchKeyword={setSearchKeyword}
         />
-      </div>
-      {selectedTownshipId && (
-        <>
-          <Menubar />
-          <div className="flex flex-row items-center justify-between p-4">
-            <SearchableDropdown
-              options={employeeList?.data}
-              onSelect={handleSelect}
-              placeholder="Employee"
-              searchKeyword={searchKeyword}
-              setSearchKeyword={setSearchKeyword}
-            />
-            <Button
-              onClick={() => {
-                navigate("/create", {
-                  state: {
-                    townshipId: selectedTownshipId,
-                    address: selectedAddress,
-                    state: selectedState,
-                  },
-                });
-              }}
-              name="Create"
-            />
-          </div>
-          <div className="flex flex-row gap-4 p-4">
-            <Task
-              title="To Do"
-              tasks={todoTasks}
-              townshipId={selectedTownshipId}
-              address={selectedAddress}
-              state={selectedState}
-            />
-            <Task
-              title="In Progress"
-              tasks={inProgressTasks}
-              townshipId={selectedTownshipId}
-              address={selectedAddress}
-              state={selectedState}
-            />
-            <Task
-              title="Done"
-              tasks={doneTasks}
-              townshipId={selectedTownshipId}
-              address={selectedAddress}
-              state={selectedState}
-            />
-            {showSuccess && (
-              <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
-                <div className="m-4 w-[300px] rounded-lg border-b-[10px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center justify-start space-x-4">
-                      <img src={localIcon.successalert} alt="success" />
-                      <p className="text-lg text-[color:var(--color-green-500)]">
-                        Success
-                      </p>
+      </div> */}
+      <WorkItemMenuWrapper>
+        {checkInOuttownshipId && (
+          <>
+            <div className="flex flex-row items-center justify-between p-4">
+              <SearchableDropdown
+                options={employeeList?.data}
+                onSelect={handleSelect}
+                placeholder="Employee"
+                searchKeyword={searchKeyword}
+                setSearchKeyword={setSearchKeyword}
+              />
+              <Button
+                onClick={() => {
+                  navigate("/create", {
+                    state: {
+                      townshipId: checkInOuttownshipId,
+                      // address: selectedAddress,
+                      // state: selectedState,
+                    },
+                  });
+                }}
+                name="Create"
+              />
+            </div>
+            <div className="flex flex-row gap-4 p-4">
+              <Task
+                title="To Do"
+                tasks={todoTasks}
+                townshipId={checkInOuttownshipId}
+                // address={selectedAddress}
+                // state={selectedState}
+              />
+              <Task
+                title="In Progress"
+                tasks={inProgressTasks}
+                townshipId={checkInOuttownshipId}
+                // address={selectedAddress}
+                // state={selectedState}
+              />
+              <Task
+                title="Done"
+                tasks={doneTasks}
+                townshipId={checkInOuttownshipId}
+                // address={selectedAddress}
+                // state={selectedState}
+              />
+              {showSuccess && (
+                <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
+                  <div className="m-4 w-[300px] rounded-lg border-b-[10px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-start space-x-4">
+                        <img src={localIcon.successalert} alt="success" />
+                        <p className="text-lg text-[color:var(--color-green-500)]">
+                          Success
+                        </p>
+                      </div>
+                      <div>
+                        <img
+                          src={localIcon.cross}
+                          alt="close"
+                          className="h-5 w-5 cursor-pointer"
+                          onClick={() => setShowSuccess(false)}
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <img
-                        src={localIcon.cross}
-                        alt="close"
-                        className="h-5 w-5 cursor-pointer"
-                        onClick={() => setShowSuccess(false)}
-                      />
-                    </div>
+                    <p className="text-[14px]">
+                      You have been saved successfully!
+                    </p>
                   </div>
-                  <p className="text-[14px]">
-                    You have been saved successfully!
-                  </p>
                 </div>
-              </div>
-            )}
-          </div>
-        </>
-      )}
+              )}
+            </div>
+          </>
+        )}
+      </WorkItemMenuWrapper>
     </>
   );
 };
