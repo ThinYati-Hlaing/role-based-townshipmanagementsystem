@@ -17,7 +17,7 @@ const CheckInOutApproval = () => {
     },
     {
       skip: !checkInOuttownshipId,
-    }
+    },
   );
   const statusMapping = {
     "Pending Requests": "pending",
@@ -40,13 +40,13 @@ const CheckInOutApproval = () => {
     let hours = date.getHours();
     const minutes = date.getMinutes().toString().padStart(2, "0");
     const ampm = hours >= 12 ? "pm" : "am";
-    hours = hours % 12 || 12; // Convert to 12-hour format
+    hours = hours % 12 || 12;
 
     return `${day}.${month}.${year} (${hours}:${minutes} ${ampm})`;
   };
 
   return (
-    <div className="flex flex-col w-full px-3">
+    <div className="flex w-full flex-col px-3">
       <div className="flex flex-col justify-center bg-[#F5F5F5] px-3">
         {/* Header */}
         <div className="flex items-center">
@@ -54,7 +54,7 @@ const CheckInOutApproval = () => {
             <div className="flex py-2" key={index}>
               <button
                 onClick={() => setStatus(value)}
-                className={`mr-4 border-2 ${status === value ? "border-green-200" : "border-gray-200"} bg-(--color-neutral-5) shadow-md shadow-neutral-400 px-3 py-1 font-bold  rounded-md shadow-b-md`}
+                className={`mr-4 border-2 ${status === value ? "border-green-200" : "border-gray-200"} shadow-b-md rounded-md bg-(--color-neutral-5) px-3 py-1 font-bold shadow-md shadow-neutral-400`}
               >
                 {key}
               </button>
@@ -86,7 +86,7 @@ const CheckInOutApproval = () => {
                   <td className="border border-gray-300 p-3">{index + 1}</td>
                   <td className="border border-gray-300 p-3">
                     {pendingreq?.employee?.name}
-                    <div className="text-gray-500 text-sm">
+                    <div className="text-sm text-gray-500">
                       {pendingreq?.employee?.user_role?.name}
                     </div>
                   </td>
