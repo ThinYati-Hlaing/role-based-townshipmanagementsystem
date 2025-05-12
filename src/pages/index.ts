@@ -13,3 +13,5 @@ export { default as TeamTask } from "./teamTask/TeamTask.page";
 export { default as Customers } from "./customers/Customers.page";
 export { default as CreateCustomer } from "./customers/CreateCustomer.page";
 export { default as UpdateCustomer } from "./customers/UpdateCustomer.page";
+export { default as CustomerDetail } from "./customers/CustomerDetail.page";
+export { default as VehiclesPage } from "./Vehicles/Vehicles.page";

@@ -10,11 +10,11 @@ interface Option {
 
 interface CustomDropdownProps {
   options: Option[];
-  selectedCustomer: any;
-  setSelectedCustomer: any;
+  selectedCustomer?: any;
+  setSelectedCustomer?: any;
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  setAddressModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const SingleSelect: React.FC<CustomDropdownProps> = ({
@@ -33,8 +33,8 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   useEffect(() => {
     setFilteredOptions(
       options?.filter((option: any) =>
-        option?.name?.toLowerCase().includes(search.toLowerCase()),
-      ),
+        option?.name?.toLowerCase().includes(search.toLowerCase())
+      )
     );
   }, [options, search]);
 
@@ -43,8 +43,8 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     setSearch(query);
     setFilteredOptions(
       options?.filter((option) =>
-        option?.name?.toLowerCase().includes(query.toLowerCase()),
-      ),
+        option?.name?.toLowerCase().includes(query.toLowerCase())
+      )
     );
   };
 
@@ -82,7 +82,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
         className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
         onClick={() => {
           setIsModalOpen(true);
-          setAddressModalVisible(false);
+          setAddressModalVisible && setAddressModalVisible(false);
         }}
       >
         <div>

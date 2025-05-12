@@ -125,6 +125,8 @@ export default function UpdateCustomer() {
         }))
       : [],
   );
+  const [showUpdateSuccessModal, setShowUpdateSuccessModal] = useState(false);
+  console.log(showUpdateSuccessModal);
 
   const { data: customerTypeList } = useGetCustomerTypeListQuery({});
   const customerTypeOptions =
@@ -166,28 +168,6 @@ export default function UpdateCustomer() {
   const [updateCustomer] = useUpdateCustomerMutation();
 
   const handleUpdateCustomer = async () => {
-    // const payload = {
-    //   // id: customerDetail?.id,
-    //   name: customerName,
-    //   type_id: customerTypeSelected?.value,
-    //   nrc_type_id: nrcTypeSelected?.value,
-    //   township_code_id: nrcTownshipSelected?.value,
-    //   state_code_id: nrcListSelected?.value,
-    //   nrc_no: parseInt(nrcNumber),
-    //   phone: phone1,
-    //   phone_2: phone2,
-    //   supplier: supplierCompanies,
-    //   land_area: acre,
-    //   crops: cropSelected.map((item) => item.value),
-    //   remark: remark,
-    //   // location_title: addressTitle,
-    //   // location_address: address,
-    //   // location_latitude: mapLocation?.lat?.toString() || "0.0",
-    //   // location_longitude: mapLocation?.lng?.toString() || "0.0",
-    //   // village_group: town,
-    //   // village: province,
-    //   // township_id: townshipId,
-    // };
     try {
       const response = await updateCustomer({
         id: customerDetail?.id,
@@ -213,8 +193,9 @@ export default function UpdateCustomer() {
         },
       }).unwrap();
       if (response?.success === true) {
-        navigate("/customers");
+        navigate("/customers", { state: { showUpdateSuccessModal: true } });
       } else {
+        setShowUpdateSuccessModal(false);
         console.log(response, "responseeee");
       }
     } catch (error) {

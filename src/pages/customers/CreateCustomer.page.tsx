@@ -265,7 +265,7 @@ export default function CreateCustomer() {
                 <p className="text-sm text-red-500">{errors.nrcType}</p>
               )}
             </div>
-            <div className="flex flex-col">
+            <div className="flex w-[35%] flex-col">
               {" "}
               <input
                 type="text"
@@ -273,7 +273,7 @@ export default function CreateCustomer() {
                 onChange={(e) => setNrcNumber(e.target.value)}
                 name="nrc_number"
                 id="nrc_number"
-                className="w-[35%] rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
+                className="rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
                 placeholder="NRC Number"
               />
               {errors.nrcNumber && (

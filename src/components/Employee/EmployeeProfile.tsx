@@ -16,7 +16,6 @@ import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList
 import { useState } from "react";
 import Task from "@/components/Tasks/Task";
 import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
-import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 
 const breadcrumbItems = [
   { label: "Work Items", path: "/work-item" },
@@ -48,45 +47,40 @@ const Tasks = [
 ];
 
 const EmployeeProfile = () => {
-  const navigate = useNavigate();
-
   const { employeeId, regionId } = useParams();
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
+  console.log(statusParam);
+  const regionParam = searchParams.get("region");
+  const navigate = useNavigate();
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-    null,
+    null
   );
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
   });
 
-  console.log("employeeProfile", employeeProfile);
-
-  const { data: profileData } = useGetProfileQuery({});
-
   const { data: taskList } = useGetTaskListsQuery({
-    id: regionId,
+    id: regionParam,
     params: { employee_id: employeeId },
   });
 
   console.log("id", regionId);
   console.log("employeeId", employeeId);
 
-  console.log(profileData, "profileData");
-  console.log("taskList", taskList);
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do",
+    (task: any) => task.status === "to_do"
   );
 
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress",
+    (task: any) => task.status === "in_progress"
   );
 
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done",
+    (task: any) => task.status === "done"
   );
 
   return (
@@ -112,22 +106,40 @@ const EmployeeProfile = () => {
                 <p className="mb-2">
                   {`${employeeProfile?.name} (${employeeProfile?.user_role?.name})`}
                 </p>
-                <div className="flex items-center justify-center space-x-4">
-                  <div className="flex space-x-2">
-                    <img src={phonecall} className="" alt="phonenumber" />
-                    <span>{employeeProfile?.phone}</span>
-                  </div>
-                  <div className="flex space-x-2">
-                    <img src={email} className="" alt="email" />
-                    <span>{employeeProfile?.email}</span>
-                  </div>
+                <div className="flex space-x-4">
+                  {employeeProfile?.phone && (
+                    <div className="flex space-x-2">
+                      <img
+                        src={phonecall}
+                        className="size-5"
+                        alt="phonenumber"
+                      />
+                      <a
+                        href={`tel:${employeeProfile?.phone}`}
+                        className=" hover:underline"
+                      >
+                        {employeeProfile?.phone}
+                      </a>
+                    </div>
+                  )}
+                  {employeeProfile?.email && (
+                    <div className="flex space-x-2">
+                      <img src={email} className="size-5" alt="email" />
+                      <a
+                        href={`mailto:${employeeProfile?.email}`}
+                        className=" hover:underline"
+                      >
+                        {employeeProfile?.email}
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
             <div className="space-y-2">
               <div className="flex space-x-12">
                 <p className="text-sm font-semibold">Status</p>
-                {statusParam === "InService" ? (
+                {statusParam === "In Service" ? (
                   <p className="text-sm text-gray-700">{"- " + statusParam}</p>
                 ) : (
                   <p className="text-sm text-red-500">{"- " + statusParam}</p>
@@ -147,16 +159,25 @@ const EmployeeProfile = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col px-4 py-2 gap-2">
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+          <div className="flex flex-col gap-2 px-4 py-2">
+            <button
+              onClick={() => navigate("/customers")}
+              className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
+            >
               <img src={customer} alt="customer" />
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
-            <button className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5">
+            <button
+              onClick={() => navigate("/checkinout")}
+              className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
+            >
               <img src={checkdone} alt="checkdone" />
               <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
-            <button className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer">
+            <button
+              onClick={() => navigate("/vehicles")}
+              className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
+            >
               <img src={vehicle} alt="vehicle" />
               <span className="text-md text-[#00763A]">Vehicles</span>
             </button>
@@ -195,7 +216,7 @@ const EmployeeProfile = () => {
                           state: string;
                           township: { name: string };
                         },
-                        index,
+                        index
                       ) => (
                         <tr
                           key={index}
@@ -214,7 +235,7 @@ const EmployeeProfile = () => {
                             {`${history?.state},${history?.township?.name}`}
                           </td>
                         </tr>
-                      ),
+                      )
                     )}
                 </tbody>
               </table>

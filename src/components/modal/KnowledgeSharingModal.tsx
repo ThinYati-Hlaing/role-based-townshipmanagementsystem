@@ -157,7 +157,10 @@ const KnowledgeSharingModal = ({
                 <PhotoUpload
                   photo={photos}
                   setPhoto={setPhotos}
+<<<<<<< HEAD
                   // onePhoto={true}
+=======
+>>>>>>> 4bda68e9e8d1d9cca9b1d9d8b8c28c89b32cfaee
                   onePhoto={false}
                   filename="task_file"
                 />

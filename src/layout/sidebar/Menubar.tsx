@@ -20,6 +20,8 @@ const Menubar = () => {
     "Check-in/out Approval": "show_check_in_out_approval_menu",
   };
 
+  const ALWAYS_VISIBLE = ["Cash Collection"];
+
   const filteredMenuBarItems = menubar.filter((menu) => {
     if (ALWAYS_VISIBLE.includes(menu.label)) return true;
 

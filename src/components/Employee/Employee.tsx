@@ -12,8 +12,8 @@ import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
 
 const Employee = () => {
   const [searchText, setSearchText] = useState("");
-  const [activeTab, setActiveTab] = useState<"InService" | "Resigned">(
-    "InService"
+  const [activeTab, setActiveTab] = useState<"In Service" | "Resigned">(
+    "In Service"
   );
 
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
@@ -91,7 +91,7 @@ const Employee = () => {
     setSearchText(e.target.value);
   };
 
-  const handleTabChange = (tab: "InService" | "Resigned") => {
+  const handleTabChange = (tab: "In Service" | "Resigned") => {
     setActiveTab(tab);
     setSearchText("");
   };
@@ -103,6 +103,7 @@ const Employee = () => {
       setActiveAccordionId(id);
     }
   };
+
   return (
     <div className="space-y-2 bg-white px-2 py-2">
       <h6 className="">Employee</h6>
@@ -112,11 +113,11 @@ const Employee = () => {
             <div className="flex space-x-2">
               <button
                 className={`cursor-pointer rounded-md border bg-[#FFFFFF] px-2 py-2 text-[14px] ${
-                  activeTab === "InService"
+                  activeTab === "In Service"
                     ? "border-2 border-[#54C38A] text-black"
                     : "border-gray-300 text-gray-600 shadow-md"
                 }`}
-                onClick={() => handleTabChange("InService")}
+                onClick={() => handleTabChange("In Service")}
               >
                 {`In Service (${employeeData?.data?.length})`}
               </button>
@@ -144,8 +145,8 @@ const Employee = () => {
             </div>
           </div>
         </div>
-        <div className="bg-[#dddddd] px-3 py-2 space-y-4">
-          {activeTab === "InService" &&
+        <div className="space-y-4 bg-[#dddddd] px-3 py-2">
+          {activeTab === "In Service" &&
             regions?.map((region, index) => (
               <AccordionWrapper
                 title={region?.state + ", " + region.name}

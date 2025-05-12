@@ -3,6 +3,10 @@ import { useState } from "react";
 interface Option {
   label: string;
   value: any;
+  user_role?: {
+    id: number;
+    name: string;
+  };
 }
 
 interface CustomDropdownProps {
@@ -21,6 +25,7 @@ export default function OneSelect({
   placeholder,
 }: CustomDropdownProps) {
   const [open, setOpen] = useState(false);
+  console.log(options, "options");
 
   return (
     <div className="relative">
@@ -74,6 +79,11 @@ export default function OneSelect({
                 }}
               >
                 {option.label}
+                {option.user_role && (
+                  <span className="ml-2 text-gray-500">
+                    ({option.user_role.name})
+                  </span>
+                )}
               </div>
             ))
           ) : (

@@ -55,13 +55,14 @@ import approveLocationMapMarker from "../assets/images/icon/approveLocationMap.s
 import approveCustomerLocationMapMarker from "../assets/images/icon/approveCustomerLocationMap.svg";
 import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApprovalLocationMap.svg";
 import circleLocationMapMarker from "../assets/images/icon/circle.svg";
-
 import profile from "../assets/img/icons/customer/profile.svg";
-// import circleLocationMapMarker from "../assets/images/icon/circle.svg"
 import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
+import car from "../assets/img/car.png";
+// import circleLocationMapMarker from "../assets/images/icon/circle.svg"
+// import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
+
 interface Icons {
-  // noPhoto: string;
   largeDown: string;
   mediumDown: string;
   smallDown: string;
@@ -114,10 +115,11 @@ interface Icons {
   approveCustomerLocationMapMarker: string;
   WithApprovalCustomerLocationMapMarker: string;
   circleLocationMapMarker: string;
+  approvelLocationMapMarker: String;
+  car: string;
 }
 
 const icons: Icons = {
-  // noPhoto,
   largeDown,
   mediumDown,
   smallDown,
@@ -170,6 +172,8 @@ const icons: Icons = {
   approveCustomerLocationMapMarker,
   WithApprovalCustomerLocationMapMarker,
   circleLocationMapMarker,
+  approvelLocationMapMarker,
+  car,
 };
 
 export default icons;

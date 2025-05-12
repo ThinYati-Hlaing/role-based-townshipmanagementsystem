@@ -2,6 +2,9 @@ import { useState } from "react";
 import edit from "../../assets/images/icon/pencil.svg";
 import info from "../../assets/images/icon/info.svg";
 import deleteIcon from "../../assets/images/icon/delete.svg";
+import { useNavigate } from "react-router-dom";
+import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.api";
+import { useTownshipStore } from "@/store/useTownshipStore";
 const customersReceive = [
   {
     id: 1,
@@ -258,11 +261,20 @@ const perPage = 5; // Number of items per page
 
 const CashCollection = () => {
   const [currentPage, setCurrentPage] = useState(1);
+  const navigate = useNavigate();
+  const { checkInOuttownshipId } = useTownshipStore();
 
-  const paginatedCustomers = customersReceive.slice(
-    (currentPage - 1) * perPage,
-    currentPage * perPage
-  );
+  const { data: customersReceive } = useGetCashReceiveListQuery({
+    params: {
+      township_id: checkInOuttownshipId,
+    },
+  });
+  console.log("customersReceive", customersReceive);
+
+  // const paginatedCustomers = customersReceive.slice(
+  //   (currentPage - 1) * perPage,
+  //   currentPage * perPage
+  // );
 
   return (
     <div className="flex flex-col justify-center">
@@ -278,7 +290,10 @@ const CashCollection = () => {
           </select>
         </div>
         <div className="px-2">
-          <button className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white">
+          <button
+            onClick={() => navigate("/work-item/cashcollectiondetails")}
+            className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white"
+          >
             Create
           </button>
         </div>
@@ -297,8 +312,8 @@ const CashCollection = () => {
               <th className="border border-gray-300 p-3 text-center">Action</th>
             </tr>
           </thead>
-          <tbody>
-            {paginatedCustomers.map((customer, index) => (
+          {/* <tbody>
+            {customersReceive?.map((customer, index) => (
               <tr
                 key={index}
                 className="hover:bg-(--sidebar-primary-foreground)"
@@ -328,7 +343,7 @@ const CashCollection = () => {
                 </td>
               </tr>
             ))}
-          </tbody>
+          </tbody> */}
         </table>
       </div>
     </div>
