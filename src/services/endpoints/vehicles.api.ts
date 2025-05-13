@@ -6,7 +6,7 @@ export const vehiclesApi = baseApi.injectEndpoints({
       query: (data) => ({
         url: `/work/township/${data?.id}/vehicle`,
         method: "GET",
-        param: data.data,
+        params: data.params,
       }),
     }),
     getVehicleTypeList: builder.query({
@@ -16,8 +16,17 @@ export const vehiclesApi = baseApi.injectEndpoints({
         params: data.params,
       }),
     }),
+    getVehicleDetail: builder.query({
+      query: (id) => ({
+        url: `/vehicle/${id}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
-export const { useGetVehiclesListQuery, useGetVehicleTypeListQuery } =
-  vehiclesApi;
+export const {
+  useGetVehiclesListQuery,
+  useGetVehicleTypeListQuery,
+  useGetVehicleDetailQuery,
+} = vehiclesApi;

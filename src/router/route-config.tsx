@@ -13,6 +13,7 @@ import {
   Customers,
   UpdateCustomer,
   VehiclesPage,
+  VehiclesDetailPage,
   CreateCustomer,
   CustomerDetail,
 } from "../pages";
@@ -265,6 +266,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Vehicles List" />
           <VehiclesPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.VEHICLESDETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="vehicles-detail" />
+          <VehiclesDetailPage />
         </ProtectedRoute>
       </>
     ),

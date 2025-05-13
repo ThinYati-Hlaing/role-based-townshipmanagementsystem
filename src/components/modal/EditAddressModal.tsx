@@ -4,8 +4,8 @@ interface handleAddressEditProps {
   setAddress: any;
 }
 import localIcon from "../../assets/index";
-import AddressMap from "../Map/AddressMap";
 import { useUpdateCustomerLocationMutation } from "../../services/endpoints/customer.api";
+import AddressMap from "../Map/AddressMap";
 
 const EditAddressModal: React.FC<handleAddressEditProps> = ({
   setEditAddressModal,
@@ -72,6 +72,14 @@ const EditAddressModal: React.FC<handleAddressEditProps> = ({
 
         <div className="mb-4 rounded border border-[color:var(--color-green-300)]">
           <AddressMap
+            initialLocation={
+              address?.latitude && address?.longitude
+                ? {
+                    lat: Number(address.latitude),
+                    lng: Number(address.longitude),
+                  }
+                : undefined
+            }
             setMapLocation={(lat: any, lng: any) =>
               setAddress({
                 ...address,

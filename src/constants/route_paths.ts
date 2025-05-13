@@ -15,7 +15,6 @@ export const ROUTE_PATHs = {
   PROFILE: "/profile",
   RULESANDREGULATIONS: "/rules-and-regulations",
   TASKDETAIL: "/task-detail",
-  
 
   // AUTH
   LOGIN: "/login",
@@ -26,6 +25,7 @@ export const ROUTE_PATHs = {
   MYTASKS: "/mytasks",
   TEAMTASKS: "/team-task",
   VEHICLES: "/vehicles",
+  VEHICLESDETAIL: "/vehicle/:vehicleId",
   CUSTOMERS: "/customers",
   CUSTOMER_DETAIL: "/customers/:id",
   CREATE_CUSTOMERS: "/create-customer",

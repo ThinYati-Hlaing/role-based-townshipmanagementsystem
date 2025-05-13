@@ -4,7 +4,7 @@ export { default as MultipleSelect } from "./Dropdowns/MultipleSelect";
 export { default as SearchableDropdown } from "./Dropdowns/SearchableDropdown";
 export { default as SingleSelect } from "./Dropdowns/SingleSelect";
 
-export { default as HeaderDetail } from "./TaskDetail/HeaderDetail";
+export { default as HeaderDetail } from "./TaskDetail/TaskHeaderDetail";
 export { default as MenuDetail } from "./TaskDetail/TaskDetailMenu";
 export { default as TasksDetail } from "./TaskDetail/TasksDetail";
 export { default as PlansReportsDetail } from "./TaskDetail/PlansReportsDetail";

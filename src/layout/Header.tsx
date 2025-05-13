@@ -1,6 +1,6 @@
 import { useState } from "react";
 import logo from "../assets/logo/logo.svg";
-import profile from "../assets/images/icon/profile.svg";
+// import profile from "../assets/images/icon/profile.svg";
 import myanmar from "../assets/images/icon/myanmar.svg";
 import english from "../assets/images/icon/united state.svg";
 import dropdownIcon from "../assets/images/icon/headerdropdown.svg";
@@ -11,10 +11,15 @@ import ChangePasswordModal from "../components/modal/ChangePasswordModal";
 import LogoutModal from "../components/modal/LogoutModal";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useNavigate } from "react-router-dom";
+import { useLangStore } from "@/hooks/useLangStore";
+import useTranslation from "@/hooks/useTranslation";
+
 export const Header = () => {
+  const { t } = useTranslation();
+  const { lang, changeLang } = useLangStore();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [languageIcon, setLanguageIcon] = useState(myanmar);
-  const [languageText, setLanguageText] = useState("MM");
+  const [_, setLanguageText] = useState("MM");
   const [modalOpen, setModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
@@ -28,12 +33,15 @@ export const Header = () => {
 
   const toggleLanguageIcon = () => {
     // Toggle between two different language icons and text
-    if (languageIcon === myanmar) {
+    if (lang === "my") {
       setLanguageIcon(english); // Second language icon
       setLanguageText("Eng"); // Change text to "Eng"
+      changeLang("en");
     } else {
       setLanguageIcon(myanmar); // Default language icon
-      setLanguageText("MM"); // Change text to "MM"
+      setLanguageText("MM");
+      // Change text to "MM"
+      changeLang("my");
     }
   };
 
@@ -51,7 +59,7 @@ export const Header = () => {
       )}
       <div className="flex items-center">
         <img src={logo} alt="Logo" className="mr-2 h-12 w-12" />
-        <h6 className="size-[18px} font-[400]">Mingalar Hninthar</h6>
+        <h6 className="size-[18px} font-[400]">{t("title")}</h6>
       </div>
 
       <div className="mr-4 flex items-center">
@@ -61,7 +69,7 @@ export const Header = () => {
         >
           <img src={languageIcon} alt="Language Change" className="h-6 w-6" />
           <span className="ml-2 text-sm font-semibold select-none">
-            {languageText}
+            {lang === "my" ? "MM" : "Eng"}
           </span>
         </div>
         <div className="flex h-10 w-10 items-center justify-center rounded-full">

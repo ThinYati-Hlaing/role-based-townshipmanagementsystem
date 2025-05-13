@@ -49,7 +49,6 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
   if (!customerDetail) return null;
 
   const {
-    id,
     name,
     land_acre,
     crops,
