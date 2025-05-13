@@ -6,7 +6,7 @@ export const vehiclesApi = baseApi.injectEndpoints({
       query: (data) => ({
         url: `/work/township/${data?.id}/vehicle`,
         method: "GET",
-        param: data.data,
+        params: data.params,
       }),
     }),
     getVehicleTypeList: builder.query({

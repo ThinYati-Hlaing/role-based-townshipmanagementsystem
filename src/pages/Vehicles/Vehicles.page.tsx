@@ -9,6 +9,7 @@ import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
 import { useTownshipStore } from "../../store/useTownshipStore";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function VehiclesPage() {
   const { checkInOuttownshipId } = useTownshipStore();
@@ -30,22 +31,20 @@ export default function VehiclesPage() {
       name: string;
     };
   } | null>(null);
-  const [vehicleParams, setVehicleParams] = useState({
+  const debouncedSearchText = useDebounce(searchCustomerKeyword, 500);
+  const vehicleParams = {
     per_page: 99999,
-    keyword: "",
-    type_id: undefined as number | undefined,
-    employee_id: undefined as number | undefined,
+    keyword: debouncedSearchText,
+    type_id: typeSelected?.value,
+    employee_id: employeeSelected?.value,
     status: "",
-    township_id: checkInOuttownshipId ? checkInOuttownshipId : "all",
-  });
-  // const VehiclesParams = {
-  //   per_page: 9999,
-  //   status: "service_in",
-  // };
+    township_id: checkInOuttownshipId || "all",
+  };
   const { data: vehiclesList } = useGetVehiclesListQuery({
-    id: checkInOuttownshipId ? checkInOuttownshipId : 1,
     params: vehicleParams,
+    id: checkInOuttownshipId ? checkInOuttownshipId : 1,
   });
+  console.log(vehiclesList, "vehiclesList");
 
   const { data: vehicleTypeList } = useGetVehicleTypeListQuery({});
   const typeOptions = vehicleTypeList?.map(
@@ -56,11 +55,6 @@ export default function VehiclesPage() {
   );
   const handleTypeSelect = (option: any) => {
     setTypeSelected(option);
-    setVehicleParams((prev) => ({
-      ...prev,
-      type_id: option.value,
-    }));
-    console.log(vehicleParams, "hellooo");
   };
 
   const { data: employeeList } = useGetEmployeeListsQuery({
@@ -68,7 +62,6 @@ export default function VehiclesPage() {
     per_page: 9999,
     township_id: checkInOuttownshipId ? checkInOuttownshipId : "all",
   });
-  console.log(employeeList, "employeeList");
   const employeeOptions = employeeList?.data?.map(
     (employee: {
       id: number;
