@@ -7,7 +7,7 @@ variables:
   SERVER_USER: "ubuntu"                # Lightsail server username
   SERVER_IP: "52.220.153.57"           # Lightsail server IP address
   REMOTE_PATH: "/var/www/mgh"          # Remote path on Lightsail
-  BUILD_DIR: "build"                   # React build directory (auto created by `npm run build`)
+  BUILD_DIR: "dist"                   # React build directory (auto created by `npm run build`)
 
 # Step 1: Build the React app
 build:
@@ -18,7 +18,7 @@ build:
     - npm run build
   artifacts:
     paths:
-      - build
+      - dist
 
 # Step 2: Deploy to Lightsail
 deploy:
