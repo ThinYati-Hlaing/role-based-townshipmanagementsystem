@@ -1,0 +1,57 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  SSH_PRIVATE_KEY: $CI_SECRET_SSH_KEY  # GitLab secret variable
+  SERVER_USER: "ubuntu"                 # Lightsail server username
+  SERVER_IP: "52.220.153.57"        # Lightsail server IP address
+  REMOTE_PATH: "/var/www/mgh"     # Path where to deploy the app on your Lightsail server
+  BUILD_DIR: "build"                   # React build directory
+
+before_script:
+  - apt-get update -y
+  - apt-get install -y openssh-client
+
+# Step 1: Build the React app
+build:
+  stage: build
+  image: node:20  # Use the official Node.js Docker image
+  script:
+    - npm install      # Install dependencies
+    - npm run build     # Build the production version of your React app
+
+# Step 2: Deploy to Lightsail server
+deploy:
+  stage: deploy
+  script:
+    - |
+      set -e  # Exit on error
+      echo "Setting up SSH..."
+      mkdir -p ~/.ssh
+      echo "$CI_SECRET_SSH_KEY" > ~/.ssh/id_rsa
+      chmod 600 ~/.ssh/id_rsa
+      ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+
+    # Ensure SSH key is set up
+      if [ ! -f ~/.ssh/id_rsa ]; then
+        echo "Error: SSH key setup failed!"
+        exit 1
+      fi
+
+      echo "Deploying build files to the server..."
+    # Copy the build files to the server
+      scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
+
+
+    # Optionally, restart your app (assuming pm2 is used for process management)
+    # - ssh $SERVER_USER@$SERVER_IP "cd $REMOTE_PATH && npm install --production && pm2 restart your-app"
+
+      if [ $? -ne 0 ]; then
+        echo "Error: Deployment failed!"
+        exit 1
+      fi
+
+  only:
+    - master
+  # Deploy only when changes are pushed to the 'main' branch
