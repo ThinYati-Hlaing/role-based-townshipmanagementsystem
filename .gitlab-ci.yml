@@ -28,30 +28,23 @@ deploy:
     - |
       set -e  # Exit on error
       echo "Setting up SSH..."
+
       mkdir -p ~/.ssh
       echo "$CI_SECRET_SSH_KEY" > ~/.ssh/id_rsa
       chmod 600 ~/.ssh/id_rsa
       ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
 
-    # Ensure SSH key is set up
       if [ ! -f ~/.ssh/id_rsa ]; then
         echo "Error: SSH key setup failed!"
         exit 1
       fi
 
       echo "Deploying build files to the server..."
-    # Copy the build files to the server
       scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
 
+      # Optional: Restart the app (if you use PM2)
+      # ssh $SERVER_USER@$SERVER_IP "cd $REMOTE_PATH && npm install --production && pm2 restart your-app"
 
-    # Optionally, restart your app (assuming pm2 is used for process management)
-    # - ssh $SERVER_USER@$SERVER_IP "cd $REMOTE_PATH && npm install --production && pm2 restart your-app"
-
-      if [ $? -ne 0 ]; then
-        echo "Error: Deployment failed!"
-        exit 1
-      fi
-
+      echo "✅ Deployment completed successfully."
   only:
     - master
-  # Deploy only when changes are pushed to the 'main' branch
