@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import localIcon from "../../assets/index";
 import {
   useGetCustomerDetailQuery,
@@ -17,34 +17,42 @@ import {
   MapModal,
 } from "../../components/index";
 
-interface CustomerLocation {
-  id: number;
-  location_name: string;
-  address: string;
-  latitude: number;
-  longitude: number;
-  village: string;
-  village_group: string;
-  geofencing_radius: number;
-}
-
 export default function CustomerDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [customerDeleteModal, setCustomerDeleteModal] = useState(false);
   const [showAddressTable, setShowAddressTable] = useState(false);
   const [createAddressModal, setCreateAddressModal] = useState(false);
   const [editAddressModal, setEditAddressModal] = useState(false);
   const [deleteAddressModal, setDeleteAddressModal] = useState(false);
-  const [selectedAddress, setSelectedAddress] = useState<CustomerLocation>();
   const [viewAddressModal, setViewAddressModal] = useState(false);
 
   const [reason, setReason] = useState("");
   const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
   const customerLocations = customerDetail?.location?.map((loc: any) => loc);
   console.log(customerDetail?.id, customerLocations, "customerDetail");
+  const [selectedAddress, setSelectedAddress] = useState<
+    | {
+        id: number;
+        lat: number;
+        lng: number;
+      }
+    | undefined
+  >(
+    customerDetail?.location?.length
+      ? {
+          id: customerDetail.location[0].id,
+          lat: Number(customerDetail.location[0].latitude),
+          lng: Number(customerDetail.location[0].longitude),
+        }
+      : undefined,
+  );
+  const [selectedLocation, setSelectedLocation] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
 
   const taskParams = {
-    // page_no: 1,
     per_page: 99999,
     customer_id: id,
   };
@@ -77,6 +85,7 @@ export default function CustomerDetail() {
 
       if (response?.success) {
         setCustomerDeleteModal(false);
+        navigate("/customers");
       } else {
         console.error("Delete failed:", response.message);
       }
@@ -179,6 +188,10 @@ export default function CustomerDetail() {
                           height={20}
                           className="cursor-pointer"
                           onClick={() => {
+                            setSelectedLocation({
+                              lat: Number(location.latitude),
+                              lng: Number(location.longitude),
+                            });
                             setViewAddressModal(true);
                           }}
                         />
@@ -253,10 +266,9 @@ export default function CustomerDetail() {
           handleAddressDelete={handleAddressDelete}
         />
       )}
-      {viewAddressModal && (
+      {viewAddressModal && selectedLocation && (
         <MapModal
-          lat={customerLocations?.map((loc: any) => loc.latitude)}
-          lng={customerLocations?.map((loc: any) => loc.longitude)}
+          location={selectedLocation}
           onClose={() => setViewAddressModal(false)}
         />
       )}

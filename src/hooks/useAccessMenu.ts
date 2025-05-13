@@ -14,7 +14,7 @@ export default function useAccessMenu() {
   useEffect(() => {
     if (data?.menu_access) {
       const menuArray = Object.entries(data.menu_access)
-        .filter(([key, value]) => value === true)
+        .filter(([_, value]) => value === true)
         .map(([key], index) => {
           const name = key.replace("show_", "").replace("_menu", "");
           return { id: index + 1, name };

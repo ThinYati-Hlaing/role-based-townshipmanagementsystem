@@ -18,7 +18,7 @@ const CashCollectionDetail = () => {
   const [title, setTitle] = useState<string>("");
   const [remarks, setRemarks] = useState<string>("");
 
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  // const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   const { checkInOuttownshipId } = useTownshipStore();
 
@@ -36,7 +36,7 @@ const CashCollectionDetail = () => {
 
   const isFormValid = title.trim() !== "" && remarks.trim() !== "";
   return (
-    <div className="flex flex-col justify-between px-3  py-3">
+    <div className="flex flex-col justify-between px-3 py-3">
       <div className="flex">
         <Link to={`/cashcollection`} className="flex space-x-3">
           <img src={backarrow} className="w-[10px]" alt="arrow" />
@@ -53,9 +53,9 @@ const CashCollectionDetail = () => {
               isModalOpen={customerModalVisible}
               setIsModalOpen={setCustomerModalVisible}
             />
-            {errors.customerName && (
+            {/* {errors.customerName && (
               <span className="text-red-500">{errors.customerName}</span>
-            )}
+            )} */}
           </div>
           <div className="mb-4">
             <input
@@ -67,9 +67,9 @@ const CashCollectionDetail = () => {
               placeholder="Title *"
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
-            {errors.title && (
+            {/* {errors.title && (
               <span className="text-red-500">{errors.title}</span>
-            )}
+            )} */}
           </div>
           <PhotoUpload
             photo={photos}
@@ -92,8 +92,7 @@ const CashCollectionDetail = () => {
               value="Save"
               disabled={!isFormValid}
               // onClick={""}
-              className={`w-full rounded-lg
-                ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
+              className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
             />
           </div>
         </div>

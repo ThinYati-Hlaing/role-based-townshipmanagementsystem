@@ -12,7 +12,7 @@ import {
 import { useState } from "react";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
-import AddressMap from "../../components/Map/AddressMap";
+// import AddressMap from "../../components/Map/AddressMap";
 
 // import { PhotoUpload } from "@/components";
 
@@ -37,39 +37,7 @@ export default function UpdateCustomer() {
   );
   const [acre, setAcre] = useState<string>(customerDetail?.land_acre);
   const [remark, setRemark] = useState<string>(customerDetail?.remark);
-  const [addressTitle, setAddressTitle] = useState<string>(
-    customerDetail?.location?.map((loc: any) => loc.title).join(", "),
-  );
-  const [address, setAddress] = useState<string>(
-    customerDetail?.location?.map((loc: any) => loc.address).join(", "),
-  );
-  const [town, setTown] = useState<string>(
-    customerDetail?.location?.map((loc: any) => loc.village).join(", "),
-  );
-  const [province, setProvince] = useState<string>(
-    customerDetail?.location?.map((loc: any) => loc.village_group).join(", "),
-  );
-  const latitude = customerDetail?.location?.map((loc: any) => loc.latitude);
-  const longitude = customerDetail?.location?.map((loc: any) => loc.longitude);
 
-  const [mapLocation, setMapLocation] = useState<
-    | {
-        lat: number;
-        lng: number;
-      }
-    | undefined
-  >({ lat: Number(latitude), lng: Number(longitude) });
-
-  // const [customerTypeSelected, setCustomerTypeSelected] = useState<
-  //   { label: string; value: number }[]
-  // >(
-  //   customerDetail?.type?.length
-  //     ? customerDetail.type.map((t: any) => ({
-  //         label: t.type_name,
-  //         value: t.id,
-  //       }))
-  //     : [],
-  // );
   const [customerTypeSelected, setCustomerTypeSelected] = useState<{
     label: string;
     value: number;
@@ -184,12 +152,6 @@ export default function UpdateCustomer() {
           land_area: acre,
           crops: cropSelected.map((item) => item.value),
           remark: remark,
-          location_title: addressTitle,
-          location_address: address,
-          location_latitude: mapLocation?.lat?.toString() || "0.0",
-          location_longitude: mapLocation?.lng?.toString() || "0.0",
-          village_group: town,
-          village: province,
         },
       }).unwrap();
       if (response?.success === true) {
@@ -370,9 +332,17 @@ export default function UpdateCustomer() {
               className="h-30 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             ></textarea>
           </div>
+          <div>
+            <button
+              className="w-full cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white"
+              onClick={handleUpdateCustomer}
+            >
+              Save
+            </button>
+          </div>
         </div>
       </div>
-      <div className="flex w-full flex-row space-x-34">
+      {/* <div className="flex w-full flex-row space-x-34">
         <span>Address</span>
         <div className="flex w-full flex-col">
           <input
@@ -395,6 +365,7 @@ export default function UpdateCustomer() {
           />
           <div className="mb-2 rounded-md border border-[var(--color-green-400)]">
             <AddressMap
+              key={`${mapLocation?.lat}-${mapLocation?.lng}`}
               initialLocation={mapLocation}
               setMapLocation={(lat: number, lng: number) =>
                 setMapLocation({ lat, lng })
@@ -426,7 +397,7 @@ export default function UpdateCustomer() {
             Save
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

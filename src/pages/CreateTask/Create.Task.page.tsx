@@ -47,25 +47,29 @@ export default function Create() {
   console.log(customerName, "customerName");
   const [address, setAddress] = React.useState<any>();
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
-    null
+    null,
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
-  const [mapCoordinates, setMapCoordinates] = useState<{
+  // const [mapCoordinates, setMapCoordinates] = useState<{
+  //   lat: number;
+  //   lng: number;
+  // } | null>(null);
+  const [_, setShowSuccessModal] = useState(false);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [selectedLocation, setSelectedLocation] = useState<{
     lat: number;
     lng: number;
   } | null>(null);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  console.log(showSuccessModal, "showSuccessModal");
+  // console.log(showSuccessModal, "showSuccessModal");
 
   const navigate = useNavigate();
 
   const openMapModal = (lat: number, lng: number) => {
-    setMapCoordinates({ lat, lng });
+    setSelectedLocation({ lat, lng });
     setIsMapModalVisible(true);
   };
 
@@ -94,7 +98,7 @@ export default function Create() {
   });
 
   const filteredCustomerLocations = customerLocation?.filter(
-    (loc: any) => loc.customer?.id === customerName
+    (loc: any) => loc.customer?.id === customerName,
   );
 
   useEffect(() => {
@@ -315,10 +319,9 @@ export default function Create() {
 
         <div className="w-1/3"></div>
       </div>
-      {isMapModalVisible && mapCoordinates && (
+      {isMapModalVisible && selectedLocation && (
         <MapModal
-          lat={mapCoordinates.lat}
-          lng={mapCoordinates.lng}
+          location={selectedLocation}
           onClose={() => setIsMapModalVisible(false)}
         />
       )}

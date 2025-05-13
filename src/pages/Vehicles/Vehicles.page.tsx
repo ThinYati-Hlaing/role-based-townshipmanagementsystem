@@ -10,8 +10,10 @@ import { useTownshipStore } from "../../store/useTownshipStore";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useNavigate } from "react-router-dom";
 
 export default function VehiclesPage() {
+  const navigate = useNavigate();
   const { checkInOuttownshipId } = useTownshipStore();
   const [showVehiclesList, setShowVehiclesList] = useState(true);
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
@@ -159,7 +161,11 @@ export default function VehiclesPage() {
                     name: string;
                   };
                 }) => (
-                  <div key={vehicle.id}>
+                  <div
+                    key={vehicle.id}
+                    onClick={() => navigate(`/vehicle/${vehicle.id}`)}
+                    className="cursor-pointer"
+                  >
                     {vehicle.image ? (
                       <img
                         src={vehicle.image}

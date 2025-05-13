@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
-import persistReducer from "redux-persist/es/persistReducer";
+// import persistReducer from "redux-persist/es/persistReducer";
+import { persistReducer, persistStore } from "redux-persist";
 import { combineReducers } from "redux";
-import persistStore from "redux-persist/es/persistStore";
-import { FLUSH, PAUSE, PURGE, REGISTER, REHYDRATE } from "redux-persist";
-import { PERSIST } from "redux-persist";
+// import persistStore from "redux-persist/es/persistStore";
+// import { FLUSH, PAUSE, PURGE, REGISTER, REHYDRATE } from "redux-persist";
+// import { PERSIST } from "redux-persist";
 import authReducer from "./slices/auth/auth.slice";
 import userReducer from "./slices/user/user.slice";
 import errorReducer from "./slices/global/error.slice";

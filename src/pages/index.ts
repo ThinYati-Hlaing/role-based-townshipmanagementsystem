@@ -15,3 +15,4 @@ export { default as CreateCustomer } from "./customers/CreateCustomer.page";
 export { default as UpdateCustomer } from "./customers/UpdateCustomer.page";
 export { default as CustomerDetail } from "./customers/CustomerDetail.page";
 export { default as VehiclesPage } from "./Vehicles/Vehicles.page";
+export { default as VehiclesDetailPage } from "./Vehicles/VehiclesDetail.page";

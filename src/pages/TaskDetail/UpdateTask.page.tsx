@@ -37,7 +37,7 @@ export default function UpdateTask() {
   const [address, setAddress] = useState<any>(
     task?.customer?.location?.address,
   );
-  const [customerLocationId, setCustomerLocationId] = useState<number | null>(
+  const [_, setCustomerLocationId] = useState<number | null>(
     task?.customer?.location?.id,
   );
   // console.log(customerLocationId, "customerLocationId");
@@ -67,8 +67,10 @@ export default function UpdateTask() {
     lat: number;
     lng: number;
   } | null>(null);
+  console.log(mapCoordinates, "mapCoordinates");
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  console.log(showSuccessModal, "showSuccessModal");
 
   const openMapModal = (lat: number, lng: number) => {
     setMapCoordinates({ lat, lng });
