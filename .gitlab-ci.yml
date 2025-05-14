@@ -7,7 +7,7 @@ variables:
   SERVER_USER: $SERVER_USER               # Lightsail server username
   SERVER_IP: $SERVER_IP           # Lightsail server IP address
   REMOTE_PATH: $REMOTE_PATH          # Remote path on Lightsail
-  BUILD_DIR: $BUILD_DIR                   # React build directory (auto created by `npm run build`)
+  BUILD_DIR: $BUILD_DIR            # React build directory (auto created by `npm run build`)
 
 # Step 1: Build the React app
 build:
