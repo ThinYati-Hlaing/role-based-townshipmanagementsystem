@@ -1,50 +1,49 @@
 stages:
-    - build
-    - deploy
-  
-  variables:
-    SSH_PRIVATE_KEY: $CI_SECRET_SSH_KEY  # GitLab secret variable set in CI/CD settings
-    SERVER_USER: "ubuntu"                # Lightsail server username
-    SERVER_IP: "52.220.153.57"           # Lightsail server IP address
-    REMOTE_PATH: "/var/www/mgh"          # Remote path on Lightsail
-    BUILD_DIR: "dist"                   # React build directory (auto created by `npm run build`)
-  
-  # Step 1: Build the React app
-  build:
-    stage: build
-    image: node:20
-    script:
-      - npm install
-      - npm run build
-    artifacts:
-      paths:
-        - dist
-  
-  # Step 2: Deploy to Lightsail
-  deploy:
-    stage: deploy
-    image: ubuntu:latest  # Ensure SSH client tools available
-    before_script:
-      - apt-get update -y && apt-get install -y openssh-client
-    script:
-      - |
-        set -e
-        echo "Setting up SSH..."
-  
-        mkdir -p ~/.ssh
-        echo "$CI_SECRET_SSH_KEY" | base64 -d > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
-  
-        if [ ! -f ~/.ssh/id_rsa ]; then
-          echo "SSH key setup failed!"
-          exit 1
-        fi
-  
-        echo "Deploying build files to the server..."
-        scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
-  
-        echo "Deployment completed successfully."
-    only:
-      - main
-  
+  - build
+  - deploy
+
+variables:
+  SSH_PRIVATE_KEY: $CI_SECRET_SSH_KEY  # GitLab secret variable set in CI/CD settings
+  SERVER_USER: "ubuntu"                # Lightsail server username
+  SERVER_IP: "52.220.153.57"           # Lightsail server IP address
+  REMOTE_PATH: "/var/www/mgh"          # Remote path on Lightsail
+  BUILD_DIR: "dist"                   # React build directory (auto created by `npm run build`)
+
+# Step 1: Build the React app
+build:
+  stage: build
+  image: node:20
+  script:
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - dist
+
+# Step 2: Deploy to Lightsail
+deploy:
+  stage: deploy
+  image: ubuntu:latest  # Ensure SSH client tools available
+  before_script:
+    - apt-get update -y && apt-get install -y openssh-client
+  script:
+    - |
+      set -e
+      echo "Setting up SSH..."
+
+      mkdir -p ~/.ssh
+      echo "$CI_SECRET_SSH_KEY" | base64 -d > ~/.ssh/id_rsa
+      chmod 600 ~/.ssh/id_rsa
+      ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+
+      if [ ! -f ~/.ssh/id_rsa ]; then
+        echo "SSH key setup failed!"
+        exit 1
+      fi
+
+      echo "Deploying build files to the server..."
+      scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
+
+      echo "Deployment completed successfully."
+  only:
+    - main
