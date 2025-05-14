@@ -4,6 +4,8 @@ import { useState } from "react";
 import CheckInOutHistoryModal from "../modal/CheckInOutHistoryModal";
 import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import { useSearchParams } from "react-router-dom";
 
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
@@ -25,18 +27,26 @@ const CheckInOutHistory = () => {
   console.log("checkInOuttownshipId", checkInOuttownshipId);
 
   const currentDate = new Date();
+  const [searchParams] = useSearchParams();
+  const employeeId = searchParams.get("employeeId");
+  console.log("employeeId", employeeId);
   const [year, setYear] = useState(currentDate.getFullYear());
-  const [month, setMonth] = useState(3); // Months are zero-based in JavaScript
+  const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
 
   const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
   console.log("month", month);
   console.log("year", year);
 
+  const { data: userProfile } = useGetProfileQuery({});
+
+  console.log("userProfile", userProfile?.id);
+
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {
       township_id: checkInOuttownshipId,
       my_attendance: true,
+      employee_id: employeeId || userProfile?.id,
       month: month,
       year: year,
     },
@@ -53,8 +63,6 @@ const CheckInOutHistory = () => {
       skip: !data?.id,
     }
   );
-
-  console.log("checkInOutData", checkInOutData);
 
   const handleOpenModal = (data: any) => {
     setModalToggle(modalOpen);
@@ -132,57 +140,69 @@ const CheckInOutHistory = () => {
             </tr>
           </thead>
           <tbody>
-            {approvals?.data?.map((pendingreq, index) => (
-              <tr
-                key={index}
-                className="hover:bg-(--sidebar-primary-foreground)"
-              >
-                <td className="border border-gray-300 p-3">{index + 1}</td>
-                <td className="border border-gray-300 p-3">
-                  {pendingreq?.customer?.name}
-                  <div className="text-gray-500">
-                    {pendingreq?.customer?.type}
-                  </div>
-                </td>
-                <td className="border border-gray-300 p-3">
-                  {pendingreq?.task?.name}
-                </td>
-                <td className="border border-gray-300 p-3">
-                  {(pendingreq?.type
-                    ?.replace(/_/g, " ")
-                    .replace(/\b\w/g, (char: string) => char.toUpperCase()) ||
-                    "") + (pendingreq?.with_approval ? " (with approval)" : "")}
-                </td>
-                <td className="flex items-center gap-2 border border-gray-300 p-3">
-                  <span
-                    className={`h-2 w-2 rounded-full ${
-                      pendingreq?.approval_status === "approved"
-                        ? "bg-green-500"
-                        : pendingreq?.approval_status === "pending"
-                          ? "bg-orange-400"
-                          : "bg-red-600"
-                    }`}
-                  ></span>
-                  {pendingreq?.approval_status?.replace(
-                    /\b\w/g,
-                    (char: string) => char.toUpperCase()
-                  )}
-                </td>
-                <td className="border border-gray-300 p-3">
-                  {formatDateTime(pendingreq?.time)}
-                </td>
-                <td className="border border-gray-300 text-center">
-                  <div
-                    onClick={() => {
-                      handleOpenModal(pendingreq);
-                    }}
-                    className="cursor-pointer text-(--color-info) underline"
-                  >
-                    Location
-                  </div>
+            {approvals?.data && approvals?.data?.length > 0 ? (
+              approvals?.data?.map((pendingreq, index) => (
+                <tr
+                  key={index}
+                  className="hover:bg-(--sidebar-primary-foreground)"
+                >
+                  <td className="border border-gray-300 p-3">{index + 1}</td>
+                  <td className="border border-gray-300 p-3">
+                    {pendingreq?.customer?.name}
+                    <div className="text-gray-500">
+                      {pendingreq?.customer?.type}
+                    </div>
+                  </td>
+                  <td className="border border-gray-300 p-3">
+                    {pendingreq?.task?.name}
+                  </td>
+                  <td className="border border-gray-300 p-3">
+                    {(pendingreq?.type
+                      ?.replace(/_/g, " ")
+                      .replace(/\b\w/g, (char: string) => char.toUpperCase()) ||
+                      "") +
+                      (pendingreq?.with_approval ? " (with approval)" : "")}
+                  </td>
+                  <td className="flex items-center gap-2 border border-gray-300 p-3">
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        pendingreq?.approval_status === "approved"
+                          ? "bg-green-500"
+                          : pendingreq?.approval_status === "pending"
+                            ? "bg-orange-400"
+                            : "bg-red-600"
+                      }`}
+                    ></span>
+                    {pendingreq?.approval_status?.replace(
+                      /\b\w/g,
+                      (char: string) => char.toUpperCase()
+                    )}
+                  </td>
+                  <td className="border border-gray-300 p-3">
+                    {formatDateTime(pendingreq?.time)}
+                  </td>
+                  <td className="border border-gray-300 text-center">
+                    <div
+                      onClick={() => {
+                        handleOpenModal(pendingreq);
+                      }}
+                      className="cursor-pointer text-(--color-info) underline"
+                    >
+                      Location
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={7}
+                  className="border border-gray-300 p-3 text-center text-gray-500"
+                >
+                  No data found
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>

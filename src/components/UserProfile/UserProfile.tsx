@@ -11,61 +11,9 @@ import Task from "@/components/Tasks/Task";
 import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 
-// const EmployeeHistory = [
-//   {
-//     id: 1,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 2,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 3,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-//   {
-//     id: 4,
-//     position: "Employee",
-//     date: "12.2.2023",
-//     region: "Yangon, Mingalaton",
-//   },
-// ];
-
-// const Tasks = [
-//   {
-//     id: 1,
-//     title: "Fix the car",
-//     description:
-//       "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-//     assignor: { name: "U Thet San(Manager)" },
-//   },
-//   {
-//     id: 2,
-//     title: "Fix the car",
-//     description:
-//       "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-//     assignor: { name: "U Thet San(Manager)" },
-//   },
-//   {
-//     id: 3,
-//     title: "Fix the car",
-//     description:
-//       "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-//     assignor: { name: "U Thet San(Manager)" },
-//   },
-// ];
-
 const UserProfile = () => {
   const { userId } = useParams();
   const navigate = useNavigate();
-  // console.log("userId", userId);
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
     null

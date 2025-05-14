@@ -47,7 +47,7 @@ const Tasks = [
 ];
 
 const EmployeeProfile = () => {
-  const { employeeId } = useParams();
+  const { employeeId, regionId } = useParams();
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
@@ -66,6 +66,9 @@ const EmployeeProfile = () => {
     id: regionParam,
     params: { employee_id: employeeId },
   });
+
+  console.log("id", regionId);
+  console.log("employeeId", employeeId);
 
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do"
@@ -157,14 +160,14 @@ const EmployeeProfile = () => {
           </div>
           <div className="flex flex-col gap-2 px-4 py-2">
             <button
-              onClick={() => navigate("/customers")}
+              onClick={() => navigate(`/customers?created_by_id=${employeeId}`)}
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={customer} alt="customer" />
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
             <button
-              onClick={() => navigate("/checkinout")}
+              onClick={() => navigate(`/checkinout?employeeId=${employeeId}`)}
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={checkdone} alt="checkdone" />
@@ -182,7 +185,6 @@ const EmployeeProfile = () => {
 
         <div className="px-3 py-2">
           <AccordionWrapper
-            // accordionId={1}
             isOpen={activeAccordionId === 1}
             onToggle={() =>
               setActiveAccordionId((prev) => (prev === 1 ? null : 1))

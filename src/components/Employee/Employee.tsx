@@ -16,10 +16,6 @@ const Employee = () => {
     "In Service"
   );
 
-  // const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-  //   null
-  // );
-
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
     useEmployeeAccordionIdStore();
 
@@ -28,6 +24,8 @@ const Employee = () => {
   const { data: employeeData } = useGetEmployeeListQuery({
     keyword: debouncedSearchText,
   });
+
+  console.log(employeeData, "employeeData");
 
   const { data: EmployeeResignedLists } = useGetEmployeeResignedListQuery({
     keyword: debouncedSearchText,
@@ -89,8 +87,6 @@ const Employee = () => {
     []
   );
 
-  console.log(regions, "groupByTownships");
-
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
   };
@@ -106,14 +102,13 @@ const Employee = () => {
     } else {
       setActiveAccordionId(id);
     }
-    console.log("id", id);
   };
 
   return (
     <div className="space-y-2 bg-white px-2 py-2">
       <h6 className="">Employee</h6>
-      <div className=" ">
-        <div className="bg-[#FEF8E8] p-2">
+      <div className="border border-gray rounded-lg">
+        <div className=" bg-[#FEF8E8] p-2 ">
           <div className="flex justify-between">
             <div className="flex space-x-2">
               <button

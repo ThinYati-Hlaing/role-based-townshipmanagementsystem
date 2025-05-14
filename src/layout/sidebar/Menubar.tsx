@@ -31,28 +31,30 @@ const Menubar = () => {
   });
 
   return (
-    <div
-      className="max-w-[400px] overflow-x-auto lg:max-w-full"
-      style={{ scrollbarWidth: "thin" }}
-    >
-      <div className="flex max-w-full items-center space-x-4 rounded-lg p-2">
-        {filteredMenuBarItems.map((item, index) => (
-          <div className="flex-shrink-0" key={index}>
-            <NavLink
-              to={item.route}
-              className={({ isActive }) =>
-                `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
-                  isActive ? "bg-green-300 text-white" : "bg-green-50"
-                }`
-              }
-            >
-              <div className="flex items-center gap-2 whitespace-nowrap">
-                <img src={item.icon} alt={item.label} className="h-5 w-5" />
-                <div>{item.label}</div>
-              </div>
-            </NavLink>
-          </div>
-        ))}
+    <div>
+      <div
+        className=" max-w-[500px] md:max-w-[750px] xl:max-w-[1000px] 2xl:max-w-[1200px] overflow-x-auto lg:overflow-visible scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+        style={{ scrollbarWidth: "thin" }}
+      >
+        <div className="flex max-w-full items-center space-x-4 rounded-lg p-2">
+          {filteredMenuBarItems.map((item, index) => (
+            <div className="flex-shrink-0" key={index}>
+              <NavLink
+                to={item.route}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
+                    isActive ? "bg-green-300 text-white" : "bg-green-50"
+                  }`
+                }
+              >
+                <div className="flex items-center gap-2 whitespace-nowrap">
+                  <img src={item.icon} alt={item.label} className="h-5 w-5" />
+                  <div>{item.label}</div>
+                </div>
+              </NavLink>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

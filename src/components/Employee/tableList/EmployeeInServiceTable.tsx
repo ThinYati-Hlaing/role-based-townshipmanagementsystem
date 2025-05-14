@@ -36,7 +36,7 @@ const EmployeeInServiceTable = ({
               <td className="border border-gray-300 p-3 items-start">
                 {index + 1}
               </td>
-              <td className="border border-gray-300 p-3">
+              <td className="border border-gray-300 p-3 ">
                 {employeeList?.name}
               </td>
               <td className="border border-gray-300 p-3">
