@@ -26,6 +26,11 @@ import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
 import CashCollectionDetailPage from "@/pages/cashCollection/CashCollectionDetail.page";
 import EmployeePage from "@/pages/employee/Employee.page";
 import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
+import CashCollection from "@/components/CashCollections/CashCollection";
+import CashReceiveRecord from "@/components/CashCollections/CashReceive/CashReceiveRecord";
+import CashReceiveDetails from "@/components/CashCollections/CashReceive/CashReceiveDetails";
+import CashCreateRemittance from "@/components/CashCollections/CashRemit/CashCreateRemittance";
+import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRemittanceDetails";
 
 export const routeConfigLists = [
   {
@@ -385,6 +390,97 @@ export const routeConfigLists = [
         >
           <PageTitle title="User Profile" />
           <UserProfilePage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHCOLLECTION,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Collection" />
+          <CashCollectionPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
+  {
+    path: ROUTE_PATHs.CASHRECEIVERECORD,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Received Record" />
+          <CashReceiveRecord />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHRECEIVEDETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Collection Details" />
+          <CashReceiveDetails />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHCREATEREMITTANCE,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Remittance" />
+          <CashCreateRemittance />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHREMITTANCEDETAILS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Cash Remittance Details" />
+          <CashRemittanceDetails />
         </ProtectedRoute>
       </>
     ),

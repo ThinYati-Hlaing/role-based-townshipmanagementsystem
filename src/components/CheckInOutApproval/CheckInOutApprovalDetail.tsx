@@ -211,7 +211,7 @@ const CheckInOutApprovalDetail = () => {
                   <div>
                     <div>
                       <textarea
-                        className="mt-1 w-[400px] rounded border border-(--color-green-300) p-2"
+                        className="mt-1 w-full rounded border border-(--color-green-300) p-2"
                         rows={3}
                         value={remarks}
                         onChange={(e) => setRemarks(e.target.value)}

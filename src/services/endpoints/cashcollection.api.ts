@@ -3,13 +3,10 @@
  const cashCollectionApi = baseApi.injectEndpoints({
      endpoints: (builder) => ({
          getCashReceiveList: builder.query<EmployeeListResType, any>({
-             query: (params) => ({
-                 url: `/cash/receive`,
+             query: (data) => ({
+                 url: `/cash/receive?status=to_remit`,
                  method: "GET",
-                 params: {
-                  township_id: params.township_id,
-
-                 }
+                 params: data.params,
              })
          }),
          getCashCollectionReceiveDetailList: builder.query<EmployeeListDetailResType, any>({
