@@ -16,17 +16,13 @@ import {
   VehiclesDetailPage,
   CreateCustomer,
   CustomerDetail,
+  MaintenanceRequestDetailPage,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
-// import EmployeePage from "@/pages/employee/Employee.page";
-// import path from "path";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
-// import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
-
-// import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
 
 import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
@@ -288,6 +284,25 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.MAINTENANCEREQUESTDETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="maintenance-request-detail" />
+          <MaintenanceRequestDetailPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.CHECKAPPROVAL,
     element: (

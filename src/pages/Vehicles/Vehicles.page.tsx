@@ -1,6 +1,7 @@
 import {
   useGetVehiclesListQuery,
   useGetVehicleTypeListQuery,
+  useGetMaintenanceRequestListQuery,
 } from "../../services/endpoints/vehicles.api";
 
 import localIcon from "../../assets/index";
@@ -11,6 +12,7 @@ import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useNavigate } from "react-router-dom";
+import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
 
 export default function VehiclesPage() {
   const navigate = useNavigate();
@@ -46,7 +48,24 @@ export default function VehiclesPage() {
     params: vehicleParams,
     id: checkInOuttownshipId ? checkInOuttownshipId : 1,
   });
-  console.log(vehiclesList, "vehiclesList");
+
+  const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
+    params: {
+      per_page: 99999,
+      keyword: debouncedSearchText,
+      status: "",
+    },
+  });
+
+  const pending = maintenanceRequestList?.data?.filter(
+    (task: any) => task.status === "pending",
+  );
+  const approve = maintenanceRequestList?.data?.filter(
+    (task: any) => task.status === "approve",
+  );
+  const reject = maintenanceRequestList?.data?.filter(
+    (task: any) => task.status === "reject",
+  );
 
   const { data: vehicleTypeList } = useGetVehicleTypeListQuery({});
   const typeOptions = vehicleTypeList?.map(
@@ -78,7 +97,6 @@ export default function VehiclesPage() {
       },
     }),
   );
-  console.log(employeeOptions, "employeeOptions");
   const handleEmployeeSelect = (option: any) => {
     setEmployeeSelected(option);
   };
@@ -195,7 +213,29 @@ export default function VehiclesPage() {
             <p className="text-gray-500">No data available.</p>
           ))}
         {showMaintenanceRequestedVehicles && (
-          <div>Maintenance Requested Vehicles</div>
+          <div className="flex flex-row gap-4 p-4">
+            <MaintenanceRequest
+              title="Pending"
+              status={pending}
+              // townshipId={checkInOuttownshipId}
+              // address={selectedAddress}
+              // state={selectedState}
+            />
+            <MaintenanceRequest
+              title="Approve"
+              status={approve}
+              // townshipId={checkInOuttownshipId}
+              // address={selectedAddress}
+              // state={selectedState}
+            />
+            <MaintenanceRequest
+              title="Reject"
+              status={reject}
+              // townshipId={checkInOuttownshipId}
+              // address={selectedAddress}
+              // state={selectedState}
+            />
+          </div>
         )}
       </div>
     </WorkItemMenuWrapper>
