@@ -33,7 +33,7 @@ import CashReceiveDetails from "@/components/CashCollections/CashReceive/CashRec
 import CashCreateRemittance from "@/components/CashCollections/CashRemit/CashCreateRemittance";
 import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRemittanceDetails";
 import EmployeePage from "@/pages/employee/Employee.page";
-import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
+import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
 
 export const routeConfigLists = [
   {
