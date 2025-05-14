@@ -6,6 +6,7 @@ export const customerApi = baseApi.injectEndpoints({
     CreateCustomer: builder.mutation({
       query: (body) => ({
         url: `/customer`,
+        params: { name: body?.name },
         method: "POST",
         body,
       }),

@@ -16,22 +16,24 @@ import {
   VehiclesDetailPage,
   CreateCustomer,
   CustomerDetail,
+  MaintenanceRequestDetailPage,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
 import CheckApprovalDetail from "@/pages/checkoutApproval/CheckApprovalDetail";
 import CheckInOutHistoryPage from "@/pages/checkInOutHistory/CheckInOutHistory.page";
 import EmployeeProfile from "@/components/Employee/EmployeeProfile";
+
 import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
-import CashCollectionDetailPage from "@/pages/cashCollection/CashCollectionDetail.page";
-import EmployeePage from "@/pages/employee/Employee.page";
-import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
-import CashCollection from "@/components/CashCollections/CashCollection";
+// import EmployeePage from "@/pages/employee/Employee.page";
+// import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
 import CashReceiveRecord from "@/components/CashCollections/CashReceive/CashReceiveRecord";
 import CashReceiveDetails from "@/components/CashCollections/CashReceive/CashReceiveDetails";
 import CashCreateRemittance from "@/components/CashCollections/CashRemit/CashCreateRemittance";
 import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRemittanceDetails";
+import EmployeePage from "@/pages/employee/Employee.page";
+import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
 
 export const routeConfigLists = [
   {
@@ -287,6 +289,25 @@ export const routeConfigLists = [
       </>
     ),
   },
+  {
+    path: ROUTE_PATHs.MAINTENANCEREQUESTDETAIL,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="maintenance-request-detail" />
+          <MaintenanceRequestDetailPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+
   {
     path: ROUTE_PATHs.CHECKAPPROVAL,
     element: (
