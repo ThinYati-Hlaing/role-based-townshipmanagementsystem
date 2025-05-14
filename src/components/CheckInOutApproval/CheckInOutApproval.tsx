@@ -17,7 +17,7 @@ const CheckInOutApproval = () => {
     },
     {
       skip: !checkInOuttownshipId,
-    },
+    }
   );
   const statusMapping = {
     "Pending Requests": "pending",

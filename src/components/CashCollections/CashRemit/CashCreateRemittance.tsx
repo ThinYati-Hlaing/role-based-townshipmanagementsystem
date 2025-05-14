@@ -1,7 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
-import SingleSelect from "../../Dropdowns/SingleSelect";
 import { useState } from "react";
 import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
@@ -22,7 +21,6 @@ const CashCreateRemittance = () => {
     { label: "Cash Received", path: "/cashcollection" },
     { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
   ];
-  const navigate = useNavigate();
 
   const customersReceive = [
     {
@@ -125,12 +123,11 @@ const CashCreateRemittance = () => {
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
-  const [customerName, setCustomerName] = useState<number>();
   const [title, setTitle] = useState<string>("");
   const [remarks, setRemarks] = useState<string>("");
   const [amount, setAmount] = useState(false);
   const [searchText, setSearchText] = useState<string>("");
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors] = useState<{ [key: string]: string }>({});
 
   const { checkInOuttownshipId } = useTownshipStore();
   const [checkedRows, setCheckedRows] = useState<Record<number, boolean>>({});
@@ -198,7 +195,6 @@ const CashCreateRemittance = () => {
                   className="cursor-pointer "
                   onClick={() => setAmount(true)}
                   id="title"
-                  // className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
                 >
                   <div>
                     {amount === false ? (

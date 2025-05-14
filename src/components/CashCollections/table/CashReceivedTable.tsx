@@ -2,108 +2,23 @@ import edit from "../../../assets/images/icon/pencil.svg";
 import info from "../../../assets/images/icon/info.svg";
 import deleteIcon from "../../../assets/images/icon/delete.svg";
 import { useNavigate } from "react-router-dom";
+import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.api";
+import { useTownshipStore } from "@/store/useTownshipStore";
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 
 const CashReceivedTable = () => {
   const navigate = useNavigate();
-  const customersReceive = [
-    {
-      id: 1,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 2,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 3,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 4,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 5,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 6,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 7,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 8,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 9,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 10,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 11,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 12,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-  ];
 
+  const { checkInOuttownshipId } = useTownshipStore();
+  const { data: userProfile } = useGetProfileQuery({});
+
+  console.log("userProfile", userProfile);
+
+  const { data: cashReceives } = useGetCashReceiveListQuery({
+    township_id: checkInOuttownshipId,
+    status: "to_remit",
+  });
+  console.log("cashReceive", cashReceives);
   return (
     <div className="overflow-x-auto px-3">
       <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
@@ -118,16 +33,24 @@ const CashReceivedTable = () => {
           </tr>
         </thead>
         <tbody>
-          {customersReceive?.map((customer, index) => (
+          {cashReceives?.data?.map((cashReceive, index) => (
             <tr key={index} className="hover:bg-(--sidebar-primary-foreground)">
-              <td className="border border-gray-300 p-3">{customer.id}</td>
+              <td className="border border-gray-300 p-3">{index + 1}</td>
               <td className="border border-gray-300 p-3">
-                {customer.name}
-                <div className="text-gray-500">{customer.type}</div>
+                {cashReceive?.customer_id?.name}
+                <div className="text-gray-500">
+                  {cashReceive?.customer_id?.type_id?.name}
+                </div>
               </td>
-              <td className="border border-gray-300 p-3">{customer.amount}</td>
-              <td className="border border-gray-300 p-3">{customer.date}</td>
-              <td className="border border-gray-300 p-3">{customer.remark}</td>
+              <td className="border border-gray-300 p-3">
+                {cashReceive?.amount}
+              </td>
+              <td className="border border-gray-300 p-3">
+                {cashReceive?.date}
+              </td>
+              <td className="border border-gray-300 p-3">
+                {cashReceive?.remark}
+              </td>
               <td className="border border-gray-300 justify-center items-center text-center">
                 <button
                   onClick={() => navigate("/work-item/cashreceive")}
@@ -137,7 +60,7 @@ const CashReceivedTable = () => {
                 </button>
                 <button
                   onClick={() =>
-                    navigate("/work-item/cashreceivedetails/:cashreceiveId")
+                    navigate(`/work-item/cashreceivedetails/${cashReceive?.id}`)
                   }
                   className="cursor-pointer items-center"
                 >

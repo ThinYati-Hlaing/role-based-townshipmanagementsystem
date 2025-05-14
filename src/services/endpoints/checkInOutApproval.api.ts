@@ -12,6 +12,7 @@ import { baseApi } from "../../api/baseApi";
             approval_status: params.approval_status,
             my_attendance: params.my_attendance,
             with_approval: params.with_approval,
+            employee_id: params.employee_id,
             page_no : params.page_no,
             per_page : params.per_page,
             month: params.month,

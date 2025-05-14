@@ -128,7 +128,6 @@ const CheckInOutApprovalDetail = () => {
                 <p>09 695584631</p>
               </div>
             </div>
-            {/* <MapComponent setMapLocation={() => {}} /> */}
             {approvalDetail && (
               <LoadScript googleMapsApiKey={googleMapsApiKey}>
                 <GoogleMap
@@ -221,13 +220,13 @@ const CheckInOutApprovalDetail = () => {
                     <div className="mt-1 flex space-x-2">
                       <button
                         onClick={() => handleApproval("rejected")}
-                        className="w-[200px] cursor-pointer rounded border border-(--color-danger) px-4 text-(--color-danger)"
+                        className="w-full p-1 cursor-pointer rounded border border-(--color-danger) px-4 text-(--color-danger)"
                       >
                         Reject
                       </button>
                       <button
                         onClick={() => handleApproval("approved")}
-                        className="w-[200px] cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
+                        className="w-full p-1 cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
                       >
                         Approve
                       </button>

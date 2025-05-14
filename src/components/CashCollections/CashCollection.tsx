@@ -1,6 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.api";
-import { useTownshipStore } from "@/store/useTownshipStore";
 import CashReceivedTable from "./table/CashReceivedTable";
 import CashRemittanceTable from "./table/CashRemittanceTable";
 import { useState } from "react";
@@ -9,14 +7,6 @@ const CashCollection = () => {
   const navigate = useNavigate();
   const [cashtype, setCashtype] = useState<string>("cashreceive");
   console.log("cashtype", cashtype);
-  const { checkInOuttownshipId } = useTownshipStore();
-
-  // const { data: customersReceive } = useGetCashReceiveListQuery({
-  //   params: {
-  //     township_id: checkInOuttownshipId,
-  //   },
-  // });
-  // console.log("customersReceive", customersReceive);
 
   return (
     <div className="flex flex-col justify-center">
@@ -38,8 +28,13 @@ const CashCollection = () => {
         </div>
         <div className="px-2">
           <button
-            // onClick={() => navigate("/work-item/cashreceive")}
-            onClick={() => navigate("/work-item/cashremittance")}
+            onClick={() => {
+              if (cashtype === "cashreceive") {
+                navigate("/work-item/cashreceive");
+              } else if (cashtype === "cashremitted") {
+                navigate("/work-item/cashremittance");
+              }
+            }}
             className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white"
           >
             Create

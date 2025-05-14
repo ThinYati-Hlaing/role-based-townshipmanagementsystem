@@ -26,7 +26,7 @@ const CashReceiveRecord = () => {
   const [title, setTitle] = useState<string>("");
   const [remarks, setRemarks] = useState<string>("");
 
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors] = useState<{ [key: string]: string }>({});
 
   const { checkInOuttownshipId } = useTownshipStore();
 
@@ -40,7 +40,6 @@ const CashReceiveRecord = () => {
     township_id: checkInOuttownshipId,
   });
 
-  console.log(" customerList", customerList);
 
   const isFormValid = title.trim() !== "" && remarks.trim() !== "";
   return (

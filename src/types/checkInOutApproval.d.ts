@@ -36,6 +36,7 @@ type CheckInOutApprovalResType = {
     with_approval: boolean;
     my_attendance : boolean;
     approval_status: string;
+    employee_id: number;
     township_id: number;
     data : CheckInOutApproval[];
     current_page: number;
@@ -88,6 +89,7 @@ type CheckInOutApprovalParams = {
     township_id?: number | null;
     approval_status?: string;
     my_attendance?: boolean;
+    employee_id?: number;
     page_no?: number;
     per_page?: number;
     month?: number;

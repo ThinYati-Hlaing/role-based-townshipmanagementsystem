@@ -1,6 +1,7 @@
 import { Breadcrumb } from "@/pages";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
+import { useGetCashCollectionReceiveDetailListQuery } from "@/services/endpoints/cashcollection.api";
 
 const CashReceiveDetails = () => {
   const breadcrumbItems = [
@@ -8,6 +9,15 @@ const CashReceiveDetails = () => {
     { label: "Cash Collection", path: "/cashcollection" },
     { label: "Cash Received", path: "" },
   ];
+  const { cashreceiveId } = useParams();
+  console.log(cashreceiveId, "cashreceiveId");
+
+  const { data: cashReceiveDetail } =
+    useGetCashCollectionReceiveDetailListQuery({
+      id: cashreceiveId,
+    });
+
+  console.log("cashReceiveDetail", cashReceiveDetail);
 
   return (
     <div>

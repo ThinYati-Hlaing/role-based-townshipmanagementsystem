@@ -110,13 +110,16 @@ const CashRemittanceTable = () => {
                             src={editIcon}
                             alt="edit"
                             onClick={() =>
-                              navigate(
-                                "/work-item/cashremittancedetails/:cashremittanceId"
-                              )
+                              navigate("/work-item/cashremittance")
                             }
                             className="cursor-pointer"
                           />
                           <img
+                            onClick={() =>
+                              navigate(
+                                "/work-item/cashremittancedetails/:cashremittanceId"
+                              )
+                            }
                             src={infoIcon}
                             alt="info"
                             className="cursor-pointer"
