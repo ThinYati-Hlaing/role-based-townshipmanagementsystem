@@ -3,13 +3,12 @@ stages:
   - deploy
 
 variables:
-  SSH_PRIVATE_KEY: $CI_SECRET_SSH_KEY  # GitLab secret variable set in CI/CD settings
-  SERVER_USER: "ubuntu"                # Lightsail server username
-  SERVER_IP: "52.220.153.57"           # Lightsail server IP address
-  REMOTE_PATH: "/var/www/mgh"          # Remote path on Lightsail
-  BUILD_DIR: "dist"                   # React build directory (auto created by `npm run build`)
+  SSH_PRIVATE_KEY: $CI_SECRET_SSH_KEY
+  SERVER_USER: "ubuntu"
+  SERVER_IP: "52.220.153.57"
+  REMOTE_PATH: "/var/www/mgh"
+  BUILD_DIR: "dist"
 
-# Step 1: Build the React app
 build:
   stage: build
   image: node:20
@@ -20,30 +19,34 @@ build:
     paths:
       - dist
 
-# Step 2: Deploy to Lightsail
 deploy:
   stage: deploy
-  image: ubuntu:latest  # Ensure SSH client tools available
+  image: debian:latest  # better base image than minimal ubuntu
   before_script:
-    - apt-get update -y && apt-get install -y openssh-client
+    - apt-get update && apt-get install -y openssh-client ca-certificates
   script:
     - |
       set -e
       echo "Setting up SSH..."
 
       mkdir -p ~/.ssh
-      echo "$CI_SECRET_SSH_KEY" | base64 -d > ~/.ssh/id_rsa
+
+      # Decode the private key (check for valid content)
+      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa
       chmod 600 ~/.ssh/id_rsa
+
+      # Optional debug: show key fingerprint
+      ssh-keygen -lf ~/.ssh/id_rsa || echo "Failed to read private key"
+
+      # Add server to known_hosts to avoid prompt
       ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
 
-      if [ ! -f ~/.ssh/id_rsa ]; then
-        echo "SSH key setup failed!"
-        exit 1
-      fi
+      # Test SSH connection
+      ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "echo SSH OK"
 
-      echo "Deploying build files to the server..."
-      scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
-
-      echo "Deployment completed successfully."
+      # Deploy
+      echo "Deploying files..."
+      scp -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
+      echo "Deployment successful!"
   only:
     - main
