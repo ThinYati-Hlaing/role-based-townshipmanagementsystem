@@ -32,7 +32,7 @@ deploy:
       echo "Setting up SSH..."
 
       mkdir -p ~/.ssh
-      cp "$CI_SECRET_SSH_KEY" > ~/.ssh/id_rsa
+      echo "$CI_SECRET_SSH_KEY" | base64 -d > ~/.ssh/id_rsa
       chmod 600 ~/.ssh/id_rsa
       ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
 
