@@ -45,5 +45,5 @@ deploy:
       scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
 
       echo "Deployment completed successfully."
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
