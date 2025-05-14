@@ -50,9 +50,9 @@ export const Header = () => {
     setDropdownOpen(false);
   };
   return (
-    <header className="relative flex h-[68px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md">
+    <header className="relative flex h-[68px] min-w-[650px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md">
       {modalOpen && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
+        <div className="fixed inset-0 z-30 flex items-center justify-between bg-black opacity-60"></div>
       )}
       {logoutModalOpen && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
@@ -62,7 +62,7 @@ export const Header = () => {
         <h6 className="size-[18px} font-[400]">{t("title")}</h6>
       </div>
 
-      <div className="mr-4 flex items-center">
+      <div className="mr-4 flex justify-items-end items-center">
         <div
           className="mr-4 flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
           onClick={toggleLanguageIcon}

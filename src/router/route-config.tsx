@@ -26,13 +26,11 @@ import EmployeeProfile from "@/components/Employee/EmployeeProfile";
 
 import UserProfilePage from "@/pages/UserProfile/UserProfile.page";
 import CashCollectionPage from "@/pages/cashCollection/CashCollection.page";
-// import EmployeePage from "@/pages/employee/Employee.page";
-// import KnowledgeSharingPage from "@/pages/knowledgeSharing/KnowledgeSharing.page";
 import CashReceiveRecord from "@/components/CashCollections/CashReceive/CashReceiveRecord";
 import CashReceiveDetails from "@/components/CashCollections/CashReceive/CashReceiveDetails";
 import CashCreateRemittance from "@/components/CashCollections/CashRemit/CashCreateRemittance";
 import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRemittanceDetails";
-import EmployeePage from "@/pages/employee/Employee.page";
+import EmployeePage from "@/pages/Employee/Employee.page";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
 
 export const routeConfigLists = [
