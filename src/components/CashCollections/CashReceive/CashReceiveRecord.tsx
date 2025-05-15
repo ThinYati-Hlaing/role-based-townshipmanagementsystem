@@ -16,8 +16,10 @@ import {
 import { useForm } from "react-hook-form";
 
 type UploadedPhoto = {
-  file: File;
   id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
 };
 
 type FormValues = {
@@ -73,7 +75,6 @@ const CashReceiveRecord = () => {
   const { data: cashReceiveDetails } =
     useGetCashCollectionReceiveDetailListQuery({});
 
-
   const selectedCustomer = watch("customerName");
   console.log("selectedCustomer", selectedCustomer);
   const onSubmit = async (formData: FormValues) => {
@@ -96,7 +97,7 @@ const CashReceiveRecord = () => {
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-      <div className="flex flex-col justify-between px-3  py-3">
+      <div className="flex flex-col justify-between px-3 py-3">
         <div className="flex">
           <Link to={`/cashcollection`} className="flex space-x-3">
             <img src={backarrow} className="w-[10px]" alt="arrow" />
@@ -154,8 +155,7 @@ const CashReceiveRecord = () => {
                 <button
                   type="submit"
                   disabled={!isValid}
-                  className={`w-full rounded-lg
-                  ${isValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
+                  className={`w-full rounded-lg ${isValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
                 >
                   Save
                 </button>

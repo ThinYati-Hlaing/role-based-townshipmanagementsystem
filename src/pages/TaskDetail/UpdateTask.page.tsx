@@ -17,8 +17,10 @@ import { useEditTaskMutation } from "../../services/endpoints/task.api";
 import { useState } from "react";
 
 type UploadedPhoto = {
-  file: File;
   id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
 };
 
 export default function UpdateTask() {

@@ -127,7 +127,39 @@ export default function MaintenanceRequestDetailPage() {
             </div>
           </div>
         )}
-        {showMaintenanceDetailUpdateForm && <div>Hello</div>}
+        {showMaintenanceDetailUpdateForm && (
+          <div className="rounded-lg border border-gray-300 p-4 shadow-md">
+            <form action="">
+              <div>
+                <input
+                  type="text"
+                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                  placeholder="Title *"
+                />
+              </div>
+              <div>
+                <textarea
+                  name="reason"
+                  className="mb-2 h-20 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                  placeholder="Reason"
+                ></textarea>
+              </div>
+              <div>
+                <input
+                  type="date"
+                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  className="w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                  placeholder="Estimate Cost *"
+                />
+              </div>
+            </form>
+          </div>
+        )}
 
         <div className="custom-scrollbar h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-md">
           <div className="mb-2 flex flex-row items-center justify-between">
