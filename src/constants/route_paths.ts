@@ -32,7 +32,7 @@ export const ROUTE_PATHs = {
   CREATE_CUSTOMERS: "/create-customer",
   UPDATE_CUSTOMER: "/update-customer/:id",
   CASHCOLLECTION: "/cashcollection",
-  CASHRECEIVERECORD: "/work-item/cashreceive",
+  CASHRECEIVERECORD: "/work-item/cashreceive/:cashreceiveId",
   CASHRECEIVEDETAIL : "/work-item/cashreceivedetails/:cashreceiveId",
   CASHCREATEREMITTANCE : "/work-item/cashremittance",
   CASHREMITTANCEDETAILS : "/work-item/cashremittancedetails/:cashremittanceId",

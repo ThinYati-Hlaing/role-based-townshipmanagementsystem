@@ -26,6 +26,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setAddressModalVisible,
 }) => {
   console.log(selectedCustomer, "selectedeeeeeee");
+  console.log("options", options);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
@@ -48,10 +49,12 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     );
   };
 
-  const handleSelect = (id: number) => {
+  const handleSelect = (id: number | undefined) => {
     setSelectedCustomer(id);
     setIsModalOpen(false);
   };
+
+  console.log("id", selectedCustomer);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -75,6 +78,8 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   }, [isModalOpen]);
 
   const selectedOption = options?.find((opt) => opt.id === selectedCustomer);
+  console.log("selectedCustomer", selectedCustomer);
+  console.log(selectedOption, "selectedOption");
 
   return (
     <div className="w-full" ref={dropdownRef}>
@@ -93,7 +98,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
                 className="h-4 w-4 cursor-pointer"
                 src={LocalIcon.close}
                 alt=""
-                onClick={() => handleSelect(0)}
+                onClick={() => handleSelect(undefined)}
               />
             </span>
           ) : (

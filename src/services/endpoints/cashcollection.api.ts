@@ -1,4 +1,5 @@
  import { baseApi } from "@/api/baseApi";
+import { revalidate } from "../revalidate";
  
  const cashCollectionApi = baseApi.injectEndpoints({
      endpoints: (builder) => ({
@@ -23,7 +24,18 @@
                  method: "GET",
              })
          }),
+         createCashReceiveCollection: builder.mutation<CashReceiveResType, any>({
+               query: (data) => ({
+                 url: `/cash/receive`,
+                 method: "POST",
+                 body: data?.data,
+                 headers: {
+                   "access-token": data?.token,
+                 },
+               }),
+               invalidatesTags: [revalidate.cash],
+             }),
      })
  });
  
- export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery} = cashCollectionApi;
+ export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation} = cashCollectionApi;

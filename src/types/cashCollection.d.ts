@@ -34,7 +34,8 @@
     data: CashReceiveType[],
     per_page: number,
     total_items: number,
-    total_pages: number
+    total_pages: number,
+
  }
 
 type CashReceiveDetailsType = {
@@ -53,6 +54,7 @@ type CashReceiveDetailsType = {
     name: string
   },
   amount: number,
+  attachments: [],
   receive_date: string,
   remark: string
 
