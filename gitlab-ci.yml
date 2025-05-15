@@ -53,5 +53,5 @@ deploy:
       fi
 
   only:
-    - master
+    - main
   # Deploy only when changes are pushed to the 'main' branch

@@ -33,10 +33,14 @@ const Menubar = () => {
   return (
     <div>
       <div
-        className=" max-w-[500px] md:max-w-[750px] xl:max-w-[1000px] 2xl:max-w-[1200px] overflow-x-auto lg:overflow-visible scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
-        style={{ scrollbarWidth: "thin" }}
+        className="overflow-x-auto xl:overflow-x-hidden scrollbar-thin"
+        // style={{
+        //   scrollbarWidth: "thin",
+        //   scrollbarColor: "#c0c5ce #f3f4f6",
+        //   cursor: "pointer",
+        // }}
       >
-        <div className="flex max-w-full items-center space-x-4 rounded-lg p-2">
+        <div className="flex items-center space-x-4 rounded-lg p-2 w-[100px] sm:w-[300px] md:w-[500px] lg:w-[600px] xl:w-[800px] 2xl:w-[1280px]">
           {filteredMenuBarItems.map((item, index) => (
             <div className="flex-shrink-0" key={index}>
               <NavLink
