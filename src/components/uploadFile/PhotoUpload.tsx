@@ -8,14 +8,17 @@ import {
   useDeleteMediaMutation,
 } from "@/services/endpoints/media.api";
 import LocalIcon from "@/assets/index";
-interface Photo {
-  image_url: string;
+interface FileItem {
+  file_url: string;
   id: string;
+  type: "image" | "file";
+  name?: string;
+  allowed_types?: string[];
 }
 
 interface PhotoUploadProps {
-  photo: any[];
-  setPhoto: any;
+  photo: FileItem[];
+  setPhoto: (val: FileItem[]) => void;
   onePhoto?: boolean;
   filename?: string;
   customStyle?: React.CSSProperties;
@@ -35,12 +38,36 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files?.[0];
+  //   if (!file) return;
+
+  //   const formData = new FormData();
+  //   formData.append("file_name", filename || "");
+  //   formData.append("media_file", file);
+
+  //   try {
+  //     const response: any = await uploadPhoto({
+  //       data: formData,
+  //       token: access_token,
+  //     }).unwrap();
+  //     const newPhoto: Photo = {
+  //       file_url: response.media_url,
+  //       id: response.media_id,
+  //       type: "image" | "file",
+  //     };
+  //     setPhoto(onePhoto ? [newPhoto] : [...(photo || []), newPhoto]);
+  //     // toast.success(response.message);
+  //   } catch (err) {
+  //     console.error("Upload failed", err);
+  //   }
+  // };
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     const formData = new FormData();
-    formData.append("file_name", filename || "");
+    formData.append("file_name", filename || file.name);
     formData.append("media_file", file);
 
     try {
@@ -48,18 +75,22 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
         data: formData,
         token: access_token,
       }).unwrap();
-      const newPhoto: Photo = {
-        image_url: response.media_url,
+
+      const isImage = file.type.startsWith("image/");
+      const newFile: FileItem = {
+        file_url: response.media_url,
         id: response.media_id,
+        type: isImage ? "image" : "file",
+        name: file.name,
       };
-      setPhoto(onePhoto ? [newPhoto] : [...(photo || []), newPhoto]);
-      // toast.success(response.message);
+
+      setPhoto(onePhoto ? [newFile] : [...(photo || []), newFile]);
     } catch (err) {
       console.error("Upload failed", err);
     }
   };
 
-  const handleDelete = async (index: number, data: Photo) => {
+  const handleDelete = async (index: number, data: FileItem) => {
     try {
       await deleteMedia({
         id: data.id,
@@ -75,26 +106,32 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (
-            <div key={index} className="relative">
-              <div className="flex w-[30%] items-center justify-center rounded-lg border-2 border-gray-300 p-2">
-                <div className="absolute -top-2 right-66 z-10">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDelete(index, data);
-                    }}
-                    className="bg-red-2 absolute z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full p-1 text-sm text-white"
-                  >
-                    X
-                  </button>
-                </div>
+            <div key={index} className="relative w-[120px]">
+              <button
+                type="button"
+                onClick={() => handleDelete(index, data)}
+                className="absolute -top-2 -right-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-500 text-white"
+              >
+                X
+              </button>
+              {data.type === "image" ? (
                 <img
-                  src={data.image_url}
+                  src={data.file_url}
                   alt="upload"
-                  className="w-full object-cover"
+                  className="h-[100px] w-full rounded object-cover"
                 />
-              </div>
+              ) : (
+                <div className="flex h-[100px] w-full flex-col items-center justify-center rounded p-2 text-xs">
+                  <img
+                    src={LocalIcon.file}
+                    alt="file"
+                    className="mb-2"
+                    width={100}
+                    height={100}
+                  />
+                  <p className="truncate text-center">{data.name}</p>
+                </div>
+              )}
             </div>
           ))
         ) : (
@@ -107,7 +144,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               <img
                 src={LocalIcon.uploadFile}
                 alt=""
-                className="h-4 w-4 cursor-pointer"
+                className="h-6 w-6 cursor-pointer"
               />
               <button type="button" className="cursor-pointer">
                 File Upload
@@ -116,50 +153,37 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
           ))
         )
       ) : (
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-wrap gap-2">
           {photo.map((data, index) => (
-            <div
-              key={index}
-              style={{
-                width: 100,
-                height: 100,
-                position: "relative",
-                borderRadius: 8,
-                overflow: "hidden",
-                boxShadow: "0 0 4px rgba(0,0,0,0.1)",
-              }}
-            >
+            <div key={index} className="relative w-[120px]">
               <button
                 type="button"
                 onClick={() => handleDelete(index, data)}
-                style={{
-                  position: "absolute",
-                  top: 4,
-                  right: 4,
-                  zIndex: 10,
-                  backgroundColor: "#e53935",
-                  borderRadius: "50%",
-                  padding: "4px 8px",
-                  color: "white",
-                  fontWeight: "bold",
-                  border: "none",
-                  cursor: "pointer",
-                }}
+                className="absolute -top-2 -right-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-500 text-white"
               >
                 X
               </button>
-              <img
-                src={data.image_url}
-                alt="upload"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  aspectRatio: "1",
-                }}
-              />
+              {data.type === "image" ? (
+                <img
+                  src={data.file_url}
+                  alt="upload"
+                  className="h-[100px] w-full rounded object-cover"
+                />
+              ) : (
+                <div className="flex h-[100px] w-full flex-col items-center justify-center rounded p-2 text-xs text-gray-600">
+                  <img
+                    src={LocalIcon.file}
+                    alt="file"
+                    className="mb-2"
+                    width={100}
+                    height={100}
+                  />
+                  <p className="truncate text-center">{data.name}</p>
+                </div>
+              )}
             </div>
           ))}
+
           <div
             className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
             onClick={() => fileInputRef.current?.click()}
@@ -178,9 +202,9 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       <input
         type="file"
         ref={fileInputRef}
-        onChange={handleImageUpload}
+        onChange={handleFileUpload}
         style={{ display: "none" }}
-        accept="image/*"
+        accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"
       />
     </div>
   );

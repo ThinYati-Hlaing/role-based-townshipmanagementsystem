@@ -25,8 +25,10 @@ const breadcrumbItems = [
 ];
 
 type UploadedPhoto = {
-  file: File;
   id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
 };
 
 export default function Create() {

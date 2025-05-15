@@ -9,5 +9,7 @@ export const revalidate = {
   task: "TASKS",
   planreport: "PLAN_REPORT",
   customer: "CUSTOMER",
+  vehicle: "VEHICLE",
+  maintenanceRequest: "MAINTENANCE_REQUEST",
   cash: "CASH",
 };

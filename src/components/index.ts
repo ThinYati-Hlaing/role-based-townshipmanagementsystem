@@ -32,3 +32,6 @@ export { default as CustomerDetailBanner } from "../components/Customers/Custome
 export { default as CustomerRelatedTasks } from "../components/Customers/CustomerRelatedTasks";
 export { default as CreateAddressModal } from "./modal/CreateAddressModal";
 export { default as EditAddressModal } from "./modal/EditAddressModal";
+
+//Vehicles
+export { default as MaintenanceReportForm } from "./Vehicles/MaintenanceReportForm";

@@ -59,6 +59,9 @@ import profile from "../assets/img/icons/customer/profile.svg";
 import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
 import car from "../assets/img/car.png";
+import file from "../assets/img/icons/file.svg";
+import file_error from "../assets/img/icons/file_error.svg";
+import forward from "../assets/img/icons/forward.svg";
 // import circleLocationMapMarker from "../assets/images/icon/circle.svg"
 // import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
@@ -117,6 +120,9 @@ interface Icons {
   circleLocationMapMarker: string;
   approvelLocationMapMarker: String;
   car: string;
+  file: string;
+  file_error: string;
+  forward: string;
 }
 
 const icons: Icons = {
@@ -174,6 +180,9 @@ const icons: Icons = {
   circleLocationMapMarker,
   approvelLocationMapMarker,
   car,
+  file,
+  file_error,
+  forward,
 };
 
 export default icons;

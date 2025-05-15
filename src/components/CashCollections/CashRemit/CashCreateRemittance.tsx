@@ -10,8 +10,10 @@ import search from "../../../assets/images/icon/SearchIcon.svg";
 import { X } from "lucide-react";
 
 type UploadedPhoto = {
-  file: File;
   id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
 };
 
 const CashCreateRemittance = () => {
@@ -157,15 +159,15 @@ const CashCreateRemittance = () => {
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-      <div className="flex flex-col justify-between px-3  py-3">
+      <div className="flex flex-col justify-between px-3 py-3">
         <div className="flex">
           <Link to={`/cashcollection`} className="flex space-x-3">
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span className="font-semibold">Create Remittance</span>
           </Link>
         </div>
-        <div className="mt-4 px-4 flex">
-          <div className="w-[100px] ">
+        <div className="mt-4 flex px-4">
+          <div className="w-[100px]">
             <p className="font-[600]"> Detail Form</p>
           </div>
           <div className="flex flex-row gap-4 p-4 pt-4">
@@ -192,7 +194,7 @@ const CashCreateRemittance = () => {
               </div>
               <div className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
                 <div
-                  className="cursor-pointer "
+                  className="cursor-pointer"
                   onClick={() => setAmount(true)}
                   id="title"
                 >
@@ -202,7 +204,7 @@ const CashCreateRemittance = () => {
                     ) : (
                       <div className="space-y-4">
                         <p>Payment Method</p>
-                        <div className="flex justify-between items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm">
+                        <div className="flex items-center justify-between gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm">
                           <div>
                             <span className="text-black">KBZ pay</span>
                           </div>
@@ -225,7 +227,7 @@ const CashCreateRemittance = () => {
                               onChange={(e) =>
                                 setTitle((e.target as HTMLSelectElement).value)
                               }
-                              className="w-[300px] cursor-pointer rounded-md border  focus-visible:outline-none px-4  py-2"
+                              className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
                             >
                               <option value="" disabled hidden>
                                 Type
@@ -239,12 +241,12 @@ const CashCreateRemittance = () => {
                             <input
                               type="number"
                               placeholder="Amount"
-                              className="w-[300px] cursor-pointer rounded-md border  focus-visible:outline-none px-4  py-2"
+                              className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
                             />
                           </div>
 
                           <button
-                            className="w-[100px] border-2 border-gray-200 text-white  shadow-b-md rounded-md bg-green px-3 py-1 shadow-md cursor-pointer"
+                            className="shadow-b-md bg-green w-[100px] cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
                             onClick={() => {}}
                           >
                             Add
@@ -266,7 +268,7 @@ const CashCreateRemittance = () => {
               />
               <div className="mb-4 w-full">
                 <textarea
-                  className="mt-1 px-2 w-full rounded border border-(--color-green-300) py-1 focus-visible:outline-none"
+                  className="mt-1 w-full rounded border border-(--color-green-300) px-2 py-1 focus-visible:outline-none"
                   rows={3}
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
@@ -279,8 +281,7 @@ const CashCreateRemittance = () => {
                   value="Save"
                   disabled={!isFormValid}
                   // onClick={""}
-                  className={`w-full rounded-lg
-                ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
+                  className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
                 />
               </div>
             </div>
@@ -292,10 +293,10 @@ const CashCreateRemittance = () => {
       {customerModalVisible && (
         <div>
           <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
-          <div className="fixed inset-0 z-40 flex items-center  justify-center">
-            <div className="w-3/4 h-5/6 rounded-lg mt-6 bg-white px-5 shadow-lg">
-              <div className=" pt-4 flex items-center justify-between">
-                <div className="mr-2 w-full flex items-center rounded-md border-2 border-[#DDA718] bg-white">
+          <div className="fixed inset-0 z-40 flex items-center justify-center">
+            <div className="mt-6 h-5/6 w-3/4 rounded-lg bg-white px-5 shadow-lg">
+              <div className="flex items-center justify-between pt-4">
+                <div className="mr-2 flex w-full items-center rounded-md border-2 border-[#DDA718] bg-white">
                   <img src={search} alt="Search" className="ml-3 h-4 w-4" />
 
                   <input
@@ -314,7 +315,7 @@ const CashCreateRemittance = () => {
                 </button>
               </div>
 
-              <div className="border border-dashed border-gray-300 p-1.5 my-2 space-x-2  rounded-md">
+              <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-3 py-1 text-sm">
                   U Thein Naing
                   <img
@@ -331,7 +332,7 @@ const CashCreateRemittance = () => {
                   <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
                     <thead>
                       <tr className="bg-[#FBE9B8] text-left">
-                        <th className="border border-gray-300 p-2 "></th>
+                        <th className="border border-gray-300 p-2"></th>
                         <th className="border border-gray-300 p-2">Customer</th>
                         <th className="border border-gray-300 p-2">
                           Total Amount
@@ -347,16 +348,16 @@ const CashCreateRemittance = () => {
                           className={checkedRows[index] ? "bg-green-50" : ""}
                         >
                           <td className="border border-gray-300 p-2">
-                            <label className="inline-flex items-center cursor-pointer">
+                            <label className="inline-flex cursor-pointer items-center">
                               <input
                                 type="checkbox"
                                 className="peer hidden"
                                 checked={!!checkedRows[index]}
                                 onChange={() => handleCheckboxChange(index)}
                               />
-                              <span className="w-5 h-5 border border-gray-400 rounded-sm bg-white peer-checked:bg-green-500 flex items-center justify-center">
+                              <span className="flex h-5 w-5 items-center justify-center rounded-sm border border-gray-400 bg-white peer-checked:bg-green-500">
                                 <svg
-                                  className=" peer-checked:block w-3 h-3 text-white"
+                                  className="h-3 w-3 text-white peer-checked:block"
                                   xmlns="http://www.w3.org/2000/svg"
                                   fill="none"
                                   viewBox="0 0 24 24"
@@ -392,15 +393,15 @@ const CashCreateRemittance = () => {
                 </div>
               </div>
 
-              <div className="flex  items-center gap-4 py-4 mb-2">
+              <div className="mb-2 flex items-center gap-4 py-4">
                 <button
-                  className="border-2 border-gray-200  shadow-b-md rounded-md px-3 py-1 shadow-md cursor-pointer"
+                  className="shadow-b-md cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 shadow-md"
                   onClick={() => setCustomerModalVisible(false)}
                 >
                   Cancel
                 </button>
                 <button
-                  className="border-2 border-gray-200 text-white  shadow-b-md rounded-md bg-green px-3 py-1 shadow-md cursor-pointer"
+                  className="shadow-b-md bg-green cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
                   onClick={() => {}}
                 >
                   Save
