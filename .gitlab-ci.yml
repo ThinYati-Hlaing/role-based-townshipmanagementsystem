@@ -19,6 +19,8 @@ build:
   artifacts:
     paths:
       - dist
+  only:
+    - main
 
 # Step 2: Deploy to Lightsail
 deploy:
@@ -45,5 +47,5 @@ deploy:
       scp -r $BUILD_DIR/* $SERVER_USER@$SERVER_IP:$REMOTE_PATH
 
       echo "Deployment completed successfully."
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+  only:
+    - main
