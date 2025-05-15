@@ -144,7 +144,11 @@ export default function VehiclesPage() {
         </div>
         <div className="mb-4 flex flex-row items-center space-x-2">
           <button
-            className="cursor-pointer rounded-lg bg-[color:var(--color-green-100)] px-2 py-2 text-[color:var(--color-green-500)] shadow-md hover:bg-[color:var(--color-green-200)]"
+            className={`cursor-pointer rounded-lg px-2 py-2 text-[color:var(--color-green-500)] shadow-md ${
+              showVehiclesList
+                ? "bg-[color:var(--color-green-300)] text-[color:var(--color-green-800)]"
+                : "bg-[color:var(--color-green-100)] text-[color:var(--color-green-500)] hover:bg-[color:var(--color-green-200)]"
+            }`}
             onClick={() => {
               setShowVehiclesList(true);
               setShowMaintenanceRequestedVehicles(false);
@@ -153,7 +157,11 @@ export default function VehiclesPage() {
             Vehicles List
           </button>
           <button
-            className="cursor-pointer rounded-lg bg-[color:var(--color-green-100)] px-2 py-2 text-[color:var(--color-green-500)] shadow-md hover:bg-[color:var(--color-green-200)]"
+            className={`cursor-pointer rounded-lg px-2 py-2 text-[color:var(--color-green-500)] shadow-md ${
+              showMaintenanceRequestedVehicles
+                ? "bg-[color:var(--color-green-300)] text-[color:var(--color-green-800)]"
+                : "bg-[color:var(--color-green-100)] text-[color:var(--color-green-500)] hover:bg-[color:var(--color-green-200)]"
+            }`}
             onClick={() => {
               setShowMaintenanceRequestedVehicles(true);
               setShowVehiclesList(false);

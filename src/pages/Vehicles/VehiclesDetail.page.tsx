@@ -9,8 +9,10 @@ import { PhotoUpload } from "../../components/index";
 import { useForm } from "react-hook-form";
 
 type UploadedPhoto = {
-  file: File;
   id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
 };
 
 export default function VehiclesDetailPage() {
