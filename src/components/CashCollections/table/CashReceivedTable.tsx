@@ -24,7 +24,7 @@ const CashReceivedTable = () => {
 
   const handleCashReceiveDetail = (id: number) => {
     setCustomerId(id);
-    navigate(`/work-item/cashreceive/${customerId}?status=receive`);
+    navigate(`/work-item/cashreceive?status=receive&id=${id}`);
   };
   return (
     <div className="overflow-x-auto px-3">
