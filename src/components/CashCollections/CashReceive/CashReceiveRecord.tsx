@@ -3,16 +3,46 @@ import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
 import SingleSelect from "../../Dropdowns/SingleSelect";
 import { useState } from "react";
-import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
+import {
+  useGetCustomerDetailQuery,
+  useGetCustomerListsQuery,
+} from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { Breadcrumb } from "@/pages";
+import {
+  useCreateCashReceiveCollectionMutation,
+  useGetCashCollectionReceiveDetailListQuery,
+} from "@/services/endpoints/cashcollection.api";
+import { useForm } from "react-hook-form";
 
 type UploadedPhoto = {
   file: File;
   id: string;
 };
 
+type FormValues = {
+  customerName: number | undefined;
+  amount: number;
+  remarks: string;
+};
+
 const CashReceiveRecord = () => {
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors, isValid },
+    watch,
+  } = useForm<FormValues>({
+    mode: "onChange",
+    defaultValues: {
+      customerName: undefined,
+      amount: undefined,
+      remarks: "",
+    },
+  });
+
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
     { label: "Cash Collection", path: "/cashcollection" },
@@ -26,9 +56,9 @@ const CashReceiveRecord = () => {
   const [title, setTitle] = useState<string>("");
   const [remarks, setRemarks] = useState<string>("");
 
-  const [errors] = useState<{ [key: string]: string }>({});
-
   const { checkInOuttownshipId } = useTownshipStore();
+
+  const [createCashReceive] = useCreateCashReceiveCollectionMutation();
 
   const customerParams = {
     page_no: 1,
@@ -40,8 +70,29 @@ const CashReceiveRecord = () => {
     township_id: checkInOuttownshipId,
   });
 
+  const { data: cashReceiveDetails } =
+    useGetCashCollectionReceiveDetailListQuery({});
 
-  const isFormValid = title.trim() !== "" && remarks.trim() !== "";
+
+  const selectedCustomer = watch("customerName");
+  console.log("selectedCustomer", selectedCustomer);
+  const onSubmit = async (formData: FormValues) => {
+    try {
+      await createCashReceive({
+        data: {
+          township_id: checkInOuttownshipId,
+          customer_id: selectedCustomer,
+          amount: formData.amount,
+          remark: formData.remarks,
+          attachment_ids: photos.map((photo) => (photo as any).id),
+        },
+      }).unwrap();
+      reset();
+      setPhotos([]);
+    } catch (error) {
+      console.error("Failed to create cash receive", error);
+    }
+  };
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
@@ -52,63 +103,68 @@ const CashReceiveRecord = () => {
             <span className="font-semibold">Record Cash Received</span>
           </Link>
         </div>
-        <div className="flex flex-row gap-4 p-4 pt-4">
-          <div className="w-2/3">
-            <div className="mb-4 w-full">
-              <SingleSelect
-                options={customerList?.data}
-                selectedCustomer={customerName}
-                setSelectedCustomer={setCustomerName}
-                isModalOpen={customerModalVisible}
-                setIsModalOpen={setCustomerModalVisible}
+        <form action="" onSubmit={handleSubmit(onSubmit)}>
+          <div className="flex flex-row gap-4 p-4 pt-4">
+            <div className="w-2/3">
+              <div className="mb-4 w-full">
+                <SingleSelect
+                  options={customerList?.data}
+                  selectedCustomer={selectedCustomer}
+                  setSelectedCustomer={(val: number | undefined) =>
+                    setValue("customerName", val, { shouldValidate: true })
+                  }
+                  isModalOpen={customerModalVisible}
+                  setIsModalOpen={setCustomerModalVisible}
+                />
+                {errors.customerName && (
+                  <span className="text-red-500">
+                    {errors.customerName.message}
+                  </span>
+                )}
+              </div>
+              <div className="mb-4">
+                <input
+                  type="number"
+                  {...register("amount", { required: "Title is required" })}
+                  placeholder="Amount *"
+                  className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
+                />
+                {errors.amount && (
+                  <span className="text-red-500">{errors.amount.message}</span>
+                )}
+              </div>
+              <PhotoUpload
+                photo={photos}
+                setPhoto={setPhotos}
+                onePhoto={false}
+                filename="task_file"
               />
-              {errors.customerName && (
-                <span className="text-red-500">{errors.customerName}</span>
-              )}
+              <div className="mb-4 w-full">
+                <textarea
+                  {...register("remarks", { required: "Remarks are required" })}
+                  className="mt-1 w-full rounded border border-(--color-green-300) p-2 focus-visible:outline-none"
+                  rows={3}
+                  placeholder="Remarks*"
+                />
+                {errors.remarks && (
+                  <span className="text-red-500">{errors.remarks.message}</span>
+                )}
+              </div>
+              <div className="mb-4 w-full">
+                <button
+                  type="submit"
+                  disabled={!isValid}
+                  className={`w-full rounded-lg
+                  ${isValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
+                >
+                  Save
+                </button>
+              </div>
             </div>
-            <div className="mb-4">
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                name="title"
-                id="title"
-                placeholder="Title *"
-                className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
-              />
-              {errors.title && (
-                <span className="text-red-500">{errors.title}</span>
-              )}
-            </div>
-            <PhotoUpload
-              photo={photos}
-              setPhoto={setPhotos}
-              onePhoto={false}
-              filename="task_file"
-            />
-            <div className="mb-4 w-full">
-              <textarea
-                className="mt-1 w-full rounded border border-(--color-green-300) p-2"
-                rows={3}
-                value={remarks}
-                onChange={(e) => setRemarks(e.target.value)}
-                placeholder="Remarks*"
-              />
-            </div>
-            <div className="mb-4 w-full">
-              <input
-                type="button"
-                value="Save"
-                disabled={!isFormValid}
-                // onClick={""}
-                className={`w-full rounded-lg
-                ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
-              />
-            </div>
-          </div>
 
-          <div className="w-1/3"></div>
-        </div>
+            <div className="w-1/3"></div>
+          </div>
+        </form>
       </div>
     </>
   );

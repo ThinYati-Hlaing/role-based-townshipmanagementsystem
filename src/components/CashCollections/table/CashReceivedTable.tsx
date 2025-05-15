@@ -5,12 +5,14 @@ import { useNavigate } from "react-router-dom";
 import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import { useState } from "react";
 
 const CashReceivedTable = () => {
   const navigate = useNavigate();
 
   const { checkInOuttownshipId } = useTownshipStore();
   const { data: userProfile } = useGetProfileQuery({});
+  const [customerId, setCustomerId] = useState<number | null>(null);
 
   console.log("userProfile", userProfile);
 
@@ -19,6 +21,11 @@ const CashReceivedTable = () => {
     status: "to_remit",
   });
   console.log("cashReceive", cashReceives);
+
+  const handleCashReceiveDetail = (id: number) => {
+    setCustomerId(id);
+    navigate(`/work-item/cashreceive/${customerId}?status=receive`);
+  };
   return (
     <div className="overflow-x-auto px-3">
       <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
@@ -53,14 +60,16 @@ const CashReceivedTable = () => {
               </td>
               <td className="border border-gray-300 justify-center items-center text-center">
                 <button
-                  onClick={() => navigate("/work-item/cashreceive")}
+                  onClick={() => handleCashReceiveDetail(cashReceive?.id)}
                   className="mx-2 cursor-pointer justify-center items-center"
                 >
                   <img src={edit} alt="Edit" />
                 </button>
                 <button
                   onClick={() =>
-                    navigate(`/work-item/cashreceivedetails/${cashReceive?.id}`)
+                    navigate(
+                      `/work-item/cashreceivedetails/${cashReceive?.id}?status=receive`
+                    )
                   }
                   className="cursor-pointer items-center"
                 >

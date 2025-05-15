@@ -16,7 +16,10 @@ const CashRemittanceDetails = () => {
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-col justify-between px-3  py-3">
         <div className="flex">
-          <Link to={`/cashcollection`} className="flex space-x-3">
+          <Link
+            to={`/cashcollection?status=remitted`}
+            className="flex space-x-3"
+          >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span className="font-semibold">Remittance Details</span>
           </Link>

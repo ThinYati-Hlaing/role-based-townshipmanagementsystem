@@ -1,12 +1,26 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import CashReceivedTable from "./table/CashReceivedTable";
 import CashRemittanceTable from "./table/CashRemittanceTable";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const CashCollection = () => {
   const navigate = useNavigate();
-  const [cashtype, setCashtype] = useState<string>("cashreceive");
-  console.log("cashtype", cashtype);
+  const [searchParams] = useSearchParams();
+  const urlStatus = searchParams.get("status");
+  const [cashtype, setCashtype] = useState<string>(
+    urlStatus === "remitted" ? "cashremitted" : "cashreceive"
+  );
+
+  useEffect(() => {
+    if (urlStatus === "remitted") {
+      setCashtype("cashremitted");
+    } else {
+      setCashtype("cashreceive");
+    }
+    if (!urlStatus) {
+      navigate("/cashcollection?status=receive", { replace: true });
+    }
+  }, [urlStatus, navigate]);
 
   return (
     <div className="flex flex-col justify-center">
@@ -17,6 +31,9 @@ const CashCollection = () => {
             onChange={(e) => {
               const selectedValue = (e.target as HTMLSelectElement).value;
               setCashtype(selectedValue);
+              navigate(
+                `/cashcollection?status=${selectedValue === "cashreceive" ? "receive" : "remitted"}`
+              );
             }}
             value={cashtype}
             name="cash-collection"
@@ -30,9 +47,9 @@ const CashCollection = () => {
           <button
             onClick={() => {
               if (cashtype === "cashreceive") {
-                navigate("/work-item/cashreceive");
+                navigate("/work-item/cashreceive?status=receive");
               } else if (cashtype === "cashremitted") {
-                navigate("/work-item/cashremittance");
+                navigate("/work-item/cashremittance?status=remitted");
               }
             }}
             className="cursor-pointer rounded-md border border-[#54C38A] bg-[#00A651] px-4 py-2 text-white"

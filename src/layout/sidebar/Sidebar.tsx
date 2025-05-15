@@ -45,7 +45,7 @@ export const Sidebar = () => {
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
   return (
-    <aside className="w-[250px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
+    <aside className="min-w-[200px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
       <nav className="p-0">
         <ul className="space-y-2 space-x-3.5">
           {filteredMenuItems.map((menuItem) => (
