@@ -39,7 +39,7 @@ const KnowledgeSharingModal = ({
     {
       skip: !knowledgeListId || mode === "create", // ✅ only fetch when editing or viewing
       refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
-    }
+    },
   );
 
   // const [modalOpen, setModalOpen] = useState(false);
@@ -58,7 +58,7 @@ const KnowledgeSharingModal = ({
           id: photo.id,
           image_url: photo.image_url,
         }))
-      : []
+      : [],
   );
 
   useEffect(() => {
@@ -71,7 +71,7 @@ const KnowledgeSharingModal = ({
         knowledgeListsDetails.attachment_ids?.map((photo) => ({
           id: photo.id,
           image_url: photo.image_url,
-        })) || []
+        })) || [],
       );
     }
   }, [knowledgeListsDetails, mode, reset]);
@@ -181,9 +181,9 @@ const KnowledgeSharingModal = ({
             </div>
           ) : null}
           {mode === "view" && knowledgeListsDetails && (
-            <div className="w-[400px] h-[450px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
-              <div className="mb-2 flex items-center justify-between mt-3">
-                <p className="text-lg font-semibold ">
+            <div className="h-[450px] w-[400px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+              <div className="mt-3 mb-2 flex items-center justify-between">
+                <p className="text-lg font-semibold">
                   {knowledgeListsDetails?.title}
                 </p>
                 <button type="button" onClick={onClose} className="self-start">
@@ -197,7 +197,7 @@ const KnowledgeSharingModal = ({
               <div>{`Date - ${knowledgeListsDetails?.create_date}`}</div>
               <div className="mt-2 mb-4 flex w-[20%] flex-col gap-2 rounded border border-gray-300">
                 <img
-                  className="w-full h-20 object-cover"
+                  className="h-20 w-full object-cover"
                   src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
                   alt="image"
                 />
