@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import PhotoUpload from "../uploadFile/PhotoUpload";
 
 type MaintenanceReportFormProps = {
   onSubmit: (data: any) => void;
+  defaultValues?: Partial<FormValues>;
+  initialPhotos?: UploadedPhoto[];
+  setMaintenanceReportFormVisible?: any;
+  setEditingMaintenanceReport?: any;
 };
 type FormValues = {
   actual_cost: string;
@@ -20,23 +24,43 @@ type UploadedPhoto = {
 };
 export default function MaintenanceReportForm({
   onSubmit,
+  defaultValues,
+  initialPhotos = [],
+  setEditingMaintenanceReport,
+  setMaintenanceReportFormVisible,
 }: MaintenanceReportFormProps) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>();
-  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
+    reset,
+  } = useForm<FormValues>({
+    defaultValues,
+  });
+  const [photos, setPhotos] = useState<UploadedPhoto[]>(initialPhotos);
+
+  useEffect(() => {
+    if (initialPhotos?.length) {
+      setPhotos(initialPhotos);
+    }
+  }, [initialPhotos]);
+
   const submitForm = (data: FormValues) => {
     onSubmit({
       ...data,
       attachment_ids: photos?.map((p) => p.id),
     });
   };
+  useEffect(() => {
+    if (defaultValues) {
+      reset(defaultValues);
+    }
+  }, [defaultValues, reset]);
+
   return (
     <form
       onSubmit={handleSubmit(submitForm)}
-      className="space-y-4 rounded-md bg-white p-4"
+      className="mb-4 space-y-4 rounded-md bg-white p-4"
     >
       <div>
         <input
@@ -98,12 +122,24 @@ export default function MaintenanceReportForm({
           filename="maintenance_report_file"
         />
       </div>
-      <button
-        type="submit"
-        className="mt-4 w-full cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
-      >
-        Submit
-      </button>
+      <div className="flex w-full flex-row items-center justify-between space-x-4">
+        <button
+          type="submit"
+          className="mt-4 w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-400)] px-4 py-2 shadow-md"
+          onClick={() => {
+            setMaintenanceReportFormVisible(false);
+            setEditingMaintenanceReport(null);
+          }}
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="mt-4 w-full cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
+        >
+          Submit
+        </button>
+      </div>
     </form>
   );
 }
