@@ -1,6 +1,7 @@
 import { string } from "zod";
 
 type KnowledgeAttachmentIds = {
+    name: any;
     id: number;
     image_url: string;
     mimetype: string;

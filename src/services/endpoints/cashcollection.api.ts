@@ -35,7 +35,32 @@ import { revalidate } from "../revalidate";
                }),
                invalidatesTags: [revalidate.cash],
              }),
+         updateCashReceive: builder.mutation<CashReceiveResType,any>({
+                   query: (data) => ({
+                     url: `/cash/receive/${data?.id}`,
+                     method: "PUT",
+                     body: data?.data,
+                     headers: {
+                       "access-token": data?.token,
+                     },
+                   }),
+                   invalidatesTags: [revalidate.cash]
+                 }),
+        deleteCashReceive: builder.mutation<CashReceiveResType,any>({
+                   query: (data) => ({
+                     url: `/cash/receive/${data?.id}`,
+                     method: "DELETE",
+                     body: data?.data,
+                     headers: {
+                       "access-token": data?.token,
+                     },
+                   }),
+                   invalidatesTags: [revalidate.cash]
+                 }),
+             
      })
  });
  
- export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation} = cashCollectionApi;
+ export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation,
+    useUpdateCashReceiveMutation, useDeleteCashReceiveMutation
+ } = cashCollectionApi;

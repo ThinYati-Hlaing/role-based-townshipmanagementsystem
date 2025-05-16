@@ -1,4 +1,16 @@
- type CashReceiveType  = {
+ 
+ 
+ type CashReceiveAttachmentIds = {
+    name: any;
+    id: number;
+    image_url: string;
+    mimetype: string;
+    created_by: {
+        id: number;
+        name: string;
+    };
+}
+type CashReceiveType  = {
    id: number,
    name: string,
    township_id : {
@@ -16,6 +28,7 @@
    amount: number,
    date: string,
    remark: string,
+   attachments: CashReceiveAttachmentIds[],
    can_edit: boolean,
    can_delete: boolean,
    created_by_id: {

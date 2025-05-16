@@ -43,20 +43,23 @@ const KnowledgeSharingModal = ({
   );
 
   // const [modalOpen, setModalOpen] = useState(false);
+  type UploadedPhoto = {
+    id: string;
+    file_url: string;
+    type: "image" | "file";
+    name?: string;
+  };
 
   const [createKnowledge] = useCreateKnowledgeMutation();
   const [updateKnowledge] = useUpdateKnowledgeMutation();
 
-  const [photos, setPhotos] = useState<
-    {
-      id: number;
-      image_url: string;
-    }[]
-  >(
+  const [photos, setPhotos] = useState<UploadedPhoto[]>(
     mode === "edit" && knowledgeListsDetails?.attachment_ids
       ? knowledgeListsDetails?.attachment_ids.map((photo) => ({
-          id: photo.id,
-          image_url: photo.image_url,
+          id: String(photo.id),
+          file_url: photo.image_url,
+          type: "image" ,
+          name: photo.name, // option
         }))
       : []
   );
@@ -69,8 +72,9 @@ const KnowledgeSharingModal = ({
       });
       setPhotos(
         knowledgeListsDetails.attachment_ids?.map((photo) => ({
-          id: photo.id,
-          image_url: photo.image_url,
+          id: String(photo.id),
+          file_url: photo.image_url,
+          type: "image",
         })) || []
       );
     }
@@ -172,7 +176,6 @@ const KnowledgeSharingModal = ({
                   <button
                     type="submit"
                     className={`w-1/2 px-2 py-2 ${mode === "create" ? "bg-green text-white" : "bg-yellow-500"} cursor-pointer rounded-lg hover:bg-yellow-600`}
-                    // disabled={isLoading}
                   >
                     {mode === "create" ? "Save" : "Update"}
                   </button>

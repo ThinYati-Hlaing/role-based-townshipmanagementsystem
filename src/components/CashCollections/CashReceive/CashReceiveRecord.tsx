@@ -1,17 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
 import SingleSelect from "../../Dropdowns/SingleSelect";
-import { useState } from "react";
-import {
-  useGetCustomerDetailQuery,
-  useGetCustomerListsQuery,
-} from "../../../services/endpoints/customer.api";
+import { useEffect, useState } from "react";
+import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { Breadcrumb } from "@/pages";
 import {
   useCreateCashReceiveCollectionMutation,
   useGetCashCollectionReceiveDetailListQuery,
+  useUpdateCashReceiveMutation,
 } from "@/services/endpoints/cashcollection.api";
 import { useForm } from "react-hook-form";
 
@@ -54,13 +52,13 @@ const CashReceiveRecord = () => {
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
-  const [customerName, setCustomerName] = useState<number>();
-  const [title, setTitle] = useState<string>("");
-  const [remarks, setRemarks] = useState<string>("");
+  const [searchParams] = useSearchParams();
+  const editId = searchParams.get("id");
 
   const { checkInOuttownshipId } = useTownshipStore();
 
   const [createCashReceive] = useCreateCashReceiveCollectionMutation();
+  const [updateCashReceive] = useUpdateCashReceiveMutation();
 
   const customerParams = {
     page_no: 1,
@@ -72,24 +70,69 @@ const CashReceiveRecord = () => {
     township_id: checkInOuttownshipId,
   });
 
-  const { data: cashReceiveDetails } =
-    useGetCashCollectionReceiveDetailListQuery({});
+  const { data: cashReceive } = useGetCashCollectionReceiveDetailListQuery(
+    { id: editId },
+    {
+      skip: !editId,
+    }
+  );
+
+  useEffect(() => {
+    if (editId && cashReceive) {
+      reset({
+        customerName: cashReceive.customer_id.id,
+        amount: cashReceive.amount,
+        remarks: cashReceive.remark,
+      });
+      setPhotos(
+        (
+          cashReceive.attachments as {
+            id: string | number;
+            image_url: string;
+          }[]
+        ).map((attachment) => ({
+          id: String(attachment.id),
+          file_url: attachment.image_url,
+          type: attachment.image_url ? "image" : "file",
+        }))
+      );
+      setCustomerModalVisible(true);
+    }
+  }, [editId, cashReceive, reset]);
 
   const selectedCustomer = watch("customerName");
   console.log("selectedCustomer", selectedCustomer);
   const onSubmit = async (formData: FormValues) => {
     try {
-      await createCashReceive({
-        data: {
-          township_id: checkInOuttownshipId,
-          customer_id: selectedCustomer,
-          amount: formData.amount,
-          remark: formData.remarks,
-          attachment_ids: photos.map((photo) => (photo as any).id),
-        },
-      }).unwrap();
-      reset();
-      setPhotos([]);
+      if (editId) {
+        await updateCashReceive({
+          id: editId,
+          data: {
+            customer_id: selectedCustomer,
+            amount: formData.amount,
+            remark: formData.remarks,
+            attachment_ids: photos.map((photo) => (photo as any).id),
+          },
+        }).unwrap();
+        reset({
+          customerName: undefined,
+          amount: undefined,
+          remarks: "",
+        });
+        setPhotos([]);
+      } else {
+        await createCashReceive({
+          data: {
+            township_id: checkInOuttownshipId,
+            customer_id: selectedCustomer,
+            amount: formData.amount,
+            remark: formData.remarks,
+            attachment_ids: photos.map((photo) => (photo as any).id),
+          },
+        }).unwrap();
+        reset();
+        setPhotos([]);
+      }
     } catch (error) {
       console.error("Failed to create cash receive", error);
     }
@@ -99,7 +142,10 @@ const CashReceiveRecord = () => {
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-col justify-between px-3 py-3">
         <div className="flex">
-          <Link to={`/cashcollection`} className="flex space-x-3">
+          <Link
+            to={`/cashcollection?status=receive`}
+            className="flex space-x-3"
+          >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span className="font-semibold">Record Cash Received</span>
           </Link>
@@ -157,7 +203,7 @@ const CashReceiveRecord = () => {
                   disabled={!isValid}
                   className={`w-full rounded-lg ${isValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
                 >
-                  Save
+                  {editId ? "Update" : "Save"}
                 </button>
               </div>
             </div>

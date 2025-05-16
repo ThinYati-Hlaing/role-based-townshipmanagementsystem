@@ -2,6 +2,7 @@ import { Breadcrumb } from "@/pages";
 import { Link, useParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import { useGetCashCollectionReceiveDetailListQuery } from "@/services/endpoints/cashcollection.api";
+import { useEffect } from "react";
 
 type Attachment = {
   image_url: string;
@@ -24,10 +25,14 @@ const CashReceiveDetails = () => {
   const { cashreceiveId } = useParams();
   console.log(cashreceiveId, "cashreceiveId");
 
-  const { data: cashReceiveDetail } =
+  const { data: cashReceiveDetail, refetch } =
     useGetCashCollectionReceiveDetailListQuery({
       id: cashreceiveId,
-    }) as { data: CashReceiveDetail };
+    }) as { data: CashReceiveDetail; refetch: () => void };
+
+  useEffect(() => {
+    refetch();
+  }, []);
 
   console.log("cashReceiveDetail", cashReceiveDetail);
 
