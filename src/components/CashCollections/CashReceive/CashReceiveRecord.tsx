@@ -74,7 +74,7 @@ const CashReceiveRecord = () => {
     { id: editId },
     {
       skip: !editId,
-    }
+    },
   );
 
   useEffect(() => {
@@ -94,7 +94,7 @@ const CashReceiveRecord = () => {
           id: String(attachment.id),
           file_url: attachment.image_url,
           type: attachment.image_url ? "image" : "file",
-        }))
+        })),
       );
       setCustomerModalVisible(true);
     }

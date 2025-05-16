@@ -34,6 +34,14 @@ export const vehiclesApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [revalidate.maintenanceRequest],
     }),
+    updateMaintenanceRequest: builder.mutation({
+      query: (data) => ({
+        url: `/maintenance_request/${data?.id}`,
+        method: "PUT",
+        body: data.data,
+      }),
+      invalidatesTags: [revalidate.maintenanceRequest],
+    }),
     getMaintenanceRequestList: builder.query({
       query: (data) => ({
         url: `/maintenance`,
@@ -49,11 +57,35 @@ export const vehiclesApi = baseApi.injectEndpoints({
       }),
       providesTags: (id) => [{ type: revalidate.maintenanceRequest, id }],
     }),
-    maintenanceReport: builder.mutation({
-      query: (data) => ({
-        url: `/maintenance_report/${data?.id}`,
+    approveMaintenanceRequest: builder.mutation({
+      query: ({ id, state }) => ({
+        url: `/maintenance/${id}`,
         method: "POST",
-        body: data.data,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: { state },
+      }),
+      invalidatesTags: ({ id }) => [
+        { type: revalidate.maintenanceRequest, id },
+      ],
+    }),
+    maintenanceReport: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `/maintenance_report/${id}`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ({ id }) => [
+        { type: revalidate.maintenanceRequest, id },
+      ],
+    }),
+
+    updateMaintenanceReport: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `/maintenance_report/${id}`,
+        method: "PUT",
+        body: data,
       }),
       invalidatesTags: ({ id }) => [
         { type: revalidate.maintenanceRequest, id },
@@ -68,6 +100,9 @@ export const {
   useGetVehicleDetailQuery,
   useMaintenanceRequestMutation,
   useGetMaintenanceRequestListQuery,
+  useApproveMaintenanceRequestMutation,
+  useUpdateMaintenanceRequestMutation,
   useGetMaintenanceRequestDetailQuery,
   useMaintenanceReportMutation,
+  useUpdateMaintenanceReportMutation,
 } = vehiclesApi;
