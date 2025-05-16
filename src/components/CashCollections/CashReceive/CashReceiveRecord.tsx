@@ -4,14 +4,14 @@ import PhotoUpload from "../../uploadFile/PhotoUpload";
 import SingleSelect from "../../Dropdowns/SingleSelect";
 import { useState } from "react";
 import {
-  useGetCustomerDetailQuery,
+  // useGetCustomerDetailQuery,
   useGetCustomerListsQuery,
 } from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { Breadcrumb } from "@/pages";
 import {
   useCreateCashReceiveCollectionMutation,
-  useGetCashCollectionReceiveDetailListQuery,
+  // useGetCashCollectionReceiveDetailListQuery,
 } from "@/services/endpoints/cashcollection.api";
 import { useForm } from "react-hook-form";
 
@@ -54,9 +54,9 @@ const CashReceiveRecord = () => {
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
-  const [customerName, setCustomerName] = useState<number>();
-  const [title, setTitle] = useState<string>("");
-  const [remarks, setRemarks] = useState<string>("");
+  // const [customerName, setCustomerName] = useState<number>();
+  // const [title, setTitle] = useState<string>("");
+  // const [remarks, setRemarks] = useState<string>("");
 
   const { checkInOuttownshipId } = useTownshipStore();
 
@@ -72,8 +72,8 @@ const CashReceiveRecord = () => {
     township_id: checkInOuttownshipId,
   });
 
-  const { data: cashReceiveDetails } =
-    useGetCashCollectionReceiveDetailListQuery({});
+  // const { data: cashReceiveDetails } =
+  //   useGetCashCollectionReceiveDetailListQuery({});
 
   const selectedCustomer = watch("customerName");
   console.log("selectedCustomer", selectedCustomer);
