@@ -24,6 +24,7 @@ import customerLocation from "./img/icons/customer-location.svg";
 import customerAddressEdit from "./img/icons/customer-address-edit.svg";
 import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 
+
 // sidebarIcons
 import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
 import myTasksIcon from "../assets/sidebarIcon/myTasksIcon.svg";
@@ -183,6 +184,7 @@ const icons: Icons = {
   file,
   file_error,
   forward,
+
 };
 
 export default icons;

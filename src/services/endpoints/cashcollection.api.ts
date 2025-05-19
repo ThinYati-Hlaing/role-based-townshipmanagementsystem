@@ -57,10 +57,65 @@ import { revalidate } from "../revalidate";
                    }),
                    invalidatesTags: [revalidate.cash]
                  }),
-             
+          getCashRemitList: builder.query<CashRemitResType, any>({
+             query: (data) => ({
+               url: `/cash/remittance`,
+               method: "GET",
+               params: {
+                  per_page: data.per_page,
+                  page_no: data.page_no,
+                  month: data.month,
+                  year: data.year,
+                  status: data.status,
+                  my_remittance: data.my_remittance,
+                  township_id: data.township_id,
+                  employee_id: data.employee_id
+               },
+             })
+           }),
+           getCashCollectionRemitDetailList: builder.query<CashRemitDetailsType, any>({
+             query: ({id}) => ({
+               url: `/cash/remittance/${id}`,
+               method: "GET",
+             })
+           }),
+           createCashRemitCollection: builder.mutation<CashRemitResType, any>({
+                 query: (data) => ({
+                   url: `/cash/remittance`,
+                   method: "POST",
+                   body: data?.data,
+                   headers: {
+                     "access-token": data?.token,
+                   },
+                 }),
+                 invalidatesTags: [revalidate.cash],
+           }),
+           updateCashRemit: builder.mutation<CashRemitResType,any>({
+                     query: (data) => ({
+                       url: `/cash/remittance/${data?.id}`,
+                       method: "PUT",
+                       body: data?.data,
+                       headers: {
+                         "access-token": data?.token,
+                       },
+                     }),
+                     invalidatesTags: [revalidate.cash]
+                   }),
+           deleteCashRemit: builder.mutation<CashRemitResType,any>({
+                     query: (data) => ({
+                       url: `/cash/remittance/${data?.id}`,
+                       method: "DELETE",
+                       body: data?.data,
+                       headers: {
+                         "access-token": data?.token,
+                       },
+                     }),
+                     invalidatesTags: [revalidate.cash]
+                   })
      })
  });
  
  export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation,
-    useUpdateCashReceiveMutation, useDeleteCashReceiveMutation
+    useUpdateCashReceiveMutation, useDeleteCashReceiveMutation, useGetCashRemitListQuery,useGetCashCollectionRemitDetailListQuery,
+    useCreateCashRemitCollectionMutation,useUpdateCashRemitMutation,useDeleteCashRemitMutation
  } = cashCollectionApi;

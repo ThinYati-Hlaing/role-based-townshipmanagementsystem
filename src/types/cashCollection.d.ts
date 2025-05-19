@@ -72,3 +72,96 @@ type CashReceiveDetailsType = {
   remark: string
 
 }
+type CashRemitType = {
+  id: number,
+  name: string,
+  township_id: {
+    id: number,
+    name: string
+  },
+  total_amount: number,
+  date: string,
+  cash_receive_ids: [
+    {
+      customer_id: {
+        id: number,
+        name: string,
+        type_id: {
+          id: number,
+          name: string
+        }
+      }
+      amount: number
+    }
+  ],
+  state: string,
+  created_by_id: {
+    id: number,
+    name: string,
+    user_role: {
+      id: number,
+      name: string
+    }
+  },
+  }
+
+
+type CashRemitResType = {
+  current_page: number,
+  data: CashRemitType[],
+  per_page: number,
+  total_items: number,
+  total_page: number,
+}
+
+type CashRemitDetailsType = {
+  id: number,
+  name: string,
+  township_id: {
+    id: number,
+    name: string
+  },
+  cash_receive_ids:[
+    {
+       id: number,
+    name: string,
+    customer_id: {
+      id: number,
+      name: string,
+      type_id: {
+        id: number,
+        name: string
+      }
+    },
+    amount: number
+    }
+  ],
+  total_amount: number,
+  remark: string,
+  created_by_id:{
+    id: number,
+    name: string,
+    user_role: {
+      id: number,
+      name: string
+    }
+  },
+  approved_by: {
+    id: boolean,
+    name: string
+  },
+  approval_reason: boolean,
+  state: string,
+  attachments: [],
+  payment_receipts: [
+    {
+      id: number,
+      receipt_data: string,
+      payment_type: {
+        id: number,
+        name: string
+      },
+      amount: number
+    }
+  ]
+}

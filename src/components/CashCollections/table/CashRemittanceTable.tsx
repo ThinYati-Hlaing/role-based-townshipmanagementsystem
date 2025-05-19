@@ -4,6 +4,9 @@ import editIcon from "../../../assets/images/icon/edit.svg";
 import infoIcon from "../../../assets/images/icon/info.svg";
 import deleteIcon from "../../../assets/images/icon/delete.svg";
 import { useNavigate } from "react-router-dom";
+import { useTownshipStore } from "@/store/useTownshipStore";
+import { useGetCashRemitListQuery } from "@/services/endpoints/cashcollection.api";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const mockData = Array(10).fill({
   totalAmount: "50,000,000 Ks",
@@ -14,8 +17,27 @@ const CashRemittanceTable = () => {
   const [status, setStatus] = useState("Submitted");
   const [searchText, setSearchText] = useState("");
   const [date, setDate] = useState<string>("");
-
   const navigate = useNavigate();
+
+  const { checkInOuttownshipId } = useTownshipStore();
+
+  const queryParams =
+    checkInOuttownshipId == null
+      ? skipToken
+      : status === "Confirmed"
+        ? {
+            township_id: checkInOuttownshipId,
+            my_remittance: true,
+            status: "confirm",
+          }
+        : {
+            township_id: checkInOuttownshipId,
+            my_remittance: true,
+          };
+
+  const { data: cashRemits, refetch } = useGetCashRemitListQuery(queryParams);
+
+  console.log("cashRemit", cashRemits);
 
   const searchTerm = searchText.toLowerCase();
 
@@ -90,19 +112,19 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredData.map((item, index) => (
+                  {cashRemits?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
                         {index + 1}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.totalAmount}
+                        {cashRemit?.total_amount}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.date}
+                        {cashRemit?.date}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.paymentType}
+                        {/* {item.paymentType} */}
                       </td>
                       <td className="border border-gray-300 text-center">
                         <div className="flex items-center justify-center space-x-2">
@@ -110,14 +132,16 @@ const CashRemittanceTable = () => {
                             src={editIcon}
                             alt="edit"
                             onClick={() =>
-                              navigate("/work-item/cashremittance")
+                              navigate(
+                                `/work-item/cashremittance&id=${cashRemit?.id}`
+                              )
                             }
                             className="cursor-pointer"
                           />
                           <img
                             onClick={() =>
                               navigate(
-                                "/work-item/cashremittancedetails/:cashremittanceId"
+                                `/work-item/cashremittancedetails/${cashRemit?.id}?status=remitted`
                               )
                             }
                             src={infoIcon}
@@ -159,19 +183,19 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredData.map((item, index) => (
+                  {cashRemits?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
                         {index + 1}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.totalAmount}
+                        {cashRemit?.total_amount}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.date}
+                        {cashRemit?.date}
                       </td>
                       <td className="border border-gray-300 p-3">
-                        {item.paymentType}
+                        {/* {item.paymentType} */}
                       </td>
                       <td className="border border-gray-300 text-center">
                         <div className="flex items-center justify-center space-x-2">
@@ -189,7 +213,7 @@ const CashRemittanceTable = () => {
                       </td>
                     </tr>
                   ))}
-                  {filteredData.length === 0 && (
+                  {cashRemits?.data?.length === 0 && (
                     <tr>
                       <td colSpan={5} className="p-4 text-center text-gray-400">
                         No records founds
