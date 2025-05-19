@@ -24,8 +24,20 @@ export default function MaintenanceRequestDetailPage() {
   const navigate = useNavigate();
   const [maintenanceReportFormVisible, setMaintenanceReportFormVisible] =
     useState(false);
-  const [editingMaintenanceReport, setEditingMaintenanceReport] =
-    useState<any>(null);
+  const [editingMaintenanceReport, setEditingMaintenanceReport] = useState<{
+    id: number;
+    location: string;
+    remark: string;
+    report_attachement_ids: {
+      id: number;
+      image_url: string;
+      mimetype: string;
+      name?: string;
+    }[];
+    report_date: string;
+    total_cost: number;
+  } | null>(null);
+  console.log(editingMaintenanceReport, "edittng");
 
   const [showMaintenanceDetail, setShowMaintenanceDetail] = useState(true);
   const [showMaintenanceDetailUpdateForm, setShowMaintenanceDetailUpdateForm] =
@@ -47,6 +59,7 @@ export default function MaintenanceRequestDetailPage() {
     reset,
   } = useForm({
     defaultValues: {
+      id: maintenanceRequestDetail?.id || null,
       title: maintenanceRequestDetail?.name || "",
       reason: maintenanceRequestDetail?.reason || "",
       request_date: maintenanceRequestDetail?.request_date || "",
@@ -55,7 +68,13 @@ export default function MaintenanceRequestDetailPage() {
   });
   const [updateMaintenanceRequest] = useUpdateMaintenanceRequestMutation();
 
-  const handleUpdateMaintenanceRequest = async (formData: any) => {
+  const handleUpdateMaintenanceRequest = async (formData: {
+    id: number;
+    title: string;
+    reason: string;
+    request_date: string;
+    estimated_cost: string;
+  }) => {
     try {
       await updateMaintenanceRequest({
         id: requestId,
@@ -88,7 +107,13 @@ export default function MaintenanceRequestDetailPage() {
   const [maintenanceReport] = useMaintenanceReportMutation();
   const [updateMaintenanceReport] = useUpdateMaintenanceReportMutation();
 
-  const handleReportSubmit = async (formData: any) => {
+  const handleReportSubmit = async (formData: {
+    actual_cost: string;
+    location: string;
+    report_date: string;
+    remark: string;
+    attachment_ids: string;
+  }) => {
     try {
       const data = {
         total_cost: Number(formData.actual_cost),
@@ -119,15 +144,22 @@ export default function MaintenanceRequestDetailPage() {
   };
 
   const initialPhotos: UploadedPhoto[] =
-    editingMaintenanceReport?.report_attachment_ids?.map((attachment: any) => {
-      const isImage = attachment.mimetype?.startsWith("image/");
-      return {
-        id: attachment.id,
-        file_url: attachment.image_url,
-        type: isImage ? "image" : "file",
-        name: attachment.name,
-      };
-    }) || [];
+    editingMaintenanceReport?.report_attachement_ids?.map(
+      (attachement: {
+        id: number;
+        image_url: string;
+        mimetype: string;
+        name?: string;
+      }) => {
+        const isImage = attachement.mimetype?.startsWith("image/");
+        return {
+          id: String(attachement.id),
+          file_url: attachement.image_url,
+          type: isImage ? "image" : "file",
+          name: attachement.name,
+        };
+      },
+    ) || [];
 
   const [updateMaintenanceRequestState] =
     useApproveMaintenanceRequestMutation();
@@ -352,7 +384,11 @@ export default function MaintenanceRequestDetailPage() {
                     location: string;
                     report_date: string;
                     remark: string;
-                    report_attachment_ids: string[];
+                    report_attachment_ids: {
+                      id: number;
+                      mimetype: string;
+                      image_url: string;
+                    }[];
                   }) => (
                     <div
                       key={report.id}
@@ -378,7 +414,17 @@ export default function MaintenanceRequestDetailPage() {
                             src={localIcon?.edit}
                             alt=""
                             onClick={() => {
-                              setEditingMaintenanceReport(report);
+                              setEditingMaintenanceReport({
+                                id: report.id,
+                                total_cost: report.total_cost,
+                                location: report.location,
+                                report_date: report.report_date,
+                                remark: report.remark,
+                                report_attachement_ids:
+                                  report.report_attachment_ids.map((att) => ({
+                                    ...att,
+                                  })),
+                              });
                               setMaintenanceReportFormVisible(true);
                             }}
                           />
@@ -386,7 +432,11 @@ export default function MaintenanceRequestDetailPage() {
                       </div>
                       <div className="mt-2 flex flex-row items-center space-x-2">
                         {report?.report_attachment_ids?.map(
-                          (attachment: any) => (
+                          (attachment: {
+                            id: number;
+                            mimetype: string;
+                            image_url: string;
+                          }) => (
                             <div key={attachment?.id} className="relative">
                               {attachment?.mimetype === "image/png" ||
                               attachment?.mimetype === "image/jpg" ||

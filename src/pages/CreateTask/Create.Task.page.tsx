@@ -47,7 +47,7 @@ export default function Create() {
   const [personName, setPersonName] = React.useState<number[]>([]);
   const [customerName, setCustomerName] = React.useState<number>();
   console.log(customerName, "customerName");
-  const [address, setAddress] = React.useState<any>();
+  const [address, setAddress] = React.useState<string>("");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     null,
   );
@@ -60,7 +60,8 @@ export default function Create() {
   //   lat: number;
   //   lng: number;
   // } | null>(null);
-  const [_, setShowSuccessModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  console.log(showSuccessModal);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [selectedLocation, setSelectedLocation] = useState<{
     lat: number;
@@ -100,18 +101,43 @@ export default function Create() {
   });
 
   const filteredCustomerLocations = customerLocation?.filter(
-    (loc: any) => loc.customer?.id === customerName,
+    (loc: {
+      id: number;
+      address: string;
+      location_name: string;
+      latitude: number;
+      longitude: number;
+      geofencing_radius: number;
+      village: boolean;
+      village_group: boolean;
+      customer: {
+        id: number;
+        name: string;
+        type?: {
+          id: number;
+          type_name: string;
+        };
+        crop?: {
+          id: number;
+          type: string;
+        };
+        create_uid?: {
+          id: number;
+          name: string;
+        };
+      };
+    }) => loc.customer?.id === customerName,
   );
-
+  console.log(filteredCustomerLocations, "filterrrrr");
   useEffect(() => {
     if (filteredCustomerLocations?.length > 0) {
       setAddress(filteredCustomerLocations[0].name);
       setCustomerLocationId(filteredCustomerLocations[0].id);
     } else {
-      setAddress(null);
+      setAddress("");
       setCustomerLocationId(null);
     }
-  }, [customerName, customerLocation]);
+  }, [customerName, customerLocation, filteredCustomerLocations]);
 
   const handleSelfAssign = () => {
     if (user?.id && !personName.includes(user.id)) {

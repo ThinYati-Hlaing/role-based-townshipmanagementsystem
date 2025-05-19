@@ -2,7 +2,7 @@ import { useState } from "react";
 
 interface Option {
   label: string;
-  value: any;
+  value: number;
   user_role?: {
     id: number;
     name: string;

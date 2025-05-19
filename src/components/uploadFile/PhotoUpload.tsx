@@ -71,7 +71,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
     formData.append("media_file", file);
 
     try {
-      const response: any = await uploadPhoto({
+      const response = await uploadPhoto({
         data: formData,
         token: access_token,
       }).unwrap();
@@ -98,7 +98,9 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       }).unwrap();
       const updatedPhotos = photo.filter((_, i) => i !== index);
       setPhoto(updatedPhotos);
-    } catch (err) {}
+    } catch (err) {
+      console.error("Upload failed", err);
+    }
   };
 
   return (
