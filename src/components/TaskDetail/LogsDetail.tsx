@@ -1,8 +1,22 @@
 interface LogsDetailProps {
-  selectedTask: any;
+  selectedTask: {
+    log_ids: [
+      {
+        id: number;
+        subject: string;
+        body: string;
+        author: {
+          id: number;
+          name: string;
+        };
+        created_at: string;
+      },
+    ];
+  };
 }
+
 const LogsDetail: React.FC<LogsDetailProps> = (selectedTask) => {
-  console.log(selectedTask?.selectedTask?.log_ids, "logssss");
+  console.log(selectedTask, "logssss");
   return (
     <div className="mt-4 overflow-x-auto">
       <table className="w-full min-w-[500px] table-auto shadow-sm">
@@ -25,7 +39,18 @@ const LogsDetail: React.FC<LogsDetailProps> = (selectedTask) => {
         <tbody>
           {selectedTask?.selectedTask?.log_ids?.length > 0 ? (
             selectedTask?.selectedTask?.log_ids?.map(
-              (log: any, index: number) => (
+              (
+                log: {
+                  id: number;
+                  author: {
+                    id: number;
+                    name: string;
+                  };
+                  body: string;
+                  created_at: string;
+                },
+                index: number,
+              ) => (
                 <tr key={log.id}>
                   <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
                     {index + 1}

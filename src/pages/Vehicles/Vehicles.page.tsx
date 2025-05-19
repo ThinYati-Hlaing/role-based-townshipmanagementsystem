@@ -30,7 +30,7 @@ export default function VehiclesPage() {
   const [employeeSelected, setEmployeeSelected] = useState<{
     label: string;
     value: number;
-    user_role: {
+    user_role?: {
       id: number;
       name: string;
     };
@@ -58,13 +58,13 @@ export default function VehiclesPage() {
   });
 
   const pending = maintenanceRequestList?.data?.filter(
-    (task: any) => task.status === "pending",
+    (task: { status: string }) => task.status === "pending",
   );
   const approve = maintenanceRequestList?.data?.filter(
-    (task: any) => task.status === "approve",
+    (task: { status: string }) => task.status === "approve",
   );
   const reject = maintenanceRequestList?.data?.filter(
-    (task: any) => task.status === "reject",
+    (task: { status: string }) => task.status === "reject",
   );
 
   const { data: vehicleTypeList } = useGetVehicleTypeListQuery({});
@@ -74,7 +74,7 @@ export default function VehiclesPage() {
       label: type.name,
     }),
   );
-  const handleTypeSelect = (option: any) => {
+  const handleTypeSelect = (option: { label: string; value: number }) => {
     setTypeSelected(option);
   };
 
@@ -97,7 +97,11 @@ export default function VehiclesPage() {
       },
     }),
   );
-  const handleEmployeeSelect = (option: any) => {
+  const handleEmployeeSelect = (option: {
+    label: string;
+    value: number;
+    user_role?: { id: number; name: string };
+  }) => {
     setEmployeeSelected(option);
   };
 

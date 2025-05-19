@@ -24,7 +24,6 @@ import customerLocation from "./img/icons/customer-location.svg";
 import customerAddressEdit from "./img/icons/customer-address-edit.svg";
 import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 
-
 // sidebarIcons
 import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
 import myTasksIcon from "../assets/sidebarIcon/myTasksIcon.svg";
@@ -63,6 +62,7 @@ import car from "../assets/img/car.png";
 import file from "../assets/img/icons/file.svg";
 import file_error from "../assets/img/icons/file_error.svg";
 import forward from "../assets/img/icons/forward.svg";
+import discussion from "../assets/img/icons/discussion.svg";
 // import circleLocationMapMarker from "../assets/images/icon/circle.svg"
 // import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
@@ -119,11 +119,12 @@ interface Icons {
   approveCustomerLocationMapMarker: string;
   WithApprovalCustomerLocationMapMarker: string;
   circleLocationMapMarker: string;
-  approvelLocationMapMarker: String;
+  approvelLocationMapMarker: string;
   car: string;
   file: string;
   file_error: string;
   forward: string;
+  discussion: string;
 }
 
 const icons: Icons = {
@@ -185,6 +186,7 @@ const icons: Icons = {
   file_error,
   forward,
 
+  discussion,
 };
 
 export default icons;

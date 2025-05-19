@@ -69,13 +69,13 @@ const TeamTask: FC = () => {
   }, [showSuccess]);
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do",
+    (task: { status: string }) => task.status === "to_do",
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress",
+    (task: { status: string }) => task.status === "in_progress",
   );
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done",
+    (task: { status: string }) => task.status === "done",
   );
 
   const handleSelect = (selectedOption: { id: number; name: string }) => {

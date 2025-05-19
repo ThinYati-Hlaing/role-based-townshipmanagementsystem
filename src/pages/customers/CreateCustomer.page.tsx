@@ -67,37 +67,38 @@ export default function CreateCustomer() {
 
   const { data: customerTypeList } = useGetCustomerTypeListQuery({});
   const customerTypeOptions =
-    customerTypeList?.map((type: any) => ({
+    customerTypeList?.map((type: { type_name: string; id: number }) => ({
       label: type.type_name,
       value: type.id,
     })) || [];
-  const handleTypeSelect = (option: any) => {
+  const handleTypeSelect = (option: { label: string; value: number }) => {
     setCustomerTypeSelected(option);
   };
+  console.log(customerTypeSelected, "customerrrrrr");
 
   const { data: nrcTypeList } = useGetNrcTypeQuery({});
   console.log(nrcTypeList, "nrcTypeList");
   const nrcTypeOptions =
-    nrcTypeList?.map((type: any) => ({
+    nrcTypeList?.map((type: { code: string; id: number }) => ({
       label: type.code,
       value: type.id,
     })) || [];
 
-  const handleNrcTypeSelect = (option: any) => {
+  const handleNrcTypeSelect = (option: { label: string; value: number }) => {
     setNrcTypeSelected(option);
   };
 
   const { data: nrcLists } = useGetNrcListsQuery({});
   console.log(nrcLists, "nrcLists");
   const nrcStateOptions =
-    nrcLists?.map((type: any) => ({
+    nrcLists?.map((type: { state_code: string; id: number }) => ({
       label: type.state_code,
       value: type.id,
     })) || [];
 
   const { data: cropList } = useGetCropListsQuery({});
   const cropOptions =
-    cropList?.map((crop: any) => ({
+    cropList?.map((crop: { category_name: string; id: number }) => ({
       label: crop.category_name,
       value: crop.id,
     })) || [];
@@ -238,11 +239,15 @@ export default function CreateCustomer() {
                 options={
                   nrcListSelected
                     ? nrcLists
-                        ?.find((s: any) => s.id === nrcListSelected.value)
-                        ?.township?.map((t: any) => ({
-                          label: t.township_code.trim(),
-                          value: t.id,
-                        })) || []
+                        ?.find(
+                          (s: { id: number }) => s.id === nrcListSelected.value,
+                        )
+                        ?.township?.map(
+                          (t: { township_code: string; id: number }) => ({
+                            label: t.township_code.trim(),
+                            value: t.id,
+                          }),
+                        ) || []
                     : []
                 }
                 selected={nrcTownshipSelected}

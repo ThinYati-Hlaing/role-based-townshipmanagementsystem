@@ -16,6 +16,13 @@ import {
   DeleteAddressModal,
   MapModal,
 } from "../../components/index";
+interface CustomerLocation {
+  id: number;
+  title: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+}
 
 export default function CustomerDetail() {
   const { id } = useParams();
@@ -29,21 +36,26 @@ export default function CustomerDetail() {
 
   const [reason, setReason] = useState("");
   const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
-  const customerLocations = customerDetail?.location?.map((loc: any) => loc);
+  const customerLocations: CustomerLocation[] = customerDetail?.location;
+
   console.log(customerDetail?.id, customerLocations, "customerDetail");
   const [selectedAddress, setSelectedAddress] = useState<
     | {
         id: number;
-        lat: number;
-        lng: number;
+        title: string;
+        address: string;
+        latitude: number;
+        longitude: number;
       }
     | undefined
   >(
     customerDetail?.location?.length
       ? {
           id: customerDetail.location[0].id,
-          lat: Number(customerDetail.location[0].latitude),
-          lng: Number(customerDetail.location[0].longitude),
+          title: customerDetail.location[0]?.title,
+          address: customerDetail?.location[0]?.address,
+          latitude: Number(customerDetail.location[0].latitude),
+          longitude: Number(customerDetail.location[0].longitude),
         }
       : undefined,
   );
@@ -63,13 +75,13 @@ export default function CustomerDetail() {
   });
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do",
+    (task: { status: string }) => task.status === "to_do",
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress",
+    (task: { status: string }) => task.status === "in_progress",
   );
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done",
+    (task: { status: string }) => task.status === "done",
   );
 
   const [deleteCustomer] = useDeleteCustomerMutation();
@@ -169,56 +181,67 @@ export default function CustomerDetail() {
             </thead>
             <tbody>
               {customerLocations?.length > 0 ? (
-                customerLocations.map((location: any, index: number) => (
-                  <tr key={location.id}>
-                    <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
-                      {index + 1}
-                    </td>
-                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                      {location?.title}
-                    </td>
-                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                      {location?.address}
-                    </td>
-                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                      <div className="flex flex-row items-center justify-start gap-4">
-                        <img
-                          src={localIcon.customerLocation}
-                          width={20}
-                          height={20}
-                          className="cursor-pointer"
-                          onClick={() => {
-                            setSelectedLocation({
-                              lat: Number(location.latitude),
-                              lng: Number(location.longitude),
-                            });
-                            setViewAddressModal(true);
-                          }}
-                        />
-                        <img
-                          src={localIcon.customerAddressEdit}
-                          width={20}
-                          height={20}
-                          className="cursor-pointer"
-                          onClick={() => {
-                            setEditAddressModal(true);
-                            setSelectedAddress(location);
-                          }}
-                        />
-                        <img
-                          src={localIcon.customerAddressDelete}
-                          width={20}
-                          height={20}
-                          className="cursor-pointer"
-                          onClick={() => {
-                            setDeleteAddressModal(true);
-                            setSelectedAddress(location);
-                          }}
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                customerLocations.map(
+                  (
+                    location: {
+                      id: number;
+                      title: string;
+                      address: string;
+                      latitude: number;
+                      longitude: number;
+                    },
+                    index: number,
+                  ) => (
+                    <tr key={location.id}>
+                      <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
+                        {index + 1}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {location?.title}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {location?.address}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        <div className="flex flex-row items-center justify-start gap-4">
+                          <img
+                            src={localIcon.customerLocation}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                            onClick={() => {
+                              setSelectedLocation({
+                                lat: Number(location.latitude),
+                                lng: Number(location.longitude),
+                              });
+                              setViewAddressModal(true);
+                            }}
+                          />
+                          <img
+                            src={localIcon.customerAddressEdit}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                            onClick={() => {
+                              setEditAddressModal(true);
+                              setSelectedAddress(location);
+                            }}
+                          />
+                          <img
+                            src={localIcon.customerAddressDelete}
+                            width={20}
+                            height={20}
+                            className="cursor-pointer"
+                            onClick={() => {
+                              setDeleteAddressModal(true);
+                              setSelectedAddress(location);
+                            }}
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  ),
+                )
               ) : (
                 <tr>
                   <td
