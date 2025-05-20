@@ -33,7 +33,7 @@ const Task: React.FC<CardTitleProps> = ({
               key={task.id}
               className="cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
               onClick={() =>
-                navigate(`/task-detail`, {
+                navigate(`/task-detail/${task?.id}`, {
                   state: { task, townshipId, address, state },
                 })
               }

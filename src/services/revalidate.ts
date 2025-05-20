@@ -12,4 +12,5 @@ export const revalidate = {
   vehicle: "VEHICLE",
   maintenanceRequest: "MAINTENANCE_REQUEST",
   cash: "CASH",
+  announcement: "ANNOUNCEMENT",
 };
