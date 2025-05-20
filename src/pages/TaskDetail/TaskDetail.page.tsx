@@ -11,11 +11,14 @@ const TaskDetail = () => {
   const township = location.state?.address;
   const state = location.state?.state;
 
+  const { data: taskDetail } = useGetTaskDetailQuery(
+    { id: task?.id },
+    { skip: !task },
+  );
+
   if (!task) {
     return <p className="text-red-500">Task data not found!</p>;
   }
-
-  const { data: taskDetail } = useGetTaskDetailQuery({ id: task.id });
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },

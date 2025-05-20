@@ -14,7 +14,7 @@ export const ROUTE_PATHs = {
   USERPROFILE: "/user-profile/:userId",
   PROFILE: "/profile",
   RULESANDREGULATIONS: "/rules-and-regulations",
-  TASKDETAIL: "/task-detail",
+  TASKDETAIL: "/task-detail/:taskId",
 
   // AUTH
   LOGIN: "/login",
@@ -33,9 +33,9 @@ export const ROUTE_PATHs = {
   UPDATE_CUSTOMER: "/update-customer/:id",
   CASHCOLLECTION: "/cashcollection",
   CASHRECEIVERECORD: "/work-item/cashreceive",
-  CASHRECEIVEDETAIL : "/work-item/cashreceivedetails/:cashreceiveId",
-  CASHCREATEREMITTANCE : "/work-item/cashremittance",
-  CASHREMITTANCEDETAILS : "/work-item/cashremittancedetails/:cashremittanceId",
+  CASHRECEIVEDETAIL: "/work-item/cashreceivedetails/:cashreceiveId",
+  CASHCREATEREMITTANCE: "/work-item/cashremittance",
+  CASHREMITTANCEDETAILS: "/work-item/cashremittancedetails/:cashremittanceId",
   CHECKINOUT: "/checkinout",
   CHECKAPPROVAL: "/work-item/checkapproval",
   CHECKAPPROVALDETAILS: "/work-item/checkapprovaldetails/:checkapprovalId",
