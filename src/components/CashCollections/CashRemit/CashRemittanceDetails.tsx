@@ -73,10 +73,10 @@ const CashRemittanceDetails = () => {
             <div className=" lg:w-3/6 w-full border border-[#54C38A] rounded-lg">
               <p className="p-3">Payment Method</p>
               <div className="w-full  justify-between items-center gap-1 px-3">
-                {remittanceDetails?.payment_receipts?.map((payment, idx) => (
+                {remittanceDetails?.payment_receipts?.map((payment, index) => (
                   <div className="w-full flex  justify-between items-center gap-1 px-3">
                     <div
-                      key={idx}
+                      key={index}
                       className="w-full rounded-full bg-[#F5F5F5] flex justify-between items-center gap-2 space-y-2 px-3 my-2"
                     >
                       <span>{payment?.payment_type?.name}</span>
@@ -85,6 +85,17 @@ const CashRemittanceDetails = () => {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className="mt-4 mb-4 flex  gap-2">
+              {remittanceDetails?.attachments?.map((attachment, index) => (
+                <img
+                  key={index}
+                  className="  w-full min-w-[100px] max-w-[200px] border border-gray-200 max-h-[150px] space-x-2  object-cover"
+                  src={attachment}
+                  alt="image"
+                />
+              ))}
             </div>
           </div>
         </div>

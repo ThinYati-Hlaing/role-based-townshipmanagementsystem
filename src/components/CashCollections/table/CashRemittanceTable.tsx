@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import search from "../../../assets/images/icon/SearchIcon.svg";
 import editIcon from "../../../assets/images/icon/edit.svg";
 import infoIcon from "../../../assets/images/icon/info.svg";
@@ -44,6 +44,10 @@ const CashRemittanceTable = () => {
   const filteredData = mockData.filter((_, idx) =>
     idx.toString().includes(searchTerm)
   );
+
+  useEffect(() => {
+    refetch();
+  }, []);
 
   return (
     <div className="flex w-full flex-col ">
@@ -133,7 +137,7 @@ const CashRemittanceTable = () => {
                             alt="edit"
                             onClick={() =>
                               navigate(
-                                `/work-item/cashremittance&id=${cashRemit?.id}`
+                                `/work-item/cashremittance?status=remitted&id=${cashRemit?.id}`
                               )
                             }
                             className="cursor-pointer"
@@ -205,7 +209,7 @@ const CashRemittanceTable = () => {
                             className="cursor-pointer"
                             onClick={() =>
                               navigate(
-                                "/work-item/cashremittancedetails/:cashremittanceId"
+                                `/work-item/cashremittancedetails/${cashRemit?.id}?status=remitted`
                               )
                             }
                           />
