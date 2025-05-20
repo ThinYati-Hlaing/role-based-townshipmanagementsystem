@@ -1,13 +1,21 @@
 import { Link } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { Breadcrumb } from "@/pages";
 import LocalIcon from "../../../assets/index";
 import search from "../../../assets/images/icon/SearchIcon.svg";
 import { X } from "lucide-react";
+import {
+  useCreateCashRemitCollectionMutation,
+  useGetCashReceiveListQuery,
+} from "@/services/endpoints/cashcollection.api";
+import { skipToken } from "@reduxjs/toolkit/query";
+import ArrowTopRightIcon from "../../../assets/images/icon/arrow-top-right.svg";
+import DeleteIcon from "../../../assets/images/icon/deletecircle.svg";
+import { useForm } from "react-hook-form";
 
 type UploadedPhoto = {
   id: string;
@@ -17,6 +25,22 @@ type UploadedPhoto = {
 };
 
 const CashCreateRemittance = () => {
+  const {
+    register,
+    handleSubmit,
+    // setValue,
+    // reset,
+    // formState: { errors, isValid },
+    // watch,
+  } = useForm<any>({
+    mode: "onChange",
+    defaultValues: {
+      customerName: undefined,
+      amount: undefined,
+      remarks: "",
+    },
+  });
+
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
     { label: "Cash Collection", path: "/cashcollection" },
@@ -24,115 +48,131 @@ const CashCreateRemittance = () => {
     { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
   ];
 
-  const customersReceive = [
-    {
-      id: 1,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 2,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 3,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 4,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 5,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 6,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 7,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 8,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 9,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 10,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 11,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-    {
-      id: 12,
-      name: "U Win Naing",
-      type: "Dealer",
-      amount: "50,000,000Ks",
-      date: "20.12.2025",
-      remark: "kbz pay-500,000 / Cash-500,00",
-    },
-  ];
+  // const customersReceive = [
+  //   {
+  //     id: 1,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 10,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 11,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  //   {
+  //     id: 12,
+  //     name: "U Win Naing",
+  //     type: "Dealer",
+  //     amount: "50,000,000Ks",
+  //     date: "20.12.2025",
+  //     remark: "kbz pay-500,000 / Cash-500,00",
+  //   },
+  // ];
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [title, setTitle] = useState<string>("");
   const [remarks, setRemarks] = useState<string>("");
   const [amount, setAmount] = useState(false);
+  const [paymentAmount, setPaymentAmount] = useState<number | string>("");
+  const [addPayment, setAddPayment] = useState<number | string>("");
   const [searchText, setSearchText] = useState<string>("");
-  const [errors] = useState<{ [key: string]: string }>({});
 
   const { checkInOuttownshipId } = useTownshipStore();
-  const [checkedRows, setCheckedRows] = useState<Record<number, boolean>>({});
+  const [checkedRows, setCheckedRows] = useState<number[]>([]);
+  type CashReceive = {
+    id: number;
+    customer_id: {
+      name: string;
+      type_id?: {
+        name: string;
+      };
+    };
+    amount: number;
+    date: string;
+    remark: string;
+  };
+
+  const [filteredOptions, setFilteredOptions] = useState<CashReceive[]>([]);
+  const [selectedOptions, setSelectedOptions] = useState<CashReceive[]>([]);
 
   console.log("checkedRows", checkedRows);
 
@@ -148,14 +188,61 @@ const CashCreateRemittance = () => {
 
   console.log(" customerList", customerList);
 
+  const { data: cashReceives } = useGetCashReceiveListQuery(
+    checkInOuttownshipId
+      ? { township_id: checkInOuttownshipId, status: "to_remit" }
+      : skipToken
+  );
+  console.log("cashReceives", cashReceives);
+
+  const [createCashRemit] = useCreateCashRemitCollectionMutation();
+
+  useEffect(() => {
+    return setFilteredOptions(cashReceives?.data || []);
+  });
+
   const isFormValid = title.trim() !== "" && remarks.trim() !== "";
 
-  const handleCheckboxChange = (index: number) => {
-    setCheckedRows((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+  const handleCheckboxChange = (id: number) => {
+    setCheckedRows((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
+  const handleRemove = (id: number) => {
+    setCheckedRows((prev: number[]) => prev.filter((item) => item !== id));
+  };
+
+  const handleSaveCheckedRows = () => {
+    const selected = filteredOptions.filter((item) =>
+      checkedRows.includes(item.id)
+    );
+
+    console.log("selected", selected);
+    setSelectedOptions(selected);
+    setCustomerModalVisible(false);
+  };
+
+  const handleAddPaymentMethod = (paymentMethod: string) => {
+    setAddPayment(paymentMethod);
+    setAmount(false);
+  };
+
+  const onSubmit = async () => {
+    try {
+      await createCashRemit({
+        data: {
+          township_id: checkInOuttownshipId,
+          remark: remarks,
+          total_amount: Number(paymentAmount),
+          attachment_ids: photos.map((photo) => (photo as any).id),
+          cash_receive_ids: selectedOptions.map((item) => item.id),
+        },
+      }).unwrap();
+    } catch (error) {
+      console.log("error", error);
+    }
+  };
+
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
@@ -170,124 +257,177 @@ const CashCreateRemittance = () => {
           <div className="w-[100px]">
             <p className="font-[600]"> Detail Form</p>
           </div>
-          <div className="flex flex-row gap-4 p-4 pt-4">
-            <div className="w-[900px]">
-              <div className="mb-4 w-full">
-                <div className="w-full">
-                  <div
-                    onClick={() => setCustomerModalVisible(true)}
-                    className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
-                  >
-                    <div>
-                      <span className="text-gray-500">Receive*</span>
+          <form action="" onSubmit={handleSubmit(onSubmit)}>
+            <div className="flex flex-row gap-4 p-4 pt-4">
+              <div className="w-[900px]">
+                <div className="mb-4 w-full">
+                  <div className="w-full">
+                    <div
+                      onClick={() => setCustomerModalVisible(true)}
+                      className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
+                    >
+                      <div>
+                        <span className="text-gray-500">Receive*</span>
+                      </div>
+                      <img
+                        className="absolute right-2"
+                        src={LocalIcon.smallDown}
+                        alt="downarrow"
+                      />
                     </div>
-                    <img
-                      className="absolute right-2"
-                      src={LocalIcon.smallDown}
-                      alt=""
-                    />
                   </div>
-                </div>
-                {errors.customerName && (
-                  <span className="text-red-500">{errors.customerName}</span>
-                )}
-              </div>
-              <div className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
-                <div
-                  className="cursor-pointer"
-                  onClick={() => setAmount(true)}
-                  id="title"
-                >
-                  <div>
-                    {amount === false ? (
-                      <span className="text-gray-500">Amount*</span>
-                    ) : (
-                      <div className="space-y-4">
-                        <p>Payment Method</p>
-                        <div className="flex items-center justify-between gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm">
-                          <div>
-                            <span className="text-black">KBZ pay</span>
-                          </div>
-
-                          <div className="flex items-center space-x-4">
-                            <span>50,000 Ks</span>
-                            <img
-                              className="h-4 w-4 cursor-pointer"
-                              src={LocalIcon.close}
-                              alt="remove"
-                              onClick={() => {}}
-                            />
-                          </div>
+                  {selectedOptions?.map((selectedReceive) => (
+                    <div className=" w-full flex justify-between items-center gap-1 px-3 my-1 rounded-full bg-[#FEF8E8] py-2">
+                      <div className="  w-full flex justify-between items-center ">
+                        <div className="">
+                          {selectedReceive?.customer_id?.name +
+                            ` (${selectedReceive?.customer_id?.type_id?.name})`}
                         </div>
-                        <div className="flex justify-between space-x-3">
-                          <div className="flex items-center">
-                            <select
-                              name="cash-remittance"
-                              defaultValue=""
-                              onChange={(e) =>
-                                setTitle((e.target as HTMLSelectElement).value)
-                              }
-                              className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
-                            >
-                              <option value="" disabled hidden>
-                                Type
-                              </option>
-                              <option value="kbz">KBZ pay</option>
-                              <option value="aya">AYA pay</option>
-                              <option value="wave">Wave pay</option>
-                            </select>
-                          </div>
-                          <div>
-                            <input
-                              type="number"
-                              placeholder="Amount"
-                              className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
-                            />
-                          </div>
 
-                          <button
-                            className="shadow-b-md bg-green w-[100px] cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
-                            onClick={() => {}}
-                          >
-                            Add
-                          </button>
+                        <div className=" flex items-center gap-3">
+                          {/* {selectedOptions?.map((cashreceive) => ( */}
+                          <span>{selectedReceive?.amount + "Ks"}</span>
+                          {/* ))} */}
+
+                          <img
+                            className="h-4 w-4 cursor-pointer"
+                            src={ArrowTopRightIcon}
+                            alt="arrow"
+                            // onClick={() => handleSelect(undefined)}
+                          />
+
+                          <img
+                            className="h-4 w-4 cursor-pointer"
+                            src={DeleteIcon}
+                            alt="arrow"
+                            // onClick={() => handleSelect(undefined)}
+                          />
                         </div>
                       </div>
-                    )}
-                  </div>
-                </div>
-                {errors.title && (
-                  <span className="text-red-500">{errors.title}</span>
-                )}
-              </div>
-              <PhotoUpload
-                photo={photos}
-                setPhoto={setPhotos}
-                onePhoto={false}
-                filename="task_file"
-              />
-              <div className="mb-4 w-full">
-                <textarea
-                  className="mt-1 w-full rounded border border-(--color-green-300) px-2 py-1 focus-visible:outline-none"
-                  rows={3}
-                  value={remarks}
-                  onChange={(e) => setRemarks(e.target.value)}
-                  placeholder="Remarks*"
-                />
-              </div>
-              <div className="mb-4 w-full">
-                <input
-                  type="button"
-                  value="Save"
-                  disabled={!isFormValid}
-                  // onClick={""}
-                  className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
-                />
-              </div>
-            </div>
+                    </div>
+                  ))}
 
-            <div className="w-1/3"></div>
-          </div>
+                  {/* {errors.customerName && (
+                  <span className="text-red-500">{errors.customerName}</span>
+                )} */}
+                </div>
+                <div className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
+                  <div
+                    className="cursor-pointer"
+                    onClick={() => setAmount(true)}
+                    id="title"
+                  >
+                    <div>
+                      {amount === false ? (
+                        <span className="text-gray-500">Amount*</span>
+                      ) : (
+                        <div className="space-y-4">
+                          <p>Payment Method</p>
+                          {title && (
+                            <div className="flex items-center justify-between gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm">
+                              <div>
+                                <span className="text-black">{title}</span>
+                              </div>
+
+                              <div className="flex items-center space-x-4">
+                                <span>
+                                  {addPayment ? `${addPayment} Ks` : "0 Ks"}
+                                </span>
+                                <img
+                                  className="h-4 w-4 cursor-pointer"
+                                  src={LocalIcon.close}
+                                  alt="remove"
+                                  onClick={() => {}}
+                                />
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="flex justify-between space-x-3">
+                            <div className="flex items-center">
+                              <select
+                                name="cash-remittance"
+                                defaultValue=""
+                                onChange={(e) =>
+                                  setTitle(
+                                    (e.target as HTMLSelectElement).value
+                                  )
+                                }
+                                className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
+                              >
+                                <option value="" disabled hidden>
+                                  Type
+                                </option>
+                                <option value="KBZ pay">KBZ pay</option>
+                                <option value="AYA pay">AYA pay</option>
+                                <option value="Wave pay">Wave pay</option>
+                              </select>
+                            </div>
+                            <div>
+                              <input
+                                type="number"
+                                placeholder="Amount"
+                                {...register("amount", {
+                                  required: "Amount is requird",
+                                })}
+                                value={paymentAmount}
+                                onChange={(e) =>
+                                  setPaymentAmount(e.target.value)
+                                }
+                                className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
+                              />
+                            </div>
+
+                            <button
+                              className="shadow-b-md bg-green w-[100px] cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
+                              onClick={() => {
+                                handleAddPaymentMethod(String(paymentAmount));
+                                setAmount(false); // <-- Add this line
+                              }}
+                            >
+                              Add
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  {/* {errors.title && (
+                  <span className="text-red-500">{errors.title}</span>
+                )} */}
+                </div>
+                <PhotoUpload
+                  photo={photos}
+                  setPhoto={setPhotos}
+                  onePhoto={false}
+                  filename="task_file"
+                />
+                <div className="mb-4 w-full">
+                  <textarea
+                    {...register("remarks", {
+                      required: "Remarks is required",
+                    })}
+                    className="mt-1 w-full rounded border border-(--color-green-300) px-2 py-1 focus-visible:outline-none"
+                    rows={3}
+                    value={remarks}
+                    onChange={(e) => setRemarks(e.target.value)}
+                    placeholder="Remarks*"
+                  />
+                </div>
+                <div className="mb-4 w-full">
+                  <input
+                    type="submit"
+                    value="Save"
+                    disabled={!isFormValid}
+                    onClick={() => {}}
+                    className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
+                  />
+                </div>
+              </div>
+
+              <div className="w-1/3"></div>
+            </div>
+          </form>
         </div>
       </div>
       {customerModalVisible && (
@@ -295,7 +435,7 @@ const CashCreateRemittance = () => {
           <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
           <div className="fixed inset-0 z-40 flex items-center justify-center">
             <div className="mt-6 h-5/6 w-3/4 rounded-lg bg-white px-5 shadow-lg">
-              <div className="flex items-center justify-between pt-4">
+              <div className="flex items-center justify-between pt-4 py-4">
                 <div className="mr-2 flex w-full items-center rounded-md border-2 border-[#DDA718] bg-white">
                   <img src={search} alt="Search" className="ml-3 h-4 w-4" />
 
@@ -314,8 +454,31 @@ const CashCreateRemittance = () => {
                   <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
+              {checkedRows.length > 0 && (
+                <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
+                  {checkedRows?.map((id) => {
+                    const user = cashReceives?.data?.find(
+                      (cashreceive) => cashreceive.id === id
+                    );
+                    return (
+                      <span
+                        key={id}
+                        className="inline-flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-3 py-1 text-sm"
+                      >
+                        {user?.customer_id?.name}
+                        <img
+                          className="h-4 w-4 cursor-pointer"
+                          src={LocalIcon.close}
+                          alt=""
+                          onClick={() => handleRemove(id)}
+                        />
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
 
-              <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
+              {/* <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-3 py-1 text-sm">
                   U Thein Naing
                   <img
@@ -325,7 +488,7 @@ const CashCreateRemittance = () => {
                     onClick={() => {}}
                   />
                 </span>
-              </div>
+              </div> */}
 
               <div className="">
                 <div className="max-h-[400px] overflow-y-auto">
@@ -342,18 +505,24 @@ const CashCreateRemittance = () => {
                       </tr>
                     </thead>
                     <tbody className="select-none">
-                      {customersReceive?.map((customer, index) => (
+                      {filteredOptions?.map((cashreceive, index) => (
                         <tr
                           key={index}
-                          className={checkedRows[index] ? "bg-green-50" : ""}
+                          className={
+                            checkedRows?.includes(cashreceive?.id)
+                              ? "bg-green-50"
+                              : ""
+                          }
                         >
                           <td className="border border-gray-300 p-2">
                             <label className="inline-flex cursor-pointer items-center">
                               <input
                                 type="checkbox"
                                 className="peer hidden"
-                                checked={!!checkedRows[index]}
-                                onChange={() => handleCheckboxChange(index)}
+                                checked={checkedRows?.includes(cashreceive?.id)}
+                                onChange={() =>
+                                  handleCheckboxChange(cashreceive.id)
+                                }
                               />
                               <span className="flex h-5 w-5 items-center justify-center rounded-sm border border-gray-400 bg-white peer-checked:bg-green-500">
                                 <svg
@@ -374,17 +543,19 @@ const CashCreateRemittance = () => {
                             </label>
                           </td>
                           <td className="border border-gray-300 p-2">
-                            {customer.name}
-                            <div className="text-gray-500">{customer.type}</div>
+                            {cashreceive?.customer_id?.name}
+                            <div className="text-gray-500">
+                              {cashreceive?.customer_id?.type_id?.name}
+                            </div>
                           </td>
                           <td className="border border-gray-300 p-2">
-                            {customer.amount}
+                            {cashreceive?.amount}
                           </td>
                           <td className="border border-gray-300 p-2">
-                            {customer.date}
+                            {cashreceive?.date}
                           </td>
                           <td className="border border-gray-300 p-2">
-                            {customer.remark}
+                            {cashreceive?.remark}
                           </td>
                         </tr>
                       ))}
@@ -402,7 +573,7 @@ const CashCreateRemittance = () => {
                 </button>
                 <button
                   className="shadow-b-md bg-green cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
-                  onClick={() => {}}
+                  onClick={handleSaveCheckedRows}
                 >
                   Save
                 </button>

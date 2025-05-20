@@ -25,8 +25,8 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
   useEffect(() => {
     setFilteredOptions(
       options?.filter((option: any) =>
-        option?.name?.toLowerCase().includes(search.toLowerCase()),
-      ),
+        option?.name?.toLowerCase().includes(search.toLowerCase())
+      )
     );
   }, [options, search]);
 
@@ -35,14 +35,14 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
     setSearch(query);
     setFilteredOptions(
       options?.filter((option: any) =>
-        option?.name?.toLowerCase().includes(query.toLowerCase()),
-      ),
+        option?.name?.toLowerCase().includes(query.toLowerCase())
+      )
     );
   };
 
   const handleSelect = (id: number) => {
     setSelectedValues((prev: number[]) =>
-      prev?.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      prev?.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
