@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
 import { useEffect, useState } from "react";
@@ -9,7 +9,9 @@ import LocalIcon from "../../../assets/index";
 import search from "../../../assets/images/icon/SearchIcon.svg";
 import { X } from "lucide-react";
 import {
+  useCreateCasheceiptMutation,
   useCreateCashRemitCollectionMutation,
+  useGetCashPaymentTypeQuery,
   useGetCashReceiveListQuery,
 } from "@/services/endpoints/cashcollection.api";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -28,10 +30,9 @@ const CashCreateRemittance = () => {
   const {
     register,
     handleSubmit,
-    // setValue,
-    // reset,
+    reset,
     // formState: { errors, isValid },
-    // watch,
+    watch,
   } = useForm<any>({
     mode: "onChange",
     defaultValues: {
@@ -149,15 +150,24 @@ const CashCreateRemittance = () => {
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
-  const [title, setTitle] = useState<string>("");
-  const [remarks, setRemarks] = useState<string>("");
   const [amount, setAmount] = useState(false);
   const [paymentAmount, setPaymentAmount] = useState<number | string>("");
-  const [addPayment, setAddPayment] = useState<number | string>("");
+  const [paymentMethods, setPaymentMethods] = useState<
+    {
+      id: any;
+      type: string;
+      amount: string | number;
+    }[]
+  >([]);
+  const [selectedTypeId, setSelectedTypeId] = useState<number | "">("");
+  console.log("selectedTypeId", selectedTypeId);
+  console.log("paymentMethods", paymentMethods);
   const [searchText, setSearchText] = useState<string>("");
 
   const { checkInOuttownshipId } = useTownshipStore();
   const [checkedRows, setCheckedRows] = useState<number[]>([]);
+
+  const navigate = useNavigate();
   type CashReceive = {
     id: number;
     customer_id: {
@@ -196,20 +206,30 @@ const CashCreateRemittance = () => {
   console.log("cashReceives", cashReceives);
 
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
+  const [createCashReceipt] = useCreateCasheceiptMutation();
+
+  const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
+  console.log("paymentTypeList", paymentTypeList);
 
   useEffect(() => {
-    return setFilteredOptions(cashReceives?.data || []);
-  });
+    setFilteredOptions(cashReceives?.data || []);
+  }, [cashReceives?.data]);
 
-  const isFormValid = title.trim() !== "" && remarks.trim() !== "";
-
+  const remark = watch("remarks");
+  const isFormValid =
+    selectedOptions.length > 0 &&
+    paymentMethods.length > 0 &&
+    remark &&
+    remark.trim().length > 0;
   const handleCheckboxChange = (id: number) => {
     setCheckedRows((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
   const handleRemove = (id: number) => {
+    console.log("id", id);
     setCheckedRows((prev: number[]) => prev.filter((item) => item !== id));
+    setSelectedOptions((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleSaveCheckedRows = () => {
@@ -222,27 +242,67 @@ const CashCreateRemittance = () => {
     setCustomerModalVisible(false);
   };
 
-  const handleAddPaymentMethod = (paymentMethod: string) => {
-    setAddPayment(paymentMethod);
-    setAmount(false);
-  };
+  const handleAddPaymentMethod = async () => {
+    if (!selectedTypeId || !paymentAmount) return;
+    const selectedTypeLists = Array.isArray(paymentTypeList)
+      ? paymentTypeList.find((list) => list.id === selectedTypeId)
+      : undefined;
 
-  const onSubmit = async () => {
+    // Call the API
+    try {
+      const response = await createCashReceipt({
+        data: {
+          amount: Number(paymentAmount),
+          payment_type_id: selectedTypeId,
+        },
+      }).unwrap();
+      console.log("response", response);
+      // Optionally, you can use response data if needed
+      // For example, if the API returns an id for the receipt, you can store it
+
+      setPaymentMethods((prev) => [
+        ...prev,
+        {
+          id: response?.receipt_id,
+          type: selectedTypeLists?.type_name || "",
+          amount: paymentAmount,
+          // Optionally, add: receipt_id: response.id
+        },
+      ]);
+      setSelectedTypeId("");
+      setPaymentAmount("");
+      setAmount(false);
+    } catch (error) {
+      console.error("Failed to create cash receipt:", error);
+      // Optionally, show an error message to the user
+    }
+  };
+  const onSubmit = async (data: CashRemitType) => {
     try {
       await createCashRemit({
         data: {
           township_id: checkInOuttownshipId,
-          remark: remarks,
-          total_amount: Number(paymentAmount),
+          remark: data.remarks,
+          total_amount: totalAmount,
           attachment_ids: photos.map((photo) => (photo as any).id),
-          cash_receive_ids: selectedOptions.map((item) => item.id),
+          cash_receive_ids: checkedRows,
+          receipt_ids: paymentMethods.map((item) => item.id),
         },
       }).unwrap();
+      reset();
+      setPhotos([]);
+      setSelectedOptions([]);
+      setPaymentMethods([]);
+      setCheckedRows([]);
+      navigate("/cashcollection?status=remitted");
     } catch (error) {
       console.log("error", error);
     }
   };
-
+  const totalAmount = paymentMethods.reduce(
+    (sum, pm) => sum + Number(pm.amount),
+    0
+  );
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
@@ -254,14 +314,14 @@ const CashCreateRemittance = () => {
           </Link>
         </div>
         <div className="mt-4 flex px-4">
-          <div className="w-[100px]">
+          <div className="min-w-[100px]">
             <p className="font-[600]"> Detail Form</p>
           </div>
           <form action="" onSubmit={handleSubmit(onSubmit)}>
             <div className="flex flex-row gap-4 p-4 pt-4">
-              <div className="w-[900px]">
-                <div className="mb-4 w-full">
-                  <div className="w-full">
+              <div className="">
+                <div className="mb-4 max-w-[200px] sm:min-w-[300px] md:min-w-[300px] lg:min-w-[500px] xl:min-w-[600px]">
+                  <div className="  max-w-[350px] lg:max-w-full xl:max-w-full">
                     <div
                       onClick={() => setCustomerModalVisible(true)}
                       className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
@@ -277,8 +337,8 @@ const CashCreateRemittance = () => {
                     </div>
                   </div>
                   {selectedOptions?.map((selectedReceive) => (
-                    <div className=" w-full flex justify-between items-center gap-1 px-3 my-1 rounded-full bg-[#FEF8E8] py-2">
-                      <div className="  w-full flex justify-between items-center ">
+                    <div className=" max-w-[350px] lg:max-w-full xl:max-w-full flex justify-between items-center gap-1 px-3 my-1 rounded-full bg-[#FEF8E8] py-2">
+                      <div className=" max-w-[350px] lg:max-w-full xl:max-w-full flex justify-between items-center ">
                         <div className="">
                           {selectedReceive?.customer_id?.name +
                             ` (${selectedReceive?.customer_id?.type_id?.name})`}
@@ -300,7 +360,7 @@ const CashCreateRemittance = () => {
                             className="h-4 w-4 cursor-pointer"
                             src={DeleteIcon}
                             alt="arrow"
-                            // onClick={() => handleSelect(undefined)}
+                            onClick={() => handleRemove(selectedReceive.id)}
                           />
                         </div>
                       </div>
@@ -311,7 +371,7 @@ const CashCreateRemittance = () => {
                   <span className="text-red-500">{errors.customerName}</span>
                 )} */}
                 </div>
-                <div className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
+                <div className="focus:shadow-outline max-w-[350px] lg:max-w-full xl:max-w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
                   <div
                     className="cursor-pointer"
                     onClick={() => setAmount(true)}
@@ -323,53 +383,72 @@ const CashCreateRemittance = () => {
                       ) : (
                         <div className="space-y-4">
                           <p>Payment Method</p>
-                          {title && (
-                            <div className="flex items-center justify-between gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm">
-                              <div>
-                                <span className="text-black">{title}</span>
-                              </div>
-
-                              <div className="flex items-center space-x-4">
-                                <span>
-                                  {addPayment ? `${addPayment} Ks` : "0 Ks"}
-                                </span>
-                                <img
-                                  className="h-4 w-4 cursor-pointer"
-                                  src={LocalIcon.close}
-                                  alt="remove"
-                                  onClick={() => {}}
-                                />
-                              </div>
-                            </div>
-                          )}
+                          {paymentMethods &&
+                            paymentMethods.map((method, idx) => {
+                              return (
+                                <div
+                                  key={idx}
+                                  className="flex items-center justify-between gap-1 rounded-full bg-gray-200 px-3 py-1 text-sm"
+                                >
+                                  <div>
+                                    <span className="text-black">
+                                      {method.type}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center space-x-4">
+                                    <span>
+                                      {method.amount
+                                        ? `${method.amount} Ks`
+                                        : "0 Ks"}
+                                    </span>
+                                    <img
+                                      className="h-4 w-4 cursor-pointer"
+                                      src={LocalIcon.close}
+                                      alt="remove"
+                                      onClick={() =>
+                                        setPaymentMethods(
+                                          paymentMethods.filter(
+                                            (_, i) => i !== idx
+                                          )
+                                        )
+                                      }
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })}
 
                           <div className="flex justify-between space-x-3">
                             <div className="flex items-center">
                               <select
                                 name="cash-remittance"
                                 defaultValue=""
+                                value={selectedTypeId}
                                 onChange={(e) =>
-                                  setTitle(
-                                    (e.target as HTMLSelectElement).value
-                                  )
+                                  setSelectedTypeId(Number(e.target.value))
                                 }
                                 className="w-[300px] cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
                               >
                                 <option value="" disabled hidden>
                                   Type
                                 </option>
-                                <option value="KBZ pay">KBZ pay</option>
-                                <option value="AYA pay">AYA pay</option>
-                                <option value="Wave pay">Wave pay</option>
+                                {Array.isArray(paymentTypeList) &&
+                                  paymentTypeList.map(
+                                    (type: CashPaymentType) => (
+                                      <option key={type.id} value={type.id}>
+                                        {type.type_name}
+                                      </option>
+                                    )
+                                  )}
                               </select>
                             </div>
                             <div>
                               <input
                                 type="number"
                                 placeholder="Amount"
-                                {...register("amount", {
-                                  required: "Amount is requird",
-                                })}
+                                // {...register("amount", {
+                                //   required: "Amount is requird",
+                                // })}
                                 value={paymentAmount}
                                 onChange={(e) =>
                                   setPaymentAmount(e.target.value)
@@ -379,11 +458,9 @@ const CashCreateRemittance = () => {
                             </div>
 
                             <button
+                              type="button"
                               className="shadow-b-md bg-green w-[100px] cursor-pointer rounded-md border-2 border-gray-200 px-3 py-1 text-white shadow-md"
-                              onClick={() => {
-                                handleAddPaymentMethod(String(paymentAmount));
-                                setAmount(false); // <-- Add this line
-                              }}
+                              onClick={handleAddPaymentMethod}
                             >
                               Add
                             </button>
@@ -396,30 +473,30 @@ const CashCreateRemittance = () => {
                   <span className="text-red-500">{errors.title}</span>
                 )} */}
                 </div>
-                <PhotoUpload
-                  photo={photos}
-                  setPhoto={setPhotos}
-                  onePhoto={false}
-                  filename="task_file"
-                />
-                <div className="mb-4 w-full">
+                <div className=" max-w-[350px] lg:max-w-full xl:max-w-full">
+                  <PhotoUpload
+                    photo={photos}
+                    setPhoto={setPhotos}
+                    onePhoto={false}
+                    filename="task_file"
+                  />
+                </div>
+
+                <div className="mb-4 w-full  max-w-[350px] lg:max-w-full xl:max-w-full">
                   <textarea
                     {...register("remarks", {
                       required: "Remarks is required",
                     })}
                     className="mt-1 w-full rounded border border-(--color-green-300) px-2 py-1 focus-visible:outline-none"
                     rows={3}
-                    value={remarks}
-                    onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Remarks*"
                   />
                 </div>
-                <div className="mb-4 w-full">
+                <div className="mb-4 w-full  max-w-[350px] lg:max-w-full xl:max-w-full">
                   <input
                     type="submit"
                     value="Save"
                     disabled={!isFormValid}
-                    onClick={() => {}}
                     className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
                   />
                 </div>

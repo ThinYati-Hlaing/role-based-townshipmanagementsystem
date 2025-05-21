@@ -50,7 +50,7 @@ export const Header = () => {
     setDropdownOpen(false);
   };
   return (
-    <header className="relative flex h-[68px] min-w-[650px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md">
+    <header className="relative flex h-[68px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md">
       {modalOpen && (
         <div className="fixed inset-0 z-30 flex items-center justify-between bg-black opacity-60"></div>
       )}

@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
 import SingleSelect from "../../Dropdowns/SingleSelect";
@@ -59,6 +59,8 @@ const CashReceiveRecord = () => {
 
   const [createCashReceive] = useCreateCashReceiveCollectionMutation();
   const [updateCashReceive] = useUpdateCashReceiveMutation();
+
+  const navigate = useNavigate();
 
   const customerParams = {
     page_no: 1,
@@ -133,6 +135,7 @@ const CashReceiveRecord = () => {
         reset();
         setPhotos([]);
       }
+      navigate("/cashcollection?status=receive");
     } catch (error) {
       console.error("Failed to create cash receive", error);
     }

@@ -9,6 +9,9 @@ type Attachment = {
 };
 
 type CashReceiveDetail = {
+  customer_id: {
+    name: string;
+  };
   name?: string;
   receive_date?: string;
   amount?: number;
@@ -60,7 +63,7 @@ const CashReceiveDetails = () => {
                 <div className="flex space-x-12">
                   <p className="font-semibold">Customer</p>
                   <p className="text-gray-700">
-                    {"- " + cashReceiveDetail?.name}
+                    {"- " + cashReceiveDetail?.customer_id?.name}
                   </p>
                 </div>
 
@@ -76,7 +79,7 @@ const CashReceiveDetails = () => {
                 <div className="flex space-x-15">
                   <p className="font-semibold">Amount</p>
                   <p className="text-gray-700">
-                    {"- " + cashReceiveDetail?.amount}
+                    {"- " + cashReceiveDetail?.amount + "Ks"}
                   </p>
                 </div>
 

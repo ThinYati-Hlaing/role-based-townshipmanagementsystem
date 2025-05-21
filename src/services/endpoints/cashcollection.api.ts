@@ -111,11 +111,29 @@ import { revalidate } from "../revalidate";
                        },
                      }),
                      invalidatesTags: [revalidate.cash]
+                   }),
+                   getCashPaymentType: builder.query<CashPaymentType, any>({
+                     query: () => ({
+                       url: `/payment/type`,
+                       method: "GET",
+                     })
+                   }),
+                   createCasheceipt: builder.mutation<CashRemitResType, any>({
+                     query: (data) => ({
+                       url: `/cash/receipt`,
+                       method: "POST",
+                       body: data?.data,
+                       headers: {
+                         "access-token": data?.token,
+                       },
+                     }),
+                     invalidatesTags: [revalidate.cash],
                    })
      })
  });
  
  export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation,
     useUpdateCashReceiveMutation, useDeleteCashReceiveMutation, useGetCashRemitListQuery,useGetCashCollectionRemitDetailListQuery,
-    useCreateCashRemitCollectionMutation,useUpdateCashRemitMutation,useDeleteCashRemitMutation
+    useCreateCashRemitCollectionMutation,useUpdateCashRemitMutation,useDeleteCashRemitMutation,useGetCashPaymentTypeQuery,
+    useCreateCasheceiptMutation
  } = cashCollectionApi;

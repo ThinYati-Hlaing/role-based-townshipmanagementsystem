@@ -81,6 +81,7 @@ type CashRemitType = {
   },
   total_amount: number,
   date: string,
+  remarks: string,
   cash_receive_ids: [
     {
       customer_id: {
@@ -107,6 +108,7 @@ type CashRemitType = {
 
 
 type CashRemitResType = {
+  receipt_id: any;
   current_page: number,
   data: CashRemitType[],
   per_page: number,
@@ -164,4 +166,9 @@ type CashRemitDetailsType = {
       amount: number
     }
   ]
+}
+
+type CashPaymentType = {
+  id: number,
+  type_name: string
 }

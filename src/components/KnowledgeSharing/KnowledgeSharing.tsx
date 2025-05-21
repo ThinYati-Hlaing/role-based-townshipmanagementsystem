@@ -70,12 +70,12 @@ const KnowledgeSharing = () => {
 
       {/* Table */}
       <div className="overflow-x-auto rounded-md">
-        <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
+        <table className="w-full table-fixed border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className="border border-gray-300 p-3">Title</th>
-              <th className="border border-gray-300 p-3">Date</th>
-              <th className="w-1/8 border border-gray-300 p-3 text-center">
+              <th className="border border-gray-300 lg:w-4xl p-3">Title</th>
+              <th className="border border-gray-300 w-44 p-3">Date</th>
+              <th className=" border border-gray-300 w-44 p-3 text-center">
                 Action
               </th>
             </tr>
@@ -92,7 +92,7 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="cursor-pointer text-blue-700 border border-gray-300 p-3"
+                  className="cursor-pointer break-words whitespace-normal text-blue-700 border border-gray-300 p-3"
                 >
                   {knowledgeList?.title}
                 </td>

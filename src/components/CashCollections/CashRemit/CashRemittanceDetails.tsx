@@ -3,6 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import { useGetCashCollectionRemitDetailListQuery } from "@/services/endpoints/cashcollection.api";
 import ArrowTopRightIcon from "../../../assets/images/icon/arrow-top-right.svg";
+
+type Attachment = {
+  image_url: string;
+};
+
 const CashRemittanceDetails = () => {
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
@@ -18,7 +23,7 @@ const CashRemittanceDetails = () => {
 
   const { data: remittanceDetails } = useGetCashCollectionRemitDetailListQuery({
     id: cashremittanceId,
-  });
+  }) ?? { data: undefined };
 
   console.log("remittanceDetails", remittanceDetails);
 
@@ -42,30 +47,31 @@ const CashRemittanceDetails = () => {
           </div>
 
           <div className="flex flex-col w-full space-y-2">
-            <div className="lg:w-3/6 w-full flex   justify-between items-center gap-1 px-3 rounded-full bg-[#FEF8E8] py-2">
-              <div className="flex items-center ">
-                {remittanceDetails?.cash_receive_ids?.map((cashreceive) => (
-                  <span className="">
-                    {cashreceive?.customer_id?.name +
-                      ` (${cashreceive.customer_id.type_id.name})`}
+            {remittanceDetails?.cash_receive_ids?.map((cashreceive, idx) => (
+              <div className="lg:w-3/6 w-full flex flex-col gap-2 px-3 rounded-md bg-[#FEF8E8] py-2">
+                <div
+                  key={cashreceive?.id || idx}
+                  className="flex justify-between items-center"
+                >
+                  <span>
+                    {cashreceive?.customer_id?.name}
+                    {cashreceive?.customer_id?.type_id?.name && (
+                      <> ({cashreceive.customer_id.type_id.name})</>
+                    )}
                   </span>
-                ))}
+                  <div className="flex items-center gap-3">
+                    <span>{cashreceive?.amount} Ks</span>
+                    <img
+                      className="h-4 w-4 cursor-pointer"
+                      src={ArrowTopRightIcon}
+                      alt=""
+                      // onClick={() => handleSelect(undefined)}
+                    />
+                  </div>
+                </div>
               </div>
-
-              <div className=" flex items-center gap-3">
-                {remittanceDetails?.cash_receive_ids?.map((cashreceive) => (
-                  <span>{cashreceive?.amount + "Ks"}</span>
-                ))}
-
-                <img
-                  className="h-4 w-4 cursor-pointer"
-                  src={ArrowTopRightIcon}
-                  alt=""
-                  // onClick={() => handleSelect(undefined)}
-                />
-              </div>
-            </div>
-            <div className="lg:w-3/6 w-full flex   justify-between items-center gap-1 px-3 rounded-full bg-[#FBE9B8] py-2">
+            ))}
+            <div className="lg:w-3/6 w-full flex   justify-between items-center gap-1 px-3 rounded-md bg-[#FBE9B8] py-2">
               <span> Total Amount</span>
               <span>{remittanceDetails?.total_amount + "Ks"}</span>
             </div>
@@ -88,11 +94,13 @@ const CashRemittanceDetails = () => {
             </div>
 
             <div className="mt-4 mb-4 flex  gap-2">
-              {remittanceDetails?.attachments?.map((attachment, index) => (
+              {(
+                remittanceDetails?.attachments as Attachment[] | undefined
+              )?.map((attachment, index) => (
                 <img
                   key={index}
                   className="  w-full min-w-[100px] max-w-[200px] border border-gray-200 max-h-[150px] space-x-2  object-cover"
-                  src={attachment}
+                  src={attachment?.image_url}
                   alt="image"
                 />
               ))}
