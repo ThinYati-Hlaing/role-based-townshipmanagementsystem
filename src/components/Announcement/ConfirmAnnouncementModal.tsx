@@ -78,11 +78,11 @@ const ConfirmAnnouncementModal: React.FC<AnnouncementProps> = ({
             <div className="mt-4 grid grid-cols-2 gap-2">
               {announcement.attachment_ids.map((file) => (
                 <div key={file.id}>
-                  {file.mimetype === "image" ? (
+                  {file.mimetype !== "image" ? (
                     <img
                       src={file.image_url}
                       alt={`attachment-${file.id}`}
-                      className="w-full rounded"
+                      className="w-40 rounded"
                     />
                   ) : (
                     <a
@@ -94,6 +94,11 @@ const ConfirmAnnouncementModal: React.FC<AnnouncementProps> = ({
                       {file.image_url.split("/").pop()}
                     </a>
                   )}
+                  {/* <img
+                    src={file.image_url}
+                    alt={`attachment-${file.id}`}
+                    className="w-full rounded"
+                  /> */}
                 </div>
               ))}
             </div>

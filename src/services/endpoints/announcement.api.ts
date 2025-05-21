@@ -49,6 +49,13 @@ export const announcementApi = baseApi.injectEndpoints({
       }),
       providesTags: [revalidate.announcement],
     }),
+    deleteAnnouncement: builder.mutation({
+      query: (id) => ({
+        url: `announcement/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [revalidate.announcement],
+    }),
   }),
 });
 
@@ -58,4 +65,5 @@ export const {
   useApproveAnnouncementMutation,
   useUpdateAnnouncementMutation,
   useGetAnnouncementDetailQuery,
+  useDeleteAnnouncementMutation,
 } = announcementApi;

@@ -30,7 +30,6 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   onePhoto,
   filename,
 }) => {
-  console.log(photo, "photo");
   const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
@@ -77,6 +76,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       }).unwrap();
 
       const isImage = file.type.startsWith("image/");
+      console.log(isImage, "isssss");
       const newFile: FileItem = {
         file_url: response.media_url,
         id: response.media_id,
@@ -165,6 +165,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               >
                 X
               </button>
+              {data?.type}
               {data.type === "image" ? (
                 <img
                   src={data.file_url}

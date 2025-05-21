@@ -285,7 +285,7 @@ export default function CustomerDetail() {
         <DeleteAddressModal
           title="Delete address"
           description="Are you sure you want to delete this address?"
-          setDeleteAddressModal={setDeleteAddressModal}
+          setDeleteModal={setDeleteAddressModal}
           handleAddressDelete={handleAddressDelete}
         />
       )}

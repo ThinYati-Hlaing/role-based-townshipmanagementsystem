@@ -63,6 +63,9 @@ import file from "../assets/img/icons/file.svg";
 import file_error from "../assets/img/icons/file_error.svg";
 import forward from "../assets/img/icons/forward.svg";
 import discussion from "../assets/img/icons/discussion.svg";
+import page from "../assets/img/icons/page.svg";
+import page2 from "../assets/img/icons/page2.svg";
+
 // import circleLocationMapMarker from "../assets/images/icon/circle.svg"
 // import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
 
@@ -125,6 +128,8 @@ interface Icons {
   file_error: string;
   forward: string;
   discussion: string;
+  page: string;
+  page2: string;
 }
 
 const icons: Icons = {
@@ -185,8 +190,9 @@ const icons: Icons = {
   file,
   file_error,
   forward,
-
   discussion,
+  page,
+  page2,
 };
 
 export default icons;

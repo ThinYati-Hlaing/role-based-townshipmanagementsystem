@@ -17,6 +17,7 @@ import {
   CreateCustomer,
   CustomerDetail,
   MaintenanceRequestDetailPage,
+  RulesandRegulations,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -32,6 +33,7 @@ import CashCreateRemittance from "@/components/CashCollections/CashRemit/CashCre
 import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRemittanceDetails";
 import EmployeePage from "@/pages/Employee/Employee.page";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
+import Suggestion from "@/pages/Suggestion/Suggestion";
 
 export const routeConfigLists = [
   {
@@ -519,6 +521,42 @@ export const routeConfigLists = [
         >
           <PageTitle title="Cash Remittance Details" />
           <CashRemittanceDetails />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.RULESANDREGULATIONS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Rules and Regulations" />
+          <RulesandRegulations />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.SUGGESTION,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Suggestion" />
+          <Suggestion />
         </ProtectedRoute>
       </>
     ),
