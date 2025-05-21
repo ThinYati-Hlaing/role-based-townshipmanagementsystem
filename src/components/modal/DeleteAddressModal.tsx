@@ -2,13 +2,13 @@ import localIcon from "../../assets/index";
 interface DeleteAddressModalProps {
   title: string;
   description: string;
-  setDeleteAddressModal: React.Dispatch<React.SetStateAction<boolean>>;
+  setDeleteModal: React.Dispatch<React.SetStateAction<boolean>>;
   handleAddressDelete: () => void;
 }
 const DeleteAddressModal: React.FC<DeleteAddressModalProps> = ({
   title,
   description,
-  setDeleteAddressModal,
+  setDeleteModal,
   handleAddressDelete,
 }) => {
   return (
@@ -24,7 +24,7 @@ const DeleteAddressModal: React.FC<DeleteAddressModalProps> = ({
         <div className="mt-2 flex w-full flex-row items-center justify-center gap-2">
           <button
             className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-300)] px-4 py-2 shadow-md"
-            onClick={() => setDeleteAddressModal(false)}
+            onClick={() => setDeleteModal(false)}
           >
             Cancel
           </button>

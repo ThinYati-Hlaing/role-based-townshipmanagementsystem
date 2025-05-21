@@ -1,4 +1,5 @@
 import {
+  useDeleteAnnouncementMutation,
   useGetAnnouncementDetailQuery,
   useGetAnnouncementListQuery,
 } from "@/services/endpoints/announcement.api";
@@ -10,6 +11,8 @@ import EditAnnouncementModal from "./EditAnnouncementModal";
 import CreateAnnouncementModal from "./CreateAnnouncementModal";
 import ConfirmAnnouncementModal from "./ConfirmAnnouncementModal";
 import { skipToken } from "@reduxjs/toolkit/query";
+import DeleteAddressModal from "../modal/DeleteAddressModal";
+import Pagination from "../Pagination/Pagination";
 
 // type UploadedPhoto = {
 //   id: string;
@@ -25,6 +28,9 @@ const Announcement = () => {
     useState(false);
   const [announcementEditModal, setAnnouncementEditModal] = useState(false);
   const [announcementCreateModal, setAnnouncementCreateModal] = useState(false);
+  const [announcementDeleteModal, setAnnouncementDeleteModal] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(10);
   // const [selectedAnnouncement, setSelectedAnnouncement] = useState<{
   //   id: number;
   //   title: string;
@@ -46,7 +52,8 @@ const Announcement = () => {
   const { data: userProfile } = useGetProfileQuery({});
 
   const announcementParams = {
-    per_page: 9999,
+    page_no: currentPage,
+    per_page: perPage,
     keyword: debouncedSearchAnnouncementText,
   };
   const { data: announcementList } =
@@ -56,6 +63,23 @@ const Announcement = () => {
     id: selectedAnnouncementId,
   });
   console.log(announcementDetail, "annDetail");
+
+  const [deleteAnnouncement] = useDeleteAnnouncementMutation();
+
+  const handleAnnoucementDelete = async () => {
+    try {
+      const response = await deleteAnnouncement(
+        selectedAnnouncementId,
+      ).unwrap();
+      if (response?.success) {
+        setAnnouncementDeleteModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
+  };
 
   return (
     <>
@@ -86,7 +110,7 @@ const Announcement = () => {
           </button>
         )}
       </div>
-      <div className="mt-4 overflow-x-auto p-4">
+      <div className="custom-scrollbar max-h-screen overflow-x-auto overflow-y-auto px-4 pb-4">
         <table className="w-full min-w-[500px] table-auto rounded-lg shadow-sm">
           <thead className="bg-[color:var(--color-yellow-100)] px-4 py-4">
             <tr>
@@ -134,7 +158,7 @@ const Announcement = () => {
                 ) => (
                   <tr key={announcement.id}>
                     <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
-                      {index + 1}
+                      {(currentPage - 1) * perPage + index + 1}
                     </td>
                     <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
                       {announcement?.title}
@@ -180,25 +204,31 @@ const Announcement = () => {
                             height={20}
                             className="cursor-pointer"
                           />
-                          {userProfile?.id === announcement?.create_by?.id && (
-                            <img
-                              src={localIcon?.customerAddressEdit}
-                              alt="delete"
-                              width={20}
-                              height={20}
-                              className="cursor-pointer"
-                              onClick={() => {
-                                setSelectedAnnouncementId(announcement?.id);
-                                setAnnouncementEditModal(true);
-                              }}
-                            />
-                          )}
+                          {userProfile?.id === announcement?.create_by?.id &&
+                            userProfile?.update?.has_announcement_update ===
+                              true && (
+                              <img
+                                src={localIcon?.customerAddressEdit}
+                                alt="delete"
+                                width={20}
+                                height={20}
+                                className="cursor-pointer"
+                                onClick={() => {
+                                  setSelectedAnnouncementId(announcement?.id);
+                                  setAnnouncementEditModal(true);
+                                }}
+                              />
+                            )}
                           <img
                             src={localIcon?.customerAddressDelete}
                             alt="delete"
                             width={20}
                             height={20}
                             className="cursor-pointer"
+                            onClick={() => {
+                              setSelectedAnnouncementId(announcement?.id);
+                              setAnnouncementDeleteModal(true);
+                            }}
                           />
                         </div>
                       )}
@@ -215,6 +245,19 @@ const Announcement = () => {
             )}
           </tbody>
         </table>
+        {announcementList?.total_page > 1 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={announcementList.total_page}
+            perPage={perPage}
+            totalItems={announcementList.total_items}
+            onPageChange={(page) => setCurrentPage(page)}
+            onPerPageChange={(perPage) => {
+              setPerPage(perPage);
+              setCurrentPage(1);
+            }}
+          />
+        )}
       </div>
       {announcementEditModal && (
         <EditAnnouncementModal
@@ -231,6 +274,14 @@ const Announcement = () => {
       {announcementCreateModal && (
         <CreateAnnouncementModal
           setAnnouncementCreateModal={setAnnouncementCreateModal}
+        />
+      )}
+      {announcementDeleteModal && (
+        <DeleteAddressModal
+          title="Delete announcement"
+          description="Are you sure you want to delete this announcement?"
+          setDeleteModal={setAnnouncementDeleteModal}
+          handleAddressDelete={handleAnnoucementDelete}
         />
       )}
     </>

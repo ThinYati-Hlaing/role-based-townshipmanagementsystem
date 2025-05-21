@@ -32,6 +32,7 @@ type AnnouncementProps = {
     }[];
   } | null;
 };
+
 const EditAnnouncementModal: React.FC<AnnouncementProps> = ({
   setAnnouncementEditModal,
   announcement,
@@ -39,8 +40,7 @@ const EditAnnouncementModal: React.FC<AnnouncementProps> = ({
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [photos, setPhotos] = useState<UploadedPhoto[]>();
-  console.log(photos, "photos");
-  console.log(announcement, "annouuuuu");
+  console.log(photos, "phoooooo");
   const [updateAnnouncement] = useUpdateAnnouncementMutation();
 
   useEffect(() => {
@@ -52,7 +52,7 @@ const EditAnnouncementModal: React.FC<AnnouncementProps> = ({
         announcement.attachment_ids?.map((attachment) => ({
           id: String(attachment.id),
           file_url: attachment.image_url,
-          type: attachment.mimetype,
+          type: attachment.mimetype.split("/")[0] as "image" | "file",
           name: "",
         })) || [];
       setPhotos(mappedPhotos);
@@ -103,7 +103,7 @@ const EditAnnouncementModal: React.FC<AnnouncementProps> = ({
             value={description}
             onChange={(e) => setDescription(e?.target?.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-            placeholder="Province"
+            placeholder="Description"
           ></textarea>
         </div>
         <div>

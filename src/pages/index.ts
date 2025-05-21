@@ -17,3 +17,4 @@ export { default as CustomerDetail } from "./customers/CustomerDetail.page";
 export { default as VehiclesPage } from "./Vehicles/Vehicles.page";
 export { default as VehiclesDetailPage } from "./Vehicles/VehiclesDetail.page";
 export { default as MaintenanceRequestDetailPage } from "./Vehicles/MaintenanceRequestDetail.page";
+export { default as RulesandRegulations } from "./RulesandRegulations/RulesandRegulations.page";

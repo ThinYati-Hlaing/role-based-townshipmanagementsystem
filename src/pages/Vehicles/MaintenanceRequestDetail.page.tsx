@@ -200,7 +200,7 @@ export default function MaintenanceRequestDetailPage() {
         <span>Maintenance Detail</span>
       </div>
 
-      <div className="grid grid-cols-[600px_auto] gap-4">
+      <div className="grid grid-cols-[2fr_1fr] gap-4">
         {showMaintenanceDetail && (
           <div>
             <div className="rounded-lg border border-gray-300 p-4 shadow-md">
@@ -471,14 +471,14 @@ export default function MaintenanceRequestDetailPage() {
                 )}
             </div>
           ) : (
-            <p className="translate-x-4 translate-y-1/2 transform p-4 text-gray-500">
+            <div className="flex h-screen items-center justify-center text-gray-500">
               <img
                 src={localIcon?.file_error}
                 alt=""
                 width={200}
                 height={200}
               />
-            </p>
+            </div>
           )}
         </div>
       </div>

@@ -15,11 +15,19 @@ type UploadedPhoto = {
   name?: string;
 };
 
+type MaintenanceFormInputs = {
+  title: string;
+  reason?: string;
+  date: string;
+  estimate_cost?: string;
+};
+
 export default function VehiclesDetailPage() {
   const { vehicleId } = useParams();
   const navigate = useNavigate();
   const [maintenanceRequestModal, setMaintenanceRequestModal] = useState(false);
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
+  const [showCarUsesTable, setShowCarUsesTable] = useState(false);
 
   const { data: vehicleDetail } = useGetVehicleDetailQuery(vehicleId);
 
@@ -30,8 +38,8 @@ export default function VehiclesDetailPage() {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm();
-  const onSubmit = async (formData: any) => {
+  } = useForm<MaintenanceFormInputs>();
+  const onSubmit = async (formData: MaintenanceFormInputs) => {
     try {
       await maintenanceRequest({
         id: vehicleId,
@@ -107,6 +115,90 @@ export default function VehiclesDetailPage() {
           </div>
         </div>
       </div>
+      <div className="px-4">
+        <div
+          className="flex cursor-pointer flex-row items-center justify-between gap-4 rounded-md border border-gray-100 p-2 shadow"
+          onClick={() => setShowCarUsesTable(!showCarUsesTable)}
+        >
+          <span>Car Uses</span>
+          <div className="flex flex-row items-center justify-end gap-2">
+            <img src={localIcon.smallDown} />
+          </div>
+        </div>
+      </div>
+      {showCarUsesTable && (
+        <div className="overflow-x-auto p-4 pt-0">
+          <table className="w-full min-w-[500px] table-auto shadow-md">
+            <thead className="bg-[color:var(--color-yellow-100)] px-4 py-4">
+              <tr>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-center text-[color:var(--color-neutral-1)]">
+                  No
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-center text-[color:var(--color-neutral-1)]">
+                  Username
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-center text-[color:var(--color-neutral-1)]">
+                  Received_at
+                </th>
+                <th className="border-b border-[#DDDDDD] px-4 py-2 text-center text-[color:var(--color-neutral-1)]">
+                  Returned_at
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {vehicleDetail?.history?.length > 0 ? (
+                vehicleDetail?.history?.map(
+                  (
+                    caruses: {
+                      id: number;
+                      user: {
+                        id: number;
+                        name: string;
+                      };
+                      state: {
+                        id: number;
+                        name: string;
+                      };
+                      region: {
+                        id: number;
+                        name: string;
+                      };
+                      received_at: string;
+                      returned_at: string;
+                    },
+                    index: number,
+                  ) => (
+                    <tr key={caruses.id}>
+                      <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
+                        {index + 1}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {caruses?.user?.name}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {caruses?.received_at}
+                      </td>
+                      <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                        {caruses?.returned_at}
+                      </td>
+                    </tr>
+                  ),
+                )
+              ) : (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="border border-[#DDDDDD] px-4 py-2 text-center"
+                  >
+                    No uses available.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       <div className="flex flex-row items-center justify-between p-4">
         <span>Maintenance Request</span>
         <button
@@ -116,6 +208,7 @@ export default function VehiclesDetailPage() {
           Maintenance Request
         </button>
       </div>
+
       {maintenanceRequestModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
           <form
