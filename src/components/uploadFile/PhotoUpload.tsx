@@ -165,7 +165,6 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               >
                 X
               </button>
-              {data?.type}
               {data.type === "image" ? (
                 <img
                   src={data.file_url}

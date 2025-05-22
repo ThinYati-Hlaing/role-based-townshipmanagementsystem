@@ -4,15 +4,9 @@ import localIcon from "../../assets/index";
 import { useEditTaskMutation } from "@/services/endpoints/task.api";
 interface HeaderDetailProps {
   task: any;
-  township: string;
-  state: string;
 }
 
-const HeaderDetail: React.FC<HeaderDetailProps> = ({
-  task,
-  township,
-  state,
-}) => {
+const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
   console.log(task?.can_update, "task?.status");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState(task?.status);
@@ -50,7 +44,7 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.map} alt="" className="h-10 w-10" />
           <span>
-            Region - {township}, {state}
+            Region - {task?.region?.state?.name}, {task?.region?.name}
           </span>
         </div>
         <div className="flex flex-row items-center gap-2">

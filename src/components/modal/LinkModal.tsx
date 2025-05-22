@@ -1,30 +1,38 @@
 import React, { useEffect } from "react";
 import LinkUnlinkTasks from "../TaskDetail/LinkUnlinkTasks";
 import LocalIcon from "../../assets/index";
-import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
+import {
+  useGetTaskListsQuery,
+  useLinkRelatedTasksMutation,
+} from "../../services/endpoints/task.api";
+import { useParams } from "react-router-dom";
+
 type LinkModalProps = {
   onClick?: () => void;
   selectedTasks: number[];
   setSelectedTasks?: React.Dispatch<React.SetStateAction<number[]>>;
   onSave: () => void;
+  townshipId: number;
 };
 const LinkModal: React.FC<LinkModalProps> = ({
   onClick,
   selectedTasks,
   setSelectedTasks,
   onSave,
+  townshipId,
 }) => {
+  console.log(townshipId, "iii");
+  const { taskId } = useParams();
+  const id = Number(taskId);
   const taskParams = {
-    // page_no: 1,
     per_page: 99999,
-    employee_id: 8,
+    origin_task_id: id,
   };
 
   const { data: taskList } = useGetTaskListsQuery({
-    id: 1,
+    id: townshipId,
     params: taskParams,
   });
-  console.log(taskList, "taskList");
   const tasks = taskList?.data;
 
   const toggleTask = (taskId: number): void => {
@@ -48,6 +56,24 @@ const LinkModal: React.FC<LinkModalProps> = ({
       document.body.style.overflow = "auto";
     };
   }, []);
+  const [linkRelatedTask] = useLinkRelatedTasksMutation();
+
+  const handleLinkTask = async () => {
+    try {
+      await linkRelatedTask({
+        id,
+        data: {
+          related_task_ids: selectedTasks,
+        },
+      }).unwrap();
+
+      onSave();
+      onClick?.(); // close modal
+    } catch (error) {
+      console.error("Failed to link related tasks", error);
+    }
+  };
+
   return (
     <div>
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -67,9 +93,9 @@ const LinkModal: React.FC<LinkModalProps> = ({
               onClick={onClick}
             />
           </div>
-          <div className="mb-4 flex flex-wrap gap-2 rounded-lg border border-dashed border-[color:var(--color-neutral-300)] p-2">
+          <div className="mb-4 flex flex-wrap gap-2 rounded-lg border border-dashed border-[color:var(--color-neutral-300)] p-4">
             {selectedTasks.map((taskId) => {
-              const task = tasks.find((t: any) => t.id === taskId);
+              const task = tasks?.find((t: any) => t.id === taskId);
               return (
                 <div
                   key={taskId}
@@ -123,7 +149,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
             </button>
             <button
               className="mt-4 cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-3 py-1 text-white shadow-lg"
-              onClick={onSave}
+              onClick={handleLinkTask}
             >
               Save
             </button>

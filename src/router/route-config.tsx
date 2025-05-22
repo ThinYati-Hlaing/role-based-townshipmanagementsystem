@@ -17,7 +17,7 @@ import {
   CreateCustomer,
   CustomerDetail,
   MaintenanceRequestDetailPage,
-  RulesandRegulations,
+  RulesandRegulationsPage,
 } from "../pages";
 import ProtectedRoute from "./ProtectedRoute";
 import CheckoutApproval from "@/pages/checkoutApproval/CheckoutApproval";
@@ -34,6 +34,7 @@ import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRe
 import EmployeePage from "@/pages/Employee/Employee.page";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
 import Suggestion from "@/pages/Suggestion/Suggestion";
+import PlansAndReportsPage from "@/pages/PlansAndReports/PlansAndReports.page";
 
 export const routeConfigLists = [
   {
@@ -526,6 +527,24 @@ export const routeConfigLists = [
     ),
   },
   {
+    path: ROUTE_PATHs.PLANSREPORTS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Plans and reports" />
+          <PlansAndReportsPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
     path: ROUTE_PATHs.RULESANDREGULATIONS,
     element: (
       <>
@@ -538,7 +557,7 @@ export const routeConfigLists = [
           ]}
         >
           <PageTitle title="Rules and Regulations" />
-          <RulesandRegulations />
+          <RulesandRegulationsPage />
         </ProtectedRoute>
       </>
     ),
