@@ -21,7 +21,11 @@ export const Sidebar = () => {
       </aside>
     );
   }
-  const ALWAYS_VISIBLE = ["Work Items", "Rules and Regulations"];
+  const ALWAYS_VISIBLE = [
+    "Work Items",
+    "Rules and Regulations",
+    "Cash Collection",
+  ];
 
   // Filter menu items based on menu_access
 

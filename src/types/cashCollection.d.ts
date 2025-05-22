@@ -43,6 +43,7 @@ type CashReceiveType  = {
  }
  
  type CashReceiveResType = {
+    remark: any;
     current_page: number,
     data: CashReceiveType[],
     per_page: number,

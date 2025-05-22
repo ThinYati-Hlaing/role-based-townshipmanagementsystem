@@ -34,6 +34,7 @@ import CashRemittanceDetails from "@/components/CashCollections/CashRemit/CashRe
 import EmployeePage from "@/pages/Employee/Employee.page";
 import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page";
 import Suggestion from "@/pages/Suggestion/Suggestion";
+import CasherCollectionPage from "@/pages/cashercollection/CasherCollection.page";
 
 export const routeConfigLists = [
   {
@@ -557,6 +558,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="Suggestion" />
           <Suggestion />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHERCOLLECTION,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="Suggestion" />
+          <CasherCollectionPage />
         </ProtectedRoute>
       </>
     ),
