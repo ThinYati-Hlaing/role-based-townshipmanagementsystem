@@ -45,6 +45,25 @@ export const taskApi = baseApi.injectEndpoints({
         method: "GET",
         params: data.params,
       }),
+      providesTags: [revalidate.planreport],
+    }),
+    linkRelatedTasks: builder.mutation({
+      query: ({ id, data }) => ({
+        url: `tasks/${id}/link-related-tasks`,
+        method: "POST",
+        body: data,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+      invalidatesTags: ({ id }) => [{ type: revalidate.task, id }],
+    }),
+    unlinkRelatedTasks: builder.mutation({
+      query: ({ taskDetailId, unlinkId }) => ({
+        url: `tasks/${taskDetailId}/related-tasks/${unlinkId}/unlink`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [revalidate.task],
     }),
   }),
 });
@@ -55,4 +74,6 @@ export const {
   useGetTaskListsQuery,
   useGetTaskDetailQuery,
   useGetPlansReportsQuery,
+  useLinkRelatedTasksMutation,
+  useUnlinkRelatedTasksMutation,
 } = taskApi;

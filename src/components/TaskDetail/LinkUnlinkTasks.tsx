@@ -25,8 +25,12 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
                   : "bg-[color:var(--color-green-100)]"
               }`}
             >
-              <p className="subtitle-1 leading-[30px]">{task.title}</p>
-              <p className="line-clamp-3 leading-[30px]">{task.description}</p>
+              <p className="subtitle-1 block max-w-[200px] truncate leading-[30px]">
+                {task.title}
+              </p>
+              <p className="line-clamp-3 block max-w-[200px] truncate leading-[30px]">
+                {task.description}
+              </p>
               <p>Assign by: {task.assignor.name}</p>
             </div>
           ))

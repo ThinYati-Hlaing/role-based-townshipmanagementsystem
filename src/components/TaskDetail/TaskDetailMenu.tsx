@@ -6,18 +6,23 @@ import {
   MediaDetail,
   LogsDetail,
 } from "../index";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
+import { useGetTaskDetailQuery } from "@/services/endpoints/task.api";
 
 interface MenuDetailProps {
-  task: any;
   townshipId: number;
 }
 
-const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
-  console.log(task, "task");
+const MenuDetail: React.FC<MenuDetailProps> = ({ townshipId }) => {
+  console.log(townshipId, "townshipppp");
   const navigate = useNavigate();
+
   const { data: profile } = useGetProfileQuery({});
+  const { taskId } = useParams();
+  const id = Number(taskId);
+  const { data: task } = useGetTaskDetailQuery({ id });
+
   const myTask = task?.assignor?.id === profile?.id;
 
   const [activeTab, setActiveTab] = useState("Tasks");
@@ -65,7 +70,9 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ task, townshipId }) => {
         {activeTab === "Plans & Reports" && (
           <PlansReportsDetail selectedTask={task} townshipId={townshipId} />
         )}
-        {activeTab === "Link" && <LinksDetail selectedTask={task} />}
+        {activeTab === "Link" && (
+          <LinksDetail selectedTask={task} townshipId={townshipId} />
+        )}
         {activeTab === "Media" && <MediaDetail selectedTask={task} />}
         {activeTab === "Logs" && <LogsDetail selectedTask={task} />}
       </div>

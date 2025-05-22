@@ -1,14 +1,17 @@
 import { useState } from "react";
 import LinkModal from "../modal/LinkModal";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
-import LinkUnlinkTasks from "./LinkUnlinkTasks";
+import LinkedTasks from "./LinkedTasks";
 
 interface LinkDetailProps {
   selectedTask: any;
+  townshipId: number;
 }
 
-const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
-  console.log(selectedTask, "selectedTask");
+const LinksDetail: React.FC<LinkDetailProps> = ({
+  selectedTask,
+  townshipId,
+}) => {
   const [showLinkModal, setShowLinkModal] = useState<boolean>(false);
   const [linkedTasks, setLinkedTasks] = useState<number[]>([]);
   const [selectedTasks, setSelectedTasks] = useState<number[]>([]);
@@ -46,19 +49,10 @@ const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
           + Add
         </button>
       </div>
-      {/* <div className="mt-2 flex flex-wrap gap-2">
-        {linkedTasks.map((taskId) => (
-          <div
-            key={taskId}
-            className="rounded bg-[color:var(--color-yellow-100)] px-3 py-1 text-sm shadow"
-          >
-            Task #{taskId}
-          </div>
-        ))}
-      </div> */}
+
       <div className="grid grid-cols-3 gap-2">
         <div>
-          <LinkUnlinkTasks
+          <LinkedTasks
             title={todoTasks}
             status={"To Do"}
             selectedTasks={linkedTasks}
@@ -66,7 +60,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
           />
         </div>
         <div>
-          <LinkUnlinkTasks
+          <LinkedTasks
             title={inProgressTasks}
             status={"In Progress"}
             selectedTasks={linkedTasks}
@@ -74,7 +68,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
           />
         </div>
         <div>
-          <LinkUnlinkTasks
+          <LinkedTasks
             title={doneTasks}
             status={"Done"}
             selectedTasks={linkedTasks}
@@ -88,6 +82,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({ selectedTask }) => {
           selectedTasks={linkedTasks}
           setSelectedTasks={setLinkedTasks}
           onSave={() => setShowLinkModal(false)}
+          townshipId={townshipId}
         />
       )}
     </>
