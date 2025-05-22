@@ -2,7 +2,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import PhotoUpload from "../../uploadFile/PhotoUpload";
 import { useEffect, useState } from "react";
-import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
+// import { useGetCustomerListsQuery } from "../../../services/endpoints/customer.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { Breadcrumb } from "@/pages";
 import LocalIcon from "../../../assets/index";
@@ -190,10 +190,10 @@ const CashCreateRemittance = () => {
   const [filteredOptions, setFilteredOptions] = useState<CashReceive[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<CashReceive[]>([]);
 
-  const customerParams = {
-    page_no: 1,
-    per_page: 10,
-  };
+  // const customerParams = {
+  //   page_no: 1,
+  //   per_page: 10,
+  // };
 
   // const { data: customerList } = useGetCustomerListsQuery({
   //   params: customerParams,
