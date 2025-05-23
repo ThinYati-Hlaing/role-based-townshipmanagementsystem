@@ -16,6 +16,8 @@ import CustomerLocationsInMap from "@/components/Map/CustomerLocationsInMap";
 import Button from "../../components/Buttons/Button";
 import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
 import { useTownshipStore } from "../../store/useTownshipStore";
+import { useLangStore } from "@/hooks/useLangStore";
+import useTranslation from "@/hooks/useTranslation";
 
 interface CustomerLocation {
   id: number;
@@ -37,9 +39,11 @@ interface CustomerLocation {
 }
 
 export default function Customers() {
+  const lang = useLangStore((state) => state.lang);
+  const { t } = useTranslation();
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "Customers", path: "/customers" },
+    { label: t("Customers"), path: "/customers" },
   ];
   const navigate = useNavigate();
   const location = useLocation();
@@ -47,7 +51,6 @@ export default function Customers() {
   const [searchParams] = useSearchParams();
   const employeeId = searchParams.get("created_by_id");
 
-  console.log("employeeIdCustomer", employeeId);
   const { checkInOuttownshipId } = useTownshipStore();
 
   const [typeSelected, setTypeSelected] = useState<{
@@ -69,10 +72,10 @@ export default function Customers() {
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccessModal || false
+    location.state?.showSuccessModal || false,
   );
   const [showUpdateSuccess, setShowUpdateSuccess] = useState(
-    location?.state?.showUpdateSuccessModal || false
+    location?.state?.showUpdateSuccessModal || false,
   );
 
   useEffect(() => {
@@ -125,6 +128,7 @@ export default function Customers() {
     crop_id: undefined as number | undefined,
     created_by_id: employeeId ? employeeId : undefined,
     township_id: checkInOuttownshipId ? checkInOuttownshipId : "all",
+    lang,
   });
 
   useEffect(() => {
@@ -147,14 +151,14 @@ export default function Customers() {
 
   const { data: customerTypeList } = useGetCustomerTypeListsQuery({});
   const typeOptions =
-    customerTypeList?.map((type: any) => ({
+    customerTypeList?.map((type: { type_name: string; id: number }) => ({
       label: type.type_name,
       value: type.id,
     })) || [];
 
   const { data: cropList } = useGetCropListsQuery({});
   const cropOptions =
-    cropList?.map((crop: any) => ({
+    cropList?.map((crop: { category_name: string; id: number }) => ({
       label: crop.category_name,
       value: crop.id,
     })) || [];
@@ -177,9 +181,9 @@ export default function Customers() {
       .filter((createdBy: any) => createdBy !== null)
       .filter(
         (value: any, index: number, self: any[]) =>
-          index === self.findIndex((v) => v.id === value.id)
+          index === self.findIndex((v) => v.id === value.id),
       )
-      .map((createdBy: any) => ({
+      .map((createdBy: { name: string; id: number }) => ({
         label: createdBy.name,
         value: createdBy.id,
       })) || [];
@@ -250,12 +254,12 @@ export default function Customers() {
       </div>
       <Menubar /> */}
       <WorkItemMenuWrapper>
-        <div className="relative flex flex-row items-center gap-4">
+        <div className="relative mt-4 flex flex-row items-center gap-2 px-4">
           <div>
             <img
               src={localIcon?.yellowSearch}
               alt=""
-              className="absolute top-[6px] left-4"
+              className="absolute top-2 left-4"
               width={30}
               height={30}
             />
@@ -266,7 +270,7 @@ export default function Customers() {
               name="search"
               id=""
               placeholder="search"
-              className="ml-4 w-64 rounded-md border border-[color:var(--color-yellow-500)] px-8 py-2 focus:outline-none"
+              className="w-64 rounded-md border border-[color:var(--color-yellow-500)] px-8 py-2 focus:outline-none"
             />
           </div>
           <div className="w-48">
@@ -296,14 +300,14 @@ export default function Customers() {
               onRemove={handleCreatedByRemove}
             />
           </div>
-          <div>
+          <div className="w-25">
             <Button
               onClick={() => {
                 navigate("/create-customer", {
                   state: { townshipId: selectedTownshipId },
                 });
               }}
-              name="Create"
+              name={t("create")}
             />
           </div>
         </div>
@@ -345,7 +349,7 @@ export default function Customers() {
                         Crops:{" "}
                         {customer?.crops?.length > 0
                           ? customer.crops
-                              .map((crop: any) => crop.name)
+                              .map((crop: { name: string }) => crop.name)
                               .join(", ")
                           : "-"}
                       </p>
@@ -368,7 +372,10 @@ export default function Customers() {
           </div>
         </div>
         {showSuccess && (
-          <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
+          <div
+            className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]"
+            onClick={() => setShowSuccess(false)}
+          >
             <div className="m-4 w-[300px] rounded-lg border-b-[5px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
               <div className="flex items-center justify-between">
                 <div className="flex items-center justify-start space-x-4">

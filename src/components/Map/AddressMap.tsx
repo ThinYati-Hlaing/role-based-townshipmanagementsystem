@@ -32,6 +32,13 @@ const MapComponent: React.FC<MapComponentProps> = ({
     setMapLocation(lat, lng);
   };
 
+  const handleMapLoad = (map: google.maps.Map) => {
+    if (markerPosition) {
+      map.setCenter(markerPosition); // or use map.panTo(markerPosition);
+      map.setZoom(16); // Set a close zoom so it's visible in small height
+    }
+  };
+
   return (
     <LoadScript googleMapsApiKey={googleMapsApiKey}>
       <GoogleMap
@@ -39,6 +46,7 @@ const MapComponent: React.FC<MapComponentProps> = ({
         zoom={10}
         center={markerPosition ?? { lat: 16.8, lng: 96.15 }}
         onClick={handleMapClick}
+        onLoad={handleMapLoad}
       >
         {markerPosition && <Marker position={markerPosition} />}
       </GoogleMap>

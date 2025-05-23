@@ -9,11 +9,13 @@ import { useDebounce } from "@/hooks/useDebounce";
 import AccordionWrapper from "../Accordion/AccordionWrapper";
 import EmployeeInServiceTable from "./tableList/EmployeeInServiceTable";
 import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
+import { useLangStore } from "@/hooks/useLangStore";
 
 const Employee = () => {
+  const lang = useLangStore((state) => state.lang);
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState<"In Service" | "Resigned">(
-    "In Service"
+    "In Service",
   );
 
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
@@ -23,6 +25,7 @@ const Employee = () => {
 
   const { data: employeeData } = useGetEmployeeListQuery({
     keyword: debouncedSearchText,
+    lang,
   });
 
   console.log(employeeData, "employeeData");
@@ -44,7 +47,7 @@ const Employee = () => {
           phone: string;
         }[];
       }[],
-      item
+      item,
     ) => {
       const existingTownship = acc.find((t) => t.id === item.township.id) as
         | {
@@ -84,7 +87,7 @@ const Employee = () => {
       }
       return acc;
     },
-    []
+    [],
   );
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -107,8 +110,8 @@ const Employee = () => {
   return (
     <div className="space-y-2 bg-white px-2 py-2">
       <h6 className="">Employee</h6>
-      <div className="border border-gray rounded-lg">
-        <div className=" bg-[#FEF8E8] p-2 ">
+      <div className="border-gray rounded-lg border">
+        <div className="bg-[#FEF8E8] p-2">
           <div className="flex justify-between">
             <div className="flex space-x-2">
               <button

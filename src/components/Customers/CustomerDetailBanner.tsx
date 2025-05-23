@@ -45,23 +45,11 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
   reason,
   setReason,
 }) => {
-  console.log(customerDetail, "customerDetail");
-  if (!customerDetail) return null;
-
-  const {
-    name,
-    land_acre,
-    crops,
-    remark,
-    attachment_ids,
-    phone,
-    suppliers,
-    type,
-    township,
-  } = customerDetail;
-  console.log(attachment_ids, township, "attachment_ids");
-
   const navigate = useNavigate();
+
+  if (!customerDetail) return null;
+  const { name, land_acre, crops, remark, phone, suppliers, type, township } =
+    customerDetail;
 
   return (
     <>

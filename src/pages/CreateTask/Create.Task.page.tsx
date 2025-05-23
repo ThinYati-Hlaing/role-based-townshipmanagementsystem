@@ -17,12 +17,8 @@ import {
 import { useCreateTaskMutation } from "../../services/endpoints/task.api";
 import { useNavigate } from "react-router-dom";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
-
-const breadcrumbItems = [
-  { label: "Work Items", path: "/work-item" },
-  { label: "My Tasks", path: "/team-task" },
-  { label: "Create", path: "/create" },
-];
+import { useLangStore } from "@/hooks/useLangStore";
+import useTranslation from "@/hooks/useTranslation";
 
 type UploadedPhoto = {
   id: string;
@@ -32,10 +28,18 @@ type UploadedPhoto = {
 };
 
 export default function Create() {
+  const lang = useLangStore((state) => state.lang);
+  const { t } = useTranslation();
   const location = useLocation();
   const townshipId = location.state?.townshipId;
   const selectedAddress = location.state?.address;
   const selectedState = location.state?.state;
+
+  const breadcrumbItems = [
+    { label: t("Work Items"), path: "/work-item" },
+    { label: t("Team Task"), path: "/team-task" },
+    { label: t("create"), path: "/create" },
+  ];
 
   const { data: user } = useGetProfileQuery({});
   console.log(user, "user");
@@ -49,7 +53,7 @@ export default function Create() {
   console.log(customerName, "customerName");
   const [address, setAddress] = React.useState<string>("");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
-    null
+    null,
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
@@ -80,20 +84,24 @@ export default function Create() {
     keyword: "",
     township_id: townshipId,
     per_page: 99999,
+    lang,
   });
 
   const customerParams = {
     page_no: 1,
     per_page: 99999,
+    lang,
   };
   const { data: customerList } = useGetCustomerListsQuery({
     params: customerParams,
     township_id: townshipId ? townshipId : "all",
+    lang,
   });
 
   const customerLocationParams = {
     page_no: 1,
     per_page: 99999,
+    lang,
   };
   const { data: customerLocation } = useGetCustomerLocationQuery({
     township_id: townshipId ? townshipId : "all",
@@ -126,7 +134,7 @@ export default function Create() {
           name: string;
         };
       };
-    }) => loc.customer?.id === customerName
+    }) => loc.customer?.id === customerName,
   );
   console.log(filteredCustomerLocations, "filterrrrr");
   useEffect(() => {

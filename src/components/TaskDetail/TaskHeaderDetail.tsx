@@ -65,8 +65,7 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
         </div>
         {modalOpen && (
           <div>
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"></div>
-            <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
               <div className="w-[400px] rounded-lg bg-white p-4 shadow-lg">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="font-semibold">Task Status</span>

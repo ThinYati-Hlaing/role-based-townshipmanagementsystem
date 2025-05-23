@@ -10,7 +10,6 @@ type LinkUnlinkPros = {
 const LinkedTasks: React.FC<LinkUnlinkPros> = ({
   title,
   status,
-  selectedTasks,
   toggleTask,
 }) => {
   const { taskId } = useParams();
@@ -39,11 +38,7 @@ const LinkedTasks: React.FC<LinkUnlinkPros> = ({
             <div
               key={task.id}
               onClick={() => toggleTask(task.id)}
-              className={`mb-4 cursor-pointer rounded-lg p-4 shadow-md ${
-                selectedTasks.includes(task.id)
-                  ? "bg-[color:var(--color-green-300)]"
-                  : "bg-[color:var(--color-green-100)]"
-              }`}
+              className={`mb-4 cursor-pointer rounded-lg bg-[color:var(--color-green-100)] p-4 shadow-md`}
             >
               <div className="flex flex-row items-center justify-between">
                 <p className="subtitle-1 block max-w-[200px] truncate leading-[30px]">
