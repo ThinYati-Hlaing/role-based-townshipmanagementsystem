@@ -36,6 +36,8 @@ import KnowledgeSharingPage from "@/pages/KnowledgeSharing/KnowledgeSharing.page
 import Suggestion from "@/pages/Suggestion/Suggestion";
 import PlansAndReportsPage from "@/pages/PlansAndReports/PlansAndReports.page";
 import CasherCollectionPage from "@/pages/cashercollection/CasherCollection.page";
+import CasherReceiveDetailPage from "@/pages/cashercollection/CasherReceiveDetail.page";
+import CasherRemittanceDetailPage from "@/pages/cashercollection/CasherRemittanceDetail.page";
 
 export const routeConfigLists = [
   {
@@ -593,8 +595,44 @@ export const routeConfigLists = [
             "deputy division manager",
           ]}
         >
-          <PageTitle title="Suggestion" />
+          <PageTitle title="casher collection" />
           <CasherCollectionPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHERRECEIVEDETAILS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="casher receive detail" />
+          <CasherReceiveDetailPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CASHERREMITTANCEDETAILS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="casher remittance detail" />
+          <CasherRemittanceDetailPage />
         </ProtectedRoute>
       </>
     ),

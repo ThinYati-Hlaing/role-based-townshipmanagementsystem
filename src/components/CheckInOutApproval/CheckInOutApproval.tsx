@@ -63,7 +63,7 @@ const CheckInOutApproval = () => {
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" >
           <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
             <thead>
               <tr className="bg-[#FBE9B8] text-left">

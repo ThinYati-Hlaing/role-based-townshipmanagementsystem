@@ -28,6 +28,8 @@ const CashReceivedTable = () => {
       : skipToken
   );
 
+  console.log("cashReceives", cashReceives);
+
   console.log("checkInOuttownshipId", checkInOuttownshipId);
 
   const [deleteCashReceive] = useDeleteCashReceiveMutation();

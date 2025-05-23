@@ -9,6 +9,7 @@ import LocalIcon from "../../../assets/index";
 import search from "../../../assets/images/icon/SearchIcon.svg";
 import { X } from "lucide-react";
 import {
+  // useApproveCashRemittanceMutation,
   useCreateCasheceiptMutation,
   useCreateCashRemitCollectionMutation,
   useDeleteCashReceiveMutation,
@@ -221,7 +222,7 @@ const CashCreateRemittance = () => {
   const [createCashReceipt] = useCreateCasheceiptMutation();
   const [updateCashRemit] = useUpdateCashRemitMutation();
   const [deleteCashReceive] = useDeleteCashReceiveMutation();
-
+  // const [approveCashRemit] = useApproveCashRemittanceMutation();
   const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
 
   useEffect(() => {
@@ -331,6 +332,7 @@ const CashCreateRemittance = () => {
     }
   };
   const onSubmit = async (data: CashRemitType) => {
+    console.log("totalAmount", totalAmount);
     try {
       if (editId) {
         await updateCashRemit({
