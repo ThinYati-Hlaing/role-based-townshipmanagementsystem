@@ -8,6 +8,9 @@ type CardTitleProps = {
     title?: string;
     assignor?: { name: string };
     description?: string;
+    status?: string;
+    start_date?: string;
+    end_date?: string;
   }[];
   townshipId?: number | null;
   address?: string;
@@ -22,38 +25,55 @@ const Task: React.FC<CardTitleProps> = ({
   state,
 }) => {
   const navigate = useNavigate();
+  console.log(tasks, "task");
   return (
-    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
-      <h6 className="body-1 mb-4 font-bold">{title}</h6>
-
-      {tasks?.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4">
-          {tasks.map((task) => (
-            <div
-              key={task.id}
-              className="cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
-              onClick={() =>
-                navigate(`/task-detail/${task?.id}`, {
-                  state: { townshipId, address, state },
-                })
-              }
-            >
-              <p className="subtitle-1 block max-w-[200px] truncate leading-[30px]">
-                {task.title}
-              </p>
-              <p className="line-clamp-3 block max-w-[200px] truncate leading-[30px]">
-                {task.description}
-              </p>
-              <p className="subtitle-3 text-sm leading-[30px]">
-                Assign by: {task?.assignor?.name}
-              </p>
-            </div>
-          ))}
+    <>
+      <div className="custom-scrollbar relative h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-2">
+        <div className="fixed w-full bg-[#f5f5f5]">
+          <span className="sub-title-3">{title}</span>
         </div>
-      ) : (
-        <p className="text-gray-500">No tasks available.</p>
-      )}
-    </div>
+        {tasks?.length > 0 ? (
+          <div className="mt-6 grid grid-cols-1 gap-4">
+            {tasks.map((task) => (
+              <div
+                key={task.id}
+                className="cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 shadow-md"
+                onClick={() =>
+                  navigate(`/task-detail/${task?.id}`, {
+                    state: { townshipId, address, state },
+                  })
+                }
+              >
+                <p className="body-2 block max-w-[200px] truncate leading-[30px]">
+                  {task.title}
+                </p>
+                <p className="body-3 line-clamp-3 block max-w-[200px] truncate leading-[30px]">
+                  {task.description}
+                </p>
+                <p className="body-3 text-sm leading-[30px]">
+                  Assign by:{" "}
+                  <span className="text-sm"> {task?.assignor?.name}</span>
+                </p>
+                {(task?.status === "done" ||
+                  task?.status === "in_progress") && (
+                  <p className="text-sm">
+                    start date:{" "}
+                    <span className="text-sm">{task?.start_date}</span>
+                  </p>
+                )}
+                {task?.status === "done" && (
+                  <p className="text-sm">
+                    end date: <span className="text-sm">{task?.end_date}</span>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-gray-500">No tasks available.</p>
+        )}
+      </div>
+    </>
   );
 };
 export default Task;

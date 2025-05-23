@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import SearchableDropdown from "../../components/Dropdowns/SearchableDropdown";
 import Button from "../../components/Buttons/Button";
 import Task from "../../components/Tasks/Task";
@@ -13,10 +13,14 @@ import { useTownshipStore } from "../../store/useTownshipStore";
 import { useLocation } from "react-router-dom";
 import localIcon from "../../assets/index";
 import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
+import { useLangStore } from "@/hooks/useLangStore";
+import useTranslation from "@/hooks/useTranslation";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const lang = useLangStore((state) => state.lang);
+  const { t } = useTranslation();
   const { checkInOuttownshipId } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
     location.state?.showSuccess || false,
@@ -42,11 +46,16 @@ const TeamTask: FC = () => {
     township_id: checkInOuttownshipId,
     per_page: 99999,
   });
-  const taskParams = {
-    page_no: 1,
-    per_page: 99999,
-    employee_id: employeeId ? employeeId : "",
-  };
+
+  const taskParams = useMemo(
+    () => ({
+      page_no: 1,
+      per_page: 99999,
+      employee_id: employeeId ? employeeId : "",
+      lang,
+    }),
+    [employeeId, lang],
+  );
 
   const { data: taskList } = useGetTaskListsQuery({
     id: checkInOuttownshipId ? checkInOuttownshipId : "all",
@@ -133,12 +142,12 @@ const TeamTask: FC = () => {
                     },
                   });
                 }}
-                name="Create"
+                name={t("create")}
               />
             </div>
-            <div className="flex flex-row gap-4 p-4">
+            <div className="flex flex-row gap-4 p-4 pt-0">
               <Task
-                title="To Do"
+                title="To do"
                 tasks={todoTasks}
                 townshipId={checkInOuttownshipId}
                 // address={selectedAddress}
@@ -159,7 +168,10 @@ const TeamTask: FC = () => {
                 // state={selectedState}
               />
               {showSuccess && (
-                <div className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]">
+                <div
+                  className="fixed inset-0 z-50 flex items-start justify-end bg-[rgba(0,0,0,0.5)]"
+                  onClick={() => setShowSuccess(false)}
+                >
                   <div className="m-4 w-[300px] rounded-lg border-b-[10px] border-[color:var(--color-green-500)] bg-white p-2 shadow-md">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center justify-start space-x-4">

@@ -45,8 +45,8 @@ export const customerApi = baseApi.injectEndpoints({
       providesTags: [revalidate.customer],
     }),
     getCropLists: builder.query({
-      query: () => ({
-        url: `customer/type_of_crop`,
+      query: ({ lang = "en" }) => ({
+        url: `customer/type_of_crop?lang=${lang}`,
         method: "GET",
       }),
       providesTags: [revalidate.customer],

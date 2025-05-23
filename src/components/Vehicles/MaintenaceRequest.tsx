@@ -24,8 +24,8 @@ const MaintenanceRequest: React.FC<CardTitleProps> = ({ title, status }) => {
   console.log(status, "status");
   const navigate = useNavigate();
   return (
-    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
-      <h6 className="body-1 mb-4 font-bold">{title}</h6>
+    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-2">
+      <span className="sub-title-3 mb-2 font-bold">{title}</span>
 
       {status?.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
@@ -46,27 +46,31 @@ const MaintenanceRequest: React.FC<CardTitleProps> = ({ title, status }) => {
             }) => (
               <div
                 key={requestStatus.id}
-                className="cursor-pointer rounded-lg bg-[#FBE9B8] p-4 shadow-md"
+                className="cursor-pointer space-y-2 rounded-lg bg-[color:var(--color-blue-50)] p-2 shadow-md"
                 onClick={() =>
                   navigate(`/maintenance-request-detail/${requestStatus.id}`)
                 }
               >
-                <p className="subtitle-1 leading-[30px]">
+                <p className="sub-title-3 leading-[30px]">
                   {requestStatus?.title}
                 </p>
                 <div className="grid grid-cols-[70px_10px_auto] gap-x-2 gap-y-1">
-                  <span className="font-medium">Username</span>
+                  <span className="body-3">Username</span>
                   <span>-</span>
-                  <span>{requestStatus?.create_by?.name}</span>
-                  <span className="font-medium">Vehicle</span>
+                  <span className="body-3">
+                    {requestStatus?.create_by?.name}
+                  </span>
+                  <span className="body-3">Vehicle</span>
                   <span>-</span>
-                  <span>{requestStatus?.vehicle_id?.name}</span>
-                  <span className="font-medium">Reason</span>
+                  <span className="body-3">
+                    {requestStatus?.vehicle_id?.name}
+                  </span>
+                  <span className="body-3">Reason</span>
                   <span>-</span>
-                  <span>{requestStatus?.reason}</span>
-                  <span className="font-medium">Date</span>
+                  <span className="body-3">{requestStatus?.reason}</span>
+                  <span className="body-3">Date</span>
                   <span>-</span>
-                  <span>{requestStatus?.date}</span>
+                  <span className="body-3">{requestStatus?.date}</span>
                 </div>
               </div>
             ),

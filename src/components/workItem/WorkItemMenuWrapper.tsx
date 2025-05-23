@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "@/store/useTownshipStore";
+import { useLangStore } from "@/hooks/useLangStore";
 
 const WorkItemMenuWrapper = ({
   children,
@@ -13,10 +14,12 @@ const WorkItemMenuWrapper = ({
   children: React.ReactNode;
   onRegionSelect?: (region: string | null) => void;
 }) => {
+  const lang = useLangStore((state) => state.lang);
   const [searchText, setSearchText] = useState("");
   const debouncedSearchText = useDebounce(searchText, 300);
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedSearchText,
+    lang,
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
@@ -75,7 +78,7 @@ const WorkItemMenuWrapper = ({
                       onClick={() =>
                         handleRegionSelect(
                           `${region?.state?.state}, ${region.township}`,
-                          region.id
+                          region.id,
                         )
                       }
                       className="cursor-pointer px-4 py-2 hover:bg-gray-100"

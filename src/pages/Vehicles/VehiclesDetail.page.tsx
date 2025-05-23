@@ -1,12 +1,14 @@
 import { useNavigate, useParams } from "react-router-dom";
 import localIcon from "../../assets/index";
 import {
+  useGetMaintenanceRequestListQuery,
   useGetVehicleDetailQuery,
   useMaintenanceRequestMutation,
 } from "@/services/endpoints/vehicles.api";
 import { useState } from "react";
 import { PhotoUpload } from "../../components/index";
 import { useForm } from "react-hook-form";
+import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
 
 type UploadedPhoto = {
   id: string;
@@ -65,9 +67,27 @@ export default function VehiclesDetailPage() {
     }
   };
 
+  const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
+    params: {
+      per_page: 99999,
+      status: "",
+      vehicle_id: vehicleId,
+    },
+  });
+
+  const pending = maintenanceRequestList?.data?.filter(
+    (task: { status: string }) => task.status === "pending",
+  );
+  const approve = maintenanceRequestList?.data?.filter(
+    (task: { status: string }) => task.status === "approve",
+  );
+  const reject = maintenanceRequestList?.data?.filter(
+    (task: { status: string }) => task.status === "reject",
+  );
+
   return (
     <div>
-      <div className="flex flex-row items-center space-x-4 p-4">
+      <div className="flex flex-row items-center space-x-4 p-4 pb-0">
         <img
           src={localIcon?.back}
           alt=""
@@ -199,14 +219,38 @@ export default function VehiclesDetailPage() {
         </div>
       )}
 
-      <div className="flex flex-row items-center justify-between p-4">
-        <span>Maintenance Request</span>
+      <div className="mt-2 flex flex-row items-center justify-between bg-[color:var(--color-yellow-50)] p-2">
+        <span>Maintenance List</span>
         <button
           className="ml-4 cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
           onClick={() => setMaintenanceRequestModal(true)}
         >
-          Maintenance Request
+          Request Maintenance
         </button>
+      </div>
+
+      <div className="flex flex-row gap-4 p-4">
+        <MaintenanceRequest
+          title="Pending"
+          status={pending}
+          // townshipId={checkInOuttownshipId}
+          // address={selectedAddress}
+          // state={selectedState}
+        />
+        <MaintenanceRequest
+          title="Approve"
+          status={approve}
+          // townshipId={checkInOuttownshipId}
+          // address={selectedAddress}
+          // state={selectedState}
+        />
+        <MaintenanceRequest
+          title="Reject"
+          status={reject}
+          // townshipId={checkInOuttownshipId}
+          // address={selectedAddress}
+          // state={selectedState}
+        />
       </div>
 
       {maintenanceRequestModal && (
@@ -216,7 +260,17 @@ export default function VehiclesDetailPage() {
             className="w-1/3 rounded-lg bg-white p-4 shadow-lg"
           >
             <div>
-              <span>Request Maintenance</span>
+              <div className="mb-2 flex flex-row items-center justify-between">
+                <span>Request Maintenance</span>
+                <img
+                  src={localIcon.BlackClose}
+                  alt="close"
+                  width={30}
+                  height={30}
+                  className="cursor-pointer"
+                  onClick={() => setMaintenanceRequestModal(false)}
+                />
+              </div>
               <div className="mb-2">
                 <input
                   type="text"

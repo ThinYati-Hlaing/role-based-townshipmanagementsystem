@@ -26,6 +26,7 @@ interface CustomerLocation {
 
 export default function CustomerDetail() {
   const { id } = useParams();
+  console.log(id, "idddddd");
   const navigate = useNavigate();
   const [customerDeleteModal, setCustomerDeleteModal] = useState(false);
   const [showAddressTable, setShowAddressTable] = useState(false);
@@ -35,10 +36,10 @@ export default function CustomerDetail() {
   const [viewAddressModal, setViewAddressModal] = useState(false);
 
   const [reason, setReason] = useState("");
-  const { data: customerDetail } = useGetCustomerDetailQuery({ id: id });
+  const { data: customerDetail } = useGetCustomerDetailQuery({ id });
   const customerLocations: CustomerLocation[] = customerDetail?.location;
 
-  console.log(customerDetail?.id, customerLocations, "customerDetail");
+  console.log(customerDetail, "customerDetail");
   const [selectedAddress, setSelectedAddress] = useState<
     | {
         id: number;

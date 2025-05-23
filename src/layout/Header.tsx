@@ -62,7 +62,7 @@ export const Header = () => {
         <h6 className="size-[18px} font-[400]">{t("title")}</h6>
       </div>
 
-      <div className="mr-4 flex justify-items-end items-center">
+      <div className="mr-4 flex items-center justify-items-end">
         <div
           className="mr-4 flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
           onClick={toggleLanguageIcon}
@@ -106,7 +106,8 @@ export const Header = () => {
                 <div
                   className="flex w-full cursor-pointer px-3 py-1 text-left"
                   onClick={() => {
-                    setModalOpen(true), setDropdownOpen(false);
+                    setModalOpen(true);
+                    setDropdownOpen(false);
                   }}
                 >
                   <img
@@ -121,7 +122,8 @@ export const Header = () => {
                 <div
                   className="w-full cursor-pointer px-3 py-1 text-left"
                   onClick={() => {
-                    setLogoutModalOpen(true), setDropdownOpen(false);
+                    setLogoutModalOpen(true);
+                    setDropdownOpen(false);
                   }}
                 >
                   <img

@@ -13,6 +13,8 @@ import { useState } from "react";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 import AddressMap from "../../components/Map/AddressMap";
+import { useLangStore } from "@/hooks/useLangStore";
+
 // import { PhotoUpload } from "@/components";
 
 // interface UploadedPhoto {
@@ -21,6 +23,7 @@ import AddressMap from "../../components/Map/AddressMap";
 // }
 
 export default function CreateCustomer() {
+  const lang = useLangStore((state) => state.lang);
   const navigate = useNavigate();
   const location = useLocation();
   const townshipId = location.state?.townshipId;
@@ -96,7 +99,7 @@ export default function CreateCustomer() {
       value: type.id,
     })) || [];
 
-  const { data: cropList } = useGetCropListsQuery({});
+  const { data: cropList } = useGetCropListsQuery({ lang });
   const cropOptions =
     cropList?.map((crop: { category_name: string; id: number }) => ({
       label: crop.category_name,

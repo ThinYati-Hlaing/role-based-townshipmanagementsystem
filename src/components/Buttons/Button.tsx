@@ -10,7 +10,7 @@ const Button: React.FC<ButtonProps> = ({ name, onClick }) => {
     <div>
       <button
         onClick={onClick}
-        className="cursor-pointer rounded-[8px] bg-green-500 px-4 py-3 text-white shadow"
+        className="w-auto cursor-pointer rounded-[8px] bg-green-500 px-4 py-3 text-white shadow"
       >
         {name}
       </button>
