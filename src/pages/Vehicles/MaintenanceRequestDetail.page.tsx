@@ -4,6 +4,7 @@ import {
   useMaintenanceReportMutation,
   useApproveMaintenanceRequestMutation,
   useUpdateMaintenanceReportMutation,
+  useGetMaintenanceRequestListQuery,
 } from "@/services/endpoints/vehicles.api";
 import { useNavigate, useParams } from "react-router-dom";
 import localIcon from "../../assets/index";
@@ -44,10 +45,19 @@ export default function MaintenanceRequestDetailPage() {
     useState(false);
 
   const { data: user } = useGetProfileQuery({});
-  console.log(user, "user");
 
   const { data: maintenanceRequestDetail } =
     useGetMaintenanceRequestDetailQuery(requestId);
+
+  const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
+    params: {
+      per_page: 99999,
+      status: "",
+      vehicle_id: maintenanceRequestDetail?.vehicle?.id,
+    },
+  });
+  const maintenance = maintenanceRequestList?.data[0];
+  console.log(maintenance, "maintenanceRequestList");
 
   const maintenanceRequestUser =
     user?.id === maintenanceRequestDetail?.created_by?.id;
@@ -198,6 +208,32 @@ export default function MaintenanceRequestDetailPage() {
           className="cursor-pointer"
         />
         <span>Maintenance Detail</span>
+      </div>
+      <div className="mb-4 flex flex-row items-center gap-4">
+        {maintenance?.vehicle?.image ? (
+          <img
+            src={maintenance?.vehicle_id.image}
+            alt={maintenance?.vehicle_id.name}
+            className="h-32 w-48 object-cover"
+          />
+        ) : (
+          <img
+            src={localIcon.car}
+            alt="no-image"
+            className="h-32 w-48 object-cover"
+          />
+        )}
+        <div className="grid h-[120px] grid-cols-[200px_10px_auto] gap-x-2 gap-y-1">
+          <span className="font-medium">Type</span>
+          <span>-</span>
+          <span>{maintenance?.vehicle_id?.name}</span>
+          <span className="font-medium">Status</span>
+          <span>-</span>
+          <span>{maintenance?.status}</span>
+          <span className="font-medium">Condition</span>
+          <span>-</span>
+          <span>-</span>
+        </div>
       </div>
 
       <div className="grid grid-cols-[2fr_1fr] gap-4">

@@ -1,7 +1,6 @@
 import {
   useGetVehiclesListQuery,
   useGetVehicleTypeListQuery,
-  useGetMaintenanceRequestListQuery,
 } from "../../services/endpoints/vehicles.api";
 
 import localIcon from "../../assets/index";
@@ -12,7 +11,7 @@ import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useNavigate } from "react-router-dom";
-import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
+// import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
 
 export default function VehiclesPage() {
   const navigate = useNavigate();
@@ -49,23 +48,23 @@ export default function VehiclesPage() {
     id: checkInOuttownshipId ? checkInOuttownshipId : 1,
   });
 
-  const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
-    params: {
-      per_page: 99999,
-      keyword: debouncedSearchText,
-      status: "",
-    },
-  });
+  // const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
+  //   params: {
+  //     per_page: 99999,
+  //     keyword: debouncedSearchText,
+  //     status: "",
+  //   },
+  // });
 
-  const pending = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "pending",
-  );
-  const approve = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "approve",
-  );
-  const reject = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "reject",
-  );
+  // const pending = maintenanceRequestList?.data?.filter(
+  //   (task: { status: string }) => task.status === "pending",
+  // );
+  // const approve = maintenanceRequestList?.data?.filter(
+  //   (task: { status: string }) => task.status === "approve",
+  // );
+  // const reject = maintenanceRequestList?.data?.filter(
+  //   (task: { status: string }) => task.status === "reject",
+  // );
 
   const { data: vehicleTypeList } = useGetVehicleTypeListQuery({});
   const typeOptions = vehicleTypeList?.map(
@@ -190,6 +189,7 @@ export default function VehiclesPage() {
                     id: number;
                     name: string;
                   };
+                  has_maintenance_request: boolean;
                 }) => (
                   <div
                     key={vehicle.id}
@@ -216,6 +216,11 @@ export default function VehiclesPage() {
                       <p className="text-sm">
                         Last user: {vehicle.last_user.name}
                       </p>
+                      {vehicle?.has_maintenance_request === true && (
+                        <p className="rounded-md bg-[color:var(--color-blue-50)] text-center text-[color:var(--color-blue-600)]">
+                          Maintenance Reqested
+                        </p>
+                      )}
                     </div>
                   </div>
                 ),
@@ -224,31 +229,70 @@ export default function VehiclesPage() {
           ) : (
             <p className="text-gray-500">No data available.</p>
           ))}
-        {showMaintenanceRequestedVehicles && (
-          <div className="flex flex-row gap-4 p-4">
-            <MaintenanceRequest
-              title="Pending"
-              status={pending}
-              // townshipId={checkInOuttownshipId}
-              // address={selectedAddress}
-              // state={selectedState}
-            />
-            <MaintenanceRequest
-              title="Approve"
-              status={approve}
-              // townshipId={checkInOuttownshipId}
-              // address={selectedAddress}
-              // state={selectedState}
-            />
-            <MaintenanceRequest
-              title="Reject"
-              status={reject}
-              // townshipId={checkInOuttownshipId}
-              // address={selectedAddress}
-              // state={selectedState}
-            />
-          </div>
-        )}
+        {showMaintenanceRequestedVehicles &&
+          (vehiclesList?.data?.length > 0 ? (
+            <div className="grid grid-cols-5 space-x-2">
+              {vehiclesList?.data
+                ?.filter((vehicle: { has_maintenance_request: boolean }) =>
+                  showMaintenanceRequestedVehicles
+                    ? vehicle.has_maintenance_request
+                    : true,
+                )
+                .map(
+                  (vehicle: {
+                    id: number;
+                    name: string;
+                    image: string;
+                    type: {
+                      id: number;
+                      type_name: string;
+                    };
+                    last_user: {
+                      id: number;
+                      name: string;
+                    };
+                    has_maintenance_request: boolean;
+                  }) => (
+                    <div
+                      key={vehicle.id}
+                      onClick={() => navigate(`/vehicle/${vehicle.id}`)}
+                      className="cursor-pointer"
+                    >
+                      {vehicle.image ? (
+                        <img
+                          src={vehicle.image}
+                          alt={vehicle.name}
+                          className="h-32 w-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={localIcon.car}
+                          alt="no-image"
+                          width={200}
+                          height={100}
+                        />
+                      )}
+                      <div className="space-y-2">
+                        <p>{vehicle.name}</p>
+                        <p className="body-3">
+                          Type - {vehicle.type.type_name}
+                        </p>
+                        <p className="text-sm">
+                          Last user: {vehicle.last_user.name}
+                        </p>
+                        {vehicle?.has_maintenance_request === true && (
+                          <p className="rounded-md bg-[color:var(--color-blue-50)] text-center text-[color:var(--color-blue-600)]">
+                            Maintenance Reqested
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ),
+                )}
+            </div>
+          ) : (
+            <p className="text-gray-500">No data available.</p>
+          ))}
       </div>
     </WorkItemMenuWrapper>
   );

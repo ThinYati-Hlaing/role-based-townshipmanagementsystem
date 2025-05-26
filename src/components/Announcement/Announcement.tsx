@@ -13,6 +13,7 @@ import ConfirmAnnouncementModal from "./ConfirmAnnouncementModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import DeleteAddressModal from "../modal/DeleteAddressModal";
 import Pagination from "../Pagination/Pagination";
+import AnnouncementViewModal from "./AnnouncementViewModal";
 
 // type UploadedPhoto = {
 //   id: string;
@@ -29,18 +30,10 @@ const Announcement = () => {
   const [announcementEditModal, setAnnouncementEditModal] = useState(false);
   const [announcementCreateModal, setAnnouncementCreateModal] = useState(false);
   const [announcementDeleteModal, setAnnouncementDeleteModal] = useState(false);
+  const [announcementViewModal, setAnnouncementViewModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
-  // const [selectedAnnouncement, setSelectedAnnouncement] = useState<{
-  //   id: number;
-  //   title: string;
-  //   status: string;
-  //   create_at: string;
-  //   create_by: {
-  //     id: number;
-  //     name: string;
-  //   };
-  // } | null>(null);
+
   const debouncedSearchAnnouncementText = useDebounce(
     searchAnnouncementKeyword,
     300,
@@ -121,10 +114,10 @@ const Announcement = () => {
                 Title
               </th>
               <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
-                Activity
+                Status
               </th>
               <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
-                Date and Time
+                Date
               </th>
               <th className="border-b border-[#DDDDDD] px-4 py-2 text-left text-[color:var(--color-neutral-1)]">
                 Action
@@ -160,7 +153,13 @@ const Announcement = () => {
                     <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
                       {(currentPage - 1) * perPage + index + 1}
                     </td>
-                    <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
+                    <td
+                      className="cursor-pointer border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-blue-700)]"
+                      onClick={() => {
+                        setSelectedAnnouncementId(announcement?.id);
+                        setAnnouncementViewModal(true);
+                      }}
+                    >
                       {announcement?.title}
                     </td>
                     <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
@@ -180,7 +179,18 @@ const Announcement = () => {
                       </div>
                     </td>
                     <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
-                      {announcement?.create_at}
+                      {announcement?.create_at &&
+                        (() => {
+                          const [datePart] = announcement.create_at.split(",");
+                          const date = new Date(datePart);
+                          const day = String(date.getDate()).padStart(2, "0");
+                          const month = String(date.getMonth() + 1).padStart(
+                            2,
+                            "0",
+                          );
+                          const year = String(date.getFullYear());
+                          return `${day}-${month}-${year}`;
+                        })()}
                     </td>
                     <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
                       {announcement?.status === "pending" &&
@@ -282,6 +292,12 @@ const Announcement = () => {
           description="Are you sure you want to delete this announcement?"
           setDeleteModal={setAnnouncementDeleteModal}
           handleAddressDelete={handleAnnoucementDelete}
+        />
+      )}
+      {announcementViewModal && (
+        <AnnouncementViewModal
+          setAnnouncementViewModal={setAnnouncementViewModal}
+          announcement={announcementDetail}
         />
       )}
     </>

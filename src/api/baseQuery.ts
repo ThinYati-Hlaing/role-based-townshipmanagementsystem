@@ -109,7 +109,10 @@ export const baseQueryWithErrorHandling = async (
     const errorStatus = result.error as any;
     console.log(errorStatus, "errorStatus");
 
-    if (errorStatus.error.status === 401) {
+    if (
+      errorStatus?.error?.status === 401 &&
+      errorStatus?.error?.status === 403
+    ) {
       // || errorStatus.error.status === 403
       //   hasRefreshed = true; // Prevent multiple refresh attempts
 

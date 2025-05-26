@@ -11,15 +11,17 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
   toggleTask,
 }) => {
   return (
-    <div className="custom-scrollbar h-[calc(100vh-200px)] overflow-y-auto rounded-lg bg-[#f5f5f5] p-2 shadow-md">
-      <div className="subtitle-1 p-2">{status}</div>
-      <div className="rounded-lg p-2">
+    <div className="custom-scrollbar h-[calc(100vh-200px)] overflow-y-auto rounded-lg bg-[#f5f5f5] shadow-md">
+      <div className="sticky top-0 z-10 w-full bg-[#f5f5f5] pt-2 pb-2">
+        <span className="sub-title-3 p-4">{status}</span>
+      </div>
+      <div className="space-y-2 rounded-lg p-2">
         {title?.length > 0 ? (
           title.map((task: any) => (
             <div
               key={task.id}
               onClick={() => toggleTask(task.id)}
-              className={`mb-4 cursor-pointer rounded-lg p-4 shadow-md ${
+              className={`cursor-pointer rounded-lg p-2 shadow-md ${
                 selectedTasks.includes(task.id)
                   ? "bg-[color:var(--color-green-300)]"
                   : "bg-[color:var(--color-green-100)]"
