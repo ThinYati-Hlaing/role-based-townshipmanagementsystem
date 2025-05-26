@@ -9,7 +9,7 @@ import {
   useGetNrcTypeQuery,
   useGetNrcListsQuery,
 } from "../../services/endpoints/nrc.api";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 import AddressMap from "../../components/Map/AddressMap";
@@ -77,27 +77,31 @@ export default function CreateCustomer() {
   const handleTypeSelect = (option: { label: string; value: number }) => {
     setCustomerTypeSelected(option);
   };
-  console.log(customerTypeSelected, "customerrrrrr");
 
   const { data: nrcTypeList } = useGetNrcTypeQuery({});
   console.log(nrcTypeList, "nrcTypeList");
-  const nrcTypeOptions =
-    nrcTypeList?.map((type: { code: string; id: number }) => ({
-      label: type.code,
-      value: type.id,
-    })) || [];
+  const nrcTypeOptions = useMemo(() => {
+    return (
+      nrcTypeList?.map((type: { code: string; id: number }) => ({
+        label: type.code,
+        value: type.id,
+      })) || []
+    );
+  }, [nrcTypeList]);
 
   const handleNrcTypeSelect = (option: { label: string; value: number }) => {
     setNrcTypeSelected(option);
   };
 
   const { data: nrcLists } = useGetNrcListsQuery({});
-  console.log(nrcLists, "nrcLists");
-  const nrcStateOptions =
-    nrcLists?.map((type: { state_code: string; id: number }) => ({
-      label: type.state_code,
-      value: type.id,
-    })) || [];
+  const nrcStateOptions = useMemo(() => {
+    return (
+      nrcLists?.map((type: { state_code: string; id: number }) => ({
+        label: type.state_code,
+        value: type.id,
+      })) || []
+    );
+  }, [nrcLists]);
 
   const { data: cropList } = useGetCropListsQuery({ lang });
   const cropOptions =
@@ -107,6 +111,38 @@ export default function CreateCustomer() {
     })) || [];
 
   const [createCustomer] = useCreateCustomerMutation();
+  useEffect(() => {
+    if (!nrcListSelected && nrcStateOptions?.length > 0) {
+      setNrcListSelected(nrcStateOptions[0]);
+    }
+    if (nrcListSelected) {
+      const matchedState = nrcLists.find(
+        (s: { id: number }) => s.id === nrcListSelected.value,
+      );
+      const townships = matchedState?.township ?? [];
+
+      if (townships.length > 0) {
+        const defaultTownship = {
+          label: townships[0].township_code.trim(),
+          value: townships[0].id,
+        };
+        setNrcTownshipSelected(defaultTownship);
+      } else {
+        setNrcTownshipSelected(null);
+      }
+    } else {
+      setNrcTownshipSelected(null);
+    }
+    if (!nrcTypeSelected && nrcTypeOptions?.length > 0) {
+      setNrcTypeSelected(nrcTypeOptions[0]);
+    }
+  }, [
+    nrcListSelected,
+    nrcStateOptions,
+    nrcLists,
+    nrcTypeSelected,
+    nrcTypeOptions,
+  ]);
   const handleCreateCustomer = async () => {
     const newErrors: { [key: string]: string } = {};
 
@@ -123,7 +159,6 @@ export default function CreateCustomer() {
     if (!addressTitle.trim())
       newErrors.addressTitle = "Address title is required.";
     if (!address.trim()) newErrors.address = "Address is required.";
-
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length > 0) return;
@@ -220,7 +255,7 @@ export default function CreateCustomer() {
           <div className="mt-2 mb-2 flex w-full flex-row items-center space-x-4">
             <div className="w-[15%]">
               <OneSelect
-                placeholder="state"
+                // placeholder="state"
                 options={nrcStateOptions}
                 selected={nrcListSelected}
                 onSelect={(option) => {
@@ -238,7 +273,7 @@ export default function CreateCustomer() {
             </div>
             <div className="w-[30%]">
               <OneSelect
-                placeholder="Township code"
+                // placeholder="Township code"
                 options={
                   nrcListSelected
                     ? nrcLists
@@ -263,7 +298,7 @@ export default function CreateCustomer() {
             </div>
             <div className="w-[20%]">
               <OneSelect
-                placeholder="NRC Type"
+                // placeholder="NRC Type"
                 options={nrcTypeOptions}
                 selected={nrcTypeSelected}
                 onSelect={handleNrcTypeSelect}

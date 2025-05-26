@@ -24,8 +24,10 @@ const MaintenanceRequest: React.FC<CardTitleProps> = ({ title, status }) => {
   console.log(status, "status");
   const navigate = useNavigate();
   return (
-    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-2">
-      <span className="sub-title-3 mb-2 font-bold">{title}</span>
+    <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5]">
+      <div className="sticky top-0 z-10 w-full bg-[#f5f5f5] pt-2 pb-2">
+        <span className="sub-title-3 p-4">{title}</span>
+      </div>
 
       {status?.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
@@ -46,7 +48,7 @@ const MaintenanceRequest: React.FC<CardTitleProps> = ({ title, status }) => {
             }) => (
               <div
                 key={requestStatus.id}
-                className="cursor-pointer space-y-2 rounded-lg bg-[color:var(--color-blue-50)] p-2 shadow-md"
+                className="mx-2 cursor-pointer space-y-2 rounded-lg bg-[color:var(--color-blue-50)] p-2 shadow-md"
                 onClick={() =>
                   navigate(`/maintenance-request-detail/${requestStatus.id}`)
                 }

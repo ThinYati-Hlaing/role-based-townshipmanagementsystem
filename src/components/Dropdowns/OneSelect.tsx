@@ -48,7 +48,7 @@ export default function OneSelect({
           </div>
         ) : (
           <div className="flex w-full items-center justify-between">
-            <span className="text-gray-400">{placeholder}</span>
+            <span className="text-gray-400">{placeholder} </span>
             <svg
               className="h-4 w-4 text-gray-400"
               fill="none"

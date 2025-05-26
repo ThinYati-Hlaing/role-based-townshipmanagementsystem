@@ -68,7 +68,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
       }).unwrap();
 
       onSave();
-      onClick?.(); // close modal
+      onClick?.();
     } catch (error) {
       console.error("Failed to link related tasks", error);
     }
@@ -99,9 +99,11 @@ const LinkModal: React.FC<LinkModalProps> = ({
               return (
                 <div
                   key={taskId}
-                  className="flex items-center gap-1 rounded-full bg-[color:var(--color-green-100)] px-3 py-1 text-sm shadow"
+                  className="flex max-w-100 items-center gap-1 rounded-full bg-[color:var(--color-green-100)] px-3 py-1 text-sm shadow"
                 >
-                  {task?.title}
+                  <span className="max-w-[10rem] truncate overflow-hidden whitespace-nowrap">
+                    {task?.title}
+                  </span>
                   <div onClick={() => toggleTask(taskId)}>
                     <img
                       src={LocalIcon.deleteCircle}

@@ -10,15 +10,15 @@ interface CreatProps {
 }
 // import { set } from "react-hook-form";
 import { useUpdatePlanMutation } from "../../services/endpoints/planreport.api";
-// import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 import { useState } from "react";
 
 const EditPlans: React.FC<CreatProps> = ({ setShowEditPlan, plan }) => {
   const [description, setDescription] = useState<string>(
     plan?.description || "",
   );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const [updatePlan] = useUpdatePlanMutation();
+  const [updatePlan, { isLoading }] = useUpdatePlanMutation();
 
   const handleUpdatePlan = async () => {
     const data = { description };
@@ -26,10 +26,8 @@ const EditPlans: React.FC<CreatProps> = ({ setShowEditPlan, plan }) => {
     try {
       const response = await updatePlan({ id: plan?.id, data }).unwrap();
       console.log(response, "response");
-    } catch (error) {
-      console.error("Error updating plan:", error);
-    } finally {
-      setShowEditPlan(null);
+    } catch (error: any) {
+      setErrorMessage(error?.data?.message);
     }
   };
 
@@ -54,12 +52,16 @@ const EditPlans: React.FC<CreatProps> = ({ setShowEditPlan, plan }) => {
             Cancel
           </button>
           <button
-            className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] py-2 text-white shadow-lg hover:bg-[color:var(--color-green-600)]"
-            onClick={handleUpdatePlan}
+            className={`w-full rounded-lg py-2 text-white shadow-lg ${isLoading ? "cursor-not-allowed bg-[color:var(--color-green-300)]" : "cursor-pointer bg-[color:var(--color-green-500)] hover:bg-[color:var(--color-green-600)]"} `}
+            onClick={isLoading ? undefined : handleUpdatePlan}
+            disabled={isLoading}
           >
-            Save
+            {isLoading ? "Saving..." : "Save"}
           </button>
         </div>
+        {errorMessage && (
+          <p className="mt-2 text-sm text-red-500">{errorMessage}</p>
+        )}
       </div>
     </div>
   );

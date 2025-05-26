@@ -28,16 +28,17 @@ const Task: React.FC<CardTitleProps> = ({
   console.log(tasks, "task");
   return (
     <>
-      <div className="custom-scrollbar relative h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-2">
-        <div className="fixed w-full bg-[#f5f5f5]">
-          <span className="sub-title-3">{title}</span>
+      <div className="custom-scrollbar relative h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5]">
+        <div className="sticky top-0 z-10 w-full bg-[#f5f5f5] pt-2 pb-2">
+          <span className="sub-title-3 p-4">{title}</span>
         </div>
+
         {tasks?.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {tasks.map((task) => (
               <div
                 key={task.id}
-                className="cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 shadow-md"
+                className="mx-2 cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 shadow-md"
                 onClick={() =>
                   navigate(`/task-detail/${task?.id}`, {
                     state: { townshipId, address, state },

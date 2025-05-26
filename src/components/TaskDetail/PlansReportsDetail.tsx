@@ -23,7 +23,6 @@ interface PlansReportsDetailProps {
   selectedTask: any;
   townshipId: number;
 }
-// import { useGetPlansReportsQuery } from "@/services/endpoints/task.api";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import LocalIcon from "../../assets/index";
 import { useState } from "react";
@@ -31,7 +30,6 @@ import { CreatePlans, CreateReports, EditPlans, EditReports } from "../index";
 
 const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
   selectedTask,
-  townshipId,
 }) => {
   const [creatingPlanUserId, setCreatingPlanUserId] = useState<number | null>(
     null,
@@ -45,8 +43,6 @@ const PlansReportsDetail: React.FC<PlansReportsDetailProps> = ({
   const [editingReportUserId, setEditingReportUserId] = useState<number | null>(
     null,
   );
-
-  console.log(townshipId, "townshipId");
 
   const { data: user } = useGetProfileQuery({});
   console.log(user, "user");
