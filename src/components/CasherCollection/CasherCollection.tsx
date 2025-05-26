@@ -5,8 +5,9 @@ import dropdownIcon from "../../assets/images/icon/headerdropdown.svg";
 import search from "../../assets/images/icon/search.svg";
 import { useGetEmployeeListQuery } from "@/services/endpoints/employeeList.api";
 import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.api";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import CasherRemittanceTable from "./CasherRemittanceTable";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const CasherCollection = () => {
   const [cashtype, setCashtype] = useState<string>("cashreceive");
@@ -20,13 +21,25 @@ const CasherCollection = () => {
   const debouncedRegionSearchText = useDebounce(searchText, 200);
   const debouncedEmployeeSearchText = useDebounce(employeeSearchText, 200);
 
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const status = params.get("status");
+    if (status) {
+      setCashtype(status === "cashreceive" ? "cashreceive" : "cashremitted");
+    } else {
+      setCashtype("cashreceive");
+      navigate("/cashercollection?status=cashreceive", { replace: true });
+    }
+  }, [location.search]);
+
+  const navigate = useNavigate();
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedRegionSearchText,
   });
 
   const [selectedRegion, setSelectedRegion] = useState<string>("");
   const [isRegionId, setIsRegionId] = useState<number | null>(null);
-
+  console.log("isRegionId", isRegionId);
   useEffect(() => {
     if (
       regions?.data &&
@@ -36,18 +49,26 @@ const CasherCollection = () => {
       setIsRegionId(regions.data[0].id);
     }
   }, [regions]);
-  const { data: employeeList } = useGetEmployeeListQuery({
-    keyword: debouncedEmployeeSearchText,
-    township_id: isRegionId,
-    per_page: 99999,
-  });
+  const { data: employeeList } = useGetEmployeeListQuery(
+    isRegionId !== null && isRegionId !== undefined
+      ? {
+          keyword: debouncedEmployeeSearchText,
+          township_id: isRegionId,
+          per_page: 99999,
+        }
+      : skipToken
+  );
   console.log("employeeList", employeeList);
 
-  const { data: cashReceiveLists } = useGetCashReceiveListQuery({
-    employee_id: employeeId ? employeeId : undefined,
-    township_id: isRegionId,
-    status: "to_remit",
-  });
+  const { data: cashReceiveLists } = useGetCashReceiveListQuery(
+    isRegionId !== null && isRegionId !== undefined
+      ? {
+          employee_id: employeeId ? employeeId : undefined,
+          township_id: isRegionId,
+          status: "to_remit",
+        }
+      : skipToken
+  );
   console.log("cashReceiveLists", cashReceiveLists);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,6 +103,9 @@ const CasherCollection = () => {
             onChange={(e) => {
               const selectedValue = (e.target as HTMLSelectElement).value;
               setCashtype(selectedValue);
+              navigate(
+                `/cashercollection?status=${selectedValue === "cashreceive" ? "cashreceive" : "cashremitted"}`
+              );
             }}
             value={cashtype}
             name="cash-collection"
@@ -193,43 +217,51 @@ const CasherCollection = () => {
               </tr>
             </thead>
             <tbody>
-              {cashReceiveLists?.data?.map((cashReceiveList, index) => (
-                <tr
-                  key={index}
-                  className="hover:bg-(--sidebar-primary-foreground)"
-                >
-                  <td className="border border-gray-300 p-3">{index + 1}</td>
-                  <td className="border border-gray-300 p-3">
-                    {cashReceiveList?.name}
-                    <div className="text-sm text-gray-500">
-                      {/* {cashReceiveList?.customer_id?.name} */}
-                    </div>
-                  </td>
-                  <td className="border border-gray-300 p-3">
-                    {cashReceiveList?.customer_id?.name}
-                    <div className="text-sm text-gray-500">
-                      {cashReceiveList?.customer_id?.type_id?.name}
-                    </div>
-                  </td>
-                  <td className="border border-gray-300 p-3">
-                    {cashReceiveList?.amount}
-                  </td>
-                  <td className="border border-gray-300 p-3">
-                    {cashReceiveList?.township_id?.name}
-                  </td>
-                  <td className="border border-gray-300 p-3">
-                    {cashReceiveList?.date}
-                  </td>
-                  <td className="border border-gray-300 text-center">
-                    <Link
-                      to={`/cashercollection/casherreceivedetails/${cashReceiveList?.id}`}
-                      className="cursor-pointer text-(--color-info)"
-                    >
-                      detail
-                    </Link>
+              {cashReceiveLists?.data && cashReceiveLists?.data?.length > 0 ? (
+                cashReceiveLists?.data?.map((cashReceiveList, index) => (
+                  <tr
+                    key={index}
+                    className="hover:bg-(--sidebar-primary-foreground)"
+                  >
+                    <td className="border border-gray-300 p-3">{index + 1}</td>
+                    <td className="border border-gray-300 p-3">
+                      {cashReceiveList?.name}
+                      <div className="text-sm text-gray-500">
+                        {/* {cashReceiveList?.customer_id?.name} */}
+                      </div>
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {cashReceiveList?.customer_id?.name}
+                      <div className="text-sm text-gray-500">
+                        {cashReceiveList?.customer_id?.type_id?.name}
+                      </div>
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {cashReceiveList?.amount}
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {cashReceiveList?.township_id?.name}
+                    </td>
+                    <td className="border border-gray-300 p-3">
+                      {cashReceiveList?.date}
+                    </td>
+                    <td className="border border-gray-300 text-center">
+                      <Link
+                        to={`/cashercollection/casherreceivedetails/${cashReceiveList?.id}`}
+                        className="cursor-pointer text-(--color-info)"
+                      >
+                        detail
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={7} className="text-center text-gray-500 p-3">
+                    No data available
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>

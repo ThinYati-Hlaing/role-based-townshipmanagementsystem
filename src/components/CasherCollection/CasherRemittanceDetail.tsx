@@ -1,6 +1,9 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import backarrow from "../../assets/images/icon/backarrow.svg";
-import { useGetCashCollectionRemitDetailListQuery } from "@/services/endpoints/cashcollection.api";
+import {
+  useApproveCashRemittanceMutation,
+  useGetCashCollectionRemitDetailListQuery,
+} from "@/services/endpoints/cashcollection.api";
 import ArrowTopRightIcon from "../../assets/images/icon/arrow-top-right.svg";
 import { useState } from "react";
 
@@ -13,6 +16,11 @@ const CasherRemittanceDetail = () => {
   const [cancel, setCancel] = useState(false);
   const [remarks, setRemarks] = useState("");
   const [reasonSubmit, setReasonSubmit] = useState("");
+  const [status, setStatus] = useState("");
+
+  console.log("status", status);
+
+  const navigate = useNavigate();
 
   console.log("reasonSubmit", reasonSubmit);
 
@@ -22,20 +30,58 @@ const CasherRemittanceDetail = () => {
 
   console.log("remittanceDetails", remittanceDetails);
 
+  const [approveCashRemittance] = useApproveCashRemittanceMutation();
+
   const hanleCancelReason = () => {
     setCancel(true);
   };
 
-  const handleCancelSubmit = () => {
+  const handleCancelSubmit = async () => {
     setReasonSubmit(remarks);
+    const data = {
+      id: casherremittanceId,
+      data: {
+        status: "cancel",
+        approval_reason: reasonSubmit,
+      },
+    };
+    try {
+      await approveCashRemittance(data).unwrap();
+      navigate("/cashercollection?status=remitted");
+    } catch (error) {
+      console.error("Error approving cash remittance:", error);
+      setStatus("error");
+    }
     setCancel(false);
+  };
+
+  const handleApproveCashRemittance = async () => {
+    if (remittanceDetails) {
+      const data = {
+        id: casherremittanceId,
+        data: {
+          status: "confirm",
+          approval_reason: reasonSubmit,
+        },
+      };
+      try {
+        await approveCashRemittance(data).unwrap();
+        navigate("/cashercollection?status=remitted");
+      } catch (error) {
+        console.error("Error approving cash remittance:", error);
+        setStatus("error");
+      }
+    }
   };
 
   return (
     <div>
       <div className="flex flex-col justify-between px-3  py-3">
         <div className="flex">
-          <Link to={`/cashercollection`} className="flex space-x-3">
+          <Link
+            to={`/cashercollection?status=remitted`}
+            className="flex space-x-3"
+          >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span className="font-semibold">Remittance Details</span>
           </Link>
@@ -124,15 +170,18 @@ const CasherRemittanceDetail = () => {
                   Cancel
                 </button>
                 <button
-                  //   onClick={() => handleApproval("approved")}
+                  onClick={handleApproveCashRemittance}
                   className="w-full p-1 cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
                 >
                   Approve
                 </button>
               </div>
+              {cancel && (
+                <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
+              )}
 
               {cancel && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center ">
+                <div className="fixed inset-0 z-40 flex items-center justify-center">
                   <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-lg">
                     <p className="font-semibold mb-2">Cancel Reason</p>
                     <textarea

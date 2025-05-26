@@ -140,11 +140,22 @@ import { revalidate } from "../revalidate";
                      }),
                      invalidatesTags: [revalidate.cash],
                    }),
+                   removeCashRemittance: builder.mutation<CashRemitResType, any>({
+                     query: (data) => ({
+                       url: `/cash/remittance/${data?.id}/cash-receive/${data?.remittance_id}`,
+                       method: "DELETE",
+                       body: data?.data,
+                       headers: {
+                         "access-token": data?.token,
+                       },
+                     }),
+                     invalidatesTags: [revalidate.cash],
+                   }),
      })
  });
  
  export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation,
     useUpdateCashReceiveMutation, useDeleteCashReceiveMutation, useGetCashRemitListQuery,useGetCashCollectionRemitDetailListQuery,
     useCreateCashRemitCollectionMutation,useUpdateCashRemitMutation,useDeleteCashRemitMutation,useGetCashPaymentTypeQuery,
-    useCreateCasheceiptMutation, useApproveCashRemittanceMutation
+    useCreateCasheceiptMutation, useApproveCashRemittanceMutation,useRemoveCashRemittanceMutation
  } = cashCollectionApi;

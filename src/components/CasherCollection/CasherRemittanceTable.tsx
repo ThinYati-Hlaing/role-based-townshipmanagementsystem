@@ -9,31 +9,26 @@ const CasherRemittanceTable = ({
   isRegionId: number;
   employeeId: number;
 }) => {
-  const [remitStatus, setRemitStatus] = useState<"pending" | "confirm" | "all">(
-    "all"
-  );
+  const [remitStatus] = useState<("pending" | "confirm")[]>([
+    "pending",
+    "confirm",
+  ]);
+
+  const [cashtype, setCashtype] = useState("all");
+  console.log("cashtype", cashtype);
+
+  console.log("isRegionId", isRegionId);
 
   const navigate = useNavigate();
 
-  const handlePendingChange = () => {
-    setRemitStatus(remitStatus === "pending" ? "all" : "pending");
-  };
 
-  const handleConfirmChange = () => {
-    setRemitStatus(remitStatus === "confirm" ? "all" : "confirm");
-  };
 
   console.log("remitStatus", remitStatus);
   const { data: casherRemits } = useGetCashRemitListQuery({
     township_id: isRegionId,
-    employee_id: employeeId,
+    employee_id: employeeId ? employeeId : undefined,
     my_remittance: true,
-    status:
-      remitStatus === "all"
-        ? undefined
-        : remitStatus === "confirm"
-          ? "confirm"
-          : undefined,
+    status: cashtype === "all" ? undefined : cashtype,
   });
 
   console.log("casherRemits", casherRemits);
@@ -42,31 +37,26 @@ const CasherRemittanceTable = ({
     <>
       <div className="mx-3 flex flex-col gap-2 rounded-md bg-[#F5F5F5] p-2 shadow-md">
         {/* Header */}
-        <div className="flex items-center justify-between py-2">
-          <div>
-            <div className="flex items-center gap-2">
-              Remittance Status:
-              <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center">
-                  <input
-                    type="checkbox"
-                    className=""
-                    checked={remitStatus === "pending"}
-                    onChange={handlePendingChange}
-                  />
-                  <span>Pending</span>
-                </label>
-
-                <label className="inline-flex cursor-pointer items-center">
-                  <input
-                    type="checkbox"
-                    checked={remitStatus === "confirm"}
-                    onChange={handleConfirmChange}
-                    className="mr-1"
-                  />
-                  <span>Confirmed</span>
-                </label>
-              </div>
+        <div className="flex  items-center py-2">
+          <div className="">
+            <div className="flex w-full   items-center gap-2 flex-nowrap">
+              <p className=" whitespace-nowrap min-w-max">Remittance Status:</p>
+              <div className="w-full">
+                <select
+                  onChange={(e) => {
+                    const selectedValue = (e.target as HTMLSelectElement).value;
+                    setCashtype(selectedValue);
+                  }}
+                  value={cashtype}
+                  name="cash-collection"
+                  className="w-full cursor-pointer rounded-md border border-[#54C38A] px-4  py-2 focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
+                >
+                  <option value="all">All</option>
+                  <option value="draft">Pending</option>
+                  <option value="confirm">Confirmed</option>
+                  <option value="cancel">Cancel</option>
+                </select>
+              </div>{" "}
             </div>
           </div>
         </div>
@@ -113,20 +103,22 @@ const CasherRemittanceTable = ({
                     <td className="border border-gray-300 p-3">
                       {casherRemit?.date}
                     </td>
-                    <td className="flex items-center gap-2 border border-gray-300 p-3">
+                    <td className="flex justify-center items-center gap-2 border border-gray-300 p-3">
                       <span
-                      // className={`h-2 w-2 rounded-full ${
-                      //   pendingreq?.approval_status === "approved"
-                      //     ? "bg-green-500"
-                      //     : pendingreq?.approval_status === "pending"
-                      //       ? "bg-orange-400"
-                      //       : "bg-red-600"
-                      // }`}
+                        className={`h-2 w-2 rounded-full justify-start ${
+                          casherRemit?.state === "confirm"
+                            ? "bg-green-500"
+                            : casherRemit?.state === "draft"
+                              ? "bg-yellow-500"
+                              : "bg-red-600"
+                        }`}
                       ></span>
-                      {remitStatus === "pending" ? (
-                        <span className="text-orange-400">Pending</span>
+                      {casherRemit?.state === "confirm" ? (
+                        <span className="">Confirmed</span>
+                      ) : casherRemit?.state === "draft" ? (
+                        <span className="">Pending</span>
                       ) : (
-                        <span className="text-green-500">Confirmed</span>
+                        <span className="">Cancelled</span>
                       )}
                     </td>
 

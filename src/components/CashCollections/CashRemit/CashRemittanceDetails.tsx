@@ -21,7 +21,7 @@ const CashRemittanceDetails = () => {
 
   console.log("cashremittanceId", cashremittanceId);
 
-  const { data: remittanceDetails } = useGetCashCollectionRemitDetailListQuery({
+  const { data: remittanceDetails,  } = useGetCashCollectionRemitDetailListQuery({
     id: cashremittanceId,
   }) ?? { data: undefined };
 

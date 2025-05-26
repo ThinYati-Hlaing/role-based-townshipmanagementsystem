@@ -12,10 +12,10 @@ import {
   // useApproveCashRemittanceMutation,
   useCreateCasheceiptMutation,
   useCreateCashRemitCollectionMutation,
-  useDeleteCashReceiveMutation,
   useGetCashCollectionRemitDetailListQuery,
   useGetCashPaymentTypeQuery,
   useGetCashReceiveListQuery,
+  useRemoveCashRemittanceMutation,
   useUpdateCashRemitMutation,
 } from "@/services/endpoints/cashcollection.api";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -221,7 +221,8 @@ const CashCreateRemittance = () => {
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
   const [createCashReceipt] = useCreateCasheceiptMutation();
   const [updateCashRemit] = useUpdateCashRemitMutation();
-  const [deleteCashReceive] = useDeleteCashReceiveMutation();
+  // const [deleteCashReceive] = useDeleteCashReceiveMutation();
+  const [removeCashRemittance] = useRemoveCashRemittanceMutation();
   // const [approveCashRemit] = useApproveCashRemittanceMutation();
   const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
 
@@ -284,9 +285,12 @@ const CashCreateRemittance = () => {
   };
   const handleRemove = async (id: number) => {
     try {
-      await deleteCashReceive({ id: id }).unwrap();
+      await removeCashRemittance({
+        id: editId,
+        remittance_id: id,
+      }).unwrap();
       setCheckedRows((prev: number[]) => prev.filter((item) => item !== id));
-      setSelectedOptions((prev) => prev.filter((item) => item.id !== id));
+      // setSelectedOptions((prev) => prev.filter((item) => item.id !== id));
     } catch (error) {
       console.error("Failed to delete cash receive:", error);
     }
