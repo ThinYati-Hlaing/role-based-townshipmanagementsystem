@@ -4,7 +4,7 @@ import {
   useMaintenanceReportMutation,
   useApproveMaintenanceRequestMutation,
   useUpdateMaintenanceReportMutation,
-  useGetMaintenanceRequestListQuery,
+  useGetVehicleDetailQuery,
 } from "@/services/endpoints/vehicles.api";
 import { useNavigate, useParams } from "react-router-dom";
 import localIcon from "../../assets/index";
@@ -48,19 +48,13 @@ export default function MaintenanceRequestDetailPage() {
 
   const { data: maintenanceRequestDetail } =
     useGetMaintenanceRequestDetailQuery(requestId);
-
-  const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
-    params: {
-      per_page: 99999,
-      status: "",
-      vehicle_id: maintenanceRequestDetail?.vehicle?.id,
-    },
-  });
-  const maintenance = maintenanceRequestList?.data[0];
-  console.log(maintenance, "maintenanceRequestList");
+  const vehicleId = maintenanceRequestDetail?.vehicle?.id;
 
   const maintenanceRequestUser =
     user?.id === maintenanceRequestDetail?.created_by?.id;
+
+  const { data: vehicleDetail } = useGetVehicleDetailQuery(vehicleId);
+  console.log(vehicleDetail, "vehicledetailll");
 
   const {
     register,
@@ -209,172 +203,185 @@ export default function MaintenanceRequestDetailPage() {
         />
         <span>Maintenance Detail</span>
       </div>
-      <div className="mb-4 flex flex-row items-center gap-4">
-        {maintenance?.vehicle?.image ? (
-          <img
-            src={maintenance?.vehicle_id.image}
-            alt={maintenance?.vehicle_id.name}
-            className="h-32 w-48 object-cover"
-          />
-        ) : (
-          <img
-            src={localIcon.car}
-            alt="no-image"
-            className="h-32 w-48 object-cover"
-          />
-        )}
-        <div className="grid h-[120px] grid-cols-[200px_10px_auto] gap-x-2 gap-y-1">
-          <span className="font-medium">Type</span>
-          <span>-</span>
-          <span>{maintenance?.vehicle_id?.name}</span>
-          <span className="font-medium">Status</span>
-          <span>-</span>
-          <span>{maintenance?.status}</span>
-          <span className="font-medium">Condition</span>
-          <span>-</span>
-          <span>-</span>
-        </div>
-      </div>
 
       <div className="grid grid-cols-[2fr_1fr] gap-4">
-        {showMaintenanceDetail && (
-          <div>
-            <div className="rounded-lg border border-gray-300 p-4 shadow-md">
-              <div className="flex flex-row items-center justify-between">
-                <span>{maintenanceRequestDetail?.name}</span>
-                {maintenanceRequestDetail?.state === "pending" &&
-                  maintenanceRequestUser && (
-                    <button
-                      className="cursor-pointer rounded-md bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md"
-                      onClick={() => {
-                        setShowMaintenanceDetailUpdateForm(true);
-                        setShowMaintenanceDetail(false);
-                      }}
-                    >
-                      Update
-                    </button>
-                  )}
-              </div>
-              <div className="grid h-[200px] grid-cols-[200px_10px_auto] gap-x-2 gap-y-1">
-                <span className="font-medium">Username</span>
+        <div>
+          <div className="flex flex-row items-center space-x-4 p-4">
+            {vehicleDetail?.image ? (
+              <img src={vehicleDetail?.image} alt="" width={200} height={200} />
+            ) : (
+              <img src={localIcon?.car} alt="" width={200} height={200} />
+            )}
+            <div>
+              <span className="sub-title-3">{vehicleDetail?.model}</span>
+              <div className="grid grid-cols-[100px_10px_auto] gap-x-2 gap-y-1">
+                <span className="font-medium">Type</span>
                 <span>-</span>
-                <span>{maintenanceRequestDetail?.created_by?.name}</span>
-                <span className="font-medium">Reason</span>
-                <span>-</span>
-                <span>{maintenanceRequestDetail?.reason}</span>
-                <span className="font-medium">Date</span>
-                <span>-</span>
-                <span>{maintenanceRequestDetail?.request_date}</span>
-                <span className="font-medium">Estimated Cost</span>
-                <span>-</span>
-                <span>{maintenanceRequestDetail?.estimated_cost} Ks</span>
+                <span>{vehicleDetail?.type?.type_name}</span>
 
-                {maintenanceRequestDetail?.state === "approve" && (
+                <span className="font-medium">Status</span>
+                <span>-</span>
+                <span>
+                  {vehicleDetail?.status === "service in" ? (
+                    <span>Available</span>
+                  ) : (
+                    <span>Unavailable</span>
+                  )}
+                </span>
+
+                <span className="font-medium">Condition</span>
+                <span>-</span>
+                <span>{vehicleDetail?.condition?.condition_name}</span>
+
+                <span className="font-medium">Brand</span>
+                <span>-</span>
+                <span>{vehicleDetail?.model}</span>
+
+                <span className="font-medium">Note</span>
+                <span>-</span>
+                <span>{vehicleDetail?.note}</span>
+              </div>
+            </div>
+          </div>
+          {showMaintenanceDetail && (
+            <div>
+              <div className="rounded-lg border border-gray-300 p-4 shadow-md">
+                <div className="flex flex-row items-center justify-between">
+                  <span>{maintenanceRequestDetail?.name}</span>
+                  {maintenanceRequestDetail?.state === "pending" &&
+                    maintenanceRequestUser && (
+                      <button
+                        className="cursor-pointer rounded-md bg-[color:var(--color-yellow-500)] px-4 py-2 shadow-md"
+                        onClick={() => {
+                          setShowMaintenanceDetailUpdateForm(true);
+                          setShowMaintenanceDetail(false);
+                        }}
+                      >
+                        Update
+                      </button>
+                    )}
+                </div>
+                <div className="grid h-[200px] grid-cols-[200px_10px_auto] gap-x-2 gap-y-1">
+                  <span className="font-medium">Username</span>
+                  <span>-</span>
+                  <span>{maintenanceRequestDetail?.created_by?.name}</span>
+                  <span className="font-medium">Reason</span>
+                  <span>-</span>
+                  <span>{maintenanceRequestDetail?.reason}</span>
+                  <span className="font-medium">Date</span>
+                  <span>-</span>
+                  <span>{maintenanceRequestDetail?.request_date}</span>
+                  <span className="font-medium">Estimated Cost</span>
+                  <span>-</span>
+                  <span>{maintenanceRequestDetail?.estimated_cost} Ks</span>
+
+                  {maintenanceRequestDetail?.state === "approve" && (
+                    <>
+                      <span className="font-medium">Approved By</span>
+                      <span>-</span>
+                      <span>{maintenanceRequestDetail?.approved_by?.name}</span>
+                      <span className="font-medium">Approved Date</span>
+                      <span>-</span>
+                      <span>{maintenanceRequestDetail?.approved_at}</span>
+                    </>
+                  )}
+                </div>
+              </div>
+              {maintenanceRequestDetail?.forward_approval === true && (
+                <div className="mt-4">
+                  <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[color:var(--color-blue-500)] px-4 py-2 text-[color:var(--color-blue-500)] shadow-md">
+                    Forward to Manager
+                    <img src={localIcon?.forward} alt="forwardtomanager" />
+                  </button>
+                </div>
+              )}
+
+              <div className="mt-4 flex w-full flex-row items-center justify-between space-x-4">
+                {maintenanceRequestDetail?.state === "pending" && (
                   <>
-                    <span className="font-medium">Approved By</span>
-                    <span>-</span>
-                    <span>{maintenanceRequestDetail?.approved_by?.name}</span>
-                    <span className="font-medium">Approved Date</span>
-                    <span>-</span>
-                    <span>{maintenanceRequestDetail?.approved_at}</span>
+                    <button
+                      className="w-full cursor-pointer rounded-md border border-[color:var(--color-red-400)] px-4 py-2 text-[color:var(--color-red-400)] shadow-md"
+                      onClick={handleRejectRequest}
+                    >
+                      Reject
+                    </button>
+                    <button
+                      className="w-full cursor-pointer rounded-md border border-[color:var(--color-green-400)] px-4 py-2 text-[color:var(--color-green-400)] shadow-md"
+                      onClick={handleApproveRequest}
+                    >
+                      Approve
+                    </button>
                   </>
                 )}
               </div>
             </div>
-            {maintenanceRequestDetail?.forward_approval === true && (
-              <div className="mt-4">
-                <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[color:var(--color-blue-500)] px-4 py-2 text-[color:var(--color-blue-500)] shadow-md">
-                  Forward to Manager
-                  <img src={localIcon?.forward} alt="forwardtomanager" />
-                </button>
-              </div>
-            )}
+          )}
 
-            <div className="mt-4 flex w-full flex-row items-center justify-between space-x-4">
-              {maintenanceRequestDetail?.state === "pending" && (
-                <>
+          {showMaintenanceDetailUpdateForm && (
+            <div className="rounded-lg border border-gray-300 p-4 shadow-md">
+              <form onSubmit={handleSubmit(handleUpdateMaintenanceRequest)}>
+                <div>
+                  <input
+                    {...register("title", { required: "Title is required" })}
+                    type="text"
+                    className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                    placeholder="Title *"
+                  />
+                  {errors.title && (
+                    <p className="text-sm text-red-500">Title is required</p>
+                  )}
+                </div>
+                <div>
+                  <textarea
+                    {...register("reason")}
+                    name="reason"
+                    className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                    placeholder="Reason"
+                  ></textarea>
+                  {errors.reason && (
+                    <p className="text-sm text-red-500">Reason is required</p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    {...register("request_date", {
+                      required: "Date is required",
+                    })}
+                    type="date"
+                    className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                  />
+                  {errors.request_date && (
+                    <p className="text-sm text-red-500">Date is required</p>
+                  )}
+                </div>
+                <div>
+                  <input
+                    {...register("estimated_cost", {
+                      required: "Estimate cost is required",
+                    })}
+                    type="text"
+                    className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
+                    placeholder="Estimate Cost *"
+                  />
+                </div>
+                <div className="mt-4 flex w-full flex-row items-center justify-between space-x-4">
                   <button
-                    className="w-full cursor-pointer rounded-md border border-[color:var(--color-red-400)] px-4 py-2 text-[color:var(--color-red-400)] shadow-md"
-                    onClick={handleRejectRequest}
+                    className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-400)] px-4 py-2 shadow-md"
+                    onClick={() => {
+                      setShowMaintenanceDetail(true);
+                      setShowMaintenanceDetailUpdateForm(false);
+                    }}
                   >
-                    Reject
+                    Cancel
                   </button>
-                  <button
-                    className="w-full cursor-pointer rounded-md border border-[color:var(--color-green-400)] px-4 py-2 text-[color:var(--color-green-400)] shadow-md"
-                    onClick={handleApproveRequest}
-                  >
-                    Approve
+                  <button className="w-full cursor-pointer rounded-md bg-[color:var(--color-yellow-400)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]">
+                    Update
                   </button>
-                </>
-              )}
+                </div>
+              </form>
             </div>
-          </div>
-        )}
-
-        {showMaintenanceDetailUpdateForm && (
-          <div className="rounded-lg border border-gray-300 p-4 shadow-md">
-            <form onSubmit={handleSubmit(handleUpdateMaintenanceRequest)}>
-              <div>
-                <input
-                  {...register("title", { required: "Title is required" })}
-                  type="text"
-                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
-                  placeholder="Title *"
-                />
-                {errors.title && (
-                  <p className="text-sm text-red-500">Title is required</p>
-                )}
-              </div>
-              <div>
-                <textarea
-                  {...register("reason")}
-                  name="reason"
-                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
-                  placeholder="Reason"
-                ></textarea>
-                {errors.reason && (
-                  <p className="text-sm text-red-500">Reason is required</p>
-                )}
-              </div>
-              <div>
-                <input
-                  {...register("request_date", {
-                    required: "Date is required",
-                  })}
-                  type="date"
-                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
-                />
-                {errors.request_date && (
-                  <p className="text-sm text-red-500">Date is required</p>
-                )}
-              </div>
-              <div>
-                <input
-                  {...register("estimated_cost", {
-                    required: "Estimate cost is required",
-                  })}
-                  type="text"
-                  className="mb-2 w-full rounded-md border border-[color:var(--color-green-400)] px-4 py-2 focus:outline-none"
-                  placeholder="Estimate Cost *"
-                />
-              </div>
-              <div className="mt-4 flex w-full flex-row items-center justify-between space-x-4">
-                <button
-                  className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-400)] px-4 py-2 shadow-md"
-                  onClick={() => {
-                    setShowMaintenanceDetail(true);
-                    setShowMaintenanceDetailUpdateForm(false);
-                  }}
-                >
-                  Cancel
-                </button>
-                <button className="w-full cursor-pointer rounded-md bg-[color:var(--color-yellow-400)] px-4 py-2 shadow-md hover:bg-[color:var(--color-yellow-600)]">
-                  Update
-                </button>
-              </div>
-            </form>
-          </div>
-        )}
+          )}
+        </div>
 
         <div className="custom-scrollbar h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-md">
           {!maintenanceReportFormVisible && (
