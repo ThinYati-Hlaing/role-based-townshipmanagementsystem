@@ -14,13 +14,14 @@ import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 import AddressMap from "../../components/Map/AddressMap";
 import { useLangStore } from "@/hooks/useLangStore";
+import { PhotoUpload } from "@/components";
 
-// import { PhotoUpload } from "@/components";
-
-// interface UploadedPhoto {
-//   file: File;
-//   id: number;
-// }
+type UploadedPhoto = {
+  id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
+};
 
 export default function CreateCustomer() {
   const lang = useLangStore((state) => state.lang);
@@ -28,6 +29,7 @@ export default function CreateCustomer() {
   const location = useLocation();
   const townshipId = location.state?.townshipId;
 
+  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerName, setCustomerName] = useState<string>("");
   const [nrcNumber, setNrcNumber] = useState<string>("");
   const [phone1, setPhone1] = useState<string>("");
@@ -79,7 +81,6 @@ export default function CreateCustomer() {
   };
 
   const { data: nrcTypeList } = useGetNrcTypeQuery({});
-  console.log(nrcTypeList, "nrcTypeList");
   const nrcTypeOptions = useMemo(() => {
     return (
       nrcTypeList?.map((type: { code: string; id: number }) => ({
@@ -110,7 +111,6 @@ export default function CreateCustomer() {
       value: crop.id,
     })) || [];
 
-  const [createCustomer] = useCreateCustomerMutation();
   useEffect(() => {
     if (!nrcListSelected && nrcStateOptions?.length > 0) {
       setNrcListSelected(nrcStateOptions[0]);
@@ -143,6 +143,9 @@ export default function CreateCustomer() {
     nrcTypeSelected,
     nrcTypeOptions,
   ]);
+
+  const [createCustomer] = useCreateCustomerMutation();
+
   const handleCreateCustomer = async () => {
     const newErrors: { [key: string]: string } = {};
 
@@ -182,6 +185,7 @@ export default function CreateCustomer() {
       village_group: town,
       village: province,
       township_id: townshipId,
+      attachment_ids: photos?.map((photo) => photo?.id),
     };
 
     try {
@@ -219,12 +223,54 @@ export default function CreateCustomer() {
       </div>
       <div className="mb-4 flex flex-row items-center space-x-24">
         <span>Profile Picture</span>
-        <div className="flex flex-row items-center">
-          <img src={localIcon.profile} width={60} height={60} />
-          <button className="ml-4 cursor-pointer rounded-md border border-[var(--color-neutral-300)] px-4 py-2 shadow-md">
+        {/* <div className="flex flex-row items-center">
+          {profilePhoto ? (
+            <img
+              src={URL.createObjectURL(profilePhoto)}
+              alt="Profile preview"
+              className="h-20 w-20 rounded-full object-cover"
+            />
+          ) : (
+            <img src={localIcon?.profile} className="h-20 w-20" />
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="hidden"
+            id="profile-upload"
+          />
+          <button
+            type="button"
+            onClick={handleButtonClick}
+            className="ml-4 cursor-pointer rounded-md border border-gray-300 px-4 py-2 shadow-md"
+          >
             Upload Profile Picture
           </button>
-        </div>
+        </div> */}
+        <PhotoUpload
+          photo={photos}
+          setPhoto={setPhotos}
+          onePhoto={true}
+          filename="customer_file"
+          renderTrigger={(onClick) => (
+            <div className="flex flex-row items-center space-x-2">
+              <img
+                src={localIcon?.profile}
+                alt="upload"
+                className="h-20 w-20"
+              />
+              <div
+                onClick={onClick}
+                className="flex cursor-pointer items-center gap-2 rounded border border-blue-500 px-4 py-2 text-blue-500 hover:bg-blue-50"
+              >
+                <span>Upload Profile Picture</span>
+              </div>
+            </div>
+          )}
+          customPreview
+        />
       </div>
       <div className="flex w-full flex-row space-x-24">
         <p>Basic Information</p>

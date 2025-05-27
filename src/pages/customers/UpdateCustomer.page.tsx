@@ -12,24 +12,37 @@ import {
 import { useState } from "react";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
-// import AddressMap from "../../components/Map/AddressMap";
-
-// import { PhotoUpload } from "@/components";
-
-// interface UploadedPhoto {
-//   file: File;
-//   id: number;
-// }
+import { PhotoUpload } from "@/components";
+type typeProps = {
+  id: number;
+  type_name?: string;
+  code?: string;
+  state_code?: string;
+  category_name?: string;
+};
+type UploadedPhoto = {
+  id: string;
+  file_url: string;
+  type: "image" | "file";
+  name?: string;
+  image_url?: string;
+};
 
 export default function UpdateCustomer() {
   const navigate = useNavigate();
   const location = useLocation();
   const customerDetail = location.state?.customerDetail;
+  console.log(customerDetail, "detailll");
+  const [photos, setPhotos] = useState<UploadedPhoto[]>(
+    customerDetail?.attachment_ids || [],
+  );
+  console.log(photos, "photos");
 
   const [customerName, setCustomerName] = useState<string>(
     customerDetail?.name,
   );
   const [nrcNumber, setNrcNumber] = useState<string>(customerDetail?.nrc_no);
+  console.log(nrcNumber, "nrcnumberrr");
   const [phone1, setPhone1] = useState<string>(customerDetail?.phone);
   const [phone2, setPhone2] = useState<string>(customerDetail?.phone_2);
   const [supplierCompanies, setSupplierCompanies] = useState<string>(
@@ -67,8 +80,8 @@ export default function UpdateCustomer() {
   } | null>(
     customerDetail?.state_code
       ? {
-          label: customerDetail?.state_code.name,
-          value: customerDetail?.state_code.id,
+          label: customerDetail?.state_code?.name,
+          value: customerDetail?.state_code?.id,
         }
       : null,
   );
@@ -87,7 +100,7 @@ export default function UpdateCustomer() {
     { label: string; value: number }[]
   >(
     customerDetail?.crops?.length
-      ? customerDetail.crops.map((c: any) => ({
+      ? customerDetail.crops.map((c: { name: string; id: number }) => ({
           label: c.name,
           value: c.id,
         }))
@@ -95,40 +108,41 @@ export default function UpdateCustomer() {
   );
   const [showUpdateSuccessModal, setShowUpdateSuccessModal] = useState(false);
   console.log(showUpdateSuccessModal);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   const { data: customerTypeList } = useGetCustomerTypeListQuery({});
   const customerTypeOptions =
-    customerTypeList?.map((type: any) => ({
+    customerTypeList?.map((type: typeProps) => ({
       label: type.type_name,
       value: type.id,
     })) || [];
-  const handleTypeSelect = (option: any) => {
+  const handleTypeSelect = (option: { label: string; value: number }) => {
     setCustomerTypeSelected(option);
   };
 
   const { data: nrcTypeList } = useGetNrcTypeQuery({});
   console.log(nrcTypeList, "nrcTypeList");
   const nrcTypeOptions =
-    nrcTypeList?.map((type: any) => ({
+    nrcTypeList?.map((type: typeProps) => ({
       label: type.code,
       value: type.id,
     })) || [];
 
-  const handleNrcTypeSelect = (option: any) => {
+  const handleNrcTypeSelect = (option: { label: string; value: number }) => {
     setNrcTypeSelected(option);
   };
 
   const { data: nrcLists } = useGetNrcListsQuery({});
   console.log(nrcLists, "nrcLists");
   const nrcStateOptions =
-    nrcLists?.map((type: any) => ({
+    nrcLists?.map((type: typeProps) => ({
       label: type.state_code,
       value: type.id,
     })) || [];
 
   const { data: cropList } = useGetCropListsQuery({});
   const cropOptions =
-    cropList?.map((crop: any) => ({
+    cropList?.map((crop: typeProps) => ({
       label: crop.category_name,
       value: crop.id,
     })) || [];
@@ -136,6 +150,19 @@ export default function UpdateCustomer() {
   const [updateCustomer] = useUpdateCustomerMutation();
 
   const handleUpdateCustomer = async () => {
+    const newErrors: { [key: string]: string } = {};
+    if (!customerName.trim())
+      newErrors.customerName = "Customer name is required.";
+    if (!customerTypeSelected)
+      newErrors.customerType = "Customer type is required.";
+    if (!nrcListSelected) newErrors.nrcState = "NRC state is required.";
+    if (!nrcTownshipSelected)
+      newErrors.nrcTownship = "Township code is required.";
+    if (!nrcTypeSelected) newErrors.nrcType = "NRC type is required.";
+    if (!phone1.trim()) newErrors.phone1 = "Phone number 1 is required.";
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
     try {
       const response = await updateCustomer({
         id: customerDetail?.id,
@@ -164,6 +191,37 @@ export default function UpdateCustomer() {
       console.error("Error creating plan:", error);
     }
   };
+  const hasChanges = (): boolean => {
+    return (
+      customerName !== customerDetail?.name ||
+      phone1 !== customerDetail?.phone ||
+      phone2 !== customerDetail?.phone_2 ||
+      supplierCompanies !== customerDetail?.suppliers ||
+      acre !== customerDetail?.land_acre ||
+      remark !== customerDetail?.remark ||
+      customerTypeSelected?.value !== customerDetail?.type?.[0]?.id ||
+      nrcTypeSelected?.value !== customerDetail?.nrc_type?.id ||
+      nrcListSelected?.value !== customerDetail?.state_code?.id ||
+      nrcTownshipSelected?.value !== customerDetail?.township_code?.id ||
+      cropSelected
+        .map((c) => c.value)
+        .sort()
+        .toString() !==
+        customerDetail?.crops
+          .map((c: { id: number }) => c.id)
+          .sort()
+          .toString()
+    );
+  };
+
+  const isFormValid =
+    customerName.trim() !== "" &&
+    customerTypeSelected !== null &&
+    nrcListSelected !== null &&
+    nrcTownshipSelected !== null &&
+    nrcTypeSelected !== null &&
+    phone1.trim() !== "";
+  hasChanges();
 
   return (
     <div className="p-4">
@@ -178,15 +236,28 @@ export default function UpdateCustomer() {
       <div className="mb-4 flex flex-row items-center space-x-24">
         <span>Profile Picture</span>
         <div className="flex flex-row items-center">
-          <img src={localIcon.profile} width={60} height={60} />
-          <div className="flex flex-col space-y-2">
-            <button className="ml-4 cursor-pointer rounded-md border border-[var(--color-neutral-300)] px-4 py-2 shadow-md">
-              Upload New Picture
-            </button>
-            <button className="ml-4 cursor-pointer rounded-md border border-[var(--color-neutral-300)] px-4 py-2 shadow-md">
-              Remove Profile Picture
-            </button>
-          </div>
+          <PhotoUpload
+            photo={photos}
+            setPhoto={setPhotos}
+            onePhoto={true}
+            filename="customer_file"
+            renderTrigger={(onClick) => (
+              <div className="flex flex-row items-center space-x-2">
+                <img
+                  src={photos[0]?.image_url}
+                  alt="upload"
+                  className="h-20 w-20"
+                />
+                <div
+                  onClick={onClick}
+                  className="flex cursor-pointer items-center gap-2 rounded border border-blue-500 px-4 py-2 text-blue-500 hover:bg-blue-50"
+                >
+                  <span>Upload Profile Picture</span>
+                </div>
+              </div>
+            )}
+            customPreview
+          />
         </div>
       </div>
       <div className="flex w-full flex-row space-x-24">
@@ -201,6 +272,9 @@ export default function UpdateCustomer() {
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             placeholder="Name *"
           />
+          {errors.customerName && (
+            <p className="text-sm text-red-500">{errors.customerName}</p>
+          )}
           <OneSelect
             placeholder="Customer Type"
             options={customerTypeOptions}
@@ -230,11 +304,15 @@ export default function UpdateCustomer() {
                 options={
                   nrcListSelected
                     ? nrcLists
-                        ?.find((s: any) => s.id === nrcListSelected.value)
-                        ?.township?.map((t: any) => ({
-                          label: t.township_code.trim(),
-                          value: t.id,
-                        })) || []
+                        ?.find(
+                          (s: { id: number }) => s.id === nrcListSelected.value,
+                        )
+                        ?.township?.map(
+                          (t: { id: number; township_code: string }) => ({
+                            label: t.township_code.trim(),
+                            value: t.id,
+                          }),
+                        ) || []
                     : []
                 }
                 selected={nrcTownshipSelected}
@@ -332,72 +410,19 @@ export default function UpdateCustomer() {
               className="h-30 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             ></textarea>
           </div>
-          <div>
-            <button
-              className="w-full cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white"
-              onClick={handleUpdateCustomer}
-            >
-              Save
-            </button>
-          </div>
-        </div>
-      </div>
-      {/* <div className="flex w-full flex-row space-x-34">
-        <span>Address</span>
-        <div className="flex w-full flex-col">
-          <input
-            type="text"
-            value={addressTitle}
-            onChange={(e) => setAddressTitle(e.target.value)}
-            name="address_title"
-            id="address_title"
-            className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Title *"
-          />
-          <input
-            type="text"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            name="address_name"
-            id="address_name"
-            className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Address *"
-          />
-          <div className="mb-2 rounded-md border border-[var(--color-green-400)]">
-            <AddressMap
-              key={`${mapLocation?.lat}-${mapLocation?.lng}`}
-              initialLocation={mapLocation}
-              setMapLocation={(lat: number, lng: number) =>
-                setMapLocation({ lat, lng })
-              }
-            />
-          </div>
-          <input
-            type="text"
-            value={town}
-            onChange={(e) => setTown(e.target.value)}
-            name="town"
-            id="town"
-            className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Town (optional)"
-          />
-          <input
-            type="text"
-            value={province}
-            onChange={(e) => setProvince(e.target.value)}
-            name="province"
-            id="province"
-            className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Province (optional)"
-          />
           <button
-            className="cursor-pointer rounded-md bg-[var(--color-green-400)] px-4 py-2 text-white"
+            className={`rounded-md ${
+              isFormValid && hasChanges()
+                ? "cursor-pointer bg-[var(--color-green-400)]"
+                : "cursor-not-allowed bg-[var(--color-green-300)] opacity-50"
+            } px-4 py-2 text-white`}
             onClick={handleUpdateCustomer}
+            disabled={!isFormValid || !hasChanges()}
           >
             Save
           </button>
         </div>
-      </div> */}
+      </div>
     </div>
   );
 }

@@ -1,8 +1,6 @@
 import React, { useRef, useState, FC } from "react";
 import useAuth from "@/hooks/useAuth";
-// import axios from 'axios';
-// import { toast } from 'react-toastify';
-// import "react-toastify/dist/ReactToastify.css";
+
 import {
   usePhotoUploadMutation,
   useDeleteMediaMutation,
@@ -14,6 +12,7 @@ interface FileItem {
   type: "image" | "file";
   name?: string;
   allowed_types?: string[];
+  isProfilePhoto?: boolean;
 }
 
 interface PhotoUploadProps {
@@ -22,6 +21,8 @@ interface PhotoUploadProps {
   onePhoto?: boolean;
   filename?: string;
   customStyle?: React.CSSProperties;
+  renderTrigger?: (onClick: () => void) => React.ReactNode;
+  customPreview?: boolean;
 }
 
 const PhotoUpload: FC<PhotoUploadProps> = ({
@@ -29,6 +30,8 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   setPhoto,
   onePhoto,
   filename,
+  renderTrigger,
+  customPreview,
 }) => {
   const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
@@ -76,12 +79,12 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       }).unwrap();
 
       const isImage = file.type.startsWith("image/");
-      console.log(isImage, "isssss");
       const newFile: FileItem = {
         file_url: response.media_url,
         id: response.media_id,
         type: isImage ? "image" : "file",
         name: file.name,
+        isProfilePhoto: onePhoto,
       };
 
       setPhoto(onePhoto ? [newFile] : [...(photo || []), newFile]);
@@ -108,30 +111,46 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (
-            <div key={index} className="relative w-[120px]">
-              <button
+            <div
+              key={index}
+              className={`relative ${customPreview ? "h-[100px] w-[100px]" : ""}`}
+            >
+              {/* <button
                 type="button"
                 onClick={() => handleDelete(index, data)}
                 className="absolute -top-2 -right-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-500 text-white"
               >
                 X
+              </button> */}
+              <button
+                type="button"
+                onClick={() => handleDelete(index, data)}
+                className={
+                  data.isProfilePhoto
+                    ? "absolute top-8 left-28 z-10 w-60 transform cursor-pointer rounded border border-gray-300 px-4 py-2 text-gray-600 shadow-md"
+                    : "absolute -top-2 -right-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-500 text-white"
+                }
+              >
+                {data.isProfilePhoto ? "Remove Profile Picture" : "X"}
               </button>
+
               {data.type === "image" ? (
                 <img
                   src={data.file_url}
                   alt="upload"
-                  className="h-[100px] w-full rounded object-cover"
+                  className={`object-cover ${customPreview ? "h-full w-full rounded-full" : "h-[100px] w-full rounded"}`}
                 />
               ) : (
-                <div className="flex h-[100px] w-full flex-col items-center justify-center rounded p-2 text-xs">
+                <div
+                  className={`flex ${customPreview ? "h-full w-full rounded-full" : "h-[100px] w-full rounded"} flex-col items-center justify-center p-2 text-xs`}
+                >
                   <img
                     src={LocalIcon.file}
                     alt="file"
                     className="mb-2"
-                    width={100}
-                    height={100}
+                    width={customPreview ? 40 : 100}
                   />
-                  <p className="truncate text-center">{data.name}</p>
+                  <p className="truncate px-1 text-center">{data.name}</p>
                 </div>
               )}
             </div>
@@ -139,19 +158,38 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
         ) : (
           isOnePhoto ||
           (photo.length === 0 && (
-            <div
-              className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <img
-                src={LocalIcon.uploadFile}
-                alt=""
-                className="h-6 w-6 cursor-pointer"
-              />
-              <button type="button" className="cursor-pointer">
-                File Upload
-              </button>
-            </div>
+            // <div
+            //   className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
+            //   onClick={() => fileInputRef.current?.click()}
+            // >
+            //   <img
+            //     src={LocalIcon.uploadFile}
+            //     alt=""
+            //     className="h-6 w-6 cursor-pointer"
+            //   />
+            //   <button type="button" className="cursor-pointer">
+            //     File Upload
+            //   </button>
+            // </div>
+            <>
+              {renderTrigger ? (
+                renderTrigger(() => fileInputRef.current?.click())
+              ) : (
+                <div
+                  className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <img
+                    src={LocalIcon.uploadFile}
+                    alt=""
+                    className="h-6 w-6 cursor-pointer"
+                  />
+                  <button type="button" className="cursor-pointer">
+                    File Upload
+                  </button>
+                </div>
+              )}
+            </>
           ))
         )
       ) : (
@@ -186,19 +224,23 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
             </div>
           ))}
 
-          <div
-            className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <img
-              src={LocalIcon.uploadFile}
-              alt=""
-              className="h-6 w-6 cursor-pointer"
-            />
-            <button type="button" className="cursor-pointer">
-              File Upload
-            </button>
-          </div>
+          {renderTrigger ? (
+            renderTrigger(() => fileInputRef.current?.click())
+          ) : (
+            <div
+              className="mb-2 flex w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed border-gray-300 p-4"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <img
+                src={LocalIcon.uploadFile}
+                alt=""
+                className="h-6 w-6 cursor-pointer"
+              />
+              <button type="button" className="cursor-pointer">
+                File Upload
+              </button>
+            </div>
+          )}
         </div>
       )}
       <input

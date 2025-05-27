@@ -9,7 +9,14 @@ export const dictionaryApi = baseApi.injectEndpoints({
         method: "GET",
       }),
     }),
+    getPrivacyPolicy: builder.query({
+      query: () => ({
+        url: `/page/privacy_policy`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
-export const { useGetDictioinaryListQuery } = dictionaryApi;
+export const { useGetDictioinaryListQuery, useGetPrivacyPolicyQuery } =
+  dictionaryApi;
