@@ -17,7 +17,7 @@ import { useLangStore } from "@/hooks/useLangStore";
 import { PhotoUpload } from "@/components";
 
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;
