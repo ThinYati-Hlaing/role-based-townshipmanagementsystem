@@ -10,7 +10,7 @@ import {
 import LocalIcon from "@/assets/index";
 interface FileItem {
   file_url: string;
-  id: string;
+  id: string | number;
   type: "image" | "file";
   name?: string;
   allowed_types?: string[];
@@ -18,7 +18,7 @@ interface FileItem {
 
 interface PhotoUploadProps {
   photo: FileItem[];
-  setPhoto: (val: FileItem[]) => void;
+  setPhoto?: (val: FileItem[]) => void;
   onePhoto?: boolean;
   filename?: string;
   customStyle?: React.CSSProperties;
@@ -84,20 +84,25 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
         name: file.name,
       };
 
-      setPhoto(onePhoto ? [newFile] : [...(photo || []), newFile]);
+      if (setPhoto) {
+        setPhoto(onePhoto ? [newFile] : [...(photo || []), newFile]);
+      }
     } catch (err) {
       console.error("Upload failed", err);
     }
   };
 
   const handleDelete = async (index: number, data: FileItem) => {
+    console.log("access_token", access_token);
     try {
       await deleteMedia({
-        id: data.id,
+        id: Number(data.id),
         token: access_token,
       }).unwrap();
       const updatedPhotos = photo.filter((_, i) => i !== index);
-      setPhoto(updatedPhotos);
+      if (setPhoto) {
+        setPhoto(updatedPhotos);
+      }
     } catch (err) {
       console.error("Upload failed", err);
     }

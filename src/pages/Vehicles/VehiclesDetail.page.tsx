@@ -11,7 +11,7 @@ import { useForm } from "react-hook-form";
 import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
 
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;

@@ -44,7 +44,7 @@ const KnowledgeSharingModal = ({
 
   // const [modalOpen, setModalOpen] = useState(false);
   type UploadedPhoto = {
-    id: string;
+    id: string | number;
     file_url: string;
     type: "image" | "file";
     name?: string;

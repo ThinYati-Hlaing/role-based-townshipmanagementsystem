@@ -9,6 +9,22 @@ import { Link, useNavigate } from "react-router-dom";
 import CasherRemittanceTable from "./CasherRemittanceTable";
 import { skipToken } from "@reduxjs/toolkit/query";
 
+const years = Array.from({ length: 6 }, (_, i) => 2020 + i);
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 const CasherCollection = () => {
   const [cashtype, setCashtype] = useState<string>("cashreceive");
   const [searchText, setSearchText] = useState("");
@@ -20,6 +36,22 @@ const CasherCollection = () => {
   const [isEmployeeDropdown, setIsEmployeeDropdown] = useState(false);
   const debouncedRegionSearchText = useDebounce(searchText, 200);
   const debouncedEmployeeSearchText = useDebounce(employeeSearchText, 200);
+  const [isMonthYearDropdownOpen, setIsMonthYearDropdownOpen] = useState(false);
+
+  const currentDate = new Date();
+
+  const defaultValue = `${months[currentDate.getMonth()]}, ${currentDate.getFullYear()}`;
+  const [selected, setSelected] = useState(defaultValue);
+  const [selectedMonth, selectedYear] = selected.split(", ");
+
+  const yearNumber = Number(selectedYear);
+  const monthNumber = months.findIndex((m) => m === selectedMonth) + 1;
+
+  console.log("monthNumber", monthNumber);
+
+  const monthYearOptions = years.flatMap((year) =>
+    months.map((month) => `${month}, ${year}`)
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -66,6 +98,8 @@ const CasherCollection = () => {
           employee_id: employeeId ? employeeId : undefined,
           township_id: isRegionId,
           status: "to_remit",
+          month: monthNumber,
+          year: yearNumber
         }
       : skipToken
   );
@@ -197,6 +231,48 @@ const CasherCollection = () => {
             </div>
           )}
         </div>
+
+        <div className="w-full relative">
+          <div
+            className="w-full cursor-pointer select-none rounded-md border border-[#54C38A] px-4 py-2 flex justify-between items-center"
+            onClick={() => setIsMonthYearDropdownOpen((prev) => !prev)}
+          >
+            <span>{selected}</span>
+            <svg
+              className={`w-4 h-4 ml-2 transition-transform ${isMonthYearDropdownOpen ? "rotate-180" : ""}`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
+          {isMonthYearDropdownOpen && (
+            <ul
+              className="absolute z-10 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-[#54C38A] rounded-md shadow-lg"
+              style={{ minWidth: "100%" }}
+            >
+              {monthYearOptions.map((option, index) => (
+                <li
+                  value={index}
+                  key={option}
+                  className={`px-4 py-2 cursor-pointer hover:bg-green-100 ${selected === option ? "bg-green-50 font-bold" : ""}`}
+                  onClick={() => {
+                    setSelected(option);
+                    setIsMonthYearDropdownOpen(false);
+                  }}
+                >
+                  {option}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       {/* Receive Table */}
@@ -269,7 +345,7 @@ const CasherCollection = () => {
 
       {/* Remittance Table */}
       {cashtype === "cashremitted" && (
-        <CasherRemittanceTable
+        <CasherRemittanceTable month={monthNumber} year={yearNumber}
           isRegionId={isRegionId !== null ? isRegionId : 0}
           employeeId={employeeId !== null ? employeeId : 0}
         />

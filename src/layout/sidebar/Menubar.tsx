@@ -1,6 +1,6 @@
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { menubar } from "../../constants/menubar";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 const Menubar = () => {
   const { data: userProfile } = useGetProfileQuery({});
@@ -30,26 +30,27 @@ const Menubar = () => {
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
 
+  const location = useLocation();
+
   return (
     <div>
-      <div
-        className="overflow-x-auto xl:overflow-x-hidden scrollbar-thin"
-        // style={{
-        //   scrollbarWidth: "thin",
-        //   scrollbarColor: "#c0c5ce #f3f4f6",
-        //   cursor: "pointer",
-        // }}
-      >
+      <div className="overflow-x-auto xl:overflow-x-hidden scrollbar-thin">
         <div className="flex items-center space-x-4 rounded-lg p-2 w-[100px] sm:w-[300px] md:w-[500px] lg:w-[600px] xl:w-[800px] 2xl:w-[1280px]">
           {filteredMenuBarItems.map((item, index) => (
             <div className="flex-shrink-0" key={index}>
               <NavLink
                 to={item.route}
-                className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
-                    isActive ? "bg-green-300 text-white" : "bg-green-50"
-                  }`
-                }
+                className={({ isActive }) => {
+                  const isDefaultActive =
+                    item.label === "Team Tasks" &&
+                    (location.pathname === "/work-item" ||
+                      location.pathname === "");
+                  return `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${
+                    isActive || isDefaultActive
+                      ? "bg-green-300 text-white"
+                      : "bg-green-50"
+                  }`;
+                }}
               >
                 <div className="flex items-center gap-2 whitespace-nowrap">
                   <img src={item.icon} alt={item.label} className="h-5 w-5" />

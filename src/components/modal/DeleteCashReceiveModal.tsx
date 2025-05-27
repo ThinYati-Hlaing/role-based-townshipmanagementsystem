@@ -12,7 +12,7 @@ const DeleteCashReceiveModal = ({
       <div className="fixed inset-0 z-40 flex items-center justify-center">
         <div className="z-40 w-[350px] rounded-lg border-l-4 border-[#E94242] bg-white px-5 py-3 shadow-lg">
           <div className="flex items-center space-x-4">
-            <img src={DeleteAlertIcon} className="h-5 w-5 text-blue-600" />
+            <img src={DeleteAlertIcon} className="h-6 w-6 text-blue-600" />
             <h6 className="font-semibold">Delete Cash Receive</h6>
           </div>
           <p className="text-md mt-2 text-black">

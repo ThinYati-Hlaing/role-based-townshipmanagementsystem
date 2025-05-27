@@ -21,7 +21,7 @@ import { useLangStore } from "@/hooks/useLangStore";
 import useTranslation from "@/hooks/useTranslation";
 
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;

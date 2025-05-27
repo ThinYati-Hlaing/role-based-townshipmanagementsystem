@@ -4,7 +4,7 @@ import PhotoUpload from "../uploadFile/PhotoUpload";
 import { useCreateAnnouncementMutation } from "@/services/endpoints/announcement.api";
 import { useForm } from "react-hook-form";
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;

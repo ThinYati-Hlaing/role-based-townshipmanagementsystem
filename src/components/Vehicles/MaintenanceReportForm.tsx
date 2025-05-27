@@ -17,7 +17,7 @@ type FormValues = {
   report_attachment_ids: string[];
 };
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string; // was likely image_url before
   type: "image" | "file";
   name?: string;

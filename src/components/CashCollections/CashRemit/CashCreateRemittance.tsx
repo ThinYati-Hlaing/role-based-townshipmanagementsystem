@@ -24,7 +24,7 @@ import DeleteIcon from "../../../assets/images/icon/deletecircle.svg";
 import { useForm } from "react-hook-form";
 
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;
@@ -52,105 +52,6 @@ const CashCreateRemittance = () => {
     { label: "Cash Received", path: "/cashcollection" },
     { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
   ];
-
-  // const customersReceive = [
-  //   {
-  //     id: 1,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 2,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 3,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 4,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 5,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 6,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 7,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 8,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 9,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 10,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 11,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  //   {
-  //     id: 12,
-  //     name: "U Win Naing",
-  //     type: "Dealer",
-  //     amount: "50,000,000Ks",
-  //     date: "20.12.2025",
-  //     remark: "kbz pay-500,000 / Cash-500,00",
-  //   },
-  // ];
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
@@ -191,6 +92,7 @@ const CashCreateRemittance = () => {
   const [filteredOptions, setFilteredOptions] = useState<CashReceive[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<CashReceive[]>([]);
 
+  console.log("selectedOptions", selectedOptions);
   // const customerParams = {
   //   page_no: 1,
   //   per_page: 10,
@@ -203,13 +105,18 @@ const CashCreateRemittance = () => {
 
   // console.log(" customerList", customerList);
 
-  const { data: cashReceives } = useGetCashReceiveListQuery(
-    checkInOuttownshipId
-      ? { township_id: checkInOuttownshipId, status: "to_remit" }
-      : skipToken
-  );
+  const { data: cashReceives, refetch: refetchCashReceives } =
+    useGetCashReceiveListQuery(
+      checkInOuttownshipId
+        ? {
+            township_id: checkInOuttownshipId,
+            status: "to_remit",
+          
+          }
+        : skipToken
+    );
 
-  const { data: cashRemit } = useGetCashCollectionRemitDetailListQuery(
+  const { data: cashRemit, refetch } = useGetCashCollectionRemitDetailListQuery(
     { id: editId },
     {
       skip: !editId,
@@ -263,7 +170,8 @@ const CashCreateRemittance = () => {
             image_url: string;
           }[]
         ).map((attachment) => ({
-          id: String(attachment.id),
+          ...attachment,
+          id: Number(attachment.id),
           file_url: attachment.image_url,
           type: attachment.image_url ? "image" : "file",
         }))
@@ -289,8 +197,10 @@ const CashCreateRemittance = () => {
         id: editId,
         remittance_id: id,
       }).unwrap();
+      const refreshed = await refetchCashReceives();
+      setFilteredOptions(refreshed.data?.data || []);
       setCheckedRows((prev: number[]) => prev.filter((item) => item !== id));
-      // setSelectedOptions((prev) => prev.filter((item) => item.id !== id));
+      setSelectedOptions(selectedOptions.filter((item) => item.id !== id));
     } catch (error) {
       console.error("Failed to delete cash receive:", error);
     }
@@ -335,20 +245,38 @@ const CashCreateRemittance = () => {
       console.error("Failed to create cash receipt:", error);
     }
   };
+
+  const handleOpenCustomerModal = () => {
+    setFilteredOptions((prev) => {
+      const prevIds = new Set(prev.map((item) => item.id));
+      return [
+        ...prev,
+        ...selectedOptions.filter((item) => !prevIds.has(item.id)),
+      ];
+    });
+    setCheckedRows(selectedOptions.map((item) => item.id));
+    setCustomerModalVisible(true);
+  };
+
   const onSubmit = async (data: CashRemitType) => {
-    console.log("totalAmount", totalAmount);
+    console.log("totalAmount", data);
     try {
       if (editId) {
+        const validPhotos = photos
+          .filter((photo) => photo.id && photo.file_url)
+          .map((photo) => photo.id as number);
+        console.log("validPhotos", validPhotos);
         await updateCashRemit({
           id: editId,
           data: {
             remark: data.remarks,
             total_amount: totalAmount,
-            attachment_ids: photos.map((photo) => (photo as any).id),
+            attachment_ids: validPhotos,
             cash_receive_ids: checkedRows,
             receipt_ids: paymentMethods.map((item) => item.id),
           },
         }).unwrap();
+        await refetch();
         reset();
         setPhotos([]);
         setSelectedOptions([]);
@@ -387,7 +315,10 @@ const CashCreateRemittance = () => {
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-col justify-between px-3 py-3">
         <div className="flex">
-          <Link to={`/cashcollection`} className="flex space-x-3">
+          <Link
+            to={`/cashcollection?status=remitted`}
+            className="flex space-x-3"
+          >
             <img src={backarrow} className="w-[10px]" alt="arrow" />
             <span className="font-semibold">Create Remittance</span>
           </Link>
@@ -402,7 +333,7 @@ const CashCreateRemittance = () => {
                 <div className="mb-4 max-w-[200px] sm:min-w-[300px] md:min-w-[300px] lg:min-w-[500px] xl:min-w-[600px]">
                   <div className="  max-w-[350px] lg:max-w-full xl:max-w-full">
                     <div
-                      onClick={() => setCustomerModalVisible(true)}
+                      onClick={handleOpenCustomerModal}
                       className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
                     >
                       <div>
@@ -592,7 +523,7 @@ const CashCreateRemittance = () => {
                     placeholder="Search"
                     className="w-full border-gray-300 px-2 py-1.5 text-sm focus:outline-none"
                   />
-                </div>{" "}
+                </div>
                 <button
                   type="button"
                   onClick={() => setCustomerModalVisible(false)}
@@ -603,8 +534,8 @@ const CashCreateRemittance = () => {
               {checkedRows.length > 0 && (
                 <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
                   {checkedRows?.map((id) => {
-                    const user = cashReceives?.data?.find(
-                      (cashreceive) => cashreceive.id === id
+                    const user = filteredOptions?.find(
+                      (filteredOption) => filteredOption.id === id
                     );
                     console.log("checkedRows", checkedRows);
                     console.log("cashReceives", cashReceives);

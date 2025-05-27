@@ -5,9 +5,13 @@ import { useNavigate } from "react-router-dom";
 const CasherRemittanceTable = ({
   isRegionId,
   employeeId,
+  month,
+  year,
 }: {
   isRegionId: number;
   employeeId: number;
+  month: number;
+  year: number;
 }) => {
   const [remitStatus] = useState<("pending" | "confirm")[]>([
     "pending",
@@ -21,14 +25,14 @@ const CasherRemittanceTable = ({
 
   const navigate = useNavigate();
 
-
-
   console.log("remitStatus", remitStatus);
   const { data: casherRemits } = useGetCashRemitListQuery({
     township_id: isRegionId,
     employee_id: employeeId ? employeeId : undefined,
     my_remittance: true,
     status: cashtype === "all" ? undefined : cashtype,
+    month: month,
+    year: year,
   });
 
   console.log("casherRemits", casherRemits);

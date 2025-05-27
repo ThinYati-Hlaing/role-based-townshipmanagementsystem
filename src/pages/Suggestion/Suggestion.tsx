@@ -2,7 +2,7 @@ import { PhotoUpload } from "@/components";
 import { useEffect, useState } from "react";
 import localIcon from "../../assets/index";
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;

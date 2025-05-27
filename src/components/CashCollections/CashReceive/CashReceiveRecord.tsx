@@ -13,8 +13,8 @@ import {
 } from "@/services/endpoints/cashcollection.api";
 import { useForm } from "react-hook-form";
 
-type UploadedPhoto = {
-  id: string;
+type FileItem = {
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;
@@ -50,7 +50,7 @@ const CashReceiveRecord = () => {
     { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
   ];
 
-  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
+  const [photos, setPhotos] = useState<FileItem[]>([]);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [searchParams] = useSearchParams();
   const editId = searchParams.get("id");
@@ -72,12 +72,13 @@ const CashReceiveRecord = () => {
     township_id: checkInOuttownshipId,
   });
 
-  const { data: cashReceive } = useGetCashCollectionReceiveDetailListQuery(
-    { id: editId },
-    {
-      skip: !editId,
-    }
-  );
+  const { data: cashReceive, refetch } =
+    useGetCashCollectionReceiveDetailListQuery(
+      { id: editId },
+      {
+        skip: !editId,
+      }
+    );
 
   useEffect(() => {
     if (editId && cashReceive) {
@@ -93,7 +94,7 @@ const CashReceiveRecord = () => {
             image_url: string;
           }[]
         ).map((attachment) => ({
-          id: String(attachment.id),
+          id: attachment.id,
           file_url: attachment.image_url,
           type: attachment.image_url ? "image" : "file",
         }))
@@ -113,9 +114,10 @@ const CashReceiveRecord = () => {
             customer_id: selectedCustomer,
             amount: formData.amount,
             remark: formData.remarks,
-            attachment_ids: photos.map((photo) => (photo as any).id),
+            attachment_ids: photos.map((photo) => photo.id),
           },
         }).unwrap();
+        await refetch();
         reset({
           customerName: undefined,
           amount: undefined,

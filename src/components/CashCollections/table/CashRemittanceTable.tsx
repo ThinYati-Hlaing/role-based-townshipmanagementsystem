@@ -1,22 +1,52 @@
 import { useEffect, useState } from "react";
-import search from "../../../assets/images/icon/SearchIcon.svg";
 import editIcon from "../../../assets/images/icon/edit.svg";
 import infoIcon from "../../../assets/images/icon/info.svg";
 import deleteIcon from "../../../assets/images/icon/delete.svg";
 import { useNavigate } from "react-router-dom";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import { useGetCashRemitListQuery } from "@/services/endpoints/cashcollection.api";
+import {
+  useDeleteCashRemitMutation,
+  useGetCashRemitListQuery,
+} from "@/services/endpoints/cashcollection.api";
 import { skipToken } from "@reduxjs/toolkit/query";
+import DeleteCashRemitModal from "@/components/modal/DeleteCashRemitModal";
 
 const mockData = Array(10).fill({
   totalAmount: "50,000,000 Ks",
   date: "20.12.2025",
   paymentType: "KBZ Pay, Wave Pay, AYA Pay",
 });
+
+const years = Array.from({ length: 6 }, (_, i) => 2020 + i);
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 const CashRemittanceTable = () => {
   const [status, setStatus] = useState("Submitted");
-  const [searchText, setSearchText] = useState("");
-  const [date, setDate] = useState<string>("");
+  const [searchText] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const currentDate = new Date();
+
+  const [year, setYear] = useState(currentDate.getFullYear());
+  const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
+
+  console.log("year", year);
+  console.log("month", month);
+
   const navigate = useNavigate();
 
   const { checkInOuttownshipId } = useTownshipStore();
@@ -29,13 +59,19 @@ const CashRemittanceTable = () => {
             township_id: checkInOuttownshipId,
             my_remittance: true,
             status: "confirm",
+            year: year,
+            month: month,
           }
         : {
             township_id: checkInOuttownshipId,
             my_remittance: true,
+            year: year,
+            month: month,
           };
 
   const { data: cashRemits, refetch } = useGetCashRemitListQuery(queryParams);
+
+  const [deleteCashRemit] = useDeleteCashRemitMutation();
 
   console.log("cashRemit", cashRemits);
 
@@ -45,12 +81,24 @@ const CashRemittanceTable = () => {
     idx.toString().includes(searchTerm)
   );
 
+  const handleDelete = async () => {
+    if (selectedId) {
+      await deleteCashRemit({ id: selectedId }).unwrap();
+      refetch();
+      setModalOpen(false);
+      setSelectedId(null);
+    }
+  };
   useEffect(() => {
     refetch();
   }, []);
 
   return (
     <div className="flex w-full flex-col ">
+      {modalOpen && (
+        <div className="fixed inset-0 z-30 flex items-center justify-between bg-black opacity-60"></div>
+      )}
+
       <div className="mx-2 bg-[#F5F5F5] rounded-md">
         <div className="bg-yellow-50 px-3 mb-3">
           <div className="flex justify-between items-center gap-4 py-2 mb-2">
@@ -71,27 +119,33 @@ const CashRemittanceTable = () => {
 
             <div className="flex space-x-2">
               <div>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  name="date"
-                  id="date"
-                  placeholder="Start Date(Optional)"
-                  className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none cursor-pi"
-                />
-              </div>
+                <select
+                  name="year"
+                  id=" year"
+                  onChange={(e) => setYear(Number(e.target.value))}
+                  value={year}
+                  className="mr-2 rounded-md border border-green-300 px-4 py-1 focus:outline-none focus:ring-0 focus:ring-green-300"
+                >
+                  {years.map((year) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
 
-              <div className="mr-2 flex items-center rounded-md border-2 border-[#DDA718] bg-white">
-                <img src={search} alt="Search" className="ml-3 h-4 w-4" />
-
-                <input
-                  type="text"
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Search"
-                  className="w-48 border-gray-300 px-2 py-1.5 text-sm focus:outline-none"
-                />
+                <select
+                  name="month"
+                  id="month"
+                  value={month}
+                  onChange={(e) => setMonth(Number(e.target.value))}
+                  className="mr-2 rounded-md border border-green-300 px-4 py-1 focus:outline-none focus:ring-0 focus:ring-green-300"
+                >
+                  {months.map((month, index) => (
+                    <option key={index} value={index + 1}>
+                      {month}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>
@@ -153,6 +207,10 @@ const CashRemittanceTable = () => {
                             className="cursor-pointer"
                           />
                           <img
+                            onClick={() => {
+                              setSelectedId(cashRemit?.id);
+                              setModalOpen(true);
+                            }}
                             src={deleteIcon}
                             alt="delete"
                             className="cursor-pointer"
@@ -230,6 +288,15 @@ const CashRemittanceTable = () => {
           )}
         </div>
       </div>
+      {modalOpen && (
+        <DeleteCashRemitModal
+          onClose={() => {
+            setModalOpen(false);
+            setSelectedId(null);
+          }}
+          handledelete={handleDelete}
+        />
+      )}
     </div>
   );
 };

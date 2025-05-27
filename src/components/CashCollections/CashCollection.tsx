@@ -7,20 +7,18 @@ const CashCollection = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const urlStatus = searchParams.get("status");
-  const [cashtype, setCashtype] = useState<string>(
-    urlStatus === "remitted" ? "cashremitted" : "cashreceive"
-  );
+  const [cashtype, setCashtype] = useState<string>("cashreceive");
+
+  console.log("cashtype", cashtype);
 
   useEffect(() => {
     if (urlStatus === "remitted") {
       setCashtype("cashremitted");
     } else {
       setCashtype("cashreceive");
-    }
-    if (!urlStatus) {
       navigate("/cashcollection?status=receive", { replace: true });
     }
-  }, [urlStatus, navigate]);
+  }, [urlStatus]);
 
   return (
     <div className="flex flex-col justify-center">

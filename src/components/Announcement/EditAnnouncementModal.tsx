@@ -4,7 +4,7 @@ import PhotoUpload from "../uploadFile/PhotoUpload";
 import { useUpdateAnnouncementMutation } from "@/services/endpoints/announcement.api";
 
 type UploadedPhoto = {
-  id: string;
+  id: string | number;
   file_url: string;
   type: "image" | "file";
   name?: string;
