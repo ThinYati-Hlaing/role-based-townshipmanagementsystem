@@ -167,7 +167,11 @@ const EmployeeProfile = () => {
               <span className="text-md text-[#00763A]">Customers</span>
             </button>
             <button
-              onClick={() => navigate(`/checkinout?employeeId=${employeeId}`)}
+              onClick={() =>
+                navigate(
+                  `/checkinout?employeeId=${employeeId}&region=${regionParam}`
+                )
+              }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={checkdone} alt="checkdone" />

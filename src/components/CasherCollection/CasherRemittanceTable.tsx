@@ -1,6 +1,7 @@
 import { useGetCashRemitListQuery } from "@/services/endpoints/cashcollection.api";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Pagination from "../Pagination/Pagination";
 
 const CasherRemittanceTable = ({
   isRegionId,
@@ -19,14 +20,15 @@ const CasherRemittanceTable = ({
   ]);
 
   const [cashtype, setCashtype] = useState("all");
-  console.log("cashtype", cashtype);
-
-  console.log("isRegionId", isRegionId);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(10);
 
   const navigate = useNavigate();
 
   console.log("remitStatus", remitStatus);
   const { data: casherRemits } = useGetCashRemitListQuery({
+    page_no: currentPage,
+    per_page: perPage,
     township_id: isRegionId,
     employee_id: employeeId ? employeeId : undefined,
     my_remittance: true,
@@ -90,7 +92,9 @@ const CasherRemittanceTable = ({
                     key={index}
                     className="hover:bg-(--sidebar-primary-foreground)"
                   >
-                    <td className="border border-gray-300 p-3">{index + 1}</td>
+                    <td className="border border-gray-300 p-3">
+                      {(currentPage - 1) * perPage + index + 1}
+                    </td>
                     <td className="border border-gray-300 p-3">
                       {casherRemit?.name}
                       <div className="text-gray-500">
@@ -152,6 +156,19 @@ const CasherRemittanceTable = ({
               )}
             </tbody>
           </table>
+          {(casherRemits?.total_page ?? 0) > 0 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={casherRemits?.total_page ?? 0}
+              perPage={perPage}
+              totalItems={casherRemits?.total_items ?? 0}
+              onPageChange={(page) => setCurrentPage(page)}
+              onPerPageChange={(perPage) => {
+                setPerPage(perPage);
+                setCurrentPage(1);
+              }}
+            />
+          )}
         </div>
       </div>
     </>

@@ -6,6 +6,7 @@ import { useCheckInOutHistoryModal } from "@/store/useCheckInOutHistory";
 import { useGetCheckInOutApprovalDetailQuery } from "@/services/endpoints/checkInOutApproval.api";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useSearchParams } from "react-router-dom";
+import Pagination from "../Pagination/Pagination";
 
 const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
 const months = [
@@ -32,7 +33,13 @@ const CheckInOutHistory = () => {
   console.log("employeeId", employeeId);
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(5);
+  const regionId = searchParams.get("region");
+  const townshipId = regionId ? Number(regionId) : checkInOuttownshipId;
 
+  console.log("regionId", regionId);
+  console.log("townshipId", townshipId);
   const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
   console.log("month", month);
@@ -44,7 +51,9 @@ const CheckInOutHistory = () => {
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {
-      township_id: checkInOuttownshipId,
+      page_no: currentPage,
+      per_page: perPage,
+      township_id: townshipId,
       my_attendance: true,
       employee_id: employeeId || userProfile?.id,
       month: month,
@@ -146,7 +155,9 @@ const CheckInOutHistory = () => {
                   key={index}
                   className="hover:bg-(--sidebar-primary-foreground)"
                 >
-                  <td className="border border-gray-300 p-3">{index + 1}</td>
+                  <td className="border border-gray-300 p-3">
+                    {(currentPage - 1) * perPage + index + 1}
+                  </td>
                   <td className="border border-gray-300 p-3">
                     {pendingreq?.customer?.name}
                     <div className="text-gray-500">
@@ -205,6 +216,20 @@ const CheckInOutHistory = () => {
             )}
           </tbody>
         </table>
+
+        {(approvals?.total_pages ?? 0) > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={approvals?.total_pages ?? 0}
+            perPage={perPage}
+            totalItems={approvals?.total_items ?? 0}
+            onPageChange={(page) => setCurrentPage(page)}
+            onPerPageChange={(perPage) => {
+              setPerPage(perPage);
+              setCurrentPage(1);
+            }}
+          />
+        )}
       </div>
       {checkInOutData && (
         <CheckInOutHistoryModal checkInOutData={checkInOutData} />

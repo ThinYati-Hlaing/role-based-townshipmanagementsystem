@@ -26,7 +26,7 @@ type KnowledgeListsType = {
 type KnowledgeListsResType = {
     current_page: number;
     per_page: number;
-    total_pages: number;
+    total_page: number;
     total_items: number;
     data : KnowledgeListsType[]
  }

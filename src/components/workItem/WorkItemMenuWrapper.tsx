@@ -1,11 +1,12 @@
 import Menubar from "@/layout/sidebar/Menubar";
 import search from "../../assets/images/icon/search.svg";
 import dropdownIcon from "../../assets/images/icon/headerdropdown.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { useLangStore } from "@/hooks/useLangStore";
+import { useSearchParams } from "react-router-dom";
 
 const WorkItemMenuWrapper = ({
   children,
@@ -23,6 +24,8 @@ const WorkItemMenuWrapper = ({
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const regionId = searchParams.get("region");
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -30,6 +33,20 @@ const WorkItemMenuWrapper = ({
   };
   const { setCheckInOutTownshipId, setSelectedRegion, selectedRegion } =
     useTownshipStore();
+
+  useEffect(() => {
+    if (regionId && regions?.data) {
+      const selectedRegionData = regions.data.find(
+        (region) => region.id === Number(regionId)
+      );
+      if (selectedRegionData) {
+        setSelectedRegion(
+          `${selectedRegionData.state.state}, ${selectedRegionData.township}`
+        );
+        setCheckInOutTownshipId(selectedRegionData.id);
+      }
+    }
+  }, [regionId, regions, setSelectedRegion, setCheckInOutTownshipId]);
 
   const handleRegionSelect = (region: string, id: number) => {
     setSelectedRegion(region); // Update the selected region
@@ -78,7 +95,7 @@ const WorkItemMenuWrapper = ({
                       onClick={() =>
                         handleRegionSelect(
                           `${region?.state?.state}, ${region.township}`,
-                          region.id,
+                          region.id
                         )
                       }
                       className="cursor-pointer px-4 py-2 hover:bg-gray-100"

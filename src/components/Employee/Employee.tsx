@@ -15,7 +15,7 @@ const Employee = () => {
   const lang = useLangStore((state) => state.lang);
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState<"In Service" | "Resigned">(
-    "In Service",
+    "In Service"
   );
 
   const { setActiveAccordionId, activeAccordionId, clearActiveAccordionId } =
@@ -47,7 +47,7 @@ const Employee = () => {
           phone: string;
         }[];
       }[],
-      item,
+      item
     ) => {
       const existingTownship = acc.find((t) => t.id === item.township.id) as
         | {
@@ -87,7 +87,7 @@ const Employee = () => {
       }
       return acc;
     },
-    [],
+    []
   );
 
   const handleSearchEmployee = (e: React.ChangeEvent<HTMLInputElement>) => {

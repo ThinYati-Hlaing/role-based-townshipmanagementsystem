@@ -8,6 +8,7 @@ import { useGetCashReceiveListQuery } from "@/services/endpoints/cashcollection.
 import { Link, useNavigate } from "react-router-dom";
 import CasherRemittanceTable from "./CasherRemittanceTable";
 import { skipToken } from "@reduxjs/toolkit/query";
+import Pagination from "../Pagination/Pagination";
 
 const years = Array.from({ length: 6 }, (_, i) => 2020 + i);
 const months = [
@@ -37,6 +38,8 @@ const CasherCollection = () => {
   const debouncedRegionSearchText = useDebounce(searchText, 200);
   const debouncedEmployeeSearchText = useDebounce(employeeSearchText, 200);
   const [isMonthYearDropdownOpen, setIsMonthYearDropdownOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(5);
 
   const currentDate = new Date();
 
@@ -86,7 +89,6 @@ const CasherCollection = () => {
       ? {
           keyword: debouncedEmployeeSearchText,
           township_id: isRegionId,
-          per_page: 99999,
         }
       : skipToken
   );
@@ -95,11 +97,13 @@ const CasherCollection = () => {
   const { data: cashReceiveLists } = useGetCashReceiveListQuery(
     isRegionId !== null && isRegionId !== undefined
       ? {
+          page_no: currentPage,
+          per_page: perPage,
           employee_id: employeeId ? employeeId : undefined,
           township_id: isRegionId,
           status: "to_remit",
           month: monthNumber,
-          year: yearNumber
+          year: yearNumber,
         }
       : skipToken
   );
@@ -299,7 +303,9 @@ const CasherCollection = () => {
                     key={index}
                     className="hover:bg-(--sidebar-primary-foreground)"
                   >
-                    <td className="border border-gray-300 p-3">{index + 1}</td>
+                    <td className="border border-gray-300 p-3">
+                      {(currentPage - 1) * perPage + index + 1}
+                    </td>
                     <td className="border border-gray-300 p-3">
                       {cashReceiveList?.name}
                       <div className="text-sm text-gray-500">
@@ -340,12 +346,28 @@ const CasherCollection = () => {
               )}
             </tbody>
           </table>
+          {/* Pagination */}
+          {(cashReceiveLists?.total_page ?? 0) > 0 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={cashReceiveLists?.total_page ?? 0}
+              perPage={perPage}
+              totalItems={cashReceiveLists?.total_items ?? 0}
+              onPageChange={(page) => setCurrentPage(page)}
+              onPerPageChange={(perPage) => {
+                setPerPage(perPage);
+                setCurrentPage(1);
+              }}
+            />
+          )}
         </div>
       )}
 
       {/* Remittance Table */}
       {cashtype === "cashremitted" && (
-        <CasherRemittanceTable month={monthNumber} year={yearNumber}
+        <CasherRemittanceTable
+          month={monthNumber}
+          year={yearNumber}
           isRegionId={isRegionId !== null ? isRegionId : 0}
           employeeId={employeeId !== null ? employeeId : 0}
         />

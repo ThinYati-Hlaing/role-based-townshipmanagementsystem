@@ -10,6 +10,7 @@ import {
 } from "@/services/endpoints/cashcollection.api";
 import { skipToken } from "@reduxjs/toolkit/query";
 import DeleteCashRemitModal from "@/components/modal/DeleteCashRemitModal";
+import Pagination from "@/components/Pagination/Pagination";
 
 const mockData = Array(10).fill({
   totalAmount: "50,000,000 Ks",
@@ -38,6 +39,8 @@ const CashRemittanceTable = () => {
   const [searchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(5);
 
   const currentDate = new Date();
 
@@ -56,6 +59,8 @@ const CashRemittanceTable = () => {
       ? skipToken
       : status === "Confirmed"
         ? {
+            page_no: currentPage,
+            per_page: perPage,
             township_id: checkInOuttownshipId,
             my_remittance: true,
             status: "confirm",
@@ -63,6 +68,8 @@ const CashRemittanceTable = () => {
             month: month,
           }
         : {
+            page_no: currentPage,
+            per_page: perPage,
             township_id: checkInOuttownshipId,
             my_remittance: true,
             year: year,
@@ -71,9 +78,16 @@ const CashRemittanceTable = () => {
 
   const { data: cashRemits, refetch } = useGetCashRemitListQuery(queryParams);
 
-  const [deleteCashRemit] = useDeleteCashRemitMutation();
+  const cashRemitsData = {
+    ...cashRemits,
+    data: cashRemits?.data?.filter(
+      (item) => item.state === "confirm" || item.state === "draft"
+    ),
+  };
 
-  console.log("cashRemit", cashRemits);
+  console.log("cashRemitsData", cashRemitsData);
+
+  const [deleteCashRemit] = useDeleteCashRemitMutation();
 
   const searchTerm = searchText.toLowerCase();
 
@@ -170,10 +184,10 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {cashRemits?.data?.map((cashRemit, index) => (
+                  {cashRemitsData?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
-                        {index + 1}
+                        {(currentPage - 1) * perPage + index + 1}
                       </td>
                       <td className="border border-gray-300 p-3">
                         {cashRemit?.total_amount}
@@ -186,16 +200,19 @@ const CashRemittanceTable = () => {
                       </td>
                       <td className="border border-gray-300 text-center">
                         <div className="flex items-center justify-center space-x-2">
-                          <img
-                            src={editIcon}
-                            alt="edit"
-                            onClick={() =>
-                              navigate(
-                                `/work-item/cashremittance?status=remitted&id=${cashRemit?.id}`
-                              )
-                            }
-                            className="cursor-pointer"
-                          />
+                          {cashRemit?.state !== "confirm" && (
+                            <img
+                              src={editIcon}
+                              alt="edit"
+                              onClick={() =>
+                                navigate(
+                                  `/work-item/cashremittance?status=remitted&id=${cashRemit?.id}`
+                                )
+                              }
+                              className="cursor-pointer"
+                            />
+                          )}
+
                           <img
                             onClick={() =>
                               navigate(
@@ -206,15 +223,17 @@ const CashRemittanceTable = () => {
                             alt="info"
                             className="cursor-pointer"
                           />
-                          <img
-                            onClick={() => {
-                              setSelectedId(cashRemit?.id);
-                              setModalOpen(true);
-                            }}
-                            src={deleteIcon}
-                            alt="delete"
-                            className="cursor-pointer"
-                          />
+                          {cashRemit?.state !== "confirm" && (
+                            <img
+                              onClick={() => {
+                                setSelectedId(cashRemit?.id);
+                                setModalOpen(true);
+                              }}
+                              src={deleteIcon}
+                              alt="delete"
+                              className="cursor-pointer"
+                            />
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -245,10 +264,10 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {cashRemits?.data?.map((cashRemit, index) => (
+                  {cashRemitsData?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
-                        {index + 1}
+                        {(currentPage - 1) * perPage + index + 1}
                       </td>
                       <td className="border border-gray-300 p-3">
                         {cashRemit?.total_amount}
@@ -288,6 +307,19 @@ const CashRemittanceTable = () => {
           )}
         </div>
       </div>
+      {(cashRemitsData?.total_page ?? 0) > 0 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={cashRemitsData?.total_page ?? 0}
+          perPage={perPage}
+          totalItems={cashRemitsData?.total_items ?? 0}
+          onPageChange={(page) => setCurrentPage(page)}
+          onPerPageChange={(perPage) => {
+            setPerPage(perPage);
+            setCurrentPage(1);
+          }}
+        />
+      )}
       {modalOpen && (
         <DeleteCashRemitModal
           onClose={() => {

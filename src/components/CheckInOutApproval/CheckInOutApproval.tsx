@@ -2,15 +2,20 @@ import { useGetCheckInOutApprovalQuery } from "@/services/endpoints/checkInOutAp
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import Pagination from "../Pagination/Pagination";
 
 const CheckInOutApproval = () => {
   const { checkInOuttownshipId } = useTownshipStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const statusParam = searchParams.get("status") || "pending";
   const [status, setStatus] = useState(statusParam);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(5);
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {
+      page_no: currentPage,
+      per_page: perPage,
       township_id: checkInOuttownshipId,
       approval_status: status,
       with_approval: true,
@@ -19,6 +24,7 @@ const CheckInOutApproval = () => {
       skip: !checkInOuttownshipId,
     }
   );
+  console.log("approvals", approvals);
   const statusMapping = {
     "Pending Requests": "pending",
     Approved: "approved",
@@ -63,7 +69,7 @@ const CheckInOutApproval = () => {
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto" >
+        <div className="overflow-x-auto py-3">
           <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
             <thead>
               <tr className="bg-[#FBE9B8] text-left">
@@ -83,7 +89,9 @@ const CheckInOutApproval = () => {
                   key={index}
                   className="hover:bg-(--sidebar-primary-foreground)"
                 >
-                  <td className="border border-gray-300 p-3">{index + 1}</td>
+                  <td className="border border-gray-300 p-3">
+                    {(currentPage - 1) * perPage + index + 1}
+                  </td>
                   <td className="border border-gray-300 p-3">
                     {pendingreq?.employee?.name}
                     <div className="text-sm text-gray-500">
@@ -113,6 +121,20 @@ const CheckInOutApproval = () => {
               ))}
             </tbody>
           </table>
+          {/* Pagination */}
+          {(approvals?.total_pages ?? 0) > 0 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={approvals?.total_pages ?? 0}
+              perPage={perPage}
+              totalItems={approvals?.total_items ?? 0}
+              onPageChange={(page) => setCurrentPage(page)}
+              onPerPageChange={(perPage) => {
+                setPerPage(perPage);
+                setCurrentPage(1);
+              }}
+            />
+          )}
         </div>
       </div>
     </div>
