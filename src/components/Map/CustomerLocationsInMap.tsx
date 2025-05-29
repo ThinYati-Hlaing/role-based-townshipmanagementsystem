@@ -1,14 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import localIcon from "../../assets/index";
 const mapContainerStyle = {
   width: "100%",
   height: "100%",
-};
-
-const defaultCenter = {
-  lat: 16.8409,
-  lng: 96.1735,
 };
 
 interface CustomerLocation {
@@ -45,26 +40,58 @@ const CustomerLocationsInMap: React.FC<MapComponentProps> = ({
   selectedCustomer,
   setSelectedCustomer,
 }) => {
+  const [mapRef, setMapRef] = useState<google.maps.Map | null>(null);
+
+  const defaultCenter = customerLocations?.length
+    ? {
+        lat: customerLocations[0].latitude,
+        lng: customerLocations[0].longitude,
+      }
+    : { lat: 16.8409, lng: 96.1735 };
+
+  const onMapLoad = (map: google.maps.Map) => {
+    setMapRef(map);
+
+    // Fit bounds to all markers
+    if (customerLocations?.length) {
+      const bounds = new window.google.maps.LatLngBounds();
+      customerLocations.forEach((loc) => {
+        bounds.extend({ lat: loc.latitude, lng: loc.longitude });
+      });
+      map.fitBounds(bounds);
+    }
+  };
+
   return (
     <LoadScript googleMapsApiKey={googleMapsApiKey}>
       <GoogleMap
         mapContainerStyle={mapContainerStyle}
-        zoom={10}
+        zoom={15}
+        onLoad={onMapLoad}
         center={defaultCenter}
       >
-        {customerLocations?.map((customer) => (
-          <Marker
-            key={customer.id}
-            position={{ lat: customer.latitude, lng: customer.longitude }}
-            onClick={() => handleMarkerClick(customer)}
-            icon={{
-              url: localIcon.customMarker,
-            }}
-          />
-        ))}
+        {mapRef &&
+          customerLocations?.map((customer) => (
+            <Marker
+              key={customer.id}
+              position={{ lat: customer.latitude, lng: customer.longitude }}
+              onClick={() => handleMarkerClick(customer)}
+              icon={{
+                url: localIcon.customMarker,
+                labelOrigin: new google.maps.Point(0, -30), // Use google.maps.Point, not window.google
+                scaledSize: new google.maps.Size(30, 30),
+              }}
+              label={{
+                text: `${customer.customer.name} (${customer.customer.type.type_name})`,
+                color: "#000",
+                fontSize: "14px",
+                fontWeight: "bold",
+              }}
+            />
+          ))}
 
         {selectedCustomer && (
-          <div className="absolute top-10 right-4 z-10 w-60 space-y-2 rounded-lg bg-white p-4 shadow-lg">
+          <div className="absolute top-10 right-4 z-10 w-60 space-y-4 rounded-lg bg-white p-4 shadow-lg">
             <div className="flex flex-row items-center justify-between">
               <div className="flex flex-row items-center gap-2">
                 <img

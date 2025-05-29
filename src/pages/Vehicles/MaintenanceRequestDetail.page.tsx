@@ -112,7 +112,7 @@ export default function MaintenanceRequestDetailPage() {
   const [updateMaintenanceReport] = useUpdateMaintenanceReportMutation();
 
   const handleReportSubmit = async (formData: {
-    actual_cost: string;
+    actual_cost: number;
     location: string;
     report_date: string;
     remark: string;
@@ -120,7 +120,7 @@ export default function MaintenanceRequestDetailPage() {
   }) => {
     try {
       const data = {
-        total_cost: Number(formData.actual_cost),
+        actual_cost: Number(formData.actual_cost),
         location: formData.location,
         date: formData.report_date,
         remark: formData.remark,

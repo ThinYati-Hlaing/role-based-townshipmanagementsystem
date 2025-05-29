@@ -21,7 +21,7 @@ const TeamTask: FC = () => {
   const location = useLocation();
   const lang = useLangStore((state) => state.lang);
   const { t } = useTranslation();
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { checkInOuttownshipId, selectedRegion } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
     location.state?.showSuccess || false,
   );
@@ -37,9 +37,6 @@ const TeamTask: FC = () => {
 
   // const [originTaskId, setOriginTaskId] = useState<number | null>(null);
   const debouncedSearchText = useDebounce(searchKeyword, 300);
-  // const { data: regions } = useGetTownshipsQuery({
-  //   keyword: debouncedSearchText,
-  // });
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
@@ -137,8 +134,7 @@ const TeamTask: FC = () => {
                   navigate("/create", {
                     state: {
                       townshipId: checkInOuttownshipId,
-                      // address: selectedAddress,
-                      // state: selectedState,
+                      selectedRegion: selectedRegion,
                     },
                   });
                 }}

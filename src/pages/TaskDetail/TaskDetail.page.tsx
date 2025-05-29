@@ -11,13 +11,8 @@ const TaskDetail = () => {
   console.log(townshipId, "lll");
   const { taskId } = useParams();
   const id = Number(taskId);
-  console.log(id, "kkkk");
 
   const { data: taskDetail } = useGetTaskDetailQuery({ id });
-
-  // if (!task) {
-  //   return <p className="text-red-500">Task data not found!</p>;
-  // }
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },

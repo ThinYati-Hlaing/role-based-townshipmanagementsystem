@@ -269,7 +269,6 @@ export default function CreateCustomer() {
               </div>
             </div>
           )}
-          customPreview
         />
       </div>
       <div className="flex w-full flex-row space-x-24">

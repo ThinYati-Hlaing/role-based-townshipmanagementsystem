@@ -52,10 +52,11 @@ const Announcement = () => {
   const { data: announcementList } =
     useGetAnnouncementListQuery(announcementParams);
 
-  const { data: announcementDetail } = useGetAnnouncementDetailQuery({
-    id: selectedAnnouncementId,
-  });
-  console.log(announcementDetail, "annDetail");
+  const { data: announcementDetail } = useGetAnnouncementDetailQuery(
+    selectedAnnouncementId !== skipToken
+      ? { id: selectedAnnouncementId }
+      : skipToken,
+  );
 
   const [deleteAnnouncement] = useDeleteAnnouncementMutation();
 
@@ -229,17 +230,19 @@ const Announcement = () => {
                                 }}
                               />
                             )}
-                          <img
-                            src={localIcon?.customerAddressDelete}
-                            alt="delete"
-                            width={20}
-                            height={20}
-                            className="cursor-pointer"
-                            onClick={() => {
-                              setSelectedAnnouncementId(announcement?.id);
-                              setAnnouncementDeleteModal(true);
-                            }}
-                          />
+                          {announcement?.status !== "approve" && (
+                            <img
+                              src={localIcon?.customerAddressDelete}
+                              alt="delete"
+                              width={20}
+                              height={20}
+                              className="cursor-pointer"
+                              onClick={() => {
+                                setSelectedAnnouncementId(announcement?.id);
+                                setAnnouncementDeleteModal(true);
+                              }}
+                            />
+                          )}
                         </div>
                       )}
                     </td>

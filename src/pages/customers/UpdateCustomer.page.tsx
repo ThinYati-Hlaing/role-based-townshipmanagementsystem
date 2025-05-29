@@ -36,7 +36,6 @@ export default function UpdateCustomer() {
   const [photos, setPhotos] = useState<UploadedPhoto[]>(
     customerDetail?.attachment_ids || [],
   );
-  console.log(photos, "photos");
 
   const [customerName, setCustomerName] = useState<string>(
     customerDetail?.name,
@@ -179,6 +178,7 @@ export default function UpdateCustomer() {
           land_area: acre,
           crops: cropSelected.map((item) => item.value),
           remark: remark,
+          attachment_ids: photos?.map((photo) => photo?.id),
         },
       }).unwrap();
       if (response?.success === true) {
@@ -244,7 +244,7 @@ export default function UpdateCustomer() {
             renderTrigger={(onClick) => (
               <div className="flex flex-row items-center space-x-2">
                 <img
-                  src={photos[0]?.image_url}
+                  src={localIcon?.profile}
                   alt="upload"
                   className="h-20 w-20"
                 />
@@ -256,7 +256,6 @@ export default function UpdateCustomer() {
                 </div>
               </div>
             )}
-            customPreview
           />
         </div>
       </div>

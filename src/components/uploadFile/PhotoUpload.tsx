@@ -8,6 +8,7 @@ import {
 import LocalIcon from "@/assets/index";
 interface FileItem {
   file_url: string;
+  image_url?: string;
   id: string | number;
   type: "image" | "file";
   name?: string;
@@ -22,7 +23,7 @@ interface PhotoUploadProps {
   filename?: string;
   customStyle?: React.CSSProperties;
   renderTrigger?: (onClick: () => void) => React.ReactNode;
-  customPreview?: boolean;
+  // customPreview?: boolean;
 }
 
 const PhotoUpload: FC<PhotoUploadProps> = ({
@@ -31,7 +32,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   onePhoto,
   filename,
   renderTrigger,
-  customPreview,
+  // customPreview,
 }) => {
   const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
@@ -110,16 +111,13 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       console.error("Upload failed", err);
     }
   };
-
+  console.log(photo, "hhh");
   return (
     <div className="mt-4 mb-4 flex flex-col gap-2">
       {onePhoto || isOnePhoto ? (
         photo.length > 0 ? (
           photo.map((data, index) => (
-            <div
-              key={index}
-              className={`relative ${customPreview ? "h-[100px] w-[100px]" : ""}`}
-            >
+            <div key={index} className={`relative h-[100px] w-[100px]`}>
               {/* <button
                 type="button"
                 onClick={() => handleDelete(index, data)}
@@ -131,33 +129,26 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
                 type="button"
                 onClick={() => handleDelete(index, data)}
                 className={
-                  data.isProfilePhoto
-                    ? "absolute top-8 left-28 z-10 w-60 transform cursor-pointer rounded border border-gray-300 px-4 py-2 text-gray-600 shadow-md"
-                    : "absolute -top-2 -right-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-red-500 text-white"
+                  "absolute top-2 left-28 z-10 w-60 transform cursor-pointer rounded border border-gray-300 px-4 py-2 text-gray-600 shadow-md"
                 }
               >
-                {data.isProfilePhoto ? "Remove Profile Picture" : "X"}
+                Remove Profile Picture
+              </button>
+              <button
+                type="button"
+                className={
+                  "absolute top-14 left-28 z-10 w-60 transform cursor-pointer rounded border border-gray-300 px-4 py-2 text-gray-600 shadow-md"
+                }
+                onClick={() => fileInputRef.current?.click()}
+              >
+                Upload Profile Picture
               </button>
 
-              {data.type === "image" ? (
-                <img
-                  src={data.file_url}
-                  alt="upload"
-                  className={`object-cover ${customPreview ? "h-full w-full rounded-full" : "h-[100px] w-full rounded"}`}
-                />
-              ) : (
-                <div
-                  className={`flex ${customPreview ? "h-full w-full rounded-full" : "h-[100px] w-full rounded"} flex-col items-center justify-center p-2 text-xs`}
-                >
-                  <img
-                    src={LocalIcon.file}
-                    alt="file"
-                    className="mb-2"
-                    width={customPreview ? 40 : 100}
-                  />
-                  <p className="truncate px-1 text-center">{data.name}</p>
-                </div>
-              )}
+              <img
+                src={data?.file_url || data?.image_url}
+                alt="upload"
+                className={`h-full rounded-full object-cover`}
+              />
             </div>
           ))
         ) : (

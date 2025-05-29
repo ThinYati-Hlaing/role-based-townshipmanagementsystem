@@ -106,13 +106,13 @@ const ConfirmAnnouncementModal: React.FC<AnnouncementProps> = ({
 
         <div className="mt-4 flex justify-end gap-2">
           <button
-            className="w-full cursor-pointer rounded-lg border border-[color:var(--color-red-400)] px-4 py-2 shadow-lg"
+            className="w-full cursor-pointer rounded-lg border border-[color:var(--color-red-400)] px-4 py-2 text-[color:var(--color-red-400)] shadow-lg"
             onClick={handleAnnouncementReject}
           >
             Reject
           </button>
           <button
-            className="w-full cursor-pointer rounded-lg border border-[color:var(--color-green-400)] px-4 py-2 shadow-lg"
+            className="w-full cursor-pointer rounded-lg border border-[color:var(--color-green-400)] px-4 py-2 text-[color:var(--color-green-400)] shadow-lg"
             onClick={handleAnnouncementApprove}
           >
             Approve

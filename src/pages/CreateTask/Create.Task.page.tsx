@@ -32,8 +32,7 @@ export default function Create() {
   const { t } = useTranslation();
   const location = useLocation();
   const townshipId = location.state?.townshipId;
-  const selectedAddress = location.state?.address;
-  const selectedState = location.state?.state;
+  const selectedRegion = location?.state?.selectedRegion;
 
   const breadcrumbItems = [
     { label: t("Work Items"), path: "/work-item" },
@@ -50,7 +49,6 @@ export default function Create() {
 
   const [personName, setPersonName] = React.useState<number[]>([]);
   const [customerName, setCustomerName] = React.useState<number>();
-  console.log(customerName, "customerName");
   const [address, setAddress] = React.useState<string>("");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
     null,
@@ -238,9 +236,7 @@ export default function Create() {
             </div>
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.map} alt="" />
-              <span>
-                Address - {selectedState},{selectedAddress}
-              </span>
+              <span>Address - {selectedRegion}</span>
             </div>
           </div>
           <div className="mb-4">
