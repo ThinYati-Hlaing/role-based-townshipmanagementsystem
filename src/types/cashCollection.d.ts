@@ -48,7 +48,7 @@ type CashReceiveType  = {
     data: CashReceiveType[],
     per_page: number,
     total_items: number,
-    total_pages: number,
+    total_page: number,
 
  }
 

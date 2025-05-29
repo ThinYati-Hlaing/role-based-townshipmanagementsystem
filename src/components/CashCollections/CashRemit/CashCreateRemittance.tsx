@@ -105,13 +105,12 @@ const CashCreateRemittance = () => {
 
   // console.log(" customerList", customerList);
 
-  const { data: cashReceives, refetch: refetchCashReceives } =
+  const { data: cashReceives } =
     useGetCashReceiveListQuery(
       checkInOuttownshipId
         ? {
             township_id: checkInOuttownshipId,
             status: "to_remit",
-          
           }
         : skipToken
     );
@@ -144,7 +143,7 @@ const CashCreateRemittance = () => {
       });
       setSelectedOptions(
         (cashRemit.cash_receive_ids || []).map((item: any) => ({
-          id: item.id,
+          id: Number(item.id),
           customer_id: item.customer_id,
           amount: item.amount,
           date: item.date || "", // Provide default if missing
@@ -185,6 +184,7 @@ const CashCreateRemittance = () => {
     selectedOptions.length > 0 &&
     paymentMethods.length > 0 &&
     remark &&
+    photos.length > 0 &&
     remark.trim().length > 0;
   const handleCheckboxChange = (id: number) => {
     setCheckedRows((prev) =>
@@ -197,10 +197,12 @@ const CashCreateRemittance = () => {
         id: editId,
         remittance_id: id,
       }).unwrap();
-      const refreshed = await refetchCashReceives();
-      setFilteredOptions(refreshed.data?.data || []);
-      setCheckedRows((prev: number[]) => prev.filter((item) => item !== id));
-      setSelectedOptions(selectedOptions.filter((item) => item.id !== id));
+      setCheckedRows((prev: number[]) =>
+        prev.filter((item) => item !== Number(id))
+      );
+      setSelectedOptions(
+        selectedOptions.filter((item) => item.id !== Number(id))
+      );
     } catch (error) {
       console.error("Failed to delete cash receive:", error);
     }
@@ -265,14 +267,20 @@ const CashCreateRemittance = () => {
         const validPhotos = photos
           .filter((photo) => photo.id && photo.file_url)
           .map((photo) => photo.id as number);
-        console.log("validPhotos", validPhotos);
+        const validCashReceiveIds = checkedRows.filter((id) => {
+          const item = filteredOptions.find((opt) => opt.id === id);
+          return item;
+        });
         await updateCashRemit({
           id: editId,
           data: {
             remark: data.remarks,
-            total_amount: totalAmount,
+            total_amount: paymentMethods.reduce(
+              (sum, pm) => sum + Number(pm.amount),
+              0
+            ),
             attachment_ids: validPhotos,
-            cash_receive_ids: checkedRows,
+            cash_receive_ids: validCashReceiveIds,
             receipt_ids: paymentMethods.map((item) => item.id),
           },
         }).unwrap();
@@ -288,7 +296,10 @@ const CashCreateRemittance = () => {
           data: {
             township_id: checkInOuttownshipId,
             remark: data.remarks,
-            total_amount: totalAmount,
+            total_amount: paymentMethods.reduce(
+              (sum, pm) => sum + Number(pm.amount),
+              0
+            ),
             attachment_ids: photos.map((photo) => (photo as any).id),
             cash_receive_ids: checkedRows,
             receipt_ids: paymentMethods.map((item) => item.id),
@@ -367,7 +378,9 @@ const CashCreateRemittance = () => {
                             className="h-4 w-4 cursor-pointer"
                             src={DeleteIcon}
                             alt="arrow"
-                            onClick={() => handleRemove(selectedReceive.id)}
+                            onClick={() =>
+                              handleRemove(Number(selectedReceive.id))
+                            }
                           />
                         </div>
                       </div>
@@ -495,7 +508,7 @@ const CashCreateRemittance = () => {
                 <div className="mb-4 w-full  max-w-[350px] lg:max-w-full xl:max-w-full">
                   <input
                     type="submit"
-                    value="Save"
+                    value={editId ? "Update" : "Create"}
                     disabled={!isFormValid}
                     className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
                   />

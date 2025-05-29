@@ -5,6 +5,7 @@ import editIcon from "../../assets/images/icon/edit.svg";
 import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import Pagination from "../Pagination/Pagination";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
@@ -13,13 +14,17 @@ const KnowledgeSharing = () => {
     "create"
   );
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(10);
 
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
+    page_no: currentPage,
+    per_page: perPage,
     keyword: searchText,
   });
 
   const { data: profileData } = useGetProfileQuery({});
-  console.log(profileData, "profileData");
+  console.log(knowledgeLists, "knowledgeLists");
   const formatDateTime = (dateTimeString: string | undefined): string => {
     if (!dateTimeString) return "";
 
@@ -119,6 +124,19 @@ const KnowledgeSharing = () => {
             ))}
           </tbody>
         </table>
+        {(knowledgeLists?.total_page ?? 0) > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={knowledgeLists?.total_page ?? 0}
+            perPage={perPage}
+            totalItems={knowledgeLists?.total_items ?? 0}
+            onPageChange={(page) => setCurrentPage(page)}
+            onPerPageChange={(perPage) => {
+              setPerPage(perPage);
+              setCurrentPage(1);
+            }}
+          />
+        )}
       </div>
 
       {modalOpen && (

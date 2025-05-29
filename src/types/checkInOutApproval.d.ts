@@ -92,6 +92,7 @@ type CheckInOutApprovalParams = {
     employee_id?: number;
     page_no?: number;
     per_page?: number;
+    total_pages?: number;
     month?: number;
     year?: number;
     with_approval?: boolean;
