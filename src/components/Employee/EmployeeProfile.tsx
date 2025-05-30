@@ -51,8 +51,8 @@ const EmployeeProfile = () => {
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
-  console.log(statusParam);
   const regionParam = searchParams.get("region");
+
   const navigate = useNavigate();
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
@@ -61,6 +61,8 @@ const EmployeeProfile = () => {
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
   });
+
+  console.log("employeeProfile", employeeProfile);
 
   const { data: taskList } = useGetTaskListsQuery({
     id: regionParam,
@@ -160,7 +162,11 @@ const EmployeeProfile = () => {
           </div>
           <div className="flex flex-col gap-2 px-4 py-2">
             <button
-              onClick={() => navigate(`/customers?created_by_id=${employeeId}`)}
+              onClick={() =>
+                navigate(
+                  `/customers?created_by_id=${employeeId}&region=${regionParam}`
+                )
+              }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={customer} alt="customer" />
@@ -178,7 +184,7 @@ const EmployeeProfile = () => {
               <span className="text-md text-[#00763A]">Check In/Out</span>
             </button>
             <button
-              onClick={() => navigate("/vehicles")}
+              onClick={() => navigate(`/vehicles?region=${regionParam}`)}
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={vehicle} alt="vehicle" />

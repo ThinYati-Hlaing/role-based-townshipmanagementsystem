@@ -5,8 +5,8 @@ import { revalidate } from "../revalidate";
 const knowledgeApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getKnowledgeList: builder.query<KnowledgeListsResType, any>({
-      query: ({ keyword = "", per_page = 20, page_no = 1 }) => ({
-        url: `knowledge?page_no=${page_no}&keyword=${keyword}&per_page=${per_page}`,
+      query: ({ keyword = "", per_page = "", page_no = "", lang="" }) => ({
+        url: `knowledge?page_no=${page_no}&keyword=${keyword}&per_page=${per_page}&lang=${lang}`,
         method: "GET",
       }),
       providesTags: [revalidate.knowledge],

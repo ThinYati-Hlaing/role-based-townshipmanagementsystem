@@ -72,20 +72,12 @@ const CashRemittanceTable = () => {
             per_page: perPage,
             township_id: checkInOuttownshipId,
             my_remittance: true,
+            status: "draft",
             year: year,
             month: month,
           };
 
   const { data: cashRemits, refetch } = useGetCashRemitListQuery(queryParams);
-
-  const cashRemitsData = {
-    ...cashRemits,
-    data: cashRemits?.data?.filter(
-      (item) => item.state === "confirm" || item.state === "draft"
-    ),
-  };
-
-  console.log("cashRemitsData", cashRemitsData);
 
   const [deleteCashRemit] = useDeleteCashRemitMutation();
 
@@ -184,7 +176,7 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {cashRemitsData?.data?.map((cashRemit, index) => (
+                  {cashRemits?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
                         {(currentPage - 1) * perPage + index + 1}
@@ -264,7 +256,7 @@ const CashRemittanceTable = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {cashRemitsData?.data?.map((cashRemit, index) => (
+                  {cashRemits?.data?.map((cashRemit, index) => (
                     <tr key={index}>
                       <td className="border border-gray-300 p-3">
                         {(currentPage - 1) * perPage + index + 1}
@@ -307,12 +299,12 @@ const CashRemittanceTable = () => {
           )}
         </div>
       </div>
-      {(cashRemitsData?.total_page ?? 0) > 0 && (
+      {(cashRemits?.total_page ?? 0) > 0 && (
         <Pagination
           currentPage={currentPage}
-          totalPages={cashRemitsData?.total_page ?? 0}
+          totalPages={cashRemits?.total_page ?? 0}
           perPage={perPage}
-          totalItems={cashRemitsData?.total_items ?? 0}
+          totalItems={cashRemits?.total_items ?? 0}
           onPageChange={(page) => setCurrentPage(page)}
           onPerPageChange={(perPage) => {
             setPerPage(perPage);

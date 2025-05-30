@@ -34,18 +34,18 @@ export default function UpdateCustomer() {
   const customerDetail = location.state?.customerDetail;
   console.log(customerDetail, "detailll");
   const [photos, setPhotos] = useState<UploadedPhoto[]>(
-    customerDetail?.attachment_ids || [],
+    customerDetail?.attachment_ids || []
   );
 
   const [customerName, setCustomerName] = useState<string>(
-    customerDetail?.name,
+    customerDetail?.name
   );
   const [nrcNumber, setNrcNumber] = useState<string>(customerDetail?.nrc_no);
   console.log(nrcNumber, "nrcnumberrr");
   const [phone1, setPhone1] = useState<string>(customerDetail?.phone);
   const [phone2, setPhone2] = useState<string>(customerDetail?.phone_2);
   const [supplierCompanies, setSupplierCompanies] = useState<string>(
-    customerDetail?.suppliers,
+    customerDetail?.suppliers
   );
   const [acre, setAcre] = useState<string>(customerDetail?.land_acre);
   const [remark, setRemark] = useState<string>(customerDetail?.remark);
@@ -59,7 +59,7 @@ export default function UpdateCustomer() {
           label: customerDetail.type[0].type_name,
           value: customerDetail.type[0].id,
         }
-      : null,
+      : null
   );
 
   const [nrcTypeSelected, setNrcTypeSelected] = useState<{
@@ -71,7 +71,7 @@ export default function UpdateCustomer() {
           label: customerDetail?.nrc_type.name,
           value: customerDetail?.nrc_type.id,
         }
-      : null,
+      : null
   );
   const [nrcListSelected, setNrcListSelected] = useState<{
     label: string;
@@ -82,7 +82,7 @@ export default function UpdateCustomer() {
           label: customerDetail?.state_code?.name,
           value: customerDetail?.state_code?.id,
         }
-      : null,
+      : null
   );
   const [nrcTownshipSelected, setNrcTownshipSelected] = useState<{
     label: string;
@@ -93,7 +93,7 @@ export default function UpdateCustomer() {
           label: customerDetail?.township_code.name,
           value: customerDetail?.township_code.id,
         }
-      : null,
+      : null
   );
   const [cropSelected, setCropSelected] = useState<
     { label: string; value: number }[]
@@ -103,7 +103,7 @@ export default function UpdateCustomer() {
           label: c.name,
           value: c.id,
         }))
-      : [],
+      : []
   );
   const [showUpdateSuccessModal, setShowUpdateSuccessModal] = useState(false);
   console.log(showUpdateSuccessModal);
@@ -304,13 +304,13 @@ export default function UpdateCustomer() {
                   nrcListSelected
                     ? nrcLists
                         ?.find(
-                          (s: { id: number }) => s.id === nrcListSelected.value,
+                          (s: { id: number }) => s.id === nrcListSelected.value
                         )
                         ?.township?.map(
                           (t: { id: number; township_code: string }) => ({
                             label: t.township_code.trim(),
                             value: t.id,
-                          }),
+                          })
                         ) || []
                     : []
                 }
@@ -388,12 +388,12 @@ export default function UpdateCustomer() {
                   setCropSelected((prev) =>
                     prev.find((item) => item.value === option.value)
                       ? prev
-                      : [...prev, option],
+                      : [...prev, option]
                   )
                 }
                 onRemove={(option) =>
                   setCropSelected((prev) =>
-                    prev.filter((item) => item.value !== option.value),
+                    prev.filter((item) => item.value !== option.value)
                   )
                 }
               />
