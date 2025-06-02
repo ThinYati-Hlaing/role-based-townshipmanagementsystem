@@ -119,7 +119,7 @@ export default function MaintenanceRequestDetailPage() {
     attachment_ids: string;
   }) => {
     try {
-      const data = {
+      const data: any = {
         actual_cost: Number(formData.actual_cost),
         location: formData.location,
         date: formData.report_date,
@@ -128,7 +128,8 @@ export default function MaintenanceRequestDetailPage() {
       };
 
       if (editingMaintenanceReport) {
-        console.log("Updating Report (PUT)");
+        // console.log("Updating Report (PUT)");
+        data.total_cost = Number(formData.actual_cost);
         await updateMaintenanceReport({
           id: editingMaintenanceReport.id,
           data,
@@ -174,7 +175,7 @@ export default function MaintenanceRequestDetailPage() {
         id: requestId,
         state: "approve",
       }).unwrap();
-      navigate("vehicles");
+      navigate("/vehicles");
     } catch (err) {
       console.error("Failed to approve request", err);
     }
@@ -297,22 +298,24 @@ export default function MaintenanceRequestDetailPage() {
               )}
 
               <div className="mt-4 flex w-full flex-row items-center justify-between space-x-4">
-                {maintenanceRequestDetail?.state === "pending" && (
-                  <>
-                    <button
-                      className="w-full cursor-pointer rounded-md border border-[color:var(--color-red-400)] px-4 py-2 text-[color:var(--color-red-400)] shadow-md"
-                      onClick={handleRejectRequest}
-                    >
-                      Reject
-                    </button>
-                    <button
-                      className="w-full cursor-pointer rounded-md border border-[color:var(--color-green-400)] px-4 py-2 text-[color:var(--color-green-400)] shadow-md"
-                      onClick={handleApproveRequest}
-                    >
-                      Approve
-                    </button>
-                  </>
-                )}
+                {maintenanceRequestDetail?.state === "pending" &&
+                  user?.functional_access?.maintenance_approval_permission ===
+                    true && (
+                    <>
+                      <button
+                        className="w-full cursor-pointer rounded-md border border-[color:var(--color-red-400)] px-4 py-2 text-[color:var(--color-red-400)] shadow-md"
+                        onClick={handleRejectRequest}
+                      >
+                        Reject
+                      </button>
+                      <button
+                        className="w-full cursor-pointer rounded-md border border-[color:var(--color-green-400)] px-4 py-2 text-[color:var(--color-green-400)] shadow-md"
+                        onClick={handleApproveRequest}
+                      >
+                        Approve
+                      </button>
+                    </>
+                  )}
               </div>
             </div>
           )}
@@ -387,12 +390,14 @@ export default function MaintenanceRequestDetailPage() {
           {!maintenanceReportFormVisible && (
             <div className="mb-2 flex flex-row items-center justify-between">
               <span>Report</span>
-              <button
-                className="cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
-                onClick={() => setMaintenanceReportFormVisible(true)}
-              >
-                Add Report
-              </button>
+              {maintenanceRequestDetail?.state !== "reject" && (
+                <button
+                  className="cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
+                  onClick={() => setMaintenanceReportFormVisible(true)}
+                >
+                  Add Report
+                </button>
+              )}
             </div>
           )}
 
@@ -452,26 +457,28 @@ export default function MaintenanceRequestDetailPage() {
                           <span>-</span>
                           <span className="font-medium">{report?.remark}</span>
                         </div>
-                        <div className="cursor-pointer">
-                          <img
-                            src={localIcon?.edit}
-                            alt=""
-                            onClick={() => {
-                              setEditingMaintenanceReport({
-                                id: report.id,
-                                total_cost: report.total_cost,
-                                location: report.location,
-                                report_date: report.report_date,
-                                remark: report.remark,
-                                report_attachement_ids:
-                                  report.report_attachment_ids.map((att) => ({
-                                    ...att,
-                                  })),
-                              });
-                              setMaintenanceReportFormVisible(true);
-                            }}
-                          />
-                        </div>
+                        {maintenanceRequestDetail?.state !== "reject" && (
+                          <div className="cursor-pointer">
+                            <img
+                              src={localIcon?.edit}
+                              alt=""
+                              onClick={() => {
+                                setEditingMaintenanceReport({
+                                  id: report.id,
+                                  total_cost: report.total_cost,
+                                  location: report.location,
+                                  report_date: report.report_date,
+                                  remark: report.remark,
+                                  report_attachement_ids:
+                                    report.report_attachment_ids.map((att) => ({
+                                      ...att,
+                                    })),
+                                });
+                                setMaintenanceReportFormVisible(true);
+                              }}
+                            />
+                          </div>
+                        )}
                       </div>
                       <div className="mt-2 flex flex-row items-center space-x-2">
                         {report?.report_attachment_ids?.map(

@@ -38,6 +38,7 @@ import PlansAndReportsPage from "@/pages/PlansAndReports/PlansAndReports.page";
 import CasherCollectionPage from "@/pages/cashercollection/CasherCollection.page";
 import CasherReceiveDetailPage from "@/pages/cashercollection/CasherReceiveDetail.page";
 import CasherRemittanceDetailPage from "@/pages/cashercollection/CasherRemittanceDetail.page";
+import ChatPage from "@/pages/Chat/Chat.page";
 
 export const routeConfigLists = [
   {
@@ -633,6 +634,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="casher remittance detail" />
           <CasherRemittanceDetailPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.CHAT,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="chat page" />
+          <ChatPage />
         </ProtectedRoute>
       </>
     ),

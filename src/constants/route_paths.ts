@@ -36,11 +36,14 @@ export const ROUTE_PATHs = {
   CASHRECEIVEDETAIL: "/work-item/cashreceivedetails/:cashreceiveId",
   CASHCREATEREMITTANCE: "/work-item/cashremittance",
   CASHREMITTANCEDETAILS: "/work-item/cashremittancedetails/:cashremittanceId",
-  CASHERCOLLECTION:"/cashercollection",
-  CASHERRECEIVEDETAILS: "/cashercollection/casherreceivedetails/:casherreceiveId",
-  CASHERREMITTANCEDETAILS: "/cashercollection/casherremittancedetails/:casherremittanceId",
+  CASHERCOLLECTION: "/cashercollection",
+  CASHERRECEIVEDETAILS:
+    "/cashercollection/casherreceivedetails/:casherreceiveId",
+  CASHERREMITTANCEDETAILS:
+    "/cashercollection/casherremittancedetails/:casherremittanceId",
   CHECKINOUT: "/checkinout",
   CHECKAPPROVAL: "/work-item/checkapproval",
   CHECKAPPROVALDETAILS: "/work-item/checkapprovaldetails/:checkapprovalId",
   PLANSREPORTS: "/plansreports",
+  CHAT: "/discussion",
 };

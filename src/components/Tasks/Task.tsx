@@ -29,7 +29,7 @@ const Task: React.FC<CardTitleProps> = ({
   return (
     <>
       <div className="custom-scrollbar relative h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5]">
-        <div className="sticky top-0 z-10 w-full bg-[#f5f5f5] pt-2 pb-2">
+        <div className="sticky top-0 z-1 w-full bg-[#f5f5f5] pt-2 pb-2">
           <span className="sub-title-3 p-4">{title}</span>
         </div>
 

@@ -34,4 +34,7 @@ export { default as CreateAddressModal } from "./modal/CreateAddressModal";
 export { default as EditAddressModal } from "./modal/EditAddressModal";
 
 //Vehicles
-export { default as MaintenanceReportForm } from "./Vehicles/MaintenanceReportForm";
+export { default as MaintenanceReportForm } from "../components/Vehicles/MaintenanceReportForm";
+
+//Discussion
+export { default as AnnouncementInChat } from "../components/Chat/AnnouncementInChat";

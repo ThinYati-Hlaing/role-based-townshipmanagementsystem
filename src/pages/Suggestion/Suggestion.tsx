@@ -43,6 +43,7 @@ export default function Suggestion() {
       return () => clearTimeout(timer);
     }
   }, [showSuccessModal]);
+  const isFormValid = suggestionType !== "" && remark.trim() !== "";
   return (
     <div>
       <div className="mb-4 w-3/4 rounded-lg bg-white p-6 shadow-lg">
@@ -89,7 +90,11 @@ export default function Suggestion() {
             Cancel
           </button>
           <button
-            className="w-full cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg"
+            className={`w-full rounded-lg px-4 py-2 text-white shadow-lg ${
+              isFormValid
+                ? "cursor-pointer bg-green-500"
+                : "cursor-not-allowed bg-green-200"
+            }`}
             onClick={handleCreateSuggestion}
           >
             Save

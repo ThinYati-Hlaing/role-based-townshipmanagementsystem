@@ -8,11 +8,15 @@ const TasksDetail: React.FC<TaskDetailProps> = ({ selectedTask }) => {
       <div className="grid grid-cols-[100px_10px_auto] gap-x-2 gap-y-1">
         <span className="font-medium">Title</span>
         <span>-</span>
-        <span>{selectedTask?.title}</span>
+        <span className="block w-full max-w-full break-words sm:max-w-[400px] md:max-w-[600px] lg:max-w-[800px] xl:max-w-[1000px]">
+          {selectedTask?.title}
+        </span>
 
         <span className="font-medium">Task</span>
         <span>-</span>
-        <span>{selectedTask?.description}</span>
+        <span className="block w-full max-w-full break-words sm:max-w-[400px] md:max-w-[600px] lg:max-w-[800px] xl:max-w-[1000px]">
+          {selectedTask?.description}
+        </span>
 
         <span className="font-medium">Employee</span>
         <span>-</span>
