@@ -140,6 +140,17 @@ import { revalidate } from "../revalidate";
                      }),
                      invalidatesTags: [revalidate.cash],
                    }),
+                   deletePaymentReceipt: builder.mutation<CashRemitResType, any>({
+                     query: (data) => ({  
+                       url: `/cash/receipt/${data?.id}`,
+                       method: "DELETE",
+                       body: data?.data,
+                       headers: {
+                          "access-token": data?.token,
+                       }
+                      }),
+                      invalidatesTags: [revalidate.cash],
+                   }),
                    removeCashRemittance: builder.mutation<CashRemitResType, any>({
                      query: (data) => ({
                        url: `/cash/remittance/${data?.id}/cash-receive/${data?.remittance_id}`,
@@ -157,5 +168,5 @@ import { revalidate } from "../revalidate";
  export const {useGetCashCollectionReceiveDetailListQuery, useGetCashReceiveListQuery,useCreateCashReceiveCollectionMutation,
     useUpdateCashReceiveMutation, useDeleteCashReceiveMutation, useGetCashRemitListQuery,useGetCashCollectionRemitDetailListQuery,
     useCreateCashRemitCollectionMutation,useUpdateCashRemitMutation,useDeleteCashRemitMutation,useGetCashPaymentTypeQuery,
-    useCreateCasheceiptMutation, useApproveCashRemittanceMutation,useRemoveCashRemittanceMutation
+    useCreateCasheceiptMutation, useApproveCashRemittanceMutation,useRemoveCashRemittanceMutation,useDeletePaymentReceiptMutation
  } = cashCollectionApi;

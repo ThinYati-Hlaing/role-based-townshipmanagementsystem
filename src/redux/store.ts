@@ -12,12 +12,13 @@ import userReducer from "./slices/user/user.slice";
 import errorReducer from "./slices/global/error.slice";
 import { baseApi } from "../api/baseApi";
 import { persistConfig } from "./persist";
-
+import sidebarSlice from "../redux/slices/sidebar/sidebarSlice";
 // Step 2.1: Create an object to hold the reducers
 const reducers = {
   auth: authReducer,
   user: userReducer,
   error: errorReducer,
+  sidebar: sidebarSlice?.reducer,  
   [baseApi.reducerPath]: baseApi.reducer,
 };
 

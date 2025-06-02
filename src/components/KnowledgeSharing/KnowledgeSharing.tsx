@@ -6,6 +6,7 @@ import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import Pagination from "../Pagination/Pagination";
+import { useLangStore } from "@/hooks/useLangStore";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
@@ -17,10 +18,13 @@ const KnowledgeSharing = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
+  const lang = useLangStore((state) => state.lang);
+
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
     page_no: currentPage,
     per_page: perPage,
     keyword: searchText,
+    lang: lang,
   });
 
   const { data: profileData } = useGetProfileQuery({});

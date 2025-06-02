@@ -26,18 +26,21 @@ const CasherRemittanceTable = ({
   const navigate = useNavigate();
 
   console.log("remitStatus", remitStatus);
-  const { data: casherRemits } = useGetCashRemitListQuery({
-    page_no: currentPage,
-    per_page: perPage,
-    township_id: isRegionId,
-    employee_id: employeeId ? employeeId : undefined,
-    my_remittance: true,
-    status: cashtype === "all" ? undefined : cashtype,
-    month: month,
-    year: year,
-  });
-
-  console.log("casherRemits", casherRemits);
+  const { data: casherRemits } = useGetCashRemitListQuery(
+    {
+      page_no: currentPage,
+      per_page: perPage,
+      township_id: isRegionId,
+      employee_id: employeeId ? employeeId : undefined,
+      my_remittance: true,
+      status: cashtype === "all" ? undefined : cashtype,
+      month: month,
+      year: year,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
 
   return (
     <>
@@ -62,7 +65,7 @@ const CasherRemittanceTable = ({
                   <option value="confirm">Confirmed</option>
                   <option value="cancel">Cancel</option>
                 </select>
-              </div>{" "}
+              </div>
             </div>
           </div>
         </div>

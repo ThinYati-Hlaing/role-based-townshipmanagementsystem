@@ -42,6 +42,8 @@ type EmployeeListType = {
     id : number;
     name : string;
     image : string;
+   total_pages: number;
+   total_items:number;
     user_role: {
         id : number;
         name : string

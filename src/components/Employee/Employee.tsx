@@ -148,7 +148,7 @@ const Employee = () => {
             </div>
           </div>
         </div>
-        <div className="space-y-4 bg-[#dddddd] px-3 py-2">
+        <div className="space-y-4 bg-[#FFFFFF] px-3 py-2">
           {activeTab === "In Service" &&
             regions?.map((region, index) => (
               <AccordionWrapper

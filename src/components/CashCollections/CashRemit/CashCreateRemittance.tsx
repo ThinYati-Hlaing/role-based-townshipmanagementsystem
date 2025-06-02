@@ -12,6 +12,7 @@ import {
   // useApproveCashRemittanceMutation,
   useCreateCasheceiptMutation,
   useCreateCashRemitCollectionMutation,
+  useDeletePaymentReceiptMutation,
   useGetCashCollectionRemitDetailListQuery,
   useGetCashPaymentTypeQuery,
   useGetCashReceiveListQuery,
@@ -105,15 +106,14 @@ const CashCreateRemittance = () => {
 
   // console.log(" customerList", customerList);
 
-  const { data: cashReceives } =
-    useGetCashReceiveListQuery(
-      checkInOuttownshipId
-        ? {
-            township_id: checkInOuttownshipId,
-            status: "to_remit",
-          }
-        : skipToken
-    );
+  const { data: cashReceives } = useGetCashReceiveListQuery(
+    checkInOuttownshipId
+      ? {
+          township_id: checkInOuttownshipId,
+          status: "to_remit",
+        }
+      : skipToken
+  );
 
   const { data: cashRemit, refetch } = useGetCashCollectionRemitDetailListQuery(
     { id: editId },
@@ -127,7 +127,7 @@ const CashCreateRemittance = () => {
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
   const [createCashReceipt] = useCreateCasheceiptMutation();
   const [updateCashRemit] = useUpdateCashRemitMutation();
-  // const [deleteCashReceive] = useDeleteCashReceiveMutation();
+  const [deleteCashReceipt] = useDeletePaymentReceiptMutation();
   const [removeCashRemittance] = useRemoveCashRemittanceMutation();
   // const [approveCashRemit] = useApproveCashRemittanceMutation();
   const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
@@ -260,6 +260,15 @@ const CashCreateRemittance = () => {
     setCustomerModalVisible(true);
   };
 
+  const handleRemovePaymentMethod = async (receiptId: number) => {
+    try {
+      await deleteCashReceipt({ id: receiptId }).unwrap();
+      setPaymentMethods((prev) => prev.filter((item) => item.id !== receiptId));
+    } catch (error) {
+      console.error("Failed to delete cash receipt:", error);
+    }
+  };
+
   const onSubmit = async (data: CashRemitType) => {
     console.log("totalAmount", data);
     try {
@@ -267,10 +276,10 @@ const CashCreateRemittance = () => {
         const validPhotos = photos
           .filter((photo) => photo.id && photo.file_url)
           .map((photo) => photo.id as number);
-        const validCashReceiveIds = checkedRows.filter((id) => {
-          const item = filteredOptions.find((opt) => opt.id === id);
-          return item;
-        });
+        // const validCashReceiveIds = checkedRows.filter((id) => {
+        //   const item = filteredOptions.find((opt) => opt.id === id);
+        //   return item;
+        // });
         await updateCashRemit({
           id: editId,
           data: {
@@ -280,7 +289,7 @@ const CashCreateRemittance = () => {
               0
             ),
             attachment_ids: validPhotos,
-            cash_receive_ids: validCashReceiveIds,
+            cash_receive_ids: selectedOptions.map((item) => item.id),
             receipt_ids: paymentMethods.map((item) => item.id),
           },
         }).unwrap();
@@ -432,11 +441,7 @@ const CashCreateRemittance = () => {
                                       src={LocalIcon.close}
                                       alt="remove"
                                       onClick={() =>
-                                        setPaymentMethods(
-                                          paymentMethods.filter(
-                                            (_, i) => i !== idx
-                                          )
-                                        )
+                                        handleRemovePaymentMethod(method.id)
                                       }
                                     />
                                   </div>

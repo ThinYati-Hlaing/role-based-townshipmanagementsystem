@@ -14,7 +14,7 @@ const customBaseQuery = fetchBaseQuery({
   // mode: "cors",
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
-    const { accessToken: token } = state.auth;
+    const { accessToken: token } = state.auth; 
 
     // headers.set("Content-Type", "application/json");
     // headers.set("accept", "application/json");
@@ -108,10 +108,9 @@ export const baseQueryWithErrorHandling = async (
   if (result.error) {
     const errorStatus = result.error as any;
     console.log(errorStatus, "errorStatus");
-
+  
     if (
-      errorStatus?.error?.status === 401 &&
-      errorStatus?.error?.status === 403
+      errorStatus?.error?.status === 401
     ) {
       // || errorStatus.error.status === 403
       //   hasRefreshed = true; // Prevent multiple refresh attempts

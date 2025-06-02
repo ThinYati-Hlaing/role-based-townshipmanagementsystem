@@ -16,13 +16,8 @@ const CasherRemittanceDetail = () => {
   const [cancel, setCancel] = useState(false);
   const [remarks, setRemarks] = useState("");
   const [reasonSubmit, setReasonSubmit] = useState("");
-  const [status, setStatus] = useState("");
-
-  console.log("status", status);
 
   const navigate = useNavigate();
-
-  console.log("reasonSubmit", reasonSubmit);
 
   const { data: remittanceDetails } = useGetCashCollectionRemitDetailListQuery({
     id: casherremittanceId,
@@ -50,7 +45,6 @@ const CasherRemittanceDetail = () => {
       navigate("/cashercollection?status=remitted");
     } catch (error) {
       console.error("Error approving cash remittance:", error);
-      setStatus("error");
     }
     setCancel(false);
   };
@@ -69,7 +63,6 @@ const CasherRemittanceDetail = () => {
         navigate("/cashercollection?status=remitted");
       } catch (error) {
         console.error("Error approving cash remittance:", error);
-        setStatus("error");
       }
     }
   };
@@ -111,7 +104,6 @@ const CasherRemittanceDetail = () => {
                       className="h-4 w-4 cursor-pointer"
                       src={ArrowTopRightIcon}
                       alt=""
-                      // onClick={() => handleSelect(undefined)}
                     />
                   </div>
                 </div>
@@ -153,29 +145,24 @@ const CasherRemittanceDetail = () => {
             </div>
 
             <div>
-              {/* <div>
-                <textarea
-                  className="mt-1 w-full rounded border border-(--color-green-300) p-2"
-                  rows={3}
-                  value={remarks}
-                  onChange={(e) => setRemarks(e.target.value)}
-                  placeholder="Remarks*"
-                />
-              </div> */}
-              <div className=" lg:w-3/6 w-full mt-1 flex space-x-2">
-                <button
-                  onClick={hanleCancelReason}
-                  className="w-full p-1 cursor-pointer rounded border border-(--color-danger) px-4 text-(--color-danger)"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleApproveCashRemittance}
-                  className="w-full p-1 cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
-                >
-                  Approve
-                </button>
-              </div>
+              {remittanceDetails?.state !== "confirm" &&
+              remittanceDetails?.state !== "cancel" ? (
+                <div className=" lg:w-3/6 w-full mt-1 flex space-x-2">
+                  <button
+                    onClick={hanleCancelReason}
+                    className="w-full p-1 cursor-pointer rounded border border-(--color-danger) px-4 text-(--color-danger)"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleApproveCashRemittance}
+                    className="w-full p-1 cursor-pointer rounded border border-(--color-green-300) px-4 text-(--color-green-300)"
+                  >
+                    Approve
+                  </button>
+                </div>
+              ) : null}
+
               {cancel && (
                 <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
               )}
@@ -199,8 +186,9 @@ const CasherRemittanceDetail = () => {
                         Close
                       </button>
                       <button
-                        className="px-4 py-1 rounded border border-red-500 text-red-500"
+                        className="px-4 py-1 rounded border border-red-500 text-red-500 disabled:opacity-50"
                         onClick={handleCancelSubmit}
+                        disabled={!remarks.trim()}
                       >
                         Submit
                       </button>

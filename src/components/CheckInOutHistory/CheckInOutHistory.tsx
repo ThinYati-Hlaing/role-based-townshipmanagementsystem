@@ -34,7 +34,7 @@ const CheckInOutHistory = () => {
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
   const [currentPage, setCurrentPage] = useState(1);
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(10);
   const regionId = searchParams.get("region");
   const townshipId = regionId ? Number(regionId) : checkInOuttownshipId;
 
