@@ -1,10 +1,17 @@
+// import { useDispatch, useSelector } from "react-redux";
 import { menuItems } from "../../constants/menuItems";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import SidebarMenu from "../SidebarMenu";
 import { Skeleton } from "@/components/ui/skeleton";
+// Adjust the import path below to where your store's RootState is defined
+// import { RootState } from "../../redux/store";
+// import sidebarOpenIcon from "../../assets/sidebarIcon/menu-arrowopen.svg";
+// import sidebarCloseIcon from "../../assets/sidebarIcon/menu-arrowclose.svg";
+// import { dispatchStore } from "@/lib/dispatchStore";
+// import sidebarSlice from "@/redux/slices/sidebar/sidebarSlice";
 export const Sidebar = () => {
   const { data: userProfile, isLoading } = useGetProfileQuery({});
-
+  // const isOpen = useSelector((state: RootState) => state.sidebar);
   if (isLoading) {
     return (
       <aside className="bg-card w-64 border-r">
@@ -21,11 +28,7 @@ export const Sidebar = () => {
       </aside>
     );
   }
-  const ALWAYS_VISIBLE = [
-    "Work Items",
-    "Rules and Regulations",
-    "Cash Collection",
-  ];
+  const ALWAYS_VISIBLE = ["Work Items", "Rules and Regulations"];
 
   // Filter menu items based on menu_access
 
@@ -35,6 +38,7 @@ export const Sidebar = () => {
   > = {
     "My Tasks": "show_my_tasks_menu",
     "Team Tasks": "show_team_tasks_menu",
+    "Cash Collection": "show_cash_collection_cashier_menu",
     Announcements: "show_announcement_menu",
     Suggestions: "show_suggestion_menu",
     "Knowledge Sharing": "show_knowledge_sharing_menu",
@@ -49,15 +53,17 @@ export const Sidebar = () => {
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
   return (
-    <aside className="min-w-[200px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
-      <nav className="p-0">
-        <ul className="space-y-2 space-x-3.5">
-          {filteredMenuItems.map((menuItem) => (
-            <SidebarMenu menuItem={menuItem} key={menuItem.id} />
-          ))}
-        </ul>
-      </nav>
-    </aside>
+    <>
+      <aside className="min-w-[200px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
+        <nav className="p-0">
+          <ul className="space-y-2 space-x-3.5">
+            {filteredMenuItems.map((menuItem) => (
+              <SidebarMenu menuItem={menuItem} key={menuItem.id} />
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </>
   );
 };
 

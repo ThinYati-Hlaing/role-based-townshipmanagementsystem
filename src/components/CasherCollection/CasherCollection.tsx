@@ -10,7 +10,9 @@ import CasherRemittanceTable from "./CasherRemittanceTable";
 import { skipToken } from "@reduxjs/toolkit/query";
 import Pagination from "../Pagination/Pagination";
 
-const years = Array.from({ length: 6 }, (_, i) => 2020 + i);
+const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
+  (a, b) => b - a
+);
 const months = [
   "January",
   "February",
@@ -39,7 +41,7 @@ const CasherCollection = () => {
   const debouncedEmployeeSearchText = useDebounce(employeeSearchText, 200);
   const [isMonthYearDropdownOpen, setIsMonthYearDropdownOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(10);
 
   const currentDate = new Date();
 
@@ -50,11 +52,14 @@ const CasherCollection = () => {
   const yearNumber = Number(selectedYear);
   const monthNumber = months.findIndex((m) => m === selectedMonth) + 1;
 
-  console.log("monthNumber", monthNumber);
-
-  const monthYearOptions = years.flatMap((year) =>
+  const monthYearOptionsList = years.flatMap((year) =>
     months.map((month) => `${month}, ${year}`)
   );
+
+  const monthYearOptions = [
+    defaultValue,
+    ...monthYearOptionsList.filter((option) => option !== defaultValue),
+  ];
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);

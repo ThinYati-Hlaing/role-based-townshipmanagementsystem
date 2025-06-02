@@ -23,7 +23,7 @@ const TeamTask: FC = () => {
   const { t } = useTranslation();
   const { checkInOuttownshipId, selectedRegion } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccess || false,
+    location.state?.showSuccess || false
   );
 
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -51,7 +51,7 @@ const TeamTask: FC = () => {
       employee_id: employeeId ? employeeId : "",
       lang,
     }),
-    [employeeId, lang],
+    [employeeId, lang]
   );
 
   const { data: taskList } = useGetTaskListsQuery({
@@ -75,13 +75,13 @@ const TeamTask: FC = () => {
   }, [showSuccess]);
 
   const todoTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "to_do",
+    (task: { status: string }) => task.status === "to_do"
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "in_progress",
+    (task: { status: string }) => task.status === "in_progress"
   );
   const doneTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "done",
+    (task: { status: string }) => task.status === "done"
   );
 
   const handleSelect = (selectedOption: { id: number; name: string }) => {
@@ -121,7 +121,7 @@ const TeamTask: FC = () => {
       <WorkItemMenuWrapper>
         {checkInOuttownshipId && (
           <>
-            <div className="flex flex-row items-center justify-between p-4">
+            <div className="flex flex-row items-center justify-between p-4 select-none">
               <SearchableDropdown
                 options={employeeList?.data}
                 onSelect={handleSelect}

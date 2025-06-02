@@ -10,7 +10,7 @@ const CheckInOutApproval = () => {
   const statusParam = searchParams.get("status") || "pending";
   const [status, setStatus] = useState(statusParam);
   const [currentPage, setCurrentPage] = useState(1);
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(10);
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {
