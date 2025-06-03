@@ -2,7 +2,6 @@ import { ROUTE_PATHs } from "./route_paths";
 import { MenuItem } from "../types/menu";
 import Icons from "../assets/index";
 import ActiveIcon from "../assets/index";
-import cashCollection from "../assets/menubar/cashcollection.svg";
 
 export const menuItems: MenuItem[] = [
   {
@@ -29,8 +28,8 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: 4,
-    icon: cashCollection,
-    activeIcon: cashCollection,
+    icon: Icons.cashcollectionIcon,
+    activeIcon: ActiveIcon.activeCashCollectionIcon,
     label: "Cash Collection",
     route: ROUTE_PATHs.CASHERCOLLECTION,
   },

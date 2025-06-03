@@ -6,6 +6,7 @@ import {
 } from "@/services/endpoints/cashcollection.api";
 import ArrowTopRightIcon from "../../assets/images/icon/arrow-top-right.svg";
 import { useState } from "react";
+import CashReceiveDetailModal from "../modal/CashReceiveDetailModal";
 
 type Attachment = {
   image_url: string;
@@ -16,12 +17,17 @@ const CasherRemittanceDetail = () => {
   const [cancel, setCancel] = useState(false);
   const [remarks, setRemarks] = useState("");
   const [reasonSubmit, setReasonSubmit] = useState("");
-
+  const [viewDetail, setViewDetail] = useState(false);
+  const[selectedCashReceiveId, setSelectedCashReceiveId] = useState<
+    number | null
+  >(null);
+  console.log("selectedCashReceiveId", selectedCashReceiveId);
   const navigate = useNavigate();
 
-  const { data: remittanceDetails } = useGetCashCollectionRemitDetailListQuery({
-    id: casherremittanceId,
-  }) ?? { data: undefined };
+  const { data: remittanceDetails, refetch } =
+    useGetCashCollectionRemitDetailListQuery({
+      id: casherremittanceId,
+    }) ?? { data: undefined };
 
   console.log("remittanceDetails", remittanceDetails);
 
@@ -42,11 +48,12 @@ const CasherRemittanceDetail = () => {
     };
     try {
       await approveCashRemittance(data).unwrap();
+      await refetch();
       navigate("/cashercollection?status=remitted");
+      setCancel(false);
     } catch (error) {
       console.error("Error approving cash remittance:", error);
     }
-    setCancel(false);
   };
 
   const handleApproveCashRemittance = async () => {
@@ -60,6 +67,7 @@ const CasherRemittanceDetail = () => {
       };
       try {
         await approveCashRemittance(data).unwrap();
+        await refetch();
         navigate("/cashercollection?status=remitted");
       } catch (error) {
         console.error("Error approving cash remittance:", error);
@@ -104,6 +112,10 @@ const CasherRemittanceDetail = () => {
                       className="h-4 w-4 cursor-pointer"
                       src={ArrowTopRightIcon}
                       alt=""
+                      onClick={() => {
+                        setSelectedCashReceiveId(cashreceive.id);
+                        setViewDetail(true);
+                      }}
                     />
                   </div>
                 </div>
@@ -195,6 +207,13 @@ const CasherRemittanceDetail = () => {
                     </div>
                   </div>
                 </div>
+              )}
+
+              {viewDetail && casherremittanceId && selectedCashReceiveId !== null && (
+                <CashReceiveDetailModal
+                  onClose={() => setViewDetail(false)}
+                  cashreceveId={selectedCashReceiveId}
+                />
               )}
             </div>
           </div>

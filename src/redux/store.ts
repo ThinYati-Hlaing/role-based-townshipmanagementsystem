@@ -80,6 +80,7 @@ export const store = configureStore({
 setupListeners(store.dispatch);
 
 export const persister = persistStore(store);
+// persister.purge();
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
 export type RootState = ReturnType<typeof store.getState>;

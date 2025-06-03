@@ -94,7 +94,7 @@ const CashReceiveDetails = () => {
                     <img
                       key={index}
                       className=" w-24 sm:w-32 md:w-40 lg:w-48 xl:w-56 
-      min-w-[80px] max-x-full h-auto  max-w-xs min-h-[150px] border border-gray-200 space-x-2 rounded"
+      min-w-[80px] max-x-full h-auto  max-w-xs min-h-[150px] space-x-2 "
                       src={attachment?.image_url}
                       alt="image"
                     />

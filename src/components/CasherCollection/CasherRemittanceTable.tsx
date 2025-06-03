@@ -1,5 +1,5 @@
 import { useGetCashRemitListQuery } from "@/services/endpoints/cashcollection.api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Pagination from "../Pagination/Pagination";
 
@@ -14,19 +14,18 @@ const CasherRemittanceTable = ({
   month: number;
   year: number;
 }) => {
-  const [remitStatus] = useState<("pending" | "confirm")[]>([
-    "pending",
-    "confirm",
-  ]);
+  // const [remitStatus] = useState<("pending" | "confirm")[]>([
+  //   "pending",
+  //   "confirm",
+  // ]);
 
   const [cashtype, setCashtype] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
   const navigate = useNavigate();
-
-  console.log("remitStatus", remitStatus);
-  const { data: casherRemits } = useGetCashRemitListQuery(
+  // console.log("remitStatus", remitStatus);
+  const { data: casherRemits, refetch } = useGetCashRemitListQuery(
     {
       page_no: currentPage,
       per_page: perPage,
@@ -41,6 +40,10 @@ const CasherRemittanceTable = ({
       refetchOnMountOrArgChange: true,
     }
   );
+
+  useEffect(() => {
+    refetch();
+  }, [currentPage, perPage, cashtype, month, year,isRegionId,employeeId, refetch]);
 
   return (
     <>

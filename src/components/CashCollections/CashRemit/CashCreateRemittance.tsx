@@ -23,6 +23,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import ArrowTopRightIcon from "../../../assets/images/icon/arrow-top-right.svg";
 import DeleteIcon from "../../../assets/images/icon/deletecircle.svg";
 import { useForm } from "react-hook-form";
+import CashReceiveDetailModal from "@/components/modal/CashReceiveDetailModal";
 
 type UploadedPhoto = {
   id: string | number;
@@ -72,7 +73,7 @@ const CashCreateRemittance = () => {
 
   const { checkInOuttownshipId } = useTownshipStore();
   const [checkedRows, setCheckedRows] = useState<number[]>([]);
-
+  const [viewDetail, setViewDetail] = useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const editId = searchParams.get("id");
@@ -129,6 +130,10 @@ const CashCreateRemittance = () => {
   const [updateCashRemit] = useUpdateCashRemitMutation();
   const [deleteCashReceipt] = useDeletePaymentReceiptMutation();
   const [removeCashRemittance] = useRemoveCashRemittanceMutation();
+  const [selectedCashReceiveId, setSelectedCashReceiveId] = useState<
+    number | null
+  >(null);
+
   // const [approveCashRemit] = useApproveCashRemittanceMutation();
   const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
 
@@ -381,7 +386,10 @@ const CashCreateRemittance = () => {
                             className="h-4 w-4 cursor-pointer"
                             src={ArrowTopRightIcon}
                             alt="arrow"
-                            // onClick={() => handleSelect(undefined)}
+                            onClick={() => {
+                              setViewDetail(true),
+                                setSelectedCashReceiveId(selectedReceive.id);
+                            }}
                           />
                           <img
                             className="h-4 w-4 cursor-pointer"
@@ -519,7 +527,6 @@ const CashCreateRemittance = () => {
                   />
                 </div>
               </div>
-
               <div className="w-1/3"></div>
             </div>
           </form>
@@ -676,6 +683,12 @@ const CashCreateRemittance = () => {
             </div>
           </div>
         </div>
+      )}
+      {viewDetail && selectedCashReceiveId !== null && (
+        <CashReceiveDetailModal
+          cashreceveId={selectedCashReceiveId}
+          onClose={() => setViewDetail(false)}
+        />
       )}
     </>
   );

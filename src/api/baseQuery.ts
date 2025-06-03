@@ -4,6 +4,7 @@ import type { RootState } from "../redux/store"; // Assuming you have a RootStat
 import { decryptToken } from "../utils/crypto";
 // import { systemLogout } from "../redux/slices/auth/auth.slice";
 import { setErrorInfo } from "../redux/slices/global/error.slice";
+import { systemLogout } from "@/redux/slices/auth/auth.slice";
 // import { isTokenExpired } from '../libs/time';
 
 type BaseQueryArgs = Parameters<BaseQueryFn>;
@@ -110,8 +111,10 @@ export const baseQueryWithErrorHandling = async (
     console.log(errorStatus, "errorStatus");
   
     if (
-      errorStatus?.error?.status === 401
-    ) {
+      errorStatus?.error?.status === 401 || errorStatus.error.status === 403
+    ) { 
+      api.dispatch(systemLogout());
+
       // || errorStatus.error.status === 403
       //   hasRefreshed = true; // Prevent multiple refresh attempts
 
@@ -130,7 +133,7 @@ export const baseQueryWithErrorHandling = async (
       //     api.dispatch(systemLogout());
       //     return result; // Return the original result if the refresh token is invalid
       //   }
-      api.dispatch({ type: "auth/systemLogout" });
+      // api.dispatch({ type: "auth/systemLogout" });
       // api.dispatch(systemLogout());
     }
 

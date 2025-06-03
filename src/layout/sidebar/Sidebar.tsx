@@ -3,15 +3,20 @@ import { menuItems } from "../../constants/menuItems";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import SidebarMenu from "../SidebarMenu";
 import { Skeleton } from "@/components/ui/skeleton";
+import useTranslation from "@/hooks/useTranslation";
 // Adjust the import path below to where your store's RootState is defined
-// import { RootState } from "../../redux/store";
+import { RootState } from "../../redux/store";
+import { useSelector } from "react-redux";
+import logo from "../../assets/logo/logo.svg";
 // import sidebarOpenIcon from "../../assets/sidebarIcon/menu-arrowopen.svg";
 // import sidebarCloseIcon from "../../assets/sidebarIcon/menu-arrowclose.svg";
 // import { dispatchStore } from "@/lib/dispatchStore";
 // import sidebarSlice from "@/redux/slices/sidebar/sidebarSlice";
 export const Sidebar = () => {
+  const { t } = useTranslation();
+
   const { data: userProfile, isLoading } = useGetProfileQuery({});
-  // const isOpen = useSelector((state: RootState) => state.sidebar);
+  const isOpen = useSelector((state: RootState) => state.sidebar);
   if (isLoading) {
     return (
       <aside className="bg-card w-64 border-r">
@@ -53,17 +58,43 @@ export const Sidebar = () => {
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
   return (
-    <>
-      <aside className="min-w-[200px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]">
-        <nav className="p-0">
+    <div
+      id="aside"
+      className={`fixed inset-y-0 left-0 z-[1] flex ${
+        isOpen ? "w-[250px]" : "w-[100px]"
+      }`}
+    >
+      {/* {!isOpen && (
+        <Tooltip id="my-tooltip" className="z-[100]" clickable />
+      )} */}
+      <div
+        className={`inset-y-0 left-0 z-[2] transform border-r-2 border-neutral-200 bg-white transition-width duration-300 ease-in-out ${
+          isOpen ? "w-[250px]" : "w-[100px]"
+        }`}
+      >
+        {/* <div className="absolute  flex h-[55px] w-full items-center justify-between "> */}
+        <div className="flex w-full items-center py-1 px-5">
+          <img src={logo} alt="Logo" className="mr-2 h-12 w-12" />
+          <h6 className="size-[18px} font-[400] whitespace-nowrap">
+            {isOpen && t("title")}
+          </h6>
+        </div>
+        {/* </div> */}
+        {/* <aside className="min-w-[200px] border-2 border-[#DDDDDD] bg-[#FFFFFF] text-[#000000]"> */}
+        <nav
+          //  className="p-0"
+          className="SideBarScrollDesign overflow-y-auto overflow-x-hidden"
+          style={{ height: "calc(100% - 55px)" }}
+        >
           <ul className="space-y-2 space-x-3.5">
             {filteredMenuItems.map((menuItem) => (
               <SidebarMenu menuItem={menuItem} key={menuItem.id} />
             ))}
           </ul>
         </nav>
-      </aside>
-    </>
+        {/* </aside> */}
+      </div>
+    </div>
   );
 };
 

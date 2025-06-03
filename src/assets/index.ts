@@ -57,7 +57,8 @@ import WithApprovalCustomerLocationMapMarker from "../assets/images/icon/withApp
 import circleLocationMapMarker from "../assets/images/icon/circle.svg";
 import profile from "../assets/img/icons/customer/profile.svg";
 import approvelLocationMapMarker from "../assets/images/icon/approvelLocationMapMarker.svg";
-
+import cashcollectionIcon from "../assets/sidebarIcon/cashCollectionIcon.svg";
+import activeCashCollectionIcon from "../assets/activeSidebarIcon/cashCollectionActiveIcon.svg";
 import car from "../assets/img/car.png";
 import file from "../assets/img/icons/file.svg";
 import file_error from "../assets/img/icons/file_error.svg";
@@ -134,6 +135,8 @@ interface Icons {
   page2: string;
   noreport: string;
   noplan: string;
+  cashcollectionIcon: string;
+  activeCashCollectionIcon: string;
 }
 
 const icons: Icons = {
@@ -199,6 +202,8 @@ const icons: Icons = {
   page2,
   noreport,
   noplan,
+  cashcollectionIcon,
+  activeCashCollectionIcon
 };
 
 export default icons;

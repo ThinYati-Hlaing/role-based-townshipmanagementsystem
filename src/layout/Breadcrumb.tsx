@@ -13,7 +13,7 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ className, items }: BreadcrumbProps) {
   return (
     <div className={className}>
-      <div className="flex justify-between border-l-0 border-2 border-[#DDDDDD] gap-0 bg-white  px-2 py-1 shadow-md">
+      <div className="flex border-l-0 border-2 border-[#DDDDDD] gap-0 bg-white  px-2 py-1 shadow-md">
         <nav aria-label="breadcrumb">
           <ol className="text-gray-600  sm-font mt-1  flex flex-wrap ">
             {items?.map((item, index) => (

@@ -8,7 +8,9 @@ import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useSearchParams } from "react-router-dom";
 import Pagination from "../Pagination/Pagination";
 
-const years = Array.from({ length: 11 }, (_, i) => 2020 + i);
+const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
+  (a, b) => b - a
+);
 const months = [
   "January",
   "February",

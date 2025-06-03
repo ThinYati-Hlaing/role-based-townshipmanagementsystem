@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import { useGetCashCollectionRemitDetailListQuery } from "@/services/endpoints/cashcollection.api";
 import ArrowTopRightIcon from "../../../assets/images/icon/arrow-top-right.svg";
+import { useState } from "react";
+import CashReceiveDetailModal from "@/components/modal/CashReceiveDetailModal";
 
 type Attachment = {
   image_url: string;
@@ -16,6 +18,11 @@ const CashRemittanceDetails = () => {
     { label: "Submitted", path: "/cashcollection" },
     { label: "Remittance Details", path: "" },
   ];
+
+  const [viewDetail, setViewDetail] = useState(false);
+  const [selectedCashReceiveId, setSelectedCashReceiveId] = useState<
+    number | null
+  >(null);
 
   const { cashremittanceId } = useParams();
 
@@ -65,7 +72,10 @@ const CashRemittanceDetails = () => {
                       className="h-4 w-4 cursor-pointer"
                       src={ArrowTopRightIcon}
                       alt=""
-                      // onClick={() => handleSelect(undefined)}
+                      onClick={() => {
+                        setSelectedCashReceiveId(cashreceive?.id);
+                        setViewDetail(true);
+                      }}
                     />
                   </div>
                 </div>
@@ -109,6 +119,13 @@ const CashRemittanceDetails = () => {
           </div>
         </div>
       </div>
+
+      {viewDetail && selectedCashReceiveId !== null && (
+        <CashReceiveDetailModal
+          cashreceveId={selectedCashReceiveId}
+          onClose={() => setViewDetail(false)}
+        />
+      )}
     </div>
   );
 };

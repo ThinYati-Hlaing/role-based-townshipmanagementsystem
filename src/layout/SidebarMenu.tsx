@@ -1,9 +1,12 @@
+import { RootState } from "@/redux/store";
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { NavLink, useLocation } from "react-router-dom";
 
 type MenuItemProps = any;
 const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
   //   const location = useLocation();
+  const isOpen = useSelector((state: RootState) => state.sidebar);
 
   const [isActiveRoute, setIsActiveRoute] = useState(false);
   const location = useLocation();
@@ -34,10 +37,19 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
         }}
       >
         <img
+          className={` transition-transform whitespace-nowrap duration-[400ms] ease-in-out ${
+            isOpen ? "translate-x-0" : "translate-x-[50%]"
+          }`}
           src={isActiveRoute ? menuItem.activeIcon : menuItem?.icon}
           alt={menuItem.label}
         />
-        <span>{menuItem.label}</span>
+        <span
+          className={`flex leading-[0.9rem] whitespace-nowrap transition-all duration-200 ease-in-out ${
+            isOpen ? "w-full opacity-100" : "max-w-0 opacity-0"
+          }`}
+        >
+          {menuItem.label}
+        </span>
       </NavLink>
     </li>
   );

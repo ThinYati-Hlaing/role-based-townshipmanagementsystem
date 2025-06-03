@@ -18,7 +18,9 @@ const mockData = Array(10).fill({
   paymentType: "KBZ Pay, Wave Pay, AYA Pay",
 });
 
-const years = Array.from({ length: 6 }, (_, i) => 2020 + i);
+const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
+  (a, b) => b - a
+);
 const months = [
   "January",
   "February",

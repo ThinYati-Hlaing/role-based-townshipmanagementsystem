@@ -39,7 +39,7 @@ const KnowledgeSharingModal = ({
     {
       skip: !knowledgeListId || mode === "create", // ✅ only fetch when editing or viewing
       refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
-    },
+    }
   );
 
   // const [modalOpen, setModalOpen] = useState(false);
@@ -61,7 +61,7 @@ const KnowledgeSharingModal = ({
           type: "image",
           name: photo.name, // option
         }))
-      : [],
+      : []
   );
 
   useEffect(() => {
@@ -75,7 +75,7 @@ const KnowledgeSharingModal = ({
           id: String(photo.id),
           file_url: photo.image_url,
           type: "image",
-        })) || [],
+        })) || []
       );
     }
   }, [knowledgeListsDetails, mode, reset]);
@@ -134,7 +134,7 @@ const KnowledgeSharingModal = ({
                   <input
                     {...register("title", { required: "Title is required" })}
                     placeholder="Title*"
-                    className="border-green w-full rounded border-2 px-3 py-2"
+                    className=" border-green w-full max-w-full  rounded border-2 px-3 py-2 break-words"
                     defaultValue={
                       mode === "edit" ? knowledgeListsDetails?.title : ""
                     }
@@ -151,7 +151,7 @@ const KnowledgeSharingModal = ({
                     {...register("description")}
                     placeholder="Text"
                     rows={4}
-                    className="border-green w-full rounded border-2 px-3 py-2"
+                    className="border-green w-full max-w-full rounded border-2 px-3 py-2 break-words"
                     defaultValue={
                       mode === "edit" ? knowledgeListsDetails?.description : ""
                     }
@@ -184,23 +184,33 @@ const KnowledgeSharingModal = ({
             </div>
           ) : null}
           {mode === "view" && knowledgeListsDetails && (
-            <div className="h-[450px] w-[400px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+            <div className="min-h-[350px] h-auto w-[550px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
               <div className="mt-3 mb-2 flex items-center justify-between">
-                <p className="text-lg font-semibold">
+                <p className="w-full max-w-[500px]   break-words whitespace-pre-line text-lg font-semibold">
                   {knowledgeListsDetails?.title}
                 </p>
                 <button type="button" onClick={onClose} className="self-start">
                   <X className="h-6 w-6 cursor-pointer text-gray-500 hover:text-black" />
                 </button>
               </div>
-              <div className="max-h-40 overflow-y-auto">
+              <div className="max-h-36 max-w-[490px] overflow-y-auto break-words whitespace-pre-line text-md">
                 {knowledgeListsDetails?.description}
               </div>
-              <div>{`Created By - ${knowledgeListsDetails?.created_by?.name}`}</div>
-              <div>{`Date - ${knowledgeListsDetails?.create_date}`}</div>
-              <div className="mt-2 mb-4 flex w-[20%] flex-col gap-2 rounded border border-gray-300">
+              <div className="flex space-x-10">
+                <p className="">Created By</p>
+                <p className="text-gray-700">
+                  {"- " + knowledgeListsDetails?.created_by?.name}
+                </p>
+              </div>
+              <div className="flex space-x-21">
+                <p className="">Date</p>
+                <p className="text-gray-700">
+                  {"- " + knowledgeListsDetails?.create_date}
+                </p>
+              </div>
+              <div className="mt-2 mb-4 flex w-[150px] flex-col gap-2 rounded border border-gray-300">
                 <img
-                  className="h-20 w-full object-cover"
+                  className="h-auto w-full"
                   src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
                   alt="image"
                 />

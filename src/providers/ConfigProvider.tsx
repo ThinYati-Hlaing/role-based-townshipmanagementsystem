@@ -10,7 +10,7 @@ export default function ConfigProvider({
 }) {
   return (
     <Provider store={store}>
-      <PersistGate persistor={persister}>
+      <PersistGate loading={null} persistor={persister}>
         <Router>{children}</Router>
       </PersistGate>
     </Provider>
