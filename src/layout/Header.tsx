@@ -55,13 +55,6 @@ export const Header = () => {
   };
   return (
     <>
-      {/* <div
-              // style={isOpen ? { width: " calc(100% - 250px)" } : { width: " calc(100% - 72px)" }}
-
-        className={`${
-          isOpen ? "ml-[300px]" : "ml-[72px]"
-        }  w-full overflow-x-hidden transition-[margin]  duration-300 ease-in-out`}
-      > */}
       <header
         className="fixed top-0 z-[2]  flex h-[55px] justify-end items-center bg-white pe-3 py-1 transition-[width] duration-300 ease-in-out"
         style={
@@ -69,7 +62,6 @@ export const Header = () => {
             ? { width: " calc(100% - 250px)" }
             : { width: " calc(100% - 100px)" }
         }
-        // className="relative flex h-[68px] items-center justify-between bg-[#FFFFFF] p-4 text-[#000000] shadow-md"
       >
         {modalOpen && (
           <div className="fixed inset-0 z-30 flex items-center justify-between bg-black opacity-60"></div>
@@ -77,10 +69,6 @@ export const Header = () => {
         {logoutModalOpen && (
           <div className="fixed inset-0 z-30 flex items-center justify-center bg-black opacity-60"></div>
         )}
-        {/* <div className="flex items-center">
-            <img src={logo} alt="Logo" className="mr-2 h-12 w-12" />
-            <h6 className="size-[18px} font-[400]">{t("title")}</h6>
-          </div> */}
         <div
           onClick={(e) => {
             e.stopPropagation();
@@ -94,7 +82,7 @@ export const Header = () => {
           }
         >
           <img
-            className={`h-[23px]  min-h-[23px] cursor-pointer bg-white/40 ${
+            className={`h-[23px] min-w-[23px] min-h-[23px] cursor-pointer bg-white/40 ${
               isOpen ? "" : ""
             }`}
             src={isOpen ? SidebarOpenIcon : SidebarCloseIcon}
@@ -105,6 +93,7 @@ export const Header = () => {
             }}
           />
         </div>
+
         <div className="flex justify-end items-end">
           <div className=" flex items-center">
             <div className="flex items-center justify-end mr-4 w-[350px] space-x-2">

@@ -7,6 +7,7 @@ import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import Pagination from "../Pagination/Pagination";
 import { useLangStore } from "@/hooks/useLangStore";
+import { Link } from "react-router-dom";
 
 const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
@@ -28,7 +29,6 @@ const KnowledgeSharing = () => {
   });
 
   const { data: profileData } = useGetProfileQuery({});
-  console.log(knowledgeLists, "knowledgeLists");
   const formatDateTime = (dateTimeString: string | undefined): string => {
     if (!dateTimeString) return "";
 
@@ -111,7 +111,9 @@ const KnowledgeSharing = () => {
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <img src={discussionIcon} alt="message" />
+                    <Link to={`/knowledge-sharing/discussion`}>
+                      <img src={discussionIcon} alt="message" />
+                    </Link>
                     {profileData?.id === knowledgeList?.created_by?.id && (
                       <img
                         src={editIcon}

@@ -35,7 +35,7 @@ const LogoutModal = ({
           <div className="mt-4 flex justify-between space-x-4">
             <button
               onClick={onLogoutClose}
-              className="w-1/2 cursor-pointer rounded-lg border px-2 py-1 shadow-md hover:bg-gray-100"
+              className="w-1/2 cursor-pointer rounded-lg border px-2 py-1 shadow-md"
             >
               Stay Sign In
             </button>

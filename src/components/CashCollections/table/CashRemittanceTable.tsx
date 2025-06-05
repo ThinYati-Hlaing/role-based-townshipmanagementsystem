@@ -49,9 +49,6 @@ const CashRemittanceTable = () => {
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
 
-  console.log("year", year);
-  console.log("month", month);
-
   const navigate = useNavigate();
 
   const { checkInOuttownshipId } = useTownshipStore();

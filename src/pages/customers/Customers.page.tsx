@@ -11,7 +11,7 @@ import { townshipStore } from "../../store/townshipStore";
 import { useDebounce } from "../../hooks/useDebounce";
 // import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import OneSelect from "../../components/Dropdowns/OneSelect";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import CustomerLocationsInMap from "@/components/Map/CustomerLocationsInMap";
 import Button from "../../components/Buttons/Button";
 import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
@@ -48,9 +48,6 @@ export default function Customers() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [searchParams] = useSearchParams();
-  const employeeId = searchParams.get("created_by_id");
-
   const { checkInOuttownshipId } = useTownshipStore();
 
   const [typeSelected, setTypeSelected] = useState<{
@@ -72,10 +69,10 @@ export default function Customers() {
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccessModal || false,
+    location.state?.showSuccessModal || false
   );
   const [showUpdateSuccess, setShowUpdateSuccess] = useState(
-    location?.state?.showUpdateSuccessModal || false,
+    location?.state?.showUpdateSuccessModal || false
   );
 
   useEffect(() => {
@@ -126,7 +123,7 @@ export default function Customers() {
     keyword: "",
     type_id: undefined as number | undefined,
     crop_id: undefined as number | undefined,
-    created_by_id: employeeId ? employeeId : undefined,
+    created_by_id: undefined,
     township_id: checkInOuttownshipId ? checkInOuttownshipId : "all",
     lang,
   });
@@ -181,7 +178,7 @@ export default function Customers() {
       .filter((createdBy: any) => createdBy !== null)
       .filter(
         (value: any, index: number, self: any[]) =>
-          index === self.findIndex((v) => v.id === value.id),
+          index === self.findIndex((v) => v.id === value.id)
       )
       .map((createdBy: { name: string; id: number }) => ({
         label: createdBy.name,
@@ -235,7 +232,7 @@ export default function Customers() {
     setCreatedBySelected(null);
     setCustomerParams((prev) => ({
       ...prev,
-      created_by_id: employeeId ? employeeId : undefined,
+      created_by_id: undefined,
     }));
   };
 

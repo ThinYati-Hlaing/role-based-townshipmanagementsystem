@@ -1,22 +1,34 @@
-// import { useDispatch, useSelector } from "react-redux";
 import { menuItems } from "../../constants/menuItems";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import SidebarMenu from "../SidebarMenu";
 import { Skeleton } from "@/components/ui/skeleton";
 import useTranslation from "@/hooks/useTranslation";
-// Adjust the import path below to where your store's RootState is defined
 import { RootState } from "../../redux/store";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import logo from "../../assets/logo/logo.svg";
-// import sidebarOpenIcon from "../../assets/sidebarIcon/menu-arrowopen.svg";
-// import sidebarCloseIcon from "../../assets/sidebarIcon/menu-arrowclose.svg";
-// import { dispatchStore } from "@/lib/dispatchStore";
-// import sidebarSlice from "@/redux/slices/sidebar/sidebarSlice";
+import { Tooltip } from "react-tooltip";
+import { useEffect } from "react";
+import { setState } from "@/redux/slices/sidebar/sidebarSlice";
 export const Sidebar = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   const { data: userProfile, isLoading } = useGetProfileQuery({});
   const isOpen = useSelector((state: RootState) => state.sidebar);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        dispatch(setState(false));
+      } else {   
+        dispatch(setState(true));
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [dispatch]);
+
   if (isLoading) {
     return (
       <aside className="bg-card w-64 border-r">
@@ -64,13 +76,11 @@ export const Sidebar = () => {
         isOpen ? "w-[250px]" : "w-[100px]"
       }`}
     >
-      {/* {!isOpen && (
-        <Tooltip id="my-tooltip" className="z-[100]" clickable />
-      )} */}
+      {!isOpen && <Tooltip id="my-tooltip" className="z-[100]" clickable />}
       <div
         className={`inset-y-0 left-0 z-[2] transform border-r-2 border-neutral-200 bg-white transition-width duration-300 ease-in-out ${
           isOpen ? "w-[250px]" : "w-[100px]"
-        }`}
+        }`} 
       >
         {/* <div className="absolute  flex h-[55px] w-full items-center justify-between "> */}
         <div className="flex w-full items-center py-1 px-5">

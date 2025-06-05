@@ -79,7 +79,6 @@ const CasherCollection = () => {
 
   const [selectedRegion, setSelectedRegion] = useState<string>("");
   const [isRegionId, setIsRegionId] = useState<number | null>(null);
-  console.log("isRegionId", isRegionId);
   useEffect(() => {
     if (
       regions?.data &&
@@ -97,8 +96,6 @@ const CasherCollection = () => {
         }
       : skipToken
   );
-  console.log("employeeList", employeeList);
-
   const { data: cashReceiveLists } = useGetCashReceiveListQuery(
     isRegionId !== null && isRegionId !== undefined
       ? {
@@ -112,7 +109,6 @@ const CasherCollection = () => {
         }
       : skipToken
   );
-  console.log("cashReceiveLists", cashReceiveLists);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;

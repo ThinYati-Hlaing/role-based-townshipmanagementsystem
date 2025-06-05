@@ -67,8 +67,6 @@ const CashCreateRemittance = () => {
     }[]
   >([]);
   const [selectedTypeId, setSelectedTypeId] = useState<number | "">("");
-  console.log("selectedTypeId", selectedTypeId);
-  console.log("paymentMethods", paymentMethods);
   const [searchText, setSearchText] = useState<string>("");
 
   const { checkInOuttownshipId } = useTownshipStore();
@@ -94,18 +92,6 @@ const CashCreateRemittance = () => {
   const [filteredOptions, setFilteredOptions] = useState<CashReceive[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<CashReceive[]>([]);
 
-  console.log("selectedOptions", selectedOptions);
-  // const customerParams = {
-  //   page_no: 1,
-  //   per_page: 10,
-  // };
-
-  // const { data: customerList } = useGetCustomerListsQuery({
-  //   params: customerParams,
-  //   township_id: checkInOuttownshipId,
-  // });
-
-  // console.log(" customerList", customerList);
 
   const { data: cashReceives } = useGetCashReceiveListQuery(
     checkInOuttownshipId
@@ -123,7 +109,6 @@ const CashCreateRemittance = () => {
     }
   );
 
-  console.log("cashRemit", cashRemit);
 
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
   const [createCashReceipt] = useCreateCasheceiptMutation();
@@ -134,7 +119,6 @@ const CashCreateRemittance = () => {
     number | null
   >(null);
 
-  // const [approveCashRemit] = useApproveCashRemittanceMutation();
   const { data: paymentTypeList } = useGetCashPaymentTypeQuery({});
 
   useEffect(() => {
@@ -155,11 +139,6 @@ const CashCreateRemittance = () => {
           remark: item.remark || "", // Provide default if missing
         }))
       );
-      console.log(
-        "cashRemit",
-        cashRemit?.cash_receive_ids?.map((item: any) => item.id)
-      );
-      // setCheckedRows(cashRemit?.cash_receive_ids?.map((item: any) => item.id));
       setPaymentMethods(
         (cashRemit?.payment_receipts?.map((receipt) => ({
           id: receipt?.id,
@@ -217,8 +196,6 @@ const CashCreateRemittance = () => {
     const selected = filteredOptions.filter((item) =>
       checkedRows.includes(item.id)
     );
-
-    console.log("selected", selected);
     setSelectedOptions(selected);
     setCustomerModalVisible(false);
   };
@@ -236,7 +213,6 @@ const CashCreateRemittance = () => {
           payment_type_id: selectedTypeId,
         },
       }).unwrap();
-      console.log("response", response);
 
       setPaymentMethods((prev) => [
         ...prev,
@@ -275,16 +251,11 @@ const CashCreateRemittance = () => {
   };
 
   const onSubmit = async (data: CashRemitType) => {
-    console.log("totalAmount", data);
     try {
       if (editId) {
         const validPhotos = photos
           .filter((photo) => photo.id && photo.file_url)
           .map((photo) => photo.id as number);
-        // const validCashReceiveIds = checkedRows.filter((id) => {
-        //   const item = filteredOptions.find((opt) => opt.id === id);
-        //   return item;
-        // });
         await updateCashRemit({
           id: editId,
           data: {
@@ -582,17 +553,6 @@ const CashCreateRemittance = () => {
                   })}
                 </div>
               )}
-              {/* <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[color:var(--color-green-50)] px-3 py-1 text-sm">
-                  U Thein Naing
-                  <img
-                    className="h-4 w-4 cursor-pointer"
-                    src={LocalIcon.close}
-                    alt="remove"
-                    onClick={() => {}}
-                  />
-                </span>
-              </div> */}
               <div className="">
                 <div className="max-h-[400px] overflow-y-auto">
                   <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">

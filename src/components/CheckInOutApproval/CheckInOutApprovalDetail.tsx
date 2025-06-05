@@ -33,7 +33,6 @@ const CheckInOutApprovalDetail = () => {
 
   const userPermission =
     userFunctionAccess?.functional_access?.check_in_out_approval_permission;
-  console.log("userPermission", userPermission);
 
   const handleApproval = async (permission: "approved" | "rejected") => {
     const token = localStorage.getItem("token");
@@ -42,13 +41,12 @@ const CheckInOutApprovalDetail = () => {
       reason: remarks,
     };
     try {
-      const response = await handleApprovealRequest({
+      await handleApprovealRequest({
         id: checkapprovalId,
         data: data,
         token: token,
       }).unwrap(); // Assuming you want to pass the token in the request
       setRemarks("");
-      console.log(response, "response");
     } catch (error) {
       console.error("Error approving request:", error);
     }
@@ -136,6 +134,28 @@ const CheckInOutApprovalDetail = () => {
                   center={{
                     lat: mapLocation.lat,
                     lng: mapLocation.lng,
+                  }}
+                  options={{
+                    styles: [
+                      {
+                        featureType: "poi.attraction",
+                        elementType: "all",
+                        stylers: [
+                          {
+                            visibility: "off",
+                          },
+                          {
+                            featuredType: "poi.user_defined",
+                            elementType: "all",
+                            stylers: [
+                              {
+                                visibility: "off",
+                              },
+                            ],
+                          },
+                        ],
+                      },
+                    ],
                   }}
                 >
                   <Marker

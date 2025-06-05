@@ -32,8 +32,6 @@ const CasherReceiveDetail = () => {
       id: casherreceiveId,
     }) as { data: CashReceiveDetail; refetch: () => void };
 
-  console.log("casherReceiveDetail", casherReceiveDetails);
-
   useEffect(() => {
     refetch();
   }, []);

@@ -19,7 +19,7 @@ const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
         }  w-full overflow-x-hidden transition-[margin]  duration-300 ease-in-out`}
       >
         <Header />
-        
+
         <main className="relative  top-[55px] mx-auto">{children}</main>
       </div>
     </div>

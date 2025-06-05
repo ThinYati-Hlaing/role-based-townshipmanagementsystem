@@ -2,8 +2,7 @@ import KnowledgeSharing from "@/components/KnowledgeSharing/KnowledgeSharing";
 import Breadcrumb from "@/layout/Breadcrumb";
 
 const breadcrumbItems = [
-  { label: "Work Items", path: "/work-item" },
-  { label: "Createtask", path: "" },
+  { label: "Knowledge Sharing", path: "/knowledge-sharing" },
 ];
 
 const KnowledgeSharingPage = () => {

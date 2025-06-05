@@ -26,7 +26,6 @@ const CashReceiveDetails = () => {
     { label: "Cash Received", path: "" },
   ];
   const { cashreceiveId } = useParams();
-  console.log(cashreceiveId, "cashreceiveId");
 
   const { data: cashReceiveDetail, refetch } =
     useGetCashCollectionReceiveDetailListQuery({
@@ -37,7 +36,6 @@ const CashReceiveDetails = () => {
     refetch();
   }, []);
 
-  console.log("cashReceiveDetail", cashReceiveDetail);
 
   return (
     <div>

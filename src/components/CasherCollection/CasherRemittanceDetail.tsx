@@ -18,18 +18,15 @@ const CasherRemittanceDetail = () => {
   const [remarks, setRemarks] = useState("");
   const [reasonSubmit, setReasonSubmit] = useState("");
   const [viewDetail, setViewDetail] = useState(false);
-  const[selectedCashReceiveId, setSelectedCashReceiveId] = useState<
+  const [selectedCashReceiveId, setSelectedCashReceiveId] = useState<
     number | null
   >(null);
-  console.log("selectedCashReceiveId", selectedCashReceiveId);
   const navigate = useNavigate();
 
   const { data: remittanceDetails, refetch } =
     useGetCashCollectionRemitDetailListQuery({
       id: casherremittanceId,
     }) ?? { data: undefined };
-
-  console.log("remittanceDetails", remittanceDetails);
 
   const [approveCashRemittance] = useApproveCashRemittanceMutation();
 
@@ -149,7 +146,7 @@ const CasherRemittanceDetail = () => {
               )?.map((attachment, index) => (
                 <img
                   key={index}
-                  className="  w-full min-w-[100px] max-w-[200px] border border-gray-200 max-h-[150px] space-x-2  object-cover"
+                  className="  w-full min-w-[100px] max-w-[200px] max-h-[150px] space-x-2 object-cover"
                   src={attachment?.image_url}
                   alt="image"
                 />
@@ -180,8 +177,14 @@ const CasherRemittanceDetail = () => {
               )}
 
               {cancel && (
-                <div className="fixed inset-0 z-40 flex items-center justify-center">
-                  <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-lg">
+                <div
+                  className="fixed inset-0 z-40 flex items-center justify-center"
+                  onClick={() => setCancel(false)}
+                >
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="bg-white rounded-lg p-6 w-full max-w-md shadow-lg"
+                  >
                     <p className="font-semibold mb-2">Cancel Reason</p>
                     <textarea
                       className="mt-1 w-full rounded border border-green-300 p-2"
@@ -209,12 +212,14 @@ const CasherRemittanceDetail = () => {
                 </div>
               )}
 
-              {viewDetail && casherremittanceId && selectedCashReceiveId !== null && (
-                <CashReceiveDetailModal
-                  onClose={() => setViewDetail(false)}
-                  cashreceveId={selectedCashReceiveId}
-                />
-              )}
+              {viewDetail &&
+                casherremittanceId &&
+                selectedCashReceiveId !== null && (
+                  <CashReceiveDetailModal
+                    onClose={() => setViewDetail(false)}
+                    cashreceveId={selectedCashReceiveId}
+                  />
+                )}
             </div>
           </div>
         </div>

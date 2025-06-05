@@ -28,8 +28,6 @@ const Employee = () => {
     lang,
   });
 
-  console.log(employeeData, "employeeData");
-
   const { data: EmployeeResignedLists } = useGetEmployeeResignedListQuery({
     keyword: debouncedSearchText,
   });

@@ -104,7 +104,6 @@ const CashReceiveRecord = () => {
   }, [editId, cashReceive, reset]);
 
   const selectedCustomer = watch("customerName");
-  console.log("selectedCustomer", selectedCustomer);
   const onSubmit = async (formData: FormValues) => {
     try {
       if (editId) {

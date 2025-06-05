@@ -1,6 +1,6 @@
 import { useGetCashCollectionReceiveDetailListQuery } from "@/services/endpoints/cashcollection.api";
 import { X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 type Attachment = {
   image_url: string;
@@ -30,25 +30,40 @@ const CashReceiveDetailModal = ({
   onClose: () => void;
   cashreceveId: number;
 }) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+
   const { data: casherReceiveDetails, refetch } =
     useGetCashCollectionReceiveDetailListQuery({
       id: cashreceveId,
     }) as { data: CashReceiveDetail; refetch: () => void };
 
-  console.log("casherReceive", casherReceiveDetails);
-
-  console.log("cashreceiveId", cashreceveId);
-
   useEffect(() => {
     refetch();
   });
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [onClose]);
 
   return (
     <>
       <div className="">
         <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
         <div className="fixed inset-0 z-40 flex items-center justify-center">
-          <div className="min-h-[350px] h-auto w-[550px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+          <div
+            ref={modalRef}
+            className="min-h-[350px] h-auto w-[550px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg"
+          >
             <div className="mt-3 mb-2 flex items-center justify-between">
               <p className="w-full max-w-[500px]   break-words whitespace-pre-line text-lg font-semibold">
                 {/* {casherReceiveDetails?.title} */}

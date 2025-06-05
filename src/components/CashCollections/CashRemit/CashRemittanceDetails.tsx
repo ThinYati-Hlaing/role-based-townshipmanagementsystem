@@ -26,13 +26,9 @@ const CashRemittanceDetails = () => {
 
   const { cashremittanceId } = useParams();
 
-  console.log("cashremittanceId", cashremittanceId);
-
   const { data: remittanceDetails } = useGetCashCollectionRemitDetailListQuery({
     id: cashremittanceId,
   }) ?? { data: undefined };
-
-  console.log("remittanceDetails", remittanceDetails);
 
   return (
     <div>

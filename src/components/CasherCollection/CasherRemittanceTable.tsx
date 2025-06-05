@@ -14,17 +14,12 @@ const CasherRemittanceTable = ({
   month: number;
   year: number;
 }) => {
-  // const [remitStatus] = useState<("pending" | "confirm")[]>([
-  //   "pending",
-  //   "confirm",
-  // ]);
 
   const [cashtype, setCashtype] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
   const navigate = useNavigate();
-  // console.log("remitStatus", remitStatus);
   const { data: casherRemits, refetch } = useGetCashRemitListQuery(
     {
       page_no: currentPage,

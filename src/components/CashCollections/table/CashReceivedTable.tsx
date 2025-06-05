@@ -7,7 +7,6 @@ import {
   useGetCashReceiveListQuery,
 } from "@/services/endpoints/cashcollection.api";
 import { useTownshipStore } from "@/store/useTownshipStore";
-import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import DeleteCashReceiveModal from "@/components/modal/DeleteCashReceiveModal";
@@ -22,10 +21,6 @@ const CashReceivedTable = () => {
   const [perPage, setPerPage] = useState(10);
 
   const { checkInOuttownshipId } = useTownshipStore();
-  const { data: userProfile } = useGetProfileQuery({});
-
-  console.log("userProfile", userProfile);
-
   const { data: cashReceives, refetch } = useGetCashReceiveListQuery(
     checkInOuttownshipId
       ? {
@@ -36,8 +31,6 @@ const CashReceivedTable = () => {
         }
       : skipToken
   );
-
-  console.log("cashReceives", cashReceives?.total_page);
 
   const [deleteCashReceive] = useDeleteCashReceiveMutation();
 
@@ -130,20 +123,6 @@ const CashReceivedTable = () => {
             ))}
           </tbody>
         </table>
-        {/* {cashReceives.total_page > 0 && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={cashReceives.total_page}
-          perPage={perPage}
-          totalItems={cashReceives.total_items}
-          onPageChange={(page) => setCurrentPage(page)}
-          onPerPageChange={(perPage) => {
-            setPerPage(perPage);
-            setCurrentPage(1);
-          }}
-        />
-      )}
- */}
         {modalOpen && (
           <DeleteCashReceiveModal
             onClose={() => {

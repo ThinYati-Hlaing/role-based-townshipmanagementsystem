@@ -39,6 +39,7 @@ import CasherCollectionPage from "@/pages/cashercollection/CasherCollection.page
 import CasherReceiveDetailPage from "@/pages/cashercollection/CasherReceiveDetail.page";
 import CasherRemittanceDetailPage from "@/pages/cashercollection/CasherRemittanceDetail.page";
 import ChatPage from "@/pages/Chat/Chat.page";
+import KnowledgeSharingChatPage from "@/pages/KnowledgeSharing/KnowledgeSharingChat.page";
 
 export const routeConfigLists = [
   {
@@ -656,7 +657,24 @@ export const routeConfigLists = [
       </>
     ),
   },
-
+  {
+    path: ROUTE_PATHs.KNOWLEDGESHARINGCHAT,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="knowledge sharing chat" />
+          <KnowledgeSharingChatPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
   {
     path: ROUTE_PATHs.LOGIN,
     element: (

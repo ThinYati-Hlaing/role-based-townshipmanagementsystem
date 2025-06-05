@@ -27,12 +27,9 @@ const months = [
 ];
 const CheckInOutHistory = () => {
   const { checkInOuttownshipId } = useTownshipStore();
-  console.log("checkInOuttownshipId", checkInOuttownshipId);
-
   const currentDate = new Date();
   const [searchParams] = useSearchParams();
   const employeeId = searchParams.get("employeeId");
-  console.log("employeeId", employeeId);
   const [year, setYear] = useState(currentDate.getFullYear());
   const [month, setMonth] = useState(currentDate.getMonth() + 1); // Months are zero-based in JavaScript
   const [currentPage, setCurrentPage] = useState(1);
@@ -40,16 +37,9 @@ const CheckInOutHistory = () => {
   const regionId = searchParams.get("region");
   const townshipId = regionId ? Number(regionId) : checkInOuttownshipId;
 
-  console.log("regionId", regionId);
-  console.log("townshipId", townshipId);
   const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
-  console.log("month", month);
-  console.log("year", year);
-
   const { data: userProfile } = useGetProfileQuery({});
-
-  console.log("userProfile", userProfile?.id);
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(
     {

@@ -22,32 +22,9 @@ const breadcrumbItems = [
   { label: "Employee Profile", path: "" },
 ];
 
-const Tasks = [
-  {
-    id: 1,
-    title: "Fix the car",
-    description:
-      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-    assignor: { name: "U Thet San(Manager)" },
-  },
-  {
-    id: 2,
-    title: "Fix the car",
-    description:
-      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-    assignor: { name: "U Thet San(Manager)" },
-  },
-  {
-    id: 3,
-    title: "Fix the car",
-    description:
-      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eveniet ab praesentium magnam harum! Voluptate, maiores architecto autem animi eveniet nesciunt cum at delectus aut obcaecati natus sequi non omnis quasi. ",
-    assignor: { name: "U Thet San(Manager)" },
-  },
-];
 
 const EmployeeProfile = () => {
-  const { employeeId, regionId } = useParams();
+  const { employeeId } = useParams();
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
@@ -62,15 +39,11 @@ const EmployeeProfile = () => {
     id: employeeId,
   });
 
-  console.log("employeeProfile", employeeProfile);
-
   const { data: taskList } = useGetTaskListsQuery({
     id: regionParam,
     params: { employee_id: employeeId },
   });
 
-  console.log("id", regionId);
-  console.log("employeeId", employeeId);
 
   const todoTasks = taskList?.data?.filter(
     (task: any) => task.status === "to_do"
@@ -255,13 +228,18 @@ const EmployeeProfile = () => {
         <div className="flex flex-col gap-4">
           <h6 className="px-2">Tasks</h6>
           <div className="flex flex-row gap-4">
-            <Task title="To Do" tasks={todoTasks} townshipId={Tasks[0].id} />
+            <Task
+              title="To Do"
+              tasks={todoTasks}
+            />
             <Task
               title="In Progress"
               tasks={inProgressTasks}
-              townshipId={Tasks[1].id}
             />
-            <Task title="Done" tasks={doneTasks} townshipId={Tasks[2].id} />
+            <Task
+              title="Done"
+              tasks={doneTasks}
+            />
           </div>
         </div>
       </div>

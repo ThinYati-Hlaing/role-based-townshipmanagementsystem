@@ -24,7 +24,7 @@ const CheckInOutApproval = () => {
       skip: !checkInOuttownshipId,
     }
   );
-  console.log("approvals", approvals);
+
   const statusMapping = {
     "Pending Requests": "pending",
     Approved: "approved",

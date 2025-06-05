@@ -15,7 +15,6 @@ const CheckInOutHistoryModal = ({
 }: {
   checkInOutData: CheckInOutApprovalType | undefined;
 }) => {
-  console.log(checkInOutData, "checkInOutData");
   const { modalOpen, setModalToggle, data } = useCheckInOutHistoryModal();
 
   const [mapLocation, setMapLocation] = useState({
@@ -26,9 +25,6 @@ const CheckInOutHistoryModal = ({
   const [customerLocation, setCustomerLocation] = useState<
     { lat: number; lng: number }[]
   >([]);
-  console.log("customerLocation", customerLocation);
-
-  console.log("mapLocation", mapLocation);
 
   useEffect(() => {
     if (checkInOutData?.latitude && checkInOutData?.longitude) {
@@ -50,7 +46,6 @@ const CheckInOutHistoryModal = ({
       setCustomerLocation([]);
     }
   }, [checkInOutData?.customer_location]);
-  console.log(customerLocation, "customerLocation");
 
   const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE";
 

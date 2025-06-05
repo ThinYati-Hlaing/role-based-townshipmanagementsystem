@@ -22,7 +22,15 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
   }, [pathname, menuItem.route]);
 
   return (
-    <li className="flex items-center w-full p-0 m-0 border-b border-[#DDDDDD]">
+    <li
+      data-tooltip-id="my-tooltip"
+      data-tooltip-content={menuItem.label}
+      data-tooltip-place="right-start"
+      data-tooltip-position-strategy="fixed"
+      // data-tooltip-float="true"
+      data-tooltip-delay-show={500}
+      className="flex items-center w-full p-0 m-0 border-b border-[#DDDDDD]"
+    >
       <NavLink
         to={menuItem.route}
         className={`flex items-center w-full px-4 py-4 gap-2 hover:bg-primary hover:text-secondary
