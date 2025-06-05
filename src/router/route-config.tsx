@@ -38,7 +38,7 @@ import PlansAndReportsPage from "@/pages/PlansAndReports/PlansAndReports.page";
 import CasherCollectionPage from "@/pages/cashercollection/CasherCollection.page";
 import CasherReceiveDetailPage from "@/pages/cashercollection/CasherReceiveDetail.page";
 import CasherRemittanceDetailPage from "@/pages/cashercollection/CasherRemittanceDetail.page";
-import ChatPage from "@/pages/Chat/Chat.page";
+import ChatPage from "@/pages/announcement/AnnouncementChat.page";
 
 export const routeConfigLists = [
   {

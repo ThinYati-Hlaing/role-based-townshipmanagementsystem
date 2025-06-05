@@ -54,7 +54,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
       </div>
 
       {isOpen && (
-        <div className="custom-scrollbar absolute z-10 mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
+        <div className="custom-scrollbar absolute z-2 mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
           <ul className="max-h-40 p-2">
             <div className="relative w-full">
               <img

@@ -1,68 +1,100 @@
+import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import {
+  useLazyGetDiscussionDetailQuery,
+  useLazyGetOldMessageListQuery,
+} from "@/services/endpoints/chat.api";
 import { useEffect, useState } from "react";
-import localIcon from "../../assets/index";
-import { AnnouncementInChat } from "../index";
-import { useGetAnnouncementListQuery } from "@/services/endpoints/announcement.api";
+import {
+  MessageList as RawMessageList,
+  Input as RawInput,
+  Button as RawButton,
+} from "react-chat-elements";
+import "react-chat-elements/dist/main.css";
 
-type Announcement = {
-  id: number;
-  title: string;
-  create_by: { name: string };
-  approved_at: string;
-};
-export default function Chat() {
-  const [selectedAnnouncement, setSelectedAnnouncement] =
-    useState<Announcement | null>(null);
+const MessageList = RawMessageList as any;
+const Input = RawInput as any;
+const Button = RawButton as any;
+type ChatProps = { id: number };
 
-  const { data: announcementList } = useGetAnnouncementListQuery({});
+export default function Chat({ id }: ChatProps) {
+  console.log(id, "iddd");
+  const [messages, setMessages] = useState<any[]>([]);
+  const [input, setInput] = useState("");
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+
+    const newMessage = {
+      position: "right",
+      type: "text",
+      text: input,
+      date: new Date(),
+    };
+
+    setMessages((prev) => [...prev, newMessage]);
+    setInput("");
+  };
+
+  const [getOldMessage] = useLazyGetOldMessageListQuery();
+  const [getDiscussionDetailFun] = useLazyGetDiscussionDetailQuery();
+
+  const { data: userProfile } = useGetProfileQuery({});
 
   useEffect(() => {
-    if (!selectedAnnouncement) {
-      setSelectedAnnouncement(announcementList?.data?.[0]);
-    }
-  }, [announcementList, selectedAnnouncement]);
+    getInitializeData();
+  }, []);
+
+  const getInitializeData = async () => {
+    getDiscussionDetail();
+  };
+
+  const getOldMessageFun = async (pointerId) => {
+    const params = {
+      pointer_id: pointerId,
+      before_pointer: 4,
+      after_pointer: 4,
+      include_pointer: true,
+    };
+    const response = await getOldMessage({ data: params, id: id });
+    setMessages(
+      response.data?.data?.map((msg) => ({
+        position: msg.user._id === userProfile?.id ? "right" : "left",
+        type: "text",
+        text: msg.text,
+        date: new Date(msg.createdAt),
+        title: msg.user.name,
+        avatar: msg.user.image,
+      })),
+    );
+    console.log(response, "oldmessage");
+  };
+
+  const getDiscussionDetail = async () => {
+    const response = await getDiscussionDetailFun({ id: id });
+    getOldMessageFun(response?.last_message_id);
+    console.log("response", response);
+  };
+
   return (
-    <>
-      <div className="flex flex-row items-center space-x-4 p-4">
-        <img src={localIcon.back} alt="back" />
-        <span>Announcement</span>
+    <div style={{ maxWidth: 600, margin: "auto" }}>
+      <MessageList
+        className="message-list"
+        lockable={true}
+        toBottomHeight={"100%"}
+        dataSource={messages}
+      />
+
+      <div style={{ display: "flex", gap: 8, marginTop: "4px" }}>
+        <Input
+          placeholder="Type a message..."
+          value={input}
+          onChange={(e: any) => setInput(e.target.value)}
+          onKeyPress={(e: React.KeyboardEvent) =>
+            e.key === "Enter" && handleSend()
+          }
+        />
+        <Button text="Send" onClick={handleSend} />
       </div>
-      <div className="grid grid-cols-[1fr_3fr] gap-4 p-4">
-        <div>
-          <AnnouncementInChat
-            selectedAnnouncement={selectedAnnouncement}
-            setSelectedAnnouncement={setSelectedAnnouncement}
-            announcementList={announcementList}
-          />
-        </div>
-        <div className="rounded-md bg-[color:var(--color-blue-50)] p-4 shadow-md">
-          {selectedAnnouncement ? (
-            <>
-              <h2 className="mb-2 text-xl font-semibold">
-                {selectedAnnouncement.title}
-              </h2>
-              <p className="mb-1 text-sm">
-                Created By - {selectedAnnouncement.create_by.name}
-              </p>
-              <p className="mb-4 text-sm">
-                Date -{" "}
-                {new Date(
-                  selectedAnnouncement.approved_at,
-                ).toLocaleDateString()}
-              </p>
-              <div className="h-64 overflow-auto border-t pt-2">
-                {/* Replace this with your actual chat component */}
-                <p className="text-gray-500 italic">
-                  Chat for announcement #{selectedAnnouncement.id}
-                </p>
-              </div>
-            </>
-          ) : (
-            <p className="text-gray-500 italic">
-              Select an announcement to view its chat
-            </p>
-          )}
-        </div>
-      </div>
-    </>
+    </div>
   );
 }

@@ -14,6 +14,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import DeleteAddressModal from "../modal/DeleteAddressModal";
 import Pagination from "../Pagination/Pagination";
 import AnnouncementViewModal from "./AnnouncementViewModal";
+import { useNavigate } from "react-router-dom";
 
 // type UploadedPhoto = {
 //   id: string;
@@ -23,6 +24,7 @@ import AnnouncementViewModal from "./AnnouncementViewModal";
 // };
 
 const Announcement = () => {
+  const navigate = useNavigate();
   const [searchAnnouncementKeyword, setSearchAnnouncementKeyword] =
     useState("");
   const [announcementConfirmModal, setAnnouncementConfirmModal] =
@@ -214,6 +216,10 @@ const Announcement = () => {
                             width={20}
                             height={20}
                             className="cursor-pointer"
+                            onClick={() => {
+                              // setSelectedAnnouncementId(announcement?.id);
+                              navigate(`/discussion/${announcement?.id}`);
+                            }}
                           />
                           {userProfile?.id === announcement?.create_by?.id &&
                             userProfile?.update?.has_announcement_update ===
