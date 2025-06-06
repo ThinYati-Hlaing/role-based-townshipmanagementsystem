@@ -55,7 +55,11 @@ export default function AnnouncementChat() {
         </div>
         <div className="relative rounded-md bg-[color:var(--color-blue-50)] p-4 shadow-md">
           <div className="absolute bottom-1 w-7/8">
-            <Chat id={discussionId} />
+            {announcementDetail?.discussion?.id ? (
+              <Chat id={discussionId} data={announcementDetail.discussion} />
+            ) : (
+              <span>No discussion available</span>
+            )}
           </div>
         </div>
       </div>

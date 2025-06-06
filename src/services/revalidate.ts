@@ -13,4 +13,5 @@ export const revalidate = {
   maintenanceRequest: "MAINTENANCE_REQUEST",
   cash: "CASH",
   announcement: "ANNOUNCEMENT",
+  chat: "CHAT",
 };
