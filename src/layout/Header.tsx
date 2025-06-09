@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // import profile from "../assets/images/icon/profile.svg";
 import myanmar from "../assets/images/icon/myanmar.svg";
 import english from "../assets/images/icon/united state.svg";
@@ -29,6 +29,21 @@ export const Header = () => {
   const isOpen = useSelector((state: RootState) => state.sidebar);
   const navigate = useNavigate();
 
+  const [headerWidth, setHeaderWidth] = useState("100%");
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 425) {
+        setHeaderWidth(isOpen ? "calc(100% - 250px)" : "calc(100% - 0px)");
+      } else {
+        setHeaderWidth(isOpen ? "calc(100% - 250px)" : "calc(100% - 100px)");
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isOpen]);
+
   const { data: profileData } = useGetProfileQuery({});
 
   const toggleDropdown = () => {
@@ -56,12 +71,8 @@ export const Header = () => {
   return (
     <>
       <header
-        className="fixed top-0 z-[2]  flex h-[55px] justify-end items-center bg-white pe-3 py-1 transition-[width] duration-300 ease-in-out"
-        style={
-          isOpen
-            ? { width: " calc(100% - 250px)" }
-            : { width: " calc(100% - 100px)" }
-        }
+        className="fixed top-0 z-[2]  flex h-[55px] lg:justify-end md:justify-end items-center bg-white pe-3 py-1 transition-[width] duration-300 ease-in-out"
+        style={{ width: headerWidth }}
       >
         {modalOpen && (
           <div className="fixed inset-0 z-30 flex items-center justify-between bg-black opacity-60"></div>
@@ -93,10 +104,11 @@ export const Header = () => {
             }}
           />
         </div>
-
-        <div className="flex justify-end items-end">
+        <div
+          className={`${isOpen ? "hidden" : "flex"} lg:flex md:flex justify-end items-end`}
+        >
           <div className=" flex items-center">
-            <div className="flex items-center justify-end mr-4 w-[350px] space-x-2">
+            <div className="flex items-center lg:justify-end  md:justify-end lg:mr-4 md:mr-4 xs:mr-[30px] mr-3 w-[350px] space-x-2">
               <div
                 className=" flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
                 onClick={toggleLanguageIcon}
@@ -131,7 +143,7 @@ export const Header = () => {
             </div>
           </div>
           {dropdownOpen && (
-            <div className="absolute top-17 right-2 w-48 rounded-md border border-gray-200 bg-white shadow-lg">
+            <div className="absolute top-17 lg:right-2 md:right-2 right-[22%] w-48 rounded-md border border-gray-200 bg-white shadow-lg">
               <ul className="py-1.5">
                 <li className="border-b-1 border-b-[#DDDDDD] py-1">
                   <div

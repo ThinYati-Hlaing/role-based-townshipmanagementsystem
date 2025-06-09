@@ -20,7 +20,7 @@ export const Sidebar = () => {
     const handleResize = () => {
       if (window.innerWidth < 1024) {
         dispatch(setState(false));
-      } else {   
+      } else {
         dispatch(setState(true));
       }
     };
@@ -73,20 +73,20 @@ export const Sidebar = () => {
     <div
       id="aside"
       className={`fixed inset-y-0 left-0 z-[1] flex ${
-        isOpen ? "w-[250px]" : "w-[100px]"
+        isOpen ? "lg:w-[250px] md:w-[250px]" : "w-[90px]"
       }`}
     >
       {!isOpen && <Tooltip id="my-tooltip" className="z-[100]" clickable />}
       <div
         className={`inset-y-0 left-0 z-[2] transform border-r-2 border-neutral-200 bg-white transition-width duration-300 ease-in-out ${
-          isOpen ? "w-[250px]" : "w-[100px]"
-        }`} 
+          isOpen ? "lg:w-[250px] w-[250px]" : "w-[90px]"
+        }`}
       >
         {/* <div className="absolute  flex h-[55px] w-full items-center justify-between "> */}
         <div className="flex w-full items-center py-1 px-5">
           <img src={logo} alt="Logo" className="mr-2 h-12 w-12" />
           <h6 className="size-[18px} font-[400] whitespace-nowrap">
-            {isOpen && t("title")}
+            {isOpen && t("title")} 
           </h6>
         </div>
         {/* </div> */}

@@ -11,6 +11,7 @@ type KnowledgeAttachmentIds = {
     };
 }
 type KnowledgeListsType = {
+    has_sharing_update: boolean;
     id: number;
     title: string;
     description: string;
