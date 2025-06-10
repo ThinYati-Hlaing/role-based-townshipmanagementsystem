@@ -36,7 +36,7 @@ export default function AnnouncementChat() {
 
   return (
     <>
-      <div className="flex flex-row items-center space-x-4 p-4">
+      <div className="flex flex-row items-center space-x-4 p-2 pb-0">
         <img
           src={localIcon.back}
           alt="back"
@@ -53,8 +53,8 @@ export default function AnnouncementChat() {
             announcementList={announcementList}
           />
         </div>
-        <div className="relative rounded-md bg-[color:var(--color-blue-50)] p-4 shadow-md">
-          <div className="absolute bottom-1 w-7/8">
+        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-120px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
+          <div className="absolute bottom-1 w-full">
             {announcementDetail?.discussion?.id ? (
               <Chat id={discussionId} data={announcementDetail.discussion} />
             ) : (

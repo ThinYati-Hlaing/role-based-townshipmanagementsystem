@@ -1,18 +1,24 @@
 export interface User {
   _id: number | string;
   name: string;
-  image: string;
+  image?: string;
+}
+export interface Attachment {
+  id: number | string;
+  mimetype: string;
+  image_url: string;
 }
 
 export interface Message {
   _id: number | string;
-  text: string;
+  text: "text" | "image" | "video" | "pdf";
+  text?: string;
+  image?: string;
+  video?: string;
+  pdf?: string;
   createdAt: string;
   user: User;
-  attachment_ids?: {
-    mimetype: string;
-    image_url: string;
-  }[];
+  attachment_ids?: Attachment[];
   is_edited?: boolean;
   is_delete_message?: boolean;
 }
@@ -23,8 +29,9 @@ export interface ChatState {
 }
 
 export type ChatMessage = {
+  id: number | string;
   position: "left" | "right";
-  type: "text";
+  type: "text" | "image" | "video" | "pdf";
   text: string;
   date: Date;
   title?: string;
@@ -34,4 +41,5 @@ export type ChatMessage = {
   pdf?: string;
   is_edited?: boolean;
   is_deleted?: boolean;
+  record?: any;
 };
