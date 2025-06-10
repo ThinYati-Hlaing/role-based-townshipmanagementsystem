@@ -17,18 +17,22 @@ const transformMessage = (
   const isVideo = mimetype.startsWith("application/octet-stream");
   const isPdf = mimetype === "application/pdf";
 
+  console.log(msg.user._id, "currentUserId", currentUserId);
+
   return {
+    id: msg._id,
     position: msg.user._id === currentUserId ? "right" : "left",
-    type: "text",
+    type: isImage ? "image" : isVideo ? "video" : isPdf ? "pdf" : "text",
     text: msg.text || "",
     date: new Date(msg.createdAt),
     // title: msg.user.name,
     // avatar: msg.user.image,
-    image: isImage ? attachment.image_url : undefined,
-    video: isVideo ? attachment.image_url : undefined,
-    pdf: isPdf ? attachment.image_url : undefined,
+    image: isImage && attachment ? attachment.image_url : undefined,
+    video: isVideo && attachment ? attachment.image_url : undefined,
+    pdf: isPdf && attachment ? attachment.image_url : undefined,
     is_edited: msg.is_edited,
     is_deleted: msg.is_delete_message,
+    record: msg?.user,
   };
 };
 
@@ -39,30 +43,30 @@ const chatSlice = createSlice({
     addMessages: (
       state,
       action: PayloadAction<{
-        newMessages: Message[];
+        newMessages?: Message[];
         prepend?: boolean;
         currentUserId?: string | number;
       }>,
     ) => {
       const { newMessages, prepend = false, currentUserId } = action.payload;
-      const transformed = newMessages.map((msg) =>
+      const transformed = newMessages?.map((msg) =>
         transformMessage(msg, currentUserId),
       );
 
-      const filtered = transformed.filter(
+      const filtered = transformed?.filter(
         (newMsg) =>
           !state.messages.some(
             (existing) => existing.date.getTime() === newMsg.date.getTime(),
           ),
       );
 
-      if (filtered.length > 0) {
+      if ((filtered ?? []).length > 0) {
         state.messages = prepend
-          ? [...filtered, ...state.messages]
-          : [...state.messages, ...filtered];
+          ? [...(filtered ?? []), ...state.messages]
+          : [...state.messages, ...(filtered ?? [])];
       }
 
-      transformed.forEach((newMsg) => {
+      transformed?.forEach((newMsg) => {
         const idx = state.messages.findIndex(
           (existing) => existing.date.getTime() === newMsg.date.getTime(),
         );

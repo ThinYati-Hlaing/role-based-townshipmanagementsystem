@@ -7,7 +7,7 @@ export const chatApi = baseApi.injectEndpoints({
       query: (data: any) => ({
         url: `/discussion/${data.id}/new`,
         method: "GET",
-        params: data.data,
+        // params: data.data,
       }),
       providesTags: [revalidate.chat],
     }),
@@ -27,12 +27,32 @@ export const chatApi = baseApi.injectEndpoints({
       providesTags: [revalidate.chat],
     }),
     createMessage: builder.mutation({
-      query: (data) => ({
+      query: (data: any) => ({
         url: `/discussion/${data?.id}/message`,
         method: "POST",
         body: data?.data,
       }),
       invalidatesTags: [revalidate.chat],
+    }),
+    updateMessage: builder.mutation({
+      query: (data: any) => ({
+        url: `/discussion/${data?.id}/message/${data?.messageId}`,
+        method: "PUT",
+        body: data?.data,
+      }),
+    }),
+    deleteMessage: builder.mutation({
+      query: (data: any) => ({
+        url: `/discussion/${data?.id}/message/${data?.messageId}`,
+        method: "DELETE",
+      }),
+    }),
+    sendAttachment: builder.mutation({
+      query: (data: any) => ({
+        url: `/discussion/${data?.id}/attachment`,
+        method: "POST",
+        body: data?.data,
+      }),
     }),
   }),
 });
@@ -42,4 +62,7 @@ export const {
   useLazyGetOldMessageListQuery,
   useLazyGetDiscussionDetailQuery,
   useCreateMessageMutation,
+  useUpdateMessageMutation,
+  useDeleteMessageMutation,
+  useSendAttachmentMutation,
 } = chatApi;

@@ -217,7 +217,8 @@ const Announcement = () => {
                             height={20}
                             className="cursor-pointer"
                             onClick={() => {
-                              // setSelectedAnnouncementId(announcement?.id);
+                              // setSelecte
+                              // dAnnouncementId(announcement?.id);
                               navigate(`/discussion/${announcement?.id}`);
                             }}
                           />

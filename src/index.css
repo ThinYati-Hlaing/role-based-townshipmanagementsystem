@@ -314,3 +314,33 @@
 #_rht_toaster {
   position: unset !important;
 }
+
+.icon-panel {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+
+.icon-panel.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.deleted-message .rce-mbox-text {
+  font-style: italic;
+  color: #888;
+}
+
+.outgoing-message .rce-mbox {
+  background-color: #e6f6ee;
+}
+.incoming-message .rce-mbox {
+  background-color: #fef8e8;
+}
+.rce-mbox-right-notch,
+.rce-mbox-left-notch {
+  display: none !important;
+}
