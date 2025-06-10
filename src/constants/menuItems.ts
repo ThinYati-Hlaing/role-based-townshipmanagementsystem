@@ -4,6 +4,7 @@ import Icons from "../assets/index";
 import ActiveIcon from "../assets/index";
 
 export const menuItems: MenuItem[] = [
+  
   {
     id: 1,
     icon: Icons.myTasksIcon,

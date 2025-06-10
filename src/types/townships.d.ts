@@ -13,3 +13,17 @@
     total_items: number;
     data : TownshipType[]
  }
+
+ type TownshipDetailType = {
+   id: number,
+   name: string,
+   update: {
+      my_task: boolean,
+      team_task: boolean,
+      maintenance_approval: boolean,
+      check_in_out_approval: boolean,
+      cash_collection: boolean,
+      cash_remittacnce: boolean,
+      has_any_updates: boolean
+   }
+ }

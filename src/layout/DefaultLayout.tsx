@@ -15,8 +15,8 @@ const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
 
       <div
         className={`${
-          isOpen ? "ml-[250px]" : "ml-[100px]"
-        }  w-full overflow-x-hidden transition-[margin]  duration-300 ease-in-out`}
+          isOpen ? "ml-[250px]" : "ml-[90px] md:ml-[90px]"
+        } w-full  overflow-x-hidden transition-[margin]  duration-300 ease-in-out`}
       >
         <Header />
 

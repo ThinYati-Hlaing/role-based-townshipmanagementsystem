@@ -27,7 +27,7 @@ const KnowledgeSharing = () => {
     keyword: searchText,
     lang: lang,
   });
-
+  console.log(knowledgeLists, "knowledgeLists");
   const { data: profileData } = useGetProfileQuery({});
   const formatDateTime = (dateTimeString: string | undefined): string => {
     if (!dateTimeString) return "";
@@ -101,8 +101,11 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="cursor-pointer break-words whitespace-normal text-blue-700 border border-gray-300 p-3"
+                  className="relative cursor-pointer break-words whitespace-normal text-blue-700 border border-gray-300 p-3"
                 >
+                  {knowledgeList?.has_sharing_update === true && (
+                    <span className="absolute -ml-1.5 inline-block h-1.75 w-1.75 rounded-full bg-green-500"></span>
+                  )}
                   {knowledgeList?.title}
                 </td>
                 <td className="border border-gray-300 p-3">

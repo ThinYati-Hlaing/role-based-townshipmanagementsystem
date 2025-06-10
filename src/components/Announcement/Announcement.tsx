@@ -38,7 +38,7 @@ const Announcement = () => {
 
   const debouncedSearchAnnouncementText = useDebounce(
     searchAnnouncementKeyword,
-    300,
+    300
   );
   const [selectedAnnouncementId, setSelectedAnnouncementId] = useState<
     number | typeof skipToken
@@ -54,10 +54,12 @@ const Announcement = () => {
   const { data: announcementList } =
     useGetAnnouncementListQuery(announcementParams);
 
+  console.log(announcementList, "announcementList");
+
   const { data: announcementDetail } = useGetAnnouncementDetailQuery(
     selectedAnnouncementId !== skipToken
       ? { id: selectedAnnouncementId }
-      : skipToken,
+      : skipToken
   );
 
   const [deleteAnnouncement] = useDeleteAnnouncementMutation();
@@ -65,7 +67,7 @@ const Announcement = () => {
   const handleAnnoucementDelete = async () => {
     try {
       const response = await deleteAnnouncement(
-        selectedAnnouncementId,
+        selectedAnnouncementId
       ).unwrap();
       if (response?.success) {
         setAnnouncementDeleteModal(false);
@@ -140,6 +142,7 @@ const Announcement = () => {
                       id: number;
                       name: string;
                     };
+                    has_announcement_update: boolean;
                     attachment_id?: {
                       id: number;
                       image_url: string;
@@ -150,7 +153,7 @@ const Announcement = () => {
                       };
                     }[];
                   },
-                  index: number,
+                  index: number
                 ) => (
                   <tr key={announcement.id}>
                     <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
@@ -163,6 +166,9 @@ const Announcement = () => {
                         setAnnouncementViewModal(true);
                       }}
                     >
+                      {announcement?.has_announcement_update === true && (
+                        <span className="absolute -ml-1.5 inline-block h-1.75 w-1.75 rounded-full bg-green-500"></span>
+                      )}
                       {announcement?.title}
                     </td>
                     <td className="border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-neutral-1)]">
@@ -189,7 +195,7 @@ const Announcement = () => {
                           const day = String(date.getDate()).padStart(2, "0");
                           const month = String(date.getMonth() + 1).padStart(
                             2,
-                            "0",
+                            "0"
                           );
                           const year = String(date.getFullYear());
                           return `${day}-${month}-${year}`;
@@ -253,7 +259,7 @@ const Announcement = () => {
                       )}
                     </td>
                   </tr>
-                ),
+                )
               )
             ) : (
               <tr>

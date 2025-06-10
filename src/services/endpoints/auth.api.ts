@@ -28,6 +28,12 @@ export const authApi = baseApi.injectEndpoints({
         method: "GET",
       }),
     }),
+    getUpdateStatus: builder.query({
+      query: () => ({
+        url: "/user/update",
+        method: "GET",
+      })
+    })
   }),
 });
 
@@ -38,4 +44,5 @@ export const {
   useLazyLoginQuery,
   useGetProfileQuery,
   useLazyGetProfileQuery,
+  useGetUpdateStatusQuery  
 } = authApi;
