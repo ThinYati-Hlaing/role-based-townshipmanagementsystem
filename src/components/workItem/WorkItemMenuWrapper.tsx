@@ -2,7 +2,10 @@ import Menubar from "@/layout/sidebar/Menubar";
 import search from "../../assets/images/icon/search.svg";
 import dropdownIcon from "../../assets/images/icon/headerdropdown.svg";
 import { useEffect, useState } from "react";
-import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
+import {
+  useGetTownshipsDetailQuery,
+  useGetTownshipsQuery,
+} from "../../services/endpoints/township.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { useLangStore } from "@/hooks/useLangStore";
@@ -22,17 +25,29 @@ const WorkItemMenuWrapper = ({
     keyword: debouncedSearchText,
     lang,
   });
+  const {
+    setCheckInOutTownshipId,
+    checkInOuttownshipId,
+    setSelectedRegion,
+    selectedRegion,
+  } = useTownshipStore();
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
+
   const regionId = searchParams.get("region");
+  const { data: updateStatus } = useGetTownshipsDetailQuery({
+    id: checkInOuttownshipId,
+    lang,
+  });
+  console.log(updateStatus, "updateStatus");
+  console.log(regionId, "regionId");
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setSearchText(value);
   };
-  const { setCheckInOutTownshipId, setSelectedRegion, selectedRegion } =
-    useTownshipStore();
 
   useEffect(() => {
     if (regionId && regions?.data) {
@@ -108,7 +123,7 @@ const WorkItemMenuWrapper = ({
             )}
           </div>
         </div>
-        {selectedRegion && <Menubar />}
+        {selectedRegion && updateStatus && <Menubar updateStatus={updateStatus} />}
       </div>
       {children}
     </>

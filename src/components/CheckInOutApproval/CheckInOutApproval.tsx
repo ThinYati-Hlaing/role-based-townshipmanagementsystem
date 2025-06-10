@@ -24,7 +24,7 @@ const CheckInOutApproval = () => {
       skip: !checkInOuttownshipId,
     }
   );
-
+  console.log(approvals, "approvals");
   const statusMapping = {
     "Pending Requests": "pending",
     Approved: "approved",
@@ -92,7 +92,10 @@ const CheckInOutApproval = () => {
                   <td className="border border-gray-300 p-3">
                     {(currentPage - 1) * perPage + index + 1}
                   </td>
-                  <td className="border border-gray-300 p-3">
+                  <td className=" relative border border-gray-300 p-3">
+                    {pendingreq?.has_attendance_approval_update === true && (
+                      <span className="absolute top-2 left-2 h-2 w-2 rounded-full bg-green-500"></span>
+                    )}
                     {pendingreq?.employee?.name}
                     <div className="text-sm text-gray-500">
                       {pendingreq?.employee?.user_role?.name}

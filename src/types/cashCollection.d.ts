@@ -74,6 +74,8 @@ type CashReceiveDetailsType = {
 
 }
 type CashRemitType = {
+  has_cash_remittance_update: boolean;
+  cash_remittance: any;
   id: number,
   name: string,
   township_id: {

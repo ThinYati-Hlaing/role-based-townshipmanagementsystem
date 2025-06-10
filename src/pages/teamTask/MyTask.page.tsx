@@ -44,15 +44,16 @@ export default function MyTask() {
   });
   console.log(taskList, "taskList");
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do",
+    (task: any) => task.status === "to_do"
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress",
+    (task: any) => task.status === "in_progress"
   );
+  console.log(inProgressTasks?.has_task_update, "inProgressTasks");
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done",
+    (task: any) => task.status === "done"
   );
-
+  console.log(todoTasks, "todoTasks");
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
     { label: "Team Tasks", path: "/team-task" },

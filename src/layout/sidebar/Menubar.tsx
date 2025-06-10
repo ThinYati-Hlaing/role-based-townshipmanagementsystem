@@ -2,9 +2,22 @@ import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { menubar } from "../../constants/menubar";
 import { NavLink, useLocation } from "react-router-dom";
 
-const Menubar = () => {
+const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
   const { data: userProfile } = useGetProfileQuery({});
 
+  console.log(updateStatus, "updateStatussss");
+
+  const MENUBAR_UPDATE_STATUS_MAP: Record<
+    string,
+    keyof typeof updateStatus.update
+  > = {
+    "My Tasks": "my_task",
+    "Team Tasks": "team_task",
+    "Cash Collection": "cash_collection",
+    Vehicles: "maintenance_approval",
+    "Check-in/out": "check_in_out_approval",
+    // Add more mappings as needed
+  };
   // Filter menu items based on menu_access
   const MENUBAR_PERMISSION_MAP: Record<
     string,
@@ -49,9 +62,17 @@ const Menubar = () => {
                   }`;
                 }}
               >
-                <div className="flex items-center gap-2 whitespace-nowrap">
+                <div className="relative flex items-center gap-2 whitespace-nowrap">
                   <img src={item.icon} alt={item.label} className="h-5 w-5" />
-                  <div>{item.label}</div>
+                  <div>
+                    {item.label}
+                    {MENUBAR_UPDATE_STATUS_MAP[item.label] &&
+                      updateStatus?.update[
+                        MENUBAR_UPDATE_STATUS_MAP[item.label]
+                      ] === true && (
+                        <span className="absolute top-1 -right-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                      )}
+                  </div>
                 </div>
               </NavLink>
             </div>

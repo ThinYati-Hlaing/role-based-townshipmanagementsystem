@@ -180,7 +180,10 @@ const CashRemittanceTable = () => {
                       <td className="border border-gray-300 p-3">
                         {(currentPage - 1) * perPage + index + 1}
                       </td>
-                      <td className="border border-gray-300 p-3">
+                      <td className="relative border border-gray-300 p-3">
+                        {cashRemit?.has_cash_remittance_update === true && (
+                          <span className="absolute left-1.5 h-2 w-2 rounded-full bg-green-500"></span>
+                        )}
                         {cashRemit?.total_amount}
                       </td>
                       <td className="border border-gray-300 p-3">
@@ -260,7 +263,10 @@ const CashRemittanceTable = () => {
                       <td className="border border-gray-300 p-3">
                         {(currentPage - 1) * perPage + index + 1}
                       </td>
-                      <td className="border border-gray-300 p-3">
+                      <td className="relative border border-gray-300 p-3">
+                        {cashRemit?.has_cash_remittance_update === true && (
+                          <span className="absolute left-1.5 h-2 w-2 rounded-full bg-green-500"></span>
+                        )}
                         {cashRemit?.total_amount}
                       </td>
                       <td className="border border-gray-300 p-3">

@@ -2,6 +2,7 @@ import { useGetCashRemitListQuery } from "@/services/endpoints/cashcollection.ap
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Pagination from "../Pagination/Pagination";
+import { useGetUpdateStatusQuery } from "@/services/endpoints/auth.api";
 
 const CasherRemittanceTable = ({
   isRegionId,
@@ -14,7 +15,6 @@ const CasherRemittanceTable = ({
   month: number;
   year: number;
 }) => {
-
   const [cashtype, setCashtype] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
@@ -36,9 +36,20 @@ const CasherRemittanceTable = ({
     }
   );
 
+  const { data: updateStatus } = useGetUpdateStatusQuery({});
+
   useEffect(() => {
     refetch();
-  }, [currentPage, perPage, cashtype, month, year,isRegionId,employeeId, refetch]);
+  }, [
+    currentPage,
+    perPage,
+    cashtype,
+    month,
+    year,
+    isRegionId,
+    employeeId,
+    refetch,
+  ]);
 
   return (
     <>
@@ -96,7 +107,10 @@ const CasherRemittanceTable = ({
                     <td className="border border-gray-300 p-3">
                       {(currentPage - 1) * perPage + index + 1}
                     </td>
-                    <td className="border border-gray-300 p-3">
+                    <td className="relative border border-gray-300 p-3">
+                      {updateStatus?.cash_remittance && (
+                        <span className="absolute top-3 left-1 inline-block h-2 w-2 rounded-full bg-green-500"></span>
+                      )}
                       {casherRemit?.name}
                       <div className="text-gray-500">
                         {/* {casherRemit?.customer?.type} */}
