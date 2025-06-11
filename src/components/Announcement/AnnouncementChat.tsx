@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import localIcon from "../../assets/index";
 import { AnnouncementInChat } from "../index";
 import {
-  useGetAnnouncementDetailQuery,
   useGetAnnouncementListQuery,
+  useLazyGetAnnouncementDetailQuery,
 } from "@/services/endpoints/announcement.api";
 import { useNavigate, useParams } from "react-router-dom";
 import Chat from "../Chat/Chat";
@@ -17,6 +17,7 @@ type Announcement = {
 export default function AnnouncementChat() {
   const navigate = useNavigate();
   const announcementId = Number(useParams()?.id);
+  console.log(announcementId, "announcement id");
 
   const [selectedAnnouncement, setSelectedAnnouncement] =
     useState<Announcement | null>(null);
@@ -26,13 +27,22 @@ export default function AnnouncementChat() {
   };
   const { data: announcementList } =
     useGetAnnouncementListQuery(announcementParams);
-  console.log(announcementList, "bbb");
+  // console.log(announcementList, "bbb");
 
-  const { data: announcementDetail } = useGetAnnouncementDetailQuery({
-    id: announcementId,
-  });
-  const discussionId = announcementDetail?.discussion?.id;
-  console.log(discussionId, "ddd");
+  const [announcementDetailFun, { data: announcementDetail, isLoading }] =
+    useLazyGetAnnouncementDetailQuery();
+
+  useEffect(() => {
+    if (selectedAnnouncement?.id) {
+      getAnnouncementDetail();
+    }
+  }, [selectedAnnouncement]);
+
+  const getAnnouncementDetail = async () => {
+    if (selectedAnnouncement) {
+      await announcementDetailFun({ id: selectedAnnouncement.id });
+    }
+  };
 
   return (
     <>
@@ -55,10 +65,29 @@ export default function AnnouncementChat() {
         </div>
         <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-120px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
           <div className="absolute bottom-1 w-full">
-            {announcementDetail?.discussion?.id ? (
-              <Chat id={discussionId} data={announcementDetail.discussion} />
+            {/* {announcementDetail?.discussion?.id ? (
+              <Chat
+                id={announcementDetail.discussion.id}
+                data={announcementDetail.discussion}
+              />
             ) : (
-              <span>No discussion available</span>
+              <div className="absolute bottom-100 w-full px-4">
+                No data available
+              </div>
+            )} */}
+            {isLoading ? (
+              <div className="flex justify-center py-4">
+                <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+              </div>
+            ) : announcementDetail?.discussion?.id ? (
+              <Chat
+                id={announcementDetail.discussion.id}
+                data={announcementDetail.discussion}
+              />
+            ) : (
+              <div className="absolute bottom-100 w-full px-4">
+                No data available.
+              </div>
             )}
           </div>
         </div>

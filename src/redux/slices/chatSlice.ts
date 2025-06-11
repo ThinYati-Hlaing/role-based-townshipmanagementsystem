@@ -15,6 +15,7 @@ const transformMessage = (
 
   const isImage = mimetype.startsWith("image");
   const isVideo = mimetype.startsWith("application/octet-stream");
+  // const isAudio = mimetype.startsWith("application/octet-stream");
   const isPdf = mimetype === "application/pdf";
 
   console.log(msg.user._id, "currentUserId", currentUserId);
@@ -22,14 +23,24 @@ const transformMessage = (
   return {
     id: msg._id,
     position: msg.user._id === currentUserId ? "right" : "left",
-    type: isImage ? "image" : isVideo ? "video" : isPdf ? "pdf" : "text",
+    type: isImage ? "photo" : isVideo ? "video" : isPdf ? "file" : "text",
+    data:
+      (isImage || isVideo || isPdf) && attachment?.image_url
+        ? {
+            uri: attachment.image_url,
+            status: {
+              click: false,
+              loading: 0,
+            },
+          }
+        : undefined,
     text: msg.text || "",
     date: new Date(msg.createdAt),
     // title: msg.user.name,
     // avatar: msg.user.image,
-    image: isImage && attachment ? attachment.image_url : undefined,
-    video: isVideo && attachment ? attachment.image_url : undefined,
-    pdf: isPdf && attachment ? attachment.image_url : undefined,
+    // image: isImage && attachment ? attachment.image_url : undefined,
+    // video: isVideo && attachment ? attachment.image_url : undefined,
+    // pdf: isPdf && attachment ? attachment.image_url : undefined,
     is_edited: msg.is_edited,
     is_deleted: msg.is_delete_message,
     record: msg?.user,

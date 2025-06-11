@@ -19,6 +19,7 @@ import {
   useDeleteMessageMutation,
   useSendAttachmentMutation,
 } from "@/services/endpoints/chat.api";
+// import { useLazyGetEmployeeListQuery } from "@/services/endpoints/employeeList.api.ts";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
@@ -60,6 +61,7 @@ export default function Chat({ id, data }: ChatProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [editMessage, setEditMessage] = useState<ChatMessage | null>(null);
   const [editInput, setEditInput] = useState(""); // Holds the new edited text
+  // const [employeeList, setEmployeeList] = useState([]);
 
   const dispatch = useDispatch();
   const messages = useSelector((state: RootState) => state.chat.messages);
@@ -71,6 +73,8 @@ export default function Chat({ id, data }: ChatProps) {
   const [getOldMessages] = useLazyGetOldMessageListQuery();
   const [getDiscussionDetailFun] = useLazyGetDiscussionDetailQuery();
   const [onSendAttachment] = useSendAttachmentMutation();
+  // const [getEmployeeListFun, { data: employeeListData }] =
+  //   useLazyGetEmployeeListQuery();
   const discussion = data;
 
   useEffect(() => {
@@ -80,7 +84,7 @@ export default function Chat({ id, data }: ChatProps) {
       console.log("This is useeffect funcion");
       getNewMessageFun();
     }
-  }, []);
+  }, [id]);
 
   useEffect(() => {
     // if (!discussion?.id || hasFetchedRef.current) return;
@@ -238,7 +242,7 @@ export default function Chat({ id, data }: ChatProps) {
     try {
       await deleteMessage({
         id: discussion.id,
-        messageId, // Assuming this is your API signature
+        messageId,
       }).unwrap();
     } catch (err) {
       console.error("Failed to delete message", err);
@@ -287,6 +291,7 @@ export default function Chat({ id, data }: ChatProps) {
       console.error("Failed to upload media", error);
     }
   };
+
   console.log(messages, "messagess");
 
   return (
@@ -324,11 +329,13 @@ export default function Chat({ id, data }: ChatProps) {
                     zIndex: 1,
                   }}
                 >
-                  <img
-                    src={localIcon?.customerAddressEdit}
-                    className="h-5 w-5 cursor-pointer"
-                    onClick={() => handleEditMessage(msg)}
-                  />
+                  {msg.type === "text" && (
+                    <img
+                      src={localIcon?.customerAddressEdit}
+                      className="h-5 w-5 cursor-pointer"
+                      onClick={() => handleEditMessage(msg)}
+                    />
+                  )}
                   <img
                     src={localIcon?.customerAddressDelete}
                     className="h-5 w-5 cursor-pointer"
@@ -348,9 +355,9 @@ export default function Chat({ id, data }: ChatProps) {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setEditInput(e.target.value)
                   }
-                  className="rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
+                  className="mr-4 rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
                 />
-                <div className="mt-2 flex flex-row items-end justify-end gap-4">
+                <div className="mt-2 mr-4 flex flex-row items-end justify-end gap-4">
                   <button
                     className="cursor-pointer rounded-md border border-[color:var(--color-neutral-500)] px-2 py-1 text-sm text-[color:var(--color-neutral-500)]"
                     onClick={() => setEditMessage(null)}
@@ -371,8 +378,9 @@ export default function Chat({ id, data }: ChatProps) {
             ) : (
               <MessageBox
                 id={msg.id}
-                position={msg.position}
+                position={msg.record._id === userProfile?.id ? "right" : "left"}
                 type={msg.type}
+                data={msg.type !== "text" && msg.data ? msg.data : undefined}
                 text={msg.is_deleted ? "deleted message" : msg.text}
                 date={msg.is_deleted ? undefined : new Date(msg.date)}
                 className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
@@ -386,6 +394,11 @@ export default function Chat({ id, data }: ChatProps) {
                 replyButton={false}
                 notch={true}
                 retracted={false}
+                onDownload={() => {
+                  if (msg.data.uri) {
+                    window.open(msg.data.uri, "_blank");
+                  }
+                }}
               />
             )}
           </div>
@@ -397,7 +410,7 @@ export default function Chat({ id, data }: ChatProps) {
           type="file"
           ref={fileInputRef}
           onChange={handleMediaUpload}
-          accept="image/*,video/*,.pdf"
+          accept="image/*,video/*,audio/*,.pdf"
           className="hidden"
         />
         <img

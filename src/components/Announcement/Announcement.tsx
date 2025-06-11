@@ -38,7 +38,7 @@ const Announcement = () => {
 
   const debouncedSearchAnnouncementText = useDebounce(
     searchAnnouncementKeyword,
-    300
+    300,
   );
   const [selectedAnnouncementId, setSelectedAnnouncementId] = useState<
     number | typeof skipToken
@@ -59,7 +59,7 @@ const Announcement = () => {
   const { data: announcementDetail } = useGetAnnouncementDetailQuery(
     selectedAnnouncementId !== skipToken
       ? { id: selectedAnnouncementId }
-      : skipToken
+      : skipToken,
   );
 
   const [deleteAnnouncement] = useDeleteAnnouncementMutation();
@@ -67,7 +67,7 @@ const Announcement = () => {
   const handleAnnoucementDelete = async () => {
     try {
       const response = await deleteAnnouncement(
-        selectedAnnouncementId
+        selectedAnnouncementId,
       ).unwrap();
       if (response?.success) {
         setAnnouncementDeleteModal(false);
@@ -80,12 +80,12 @@ const Announcement = () => {
   };
 
   return (
-    <>
-      <div className="relative flex flex-row items-center justify-between p-4">
+    <div>
+      <div className="relative flex flex-row items-center justify-between px-4 py-2">
         <img
           src={localIcon?.yellowSearch}
           alt=""
-          className="absolute top-[20px] left-4"
+          className="absolute top-[14px] left-4"
           width={30}
           height={30}
         />
@@ -153,7 +153,7 @@ const Announcement = () => {
                       };
                     }[];
                   },
-                  index: number
+                  index: number,
                 ) => (
                   <tr key={announcement.id}>
                     <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
@@ -195,7 +195,7 @@ const Announcement = () => {
                           const day = String(date.getDate()).padStart(2, "0");
                           const month = String(date.getMonth() + 1).padStart(
                             2,
-                            "0"
+                            "0",
                           );
                           const year = String(date.getFullYear());
                           return `${day}-${month}-${year}`;
@@ -260,7 +260,7 @@ const Announcement = () => {
                       )}
                     </td>
                   </tr>
-                )
+                ),
               )
             ) : (
               <tr>
@@ -316,7 +316,7 @@ const Announcement = () => {
           announcement={announcementDetail}
         />
       )}
-    </>
+    </div>
   );
 };
 

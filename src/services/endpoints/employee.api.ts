@@ -12,4 +12,5 @@ export const employeeApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetEmployeeListsQuery } = employeeApi;
+export const { useGetEmployeeListsQuery, useLazyGetEmployeeListsQuery } =
+  employeeApi;

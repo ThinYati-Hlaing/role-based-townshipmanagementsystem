@@ -11,7 +11,7 @@ export interface Attachment {
 
 export interface Message {
   _id: number | string;
-  text: "text" | "image" | "video" | "pdf";
+  text: "text" | "photo" | "video" | "audio" | "file";
   text?: string;
   image?: string;
   video?: string;
@@ -31,9 +31,16 @@ export interface ChatState {
 export type ChatMessage = {
   id: number | string;
   position: "left" | "right";
-  type: "text" | "image" | "video" | "pdf";
+  type: "text" | "photo" | "video" | "audio" | "file";
   text: string;
   date: Date;
+  data?: {
+    uri: string;
+    status: {
+      click: boolean;
+      loading: number;
+    };
+  };
   title?: string;
   avatar?: string;
   image?: string;
