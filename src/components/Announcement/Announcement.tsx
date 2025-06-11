@@ -160,7 +160,7 @@ const Announcement = () => {
                       {(currentPage - 1) * perPage + index + 1}
                     </td>
                     <td
-                      className="cursor-pointer border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-blue-700)]"
+                      className="relative cursor-pointer border-b border-[#DDDDDD] px-4 py-2 text-[color:var(--color-blue-700)]"
                       onClick={() => {
                         setSelectedAnnouncementId(announcement?.id);
                         setAnnouncementViewModal(true);

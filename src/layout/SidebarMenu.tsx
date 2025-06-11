@@ -46,7 +46,9 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
       data-tooltip-delay-show={500}
       onClick={(e) => {
         e.stopPropagation();
-        dispatchStore(sidebarSlice?.actions.toggleState());
+        if (window.innerWidth < 1024) {
+          dispatchStore(sidebarSlice?.actions.toggleState());
+        }
       }}
       className="flex items-center w-full p-0 m-0 border-b border-[#DDDDDD]"
     >

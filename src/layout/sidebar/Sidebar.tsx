@@ -18,7 +18,7 @@ export const Sidebar = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 1025 ) {
         dispatch(setState(false));
       } else {
         dispatch(setState(true));
