@@ -65,5 +65,6 @@ export const {
   useApproveAnnouncementMutation,
   useUpdateAnnouncementMutation,
   useGetAnnouncementDetailQuery,
+  useLazyGetAnnouncementDetailQuery,
   useDeleteAnnouncementMutation,
 } = announcementApi;

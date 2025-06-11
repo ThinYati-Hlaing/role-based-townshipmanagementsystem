@@ -344,3 +344,12 @@
 .rce-mbox-left-notch {
   display: none !important;
 }
+.rce-mbox-photo img {
+  width: 100px; /* set your desired width */
+  height: auto; /* or fixed height, e.g., 150px */
+  object-fit: cover; /* optional, e.g., cover, contain */
+  border-radius: 8px; /* optional */
+}
+.rce-mbox-file {
+  padding-bottom: 0 !important;
+}
