@@ -382,7 +382,7 @@ export default function Chat({ id, data }: ChatProps) {
                 type={msg.type}
                 data={msg.type !== "text" && msg.data ? msg.data : undefined}
                 text={msg.is_deleted ? "deleted message" : msg.text}
-                date={msg.is_deleted ? undefined : new Date(msg.date)}
+                date={msg.is_deleted ?  new Date(0) : new Date(msg.date)}
                 className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
                 title=""
                 focus={false}
