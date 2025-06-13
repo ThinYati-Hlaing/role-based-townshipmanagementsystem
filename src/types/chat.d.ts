@@ -12,7 +12,7 @@ export interface Attachment {
 export interface Message {
   _id: number | string;
   text: "text" | "photo" | "video" | "audio" | "file";
-  text?: string;
+  text?: any;
   image?: string;
   video?: string;
   pdf?: string;

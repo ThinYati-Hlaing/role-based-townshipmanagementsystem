@@ -23,7 +23,7 @@ import Simplification from "./img/icons/Simplification.svg";
 import customerLocation from "./img/icons/customer-location.svg";
 import customerAddressEdit from "./img/icons/customer-address-edit.svg";
 import customerAddressDelete from "./img/icons/customer-address-delete.svg";
-import sent from "./img/icons/Sent.svg";
+import Sent from "./img/icons/Sent.svg";
 import plus from "./img/icons/plus.svg";
 
 // sidebarIcons
@@ -139,7 +139,7 @@ interface Icons {
   noplan: string;
   cashcollectionIcon: string;
   activeCashCollectionIcon: string;
-  sent: string;
+  Sent: string;
   plus: string;
 }
 
@@ -208,7 +208,7 @@ const icons: Icons = {
   noplan,
   cashcollectionIcon,
   activeCashCollectionIcon,
-  sent,
+  Sent,
   plus,
 };
 

@@ -65,16 +65,6 @@ export default function AnnouncementChat() {
         </div>
         <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-120px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
           <div className="absolute bottom-1 w-full">
-            {/* {announcementDetail?.discussion?.id ? (
-              <Chat
-                id={announcementDetail.discussion.id}
-                data={announcementDetail.discussion}
-              />
-            ) : (
-              <div className="absolute bottom-100 w-full px-4">
-                No data available
-              </div>
-            )} */}
             {isLoading ? (
               <div className="flex justify-center py-4">
                 <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
