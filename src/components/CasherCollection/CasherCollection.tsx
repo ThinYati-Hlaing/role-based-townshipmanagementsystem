@@ -52,9 +52,14 @@ const CasherCollection = () => {
   const yearNumber = Number(selectedYear);
   const monthNumber = months.findIndex((m) => m === selectedMonth) + 1;
 
-  const monthYearOptionsList = years.flatMap((year) =>
-    months.map((month) => `${month}, ${year}`)
-  );
+  const monthYearOptionsList: string[] = [];
+  for (let y = currentDate.getFullYear(); y >= years[years.length - 1]; y--) {
+    const startMonth =
+      y === currentDate.getFullYear() ? currentDate.getMonth() : 11;
+    for (let m = startMonth; m >= 0; m--) {
+      monthYearOptionsList.push(`${months[m]}, ${y}`);
+    }
+  }
 
   const monthYearOptions = [
     defaultValue,

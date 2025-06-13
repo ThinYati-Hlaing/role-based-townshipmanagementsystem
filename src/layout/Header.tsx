@@ -21,7 +21,7 @@ import SidebarCloseIcon from "../assets/sidebarIcon/menu-arrowclose.svg";
 export const Header = () => {
   const { lang, changeLang } = useLangStore();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [languageIcon, setLanguageIcon] = useState(myanmar);
+  const [languageIcon, setLanguageIcon] = useState(english);
   const [_, setLanguageText] = useState("MM");
   const [modalOpen, setModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);

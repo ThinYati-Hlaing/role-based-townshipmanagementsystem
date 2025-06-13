@@ -11,7 +11,7 @@ import {
   KnowledgeListsType,
 } from "@/types/knowledgeSharing";
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const KnowledgeSharingModal = ({
@@ -41,6 +41,8 @@ const KnowledgeSharingModal = ({
       refetchOnMountOrArgChange: false, // ✅ avoid auto refetches
     }
   );
+
+  const modalRef = useRef<HTMLDivElement>(null);
 
   // const [modalOpen, setModalOpen] = useState(false);
   type UploadedPhoto = {
@@ -110,13 +112,30 @@ const KnowledgeSharingModal = ({
     }
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [onClose]);
+
   return (
     <>
       <div className="">
         <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
         <div className="fixed inset-0 z-40 flex items-center justify-center">
           {mode === "create" || mode === "edit" ? (
-            <div className="w-[400px] rounded-lg bg-white px-5 py-3 shadow-lg">
+            <div
+              ref={modalRef}
+              className="w-[400px] rounded-lg bg-white px-5 py-3 shadow-lg"
+            >
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-lg font-semibold">
                   Knowledge Sharing
@@ -184,7 +203,10 @@ const KnowledgeSharingModal = ({
             </div>
           ) : null}
           {mode === "view" && knowledgeListsDetails && (
-            <div className="min-h-[350px] h-auto w-[550px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg">
+            <div
+              ref={modalRef}
+              className="min-h-[300px] h-auto w-[550px] space-y-2 rounded-lg bg-white px-4 py-0 shadow-lg"
+            >
               <div className="mt-3 mb-2 flex items-center justify-between">
                 <p className="w-full max-w-[500px]   break-words whitespace-pre-line text-lg font-semibold">
                   {knowledgeListsDetails?.title}
@@ -208,13 +230,18 @@ const KnowledgeSharingModal = ({
                   {"- " + knowledgeListsDetails?.create_date}
                 </p>
               </div>
-              <div className="mt-2 mb-4 flex w-[150px] flex-col gap-2 rounded border border-gray-300">
-                <img
-                  className="h-auto w-full"
-                  src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
-                  alt="image"
-                />
-              </div>
+              {knowledgeListsDetails?.attachment_ids?.map(
+                (attachmentId) =>
+                  attachmentId?.image_url && (
+                    <div className="mt-2 mb-4 flex w-[150px] flex-col gap-2 rounded border border-gray-300">
+                      <img
+                        className="h-auto w-full"
+                        src={`${knowledgeListsDetails?.attachment_ids?.map((attachmentId) => attachmentId?.image_url)}`}
+                        alt="image"
+                      />
+                    </div>
+                  )
+              )}
             </div>
           )}
         </div>
