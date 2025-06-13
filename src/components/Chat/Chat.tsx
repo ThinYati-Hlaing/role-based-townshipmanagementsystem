@@ -3,12 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addMessages, resetMessages } from "../../redux/slices/chatSlice";
 import { RootState } from "../../redux/store";
 import { Message } from "../../types/chat";
-import {
-  // MessageList as RawMessageList,
-  // Input as RawInput,
-  // Button as RawButton,
-  MessageBox,
-} from "react-chat-elements";
+import { MessageBox } from "react-chat-elements";
 import "react-chat-elements/dist/main.css";
 import {
   useLazyGetNewMessageListQuery,
@@ -19,16 +14,12 @@ import {
   useDeleteMessageMutation,
   useSendAttachmentMutation,
 } from "@/services/endpoints/chat.api";
-// import { useLazyGetEmployeeListQuery } from "@/services/endpoints/employeeList.api.ts";
+import { useLazyGetEmployeeListQuery } from "@/services/endpoints/employeeList.api.ts";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
-
-// const MessageList = RawMessageList as any;
-// const Input = RawInput as any;
-// const Button = RawButton as any;
 
 type ChatProps = {
   id: number;
@@ -50,6 +41,10 @@ export default function Chat({ id, data }: ChatProps) {
   const deleteListenerRef = useRef<Unsubscribe | null>(null);
   const isDeleteInitialRef = useRef(true);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const mentionTriggerIndexRef = useRef<number | null>(null); // position of `@`
+  const inputRef = useRef<HTMLInputElement>(null); // For new message input
+  const editInputRef = useRef<HTMLInputElement>(null); // For edit input
+  const messageContainerRef = useRef<HTMLDivElement>(null);
 
   // const hasFetchedRef = useRef(false);
   const [input, setInput] = useState("");
@@ -61,7 +56,12 @@ export default function Chat({ id, data }: ChatProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [editMessage, setEditMessage] = useState<ChatMessage | null>(null);
   const [editInput, setEditInput] = useState(""); // Holds the new edited text
-  // const [employeeList, setEmployeeList] = useState([]);
+  const [employeeList, setEmployeeList] = useState<EmployeeListType[]>([]);
+  const [showMentionList, setShowMentionList] = useState(false);
+  const [mentionSearch, setMentionSearch] = useState("");
+  const [mentionIndex, setMentionIndex] = useState(0); // for keyboard nav
+  console.log(setMentionIndex);
+  const [isFetchingOld, setIsFetchingOld] = useState(false);
 
   const dispatch = useDispatch();
   const messages = useSelector((state: RootState) => state.chat.messages);
@@ -73,9 +73,32 @@ export default function Chat({ id, data }: ChatProps) {
   const [getOldMessages] = useLazyGetOldMessageListQuery();
   const [getDiscussionDetailFun] = useLazyGetDiscussionDetailQuery();
   const [onSendAttachment] = useSendAttachmentMutation();
-  // const [getEmployeeListFun, { data: employeeListData }] =
-  //   useLazyGetEmployeeListQuery();
+  const [getEmployeeListFun] = useLazyGetEmployeeListQuery();
+
   const discussion = data;
+
+  useEffect(() => {
+    const param = {
+      per_page: 100000,
+      page_no: 1,
+      township_id: 1,
+    };
+    const fetchEmployees = async () => {
+      try {
+        const response = await getEmployeeListFun({ data: param }).unwrap();
+        console.log(response, "response");
+        // const uniqueData = Array.from(
+        //   new Map(response.data.map((emp) => [emp.id, emp])).values(),
+        // );
+        setEmployeeList(response?.data);
+      } catch (err) {
+        console.error("Failed to fetch employee list", err);
+      }
+    };
+
+    fetchEmployees();
+  }, []);
+  console.log(employeeList, "employee list");
 
   useEffect(() => {
     if (id) {
@@ -208,14 +231,41 @@ export default function Chat({ id, data }: ChatProps) {
       after_pointer: 10,
       include_pointer: true,
     };
+    const previousScrollHeight = messageContainerRef.current?.scrollHeight;
     const response = (await getOldMessages({ data: params, id }).unwrap()) as {
       data: Message[];
     };
     const rawMessages: Message[] = response.data;
 
+    setTimeout(() => {
+      const newScrollHeight = messageContainerRef.current?.scrollHeight;
+      if (
+        previousScrollHeight &&
+        newScrollHeight &&
+        messageContainerRef.current
+      ) {
+        messageContainerRef.current.scrollTop =
+          newScrollHeight - previousScrollHeight;
+      }
+    }, 50);
+
     dispatch(
       addMessages({ newMessages: rawMessages, currentUserId: userProfile?.id }),
     );
+  };
+
+  const handleScroll = () => {
+    const container = messageContainerRef.current;
+    if (!container || isFetchingOld) return;
+
+    if (container.scrollTop < 50) {
+      // near the top, load older messages
+      setIsFetchingOld(true);
+      const firstMessage = messages?.[0]; // assuming messages are ordered newest-last
+      getOldMessageFun(firstMessage?.id).finally(() => {
+        setIsFetchingOld(false);
+      });
+    }
   };
 
   const handleSend = async () => {
@@ -263,6 +313,8 @@ export default function Chat({ id, data }: ChatProps) {
         data: { message: editInput },
       }).unwrap();
 
+      await getOldMessageFun(editMessage.id);
+
       setEditMessage(null);
       setEditInput("");
     } catch (err) {
@@ -292,117 +344,216 @@ export default function Chat({ id, data }: ChatProps) {
     }
   };
 
-  console.log(messages, "messagess");
+  const handleMentionSelect = (employee: EmployeeListType) => {
+    if (mentionTriggerIndexRef.current == null) return;
+
+    const name = employee.name;
+    const textToInsert = `@${name} `;
+
+    const cursorIndex = mentionTriggerIndexRef.current;
+    const searchLength = mentionSearch.length;
+
+    if (editMessage) {
+      const before = editInput.slice(0, cursorIndex);
+      const after = editInput.slice(cursorIndex + searchLength + 1);
+      const newEditInput = `${before}${textToInsert}${after}`;
+      setEditInput(newEditInput);
+
+      // Move cursor position
+      setTimeout(() => {
+        editInputRef.current?.focus();
+        const pos = before.length + textToInsert.length;
+        editInputRef.current?.setSelectionRange(pos, pos);
+      }, 0);
+    } else {
+      const before = input.slice(0, cursorIndex);
+      const after = input.slice(cursorIndex + searchLength + 1);
+      const newInput = `${before}${textToInsert}${after}`;
+      setInput(newInput);
+
+      // Move cursor position
+      setTimeout(() => {
+        inputRef.current?.focus();
+        const pos = before.length + textToInsert.length;
+        inputRef.current?.setSelectionRange(pos, pos);
+      }, 0);
+    }
+
+    // Reset mention state
+    setShowMentionList(false);
+    setMentionSearch("");
+    mentionTriggerIndexRef.current = null;
+  };
+
+  const formatTextWithMentions = (text: string) => {
+    let formatted = text;
+    employeeList.forEach((emp) => {
+      const name = emp.name;
+      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
+      const regex = new RegExp(`@${escapedName}`, "g");
+      formatted = formatted.replace(
+        regex,
+        `<span style="color:#2b6cb0">@${name}</span>`,
+      );
+    });
+    return formatted;
+  };
 
   return (
     <div>
-      <div className="custom-scrollbar max-h-[calc(100vh-120px)] overflow-hidden overflow-y-auto">
-        {messages.map((msg: any) => (
-          <div
-            key={msg.id}
-            onMouseEnter={() => {
-              setHoveredId(msg.id);
-              setSelectedMessage(msg);
-            }}
-            onMouseLeave={() => setHoveredId(null)}
-            style={{
-              position: "relative",
-              marginBottom: "2px",
-              width: "auto",
-            }}
-          >
-            {msg?.is_deleted !== true &&
-              !editMessage &&
-              msg?.position === "right" && (
-                <div
-                  className={`icon-panel ${hoveredId === msg.id ? "show" : ""}`}
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    right: msg.position === "right" ? 60 : 8,
-                    display: "flex",
-                    gap: 8,
-                    background: "white",
-                    padding: "4px",
-                    borderRadius: "6px",
-                    boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-                    zIndex: 1,
-                  }}
-                >
-                  {msg.type === "text" && (
+      <div
+        ref={messageContainerRef}
+        onScroll={handleScroll}
+        className="custom-scrollbar max-h-[calc(100vh-120px)] overflow-hidden overflow-y-auto"
+      >
+        {messages.map((msg: any) => {
+          const isHovered = hoveredId === msg.id;
+          const isEditable =
+            msg?.is_deleted !== true &&
+            !editMessage &&
+            msg?.position === "right";
+          return (
+            <div
+              key={msg.id}
+              className={`relative mb-[2px] flex ${
+                msg.record._id === userProfile?.id
+                  ? "justify-end"
+                  : "justify-start"
+              }`}
+            >
+              <div
+                onMouseEnter={() => {
+                  setHoveredId(msg.id);
+                  setSelectedMessage(msg);
+                }}
+                onMouseLeave={() => setHoveredId(null)}
+                className="max-w-[75%]" // prevent full width
+              >
+                {isEditable && isHovered && (
+                  // <div className="relative">
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      right: 60,
+                      display: "flex",
+                      gap: 8,
+                      background: "white",
+                      padding: "4px",
+                      borderRadius: "6px",
+                      boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+                      zIndex: 1,
+                    }}
+                  >
+                    {msg.type === "text" && (
+                      <img
+                        src={localIcon?.customerAddressEdit}
+                        className="h-5 w-5 cursor-pointer"
+                        onClick={() => handleEditMessage(msg)}
+                      />
+                    )}
                     <img
-                      src={localIcon?.customerAddressEdit}
+                      src={localIcon?.customerAddressDelete}
                       className="h-5 w-5 cursor-pointer"
-                      onClick={() => handleEditMessage(msg)}
+                      onClick={() => {
+                        setSelectedMessage(msg);
+                        setShowDeleteConfirm(true);
+                      }}
                     />
-                  )}
-                  <img
-                    src={localIcon?.customerAddressDelete}
-                    className="h-5 w-5 cursor-pointer"
-                    onClick={() => {
-                      setSelectedMessage(msg);
-                      setShowDeleteConfirm(true);
+                  </div>
+                  // </div>
+                )}
+
+                {editMessage?.id === msg?.id ? (
+                  <div className="flex flex-col items-end justify-end">
+                    <input
+                      type="text"
+                      ref={editInputRef}
+                      value={editInput}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        const val = e.target.value;
+                        setEditInput(val);
+
+                        const cursor = e.target.selectionStart ?? val.length;
+                        const slice = val.slice(0, cursor);
+                        const match = slice.match(/@(\w*)$/); // detects text after last "@"
+
+                        if (match) {
+                          setShowMentionList(true);
+                          setMentionSearch(match[1]);
+                          mentionTriggerIndexRef.current =
+                            cursor - match[0].length;
+                        } else {
+                          setShowMentionList(false);
+                          setMentionSearch("");
+                          mentionTriggerIndexRef.current = null;
+                        }
+                      }}
+                      className="mr-4 rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
+                    />
+                    <div className="mt-2 mr-4 flex flex-row items-end justify-end gap-4">
+                      <button
+                        className="cursor-pointer rounded-md border border-[color:var(--color-neutral-500)] px-2 py-1 text-sm text-[color:var(--color-neutral-500)]"
+                        onClick={() => setEditMessage(null)}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        className={`cursor-pointer rounded-md border border-[color:var(--color-green-500)] px-2 py-1 text-sm text-white ${!editInput.trim() || editInput === editMessage?.text ? "cursor-not-allowed bg-[color:var(--color-green-500)] opacity-50" : "bg-[color:var(--color-green-500)]"}`}
+                        onClick={handleSaveEditedMessage}
+                        disabled={
+                          !editInput.trim() || editInput === editMessage?.text
+                        }
+                      >
+                        Save
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <MessageBox
+                    id={msg.id}
+                    position={
+                      msg.record._id === userProfile?.id ? "right" : "left"
+                    }
+                    type={msg.type}
+                    data={
+                      msg.type !== "text" && msg.data ? msg.data : undefined
+                    }
+                    // text={msg.is_deleted ? "deleted message" : msg.text}
+                    text={[
+                      msg.is_deleted ? (
+                        "deleted message"
+                      ) : (
+                        <span
+                          dangerouslySetInnerHTML={{
+                            __html: formatTextWithMentions(msg.text),
+                          }}
+                        />
+                      ),
+                    ]}
+                    date={msg.is_deleted ? undefined : new Date(msg.date)}
+                    className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
+                    title=""
+                    focus={false}
+                    titleColor=""
+                    forwarded={false}
+                    reply={false}
+                    removeButton={false}
+                    status={`${msg?.is_deleted ? "sent" : "received"}`}
+                    replyButton={false}
+                    notch={true}
+                    retracted={false}
+                    onDownload={() => {
+                      if (msg.data.uri) {
+                        window.open(msg.data.uri, "_blank");
+                      }
                     }}
                   />
-                </div>
-              )}
-
-            {editMessage?.id === msg?.id ? (
-              <div className="flex flex-col items-end justify-end">
-                <input
-                  type="text"
-                  value={editInput}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setEditInput(e.target.value)
-                  }
-                  className="mr-4 rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
-                />
-                <div className="mt-2 mr-4 flex flex-row items-end justify-end gap-4">
-                  <button
-                    className="cursor-pointer rounded-md border border-[color:var(--color-neutral-500)] px-2 py-1 text-sm text-[color:var(--color-neutral-500)]"
-                    onClick={() => setEditMessage(null)}
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    className={`cursor-pointer rounded-md border border-[color:var(--color-green-500)] px-2 py-1 text-sm text-white ${!editInput.trim() || editInput === editMessage?.text ? "cursor-not-allowed bg-[color:var(--color-green-500)] opacity-50" : "bg-[color:var(--color-green-500)]"}`}
-                    onClick={handleSaveEditedMessage}
-                    disabled={
-                      !editInput.trim() || editInput === editMessage?.text
-                    }
-                  >
-                    Save
-                  </button>
-                </div>
+                )}
               </div>
-            ) : (
-              <MessageBox
-                id={msg.id}
-                position={msg.record._id === userProfile?.id ? "right" : "left"}
-                type={msg.type}
-                data={msg.type !== "text" && msg.data ? msg.data : undefined}
-                text={msg.is_deleted ? "deleted message" : msg.text}
-                date={msg.is_deleted ? undefined : new Date(msg.date)}
-                className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
-                title=""
-                focus={false}
-                titleColor=""
-                forwarded={false}
-                reply={false}
-                removeButton={false}
-                status={`${msg?.is_deleted ? "sent" : "received"}`}
-                replyButton={false}
-                notch={true}
-                retracted={false}
-                onDownload={() => {
-                  if (msg.data.uri) {
-                    window.open(msg.data.uri, "_blank");
-                  }
-                }}
-              />
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-4 flex w-full flex-row items-center gap-4">
@@ -422,10 +573,26 @@ export default function Chat({ id, data }: ChatProps) {
         <input
           type="text"
           placeholder="Type a message..."
+          ref={inputRef}
           value={input}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setInput(e.target.value)
-          }
+          onChange={(e) => {
+            const val = e.target.value;
+            setInput(val);
+
+            const cursor = e.target.selectionStart ?? val.length;
+            const slice = val.slice(0, cursor);
+            const match = slice.match(/@(\w*)$/); // detects text after last "@"
+
+            if (match) {
+              setShowMentionList(true);
+              setMentionSearch(match[1]);
+              mentionTriggerIndexRef.current = cursor - match[0].length;
+            } else {
+              setShowMentionList(false);
+              setMentionSearch("");
+              mentionTriggerIndexRef.current = null;
+            }
+          }}
           onKeyUp={(e: React.KeyboardEvent<HTMLInputElement>) =>
             e.key === "Enter" && handleSend()
           }
@@ -433,13 +600,12 @@ export default function Chat({ id, data }: ChatProps) {
         />
 
         <img
-          src={localIcon?.sent}
+          src={localIcon?.Sent}
           alt="sent"
           onClick={handleSend}
           className="mr-4 h-10 w-10 cursor-pointer"
         />
       </div>
-
       {showDeleteConfirm && selectedMessage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
           <div className="relative rounded-lg bg-white p-4 shadow-lg">
@@ -466,6 +632,23 @@ export default function Chat({ id, data }: ChatProps) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {showMentionList && mentionSearch && (
+        <div className="custom-scrollbar absolute bottom-[60px] left-[60px] z-50 max-h-[200px] w-[250px] overflow-y-auto rounded-md border border-gray-300 bg-white shadow-lg">
+          {employeeList
+            .filter((e) =>
+              e.name.toLowerCase().includes(mentionSearch.toLowerCase()),
+            )
+            .map((employee, i) => (
+              <div
+                key={`${employee.id}-${i}`}
+                className={`cursor-pointer p-2 hover:bg-gray-100 ${i === mentionIndex ? "bg-gray-200" : ""}`}
+                onClick={() => handleMentionSelect(employee)}
+              >
+                {employee.name}
+              </div>
+            ))}
         </div>
       )}
     </div>

@@ -35,8 +35,9 @@ export default function AnnouncementInChat({
             (announcement: {
               id: number;
               title: string;
-              create_by: { name: string };
+              created_by: { name: string };
               approved_at: string;
+              date: string;
             }) => (
               <div
                 key={announcement.id}
@@ -47,15 +48,17 @@ export default function AnnouncementInChat({
                 }`}
                 onClick={() => setSelectedAnnouncement(announcement)}
               >
-                <p className="body-3">{announcement.title}</p>
+                <p className="body-3 max-w-[200px] truncate">
+                  {announcement.title}
+                </p>
                 <p className="text-sm">
-                  Created By - {announcement.create_by?.name}
+                  Created By - {announcement?.created_by?.name}
                 </p>
                 <p className="text-sm">
                   Date -
-                  {announcement.approved_at &&
+                  {announcement.date &&
                     (() => {
-                      const [datePart] = announcement.approved_at.split(",");
+                      const [datePart] = announcement.date?.split(",");
                       const date = new Date(datePart);
                       const day = String(date.getDate()).padStart(2, "0");
                       const month = String(date.getMonth() + 1).padStart(
