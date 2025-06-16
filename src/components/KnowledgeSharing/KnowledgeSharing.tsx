@@ -27,7 +27,6 @@ const KnowledgeSharing = () => {
     keyword: searchText,
     lang: lang,
   });
-  console.log(knowledgeLists, "knowledgeLists");
   const { data: profileData } = useGetProfileQuery({});
   const formatDateTime = (dateTimeString: string | undefined): string => {
     if (!dateTimeString) return "";
@@ -82,9 +81,11 @@ const KnowledgeSharing = () => {
         <table className="w-full table-fixed border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className="border border-gray-300 lg:w-4xl p-3">Title</th>
-              <th className="border border-gray-300 w-44 p-3">Date</th>
-              <th className=" border border-gray-300 w-44 p-3 text-center">
+              <th className="border border-gray-300 lg:w-80  p-3">Title</th>
+              <th className="border border-gray-300 w-32 p-3 text-center">
+                Date
+              </th>
+              <th className=" border border-gray-300 w-32 p-3 text-center">
                 Action
               </th>
             </tr>
@@ -108,9 +109,9 @@ const KnowledgeSharing = () => {
                   )}
                   {knowledgeList?.title}
                 </td>
-                <td className="border border-gray-300 p-3">
+                <td className="border border-gray-300 p-3 text-center">
                   {/* {knowledgeList?.date} */}
-                  {formatDateTime(knowledgeList?.date)}
+                  {formatDateTime(knowledgeList?.date)} 
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div className="flex items-center justify-center space-x-2">
@@ -154,7 +155,7 @@ const KnowledgeSharing = () => {
           knowledgeListId={knowledgeListId}
           onClose={() => {
             setModalOpen(false);
-          }}
+          }} 
         />
       )}
     </div>

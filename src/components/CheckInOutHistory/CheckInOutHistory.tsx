@@ -8,9 +8,9 @@ import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { useSearchParams } from "react-router-dom";
 import Pagination from "../Pagination/Pagination";
 
-const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
-  (a, b) => b - a
-);
+// const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
+//   (a, b) => b - a
+// );
 const months = [
   "January",
   "February",
@@ -28,6 +28,8 @@ const months = [
 const CheckInOutHistory = () => {
   const { checkInOuttownshipId } = useTownshipStore();
   const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  const minYear = 2020;
   const [searchParams] = useSearchParams();
   const employeeId = searchParams.get("employeeId");
   const [year, setYear] = useState(currentDate.getFullYear());
@@ -39,6 +41,12 @@ const CheckInOutHistory = () => {
 
   const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
+
+  const years: number[] = [];
+  for (let y = currentYear; y >= minYear; y--) {
+    years.push(y);
+  }
+
   const { data: userProfile } = useGetProfileQuery({});
 
   const { data: approvals } = useGetCheckInOutApprovalQuery(

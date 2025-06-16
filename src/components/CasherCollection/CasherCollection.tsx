@@ -10,9 +10,16 @@ import CasherRemittanceTable from "./CasherRemittanceTable";
 import { skipToken } from "@reduxjs/toolkit/query";
 import Pagination from "../Pagination/Pagination";
 
-const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
-  (a, b) => b - a
-);
+// const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
+//   (a, b) => b - a
+// );
+
+const minYear = 2020;
+const currentYear = new Date().getFullYear();
+const years: number[] = [];
+for (let y = currentYear; y >= minYear; y--) {
+  years.push(y);
+}
 const months = [
   "January",
   "February",
@@ -51,11 +58,9 @@ const CasherCollection = () => {
 
   const yearNumber = Number(selectedYear);
   const monthNumber = months.findIndex((m) => m === selectedMonth) + 1;
-
   const monthYearOptionsList: string[] = [];
-  for (let y = currentDate.getFullYear(); y >= years[years.length - 1]; y--) {
-    const startMonth =
-      y === currentDate.getFullYear() ? currentDate.getMonth() : 11;
+  for (let y = currentYear; y >= minYear; y--) {
+    const startMonth = y === currentYear ? currentDate.getMonth() : 11;
     for (let m = startMonth; m >= 0; m--) {
       monthYearOptionsList.push(`${months[m]}, ${y}`);
     }
