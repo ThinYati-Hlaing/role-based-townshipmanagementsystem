@@ -9,7 +9,7 @@ const KnowledgeSharingChatPage = () => {
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-        <KnowledgeSharingChat />
+      <KnowledgeSharingChat />
     </>
   );
 };

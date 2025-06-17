@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessages, resetMessages } from "../../redux/slices/chatSlice";
+import {
+  addMessages,
+  resetMessages,
+  updateMessageInList,
+} from "../../redux/slices/chatSlice";
 import { RootState } from "../../redux/store";
 import { Message } from "../../types/chat";
 import { MessageBox } from "react-chat-elements";
@@ -104,14 +108,13 @@ export default function Chat({ id, data }: ChatProps) {
     if (id) {
       dispatch(resetMessages());
       getInitializeData();
-      console.log("This is useeffect funcion");
       getNewMessageFun();
     }
   }, [id]);
 
   useEffect(() => {
     // if (!discussion?.id || hasFetchedRef.current) return;
-
+    if (!discussion?.unique_key) return;
     const dbref = ref(db, `chats/${discussion?.unique_key}/latest_message_id`);
 
     listenerRef.current = onValue(dbref, async () => {
@@ -130,7 +133,7 @@ export default function Chat({ id, data }: ChatProps) {
       }
       isInitialRef.current = true;
     };
-  }, []);
+  }, [discussion?.unique_key]);
 
   useEffect(() => {
     const updateRef = ref(db, `chats/${discussion.unique_key}/message_edited`);
@@ -146,12 +149,16 @@ export default function Chat({ id, data }: ChatProps) {
 
       console.log("this is message selected ......", selectedMessage, messages);
 
+      // if (selectedMessage?.record?.id === userProfile?.id) {
+      //   console.log("This is current message");
+      //   getOldMessageFun(selectedMessage?.id);
+      // } else {
+      //   console.log("This is the other message", messages?.[0]?.id);
+      //   getOldMessageFun(messages?.[0]?.id);
+      // }
       if (selectedMessage?.record?.id === userProfile?.id) {
-        console.log("This is current message");
-        getOldMessageFun(selectedMessage?.id);
-      } else {
-        console.log("This is the other message", messages?.[0]?.id);
-        getOldMessageFun(messages?.[0]?.id);
+        console.log("Own message edited — skipping re-fetch.");
+        return;
       }
     });
 
@@ -177,9 +184,9 @@ export default function Chat({ id, data }: ChatProps) {
       }
 
       if (selectedMessage?.record?._id === userProfile?.id) {
-        getOldMessageFun(selectedMessage?.id);
+        getOldMessageFun(selectedMessage?.id, false);
       } else {
-        getOldMessageFun(messages?.[0]?.id);
+        getOldMessageFun(messages?.[0]?.id, false);
       }
     });
 
@@ -199,7 +206,13 @@ export default function Chat({ id, data }: ChatProps) {
       }).unwrap()) as DiscussionDetailResponse;
       const pointerId = response?.last_message_id;
       if (pointerId) {
-        await getOldMessageFun(pointerId);
+        await getOldMessageFun(pointerId, false);
+        setTimeout(() => {
+          if (messageContainerRef.current) {
+            messageContainerRef.current.scrollTop =
+              messageContainerRef.current.scrollHeight;
+          }
+        }, 50);
       } else {
         console.warn("No pointerId found in discussion detail response.");
       }
@@ -224,30 +237,38 @@ export default function Chat({ id, data }: ChatProps) {
     }
   };
 
-  const getOldMessageFun = async (pointerId: string | number | undefined) => {
-    const params = {
+  const getOldMessageFun = async (
+    pointerId: string | number | undefined,
+    usePointer = true,
+  ) => {
+    const params: any = {
       pointer_id: pointerId,
-      before_pointer: 10,
-      after_pointer: 10,
       include_pointer: true,
     };
-    const previousScrollHeight = messageContainerRef.current?.scrollHeight;
+    if (usePointer) {
+      params.before_pointer = 4;
+      params.after_pointer = 4;
+    }
     const response = (await getOldMessages({ data: params, id }).unwrap()) as {
       data: Message[];
     };
     const rawMessages: Message[] = response.data;
 
-    setTimeout(() => {
-      const newScrollHeight = messageContainerRef.current?.scrollHeight;
-      if (
-        previousScrollHeight &&
-        newScrollHeight &&
-        messageContainerRef.current
-      ) {
-        messageContainerRef.current.scrollTop =
-          newScrollHeight - previousScrollHeight;
-      }
-    }, 50);
+    if (usePointer) {
+      const previousScrollHeight = messageContainerRef.current?.scrollHeight;
+
+      setTimeout(() => {
+        const newScrollHeight = messageContainerRef.current?.scrollHeight;
+        if (
+          previousScrollHeight &&
+          newScrollHeight &&
+          messageContainerRef.current
+        ) {
+          messageContainerRef.current.scrollTop =
+            newScrollHeight - previousScrollHeight;
+        }
+      }, 50);
+    }
 
     dispatch(
       addMessages({ newMessages: rawMessages, currentUserId: userProfile?.id }),
@@ -262,7 +283,7 @@ export default function Chat({ id, data }: ChatProps) {
       // near the top, load older messages
       setIsFetchingOld(true);
       const firstMessage = messages?.[0]; // assuming messages are ordered newest-last
-      getOldMessageFun(firstMessage?.id).finally(() => {
+      getOldMessageFun(firstMessage?.id, true).finally(() => {
         setIsFetchingOld(false);
       });
     }
@@ -313,7 +334,8 @@ export default function Chat({ id, data }: ChatProps) {
         data: { message: editInput },
       }).unwrap();
 
-      await getOldMessageFun(editMessage.id);
+      // await getOldMessageFun(editMessage.id);
+      dispatch(updateMessageInList({ id: editMessage.id, newText: editInput }));
 
       setEditMessage(null);
       setEditInput("");
@@ -326,6 +348,7 @@ export default function Chat({ id, data }: ChatProps) {
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
+    console.log(file, "fileeeeeee");
     if (!file) return;
 
     const formData = new FormData();
@@ -404,7 +427,7 @@ export default function Chat({ id, data }: ChatProps) {
       <div
         ref={messageContainerRef}
         onScroll={handleScroll}
-        className="custom-scrollbar max-h-[calc(100vh-120px)] overflow-hidden overflow-y-auto"
+        className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto"
       >
         {messages.map((msg: any) => {
           const isHovered = hoveredId === msg.id;
@@ -493,6 +516,7 @@ export default function Chat({ id, data }: ChatProps) {
                     />
                     <div className="mt-2 mr-4 flex flex-row items-end justify-end gap-4">
                       <button
+                        key={msg.id}
                         className="cursor-pointer rounded-md border border-[color:var(--color-neutral-500)] px-2 py-1 text-sm text-[color:var(--color-neutral-500)]"
                         onClick={() => setEditMessage(null)}
                       >
@@ -515,7 +539,7 @@ export default function Chat({ id, data }: ChatProps) {
                     position={
                       msg.record._id === userProfile?.id ? "right" : "left"
                     }
-                    type={msg.type}
+                    type={msg.is_deleted ? "text" : msg.type}
                     data={
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
@@ -525,13 +549,14 @@ export default function Chat({ id, data }: ChatProps) {
                         "deleted message"
                       ) : (
                         <span
+                          key={msg.id}
                           dangerouslySetInnerHTML={{
                             __html: formatTextWithMentions(msg.text),
                           }}
                         />
                       ),
                     ]}
-                    date={msg.is_deleted ? undefined : new Date(msg.date)}
+                    date={new Date(msg.date)}
                     className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
                     title=""
                     focus={false}
@@ -544,7 +569,7 @@ export default function Chat({ id, data }: ChatProps) {
                     notch={true}
                     retracted={false}
                     onDownload={() => {
-                      if (msg.data.uri) {
+                      if (msg.data.uri && !msg.is_deleted) {
                         window.open(msg.data.uri, "_blank");
                       }
                     }}

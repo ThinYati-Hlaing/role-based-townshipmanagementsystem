@@ -1,19 +1,21 @@
 import { useState } from "react";
+import localIcon from "../../assets/index";
 import search from "../../assets/images/icon/SearchIcon.svg";
-import discussionIcon from "../../assets/images/icon/discussion.svg";
 import editIcon from "../../assets/images/icon/edit.svg";
 import { useGetKnowledgeListQuery } from "@/services/endpoints/knowledge.api";
 import KnowledgeSharingModal from "../modal/KnowledgeSharingModal";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import Pagination from "../Pagination/Pagination";
 import { useLangStore } from "@/hooks/useLangStore";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+// import { Link, useNavigate } from "react-router-dom";
 
 const KnowledgeSharing = () => {
+  const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
-    "create"
+    "create",
   );
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -82,9 +84,9 @@ const KnowledgeSharing = () => {
         <table className="w-full table-fixed border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className="border border-gray-300 lg:w-4xl p-3">Title</th>
-              <th className="border border-gray-300 w-44 p-3">Date</th>
-              <th className=" border border-gray-300 w-44 p-3 text-center">
+              <th className="border border-gray-300 p-3 lg:w-4xl">Title</th>
+              <th className="w-44 border border-gray-300 p-3">Date</th>
+              <th className="w-44 border border-gray-300 p-3 text-center">
                 Action
               </th>
             </tr>
@@ -101,7 +103,7 @@ const KnowledgeSharing = () => {
                     setModalOpen(true);
                     setModalMode("view");
                   }}
-                  className="relative cursor-pointer break-words whitespace-normal text-blue-700 border border-gray-300 p-3"
+                  className="relative cursor-pointer border border-gray-300 p-3 break-words whitespace-normal text-blue-700"
                 >
                   {knowledgeList?.has_sharing_update === true && (
                     <span className="absolute -ml-1.5 inline-block h-1.75 w-1.75 rounded-full bg-green-500"></span>
@@ -114,9 +116,22 @@ const KnowledgeSharing = () => {
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <Link to={`/knowledge-sharing/discussion`}>
+                    {/* <Link to={`/knowledge-sharing/discussion`}>
                       <img src={discussionIcon} alt="message" />
-                    </Link>
+                    </Link> */}
+                    <img
+                      src={localIcon?.discussion}
+                      alt="discussion"
+                      width={20}
+                      height={20}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        // setSelecte
+                        // dAnnouncementId(announcement?.id);
+                        navigate(`/sharingdiscussion/${knowledgeList?.id}`);
+                      }}
+                    />
+
                     {profileData?.id === knowledgeList?.created_by?.id && (
                       <img
                         src={editIcon}

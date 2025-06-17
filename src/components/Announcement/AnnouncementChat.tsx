@@ -5,8 +5,9 @@ import {
   useGetAnnouncementListQuery,
   useLazyGetAnnouncementDetailQuery,
 } from "@/services/endpoints/announcement.api";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Chat from "../Chat/Chat";
+import { Breadcrumb } from "@/pages";
 
 type Announcement = {
   id: number;
@@ -16,8 +17,8 @@ type Announcement = {
 };
 export default function AnnouncementChat() {
   const navigate = useNavigate();
-  const announcementId = Number(useParams()?.id);
-  console.log(announcementId, "announcement id");
+  // const announcementId = Number(useParams()?.id);
+  // console.log(announcementId, "announcement id");
 
   const [selectedAnnouncement, setSelectedAnnouncement] =
     useState<Announcement | null>(null);
@@ -43,9 +44,11 @@ export default function AnnouncementChat() {
       await announcementDetailFun({ id: selectedAnnouncement.id });
     }
   };
+  const breadcrumbItems = [{ label: "Announcements", path: "/announcement" }];
 
   return (
     <>
+      <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center space-x-4 p-2 pb-0">
         <img
           src={localIcon.back}
@@ -63,7 +66,7 @@ export default function AnnouncementChat() {
             announcementList={announcementList}
           />
         </div>
-        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-120px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
+        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-150px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
           <div className="absolute bottom-1 w-full">
             {isLoading ? (
               <div className="flex justify-center py-4">
@@ -75,7 +78,7 @@ export default function AnnouncementChat() {
                 data={announcementDetail.discussion}
               />
             ) : (
-              <div className="absolute bottom-100 w-full px-4">
+              <div className="absolute bottom-90 w-full px-4">
                 No data available.
               </div>
             )}
