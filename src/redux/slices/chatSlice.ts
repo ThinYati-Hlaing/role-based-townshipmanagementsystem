@@ -18,8 +18,6 @@ const transformMessage = (
   // const isAudio = mimetype.startsWith("application/octet-stream");
   const isPdf = mimetype === "application/pdf";
 
-  console.log(msg.user._id, "currentUserId", currentUserId);
-
   return {
     id: msg._id,
     position: msg.user._id === currentUserId ? "right" : "left",

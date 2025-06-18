@@ -17,8 +17,6 @@ type Announcement = {
 };
 export default function AnnouncementChat() {
   const navigate = useNavigate();
-  // const announcementId = Number(useParams()?.id);
-  // console.log(announcementId, "announcement id");
 
   const [selectedAnnouncement, setSelectedAnnouncement] =
     useState<Announcement | null>(null);

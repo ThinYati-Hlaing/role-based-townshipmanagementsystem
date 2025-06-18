@@ -24,6 +24,7 @@ import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
+import CustomMessageBubble from "../CustomMessage/CustomMessageBubble.tsx";
 
 type ChatProps = {
   id: number;
@@ -102,7 +103,6 @@ export default function Chat({ id, data }: ChatProps) {
 
     fetchEmployees();
   }, []);
-  console.log(employeeList, "employee list");
 
   useEffect(() => {
     if (id) {
@@ -149,13 +149,6 @@ export default function Chat({ id, data }: ChatProps) {
 
       console.log("this is message selected ......", selectedMessage, messages);
 
-      // if (selectedMessage?.record?.id === userProfile?.id) {
-      //   console.log("This is current message");
-      //   getOldMessageFun(selectedMessage?.id);
-      // } else {
-      //   console.log("This is the other message", messages?.[0]?.id);
-      //   getOldMessageFun(messages?.[0]?.id);
-      // }
       if (selectedMessage?.record?.id === userProfile?.id) {
         console.log("Own message edited — skipping re-fetch.");
         return;
@@ -348,7 +341,6 @@ export default function Chat({ id, data }: ChatProps) {
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
-    console.log(file, "fileeeeeee");
     if (!file) return;
 
     const formData = new FormData();
@@ -408,20 +400,6 @@ export default function Chat({ id, data }: ChatProps) {
     mentionTriggerIndexRef.current = null;
   };
 
-  const formatTextWithMentions = (text: string) => {
-    let formatted = text;
-    employeeList.forEach((emp) => {
-      const name = emp.name;
-      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
-      const regex = new RegExp(`@${escapedName}`, "g");
-      formatted = formatted.replace(
-        regex,
-        `<span style="color:#2b6cb0">@${name}</span>`,
-      );
-    });
-    return formatted;
-  };
-
   return (
     <div>
       <div
@@ -430,6 +408,7 @@ export default function Chat({ id, data }: ChatProps) {
         className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto"
       >
         {messages.map((msg: any) => {
+          console.log(msg.data, "message type");
           const isHovered = hoveredId === msg.id;
           const isEditable =
             msg?.is_deleted !== true &&
@@ -533,6 +512,108 @@ export default function Chat({ id, data }: ChatProps) {
                       </button>
                     </div>
                   </div>
+                ) : msg.type === "text" ? (
+                  <CustomMessageBubble
+                    key={msg.id}
+                    text={msg.text}
+                    isOwn={msg.record._id === userProfile?.id}
+                    isDeleted={msg.is_deleted}
+                    employeeList={employeeList}
+                    date={msg.date}
+                  />
+                ) : msg.type === "video" && msg.data?.uri ? (
+                  <div
+                    className={`mb-2 rounded-md p-2 shadow-md ${
+                      msg.record._id === userProfile?.id
+                        ? "mr-4 justify-end bg-[#e6f6ee]"
+                        : "ml-4 justify-start bg-[#fef8e8]"
+                    }`}
+                  >
+                    {msg.is_deleted ? (
+                      <span className="p-3 text-sm text-gray-100 italic">
+                        deleted-message
+                      </span>
+                    ) : (
+                      <>
+                        <video
+                          controls
+                          className="max-w-[300px] rounded-md"
+                          src={msg.data.uri}
+                        >
+                          Your browser does not support the video tag.
+                        </video>
+                        <div className="mt-1 text-right text-xs text-gray-500">
+                          {new Date(msg.date).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ) : msg.type === "photo" && msg.data?.uri ? (
+                  <div
+                    className={`mb-2 rounded-md p-1 shadow-md ${
+                      msg.record._id === userProfile?.id
+                        ? "mr-4 justify-end bg-[#e6f6ee]"
+                        : "ml-4 justify-start bg-[#fef8e8]"
+                    }`}
+                  >
+                    {msg.is_deleted ? (
+                      <span className="p-3 text-sm text-gray-100 italic">
+                        deleted - message
+                      </span>
+                    ) : (
+                      <>
+                        <img
+                          src={msg.data.uri}
+                          alt="Image message"
+                          className="max-h-[200px] max-w-[200px] rounded-md object-cover"
+                        />
+                        <div className="mt-1 text-right text-xs text-gray-500">
+                          {new Date(msg.date).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ) : msg.type === "file" && msg.data?.uri ? (
+                  <div
+                    className={`rounded-md p-2 shadow-md ${
+                      msg.record._id === userProfile?.id
+                        ? "mr-4 justify-end bg-[#e6f6ee]"
+                        : "ml-4 justify-start bg-[#fef8e8]"
+                    }`}
+                  >
+                    {msg.is_deleted ? (
+                      <span className="p-3 text-sm text-gray-100 italic">
+                        deleted-message
+                      </span>
+                    ) : (
+                      <>
+                        <div className="flex flex-row items-center gap-2">
+                          <a
+                            href={msg.data.uri}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs text-blue-500 hover:underline"
+                          >
+                            <p className="text-sm font-medium break-words text-blue-800">
+                              {msg.data?.uri.split("/").pop() || "File"}
+                            </p>
+                          </a>
+                        </div>
+                        <div className="mt-1 text-right text-xs text-gray-500">
+                          {new Date(msg.date).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 ) : (
                   <MessageBox
                     id={msg.id}
@@ -544,18 +625,7 @@ export default function Chat({ id, data }: ChatProps) {
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
                     // text={msg.is_deleted ? "deleted message" : msg.text}
-                    text={[
-                      msg.is_deleted ? (
-                        "deleted message"
-                      ) : (
-                        <span
-                          key={msg.id}
-                          dangerouslySetInnerHTML={{
-                            __html: formatTextWithMentions(msg.text),
-                          }}
-                        />
-                      ),
-                    ]}
+                    text={msg.text}
                     date={new Date(msg.date)}
                     className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
                     title=""
