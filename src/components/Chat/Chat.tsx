@@ -24,6 +24,7 @@ import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
+import DOMPurify from "dompurify";
 
 type ChatProps = {
   id: number;
@@ -408,18 +409,33 @@ export default function Chat({ id, data }: ChatProps) {
     mentionTriggerIndexRef.current = null;
   };
 
-  const formatTextWithMentions = (text: any) => {
+  // const formatTextWithMentions = (text: any) => {
+  //   let formatted = text;
+  //   employeeList.forEach((emp) => {
+  //     const name = emp.name;
+  //     const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
+  //     const regex = new RegExp(`@${escapedName}`, "g");
+  //     formatted = formatted.replace(
+  //       regex,
+  //       `<span style="color:#2b6cb0">@${name}</span>`,
+  //     );
+  //   });
+  //   return formatted;
+  // };
+
+  const formatTextWithMentions = (text: string) => {
     let formatted = text;
     employeeList.forEach((emp) => {
       const name = emp.name;
-      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
+      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&");
       const regex = new RegExp(`@${escapedName}`, "g");
       formatted = formatted.replace(
         regex,
         `<span style="color:#2b6cb0">@${name}</span>`,
       );
     });
-    return formatted;
+
+    return DOMPurify.sanitize(formatted); // sanitize before rendering as HTML
   };
 
   return (
@@ -435,6 +451,7 @@ export default function Chat({ id, data }: ChatProps) {
             msg?.is_deleted !== true &&
             !editMessage &&
             msg?.position === "right";
+          console.log(msg.text, "message text");
           return (
             <div
               key={msg.id}
