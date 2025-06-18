@@ -87,7 +87,6 @@ const KnowledgeSharing = () => {
               <th className="border border-gray-300 w-32 p-3 text-center">
                 Date
               </th>
-              <th className=" border border-gray-300 w-32 p-3 text-center">
               <th className="border border-gray-300 p-3 lg:w-4xl">Title</th>
               <th className="w-44 border border-gray-300 p-3">Date</th>
               <th className="w-44 border border-gray-300 p-3 text-center">
