@@ -408,7 +408,7 @@ export default function Chat({ id, data }: ChatProps) {
     mentionTriggerIndexRef.current = null;
   };
 
-  const formatTextWithMentions = (text: string) => {
+  const formatTextWithMentions = (text: any) => {
     let formatted = text;
     employeeList.forEach((emp) => {
       const name = emp.name;
@@ -543,7 +543,6 @@ export default function Chat({ id, data }: ChatProps) {
                     data={
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
-                    // text={msg.is_deleted ? "deleted message" : msg.text}
                     text={[
                       msg.is_deleted ? (
                         "deleted message"
