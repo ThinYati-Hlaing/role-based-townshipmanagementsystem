@@ -545,16 +545,9 @@ export default function Chat({ id, data }: ChatProps) {
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
                     text={
-                      msg.is_deleted ? (
-                        "deleted message"
-                      ) : (
-                        <span
-                          key={msg.id}
-                          dangerouslySetInnerHTML={{
-                            __html: formatTextWithMentions(msg.text),
-                          }}
-                        />
-                      )
+                      msg.is_deleted
+                        ? "deleted message"
+                        : formatTextWithMentions(msg.text)
                     }
                     date={new Date(msg.date)}
                     className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
