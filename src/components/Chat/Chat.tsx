@@ -24,6 +24,7 @@ import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
+import CustomMessageBubble from "../CustomMessage/CustomMessageBubble.tsx";
 
 type ChatProps = {
   id: number;
@@ -408,19 +409,29 @@ export default function Chat({ id, data }: ChatProps) {
     mentionTriggerIndexRef.current = null;
   };
 
-  const formatTextWithMentions = (text: any) => {
-    let formatted = text;
-    employeeList.forEach((emp) => {
-      const name = emp.name;
-      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
-      const regex = new RegExp(`@${escapedName}`, "g");
-      formatted = formatted.replace(
-        regex,
-        `<span style="color:#2b6cb0">@${name}</span>`,
-      );
-    });
-    return formatted;
-  };
+  // const formatTextWithMentions = (text: any) => {
+  //   let formatted = text;
+  //   employeeList.forEach((emp) => {
+  //     const name = emp.name;
+  //     const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
+  //     const regex = new RegExp(`@${escapedName}`, "g");
+  //     formatted = formatted.replace(
+  //       regex,
+  //       `<span style="color:#2b6cb0">@${name}</span>`,
+  //     );
+  //   });
+  //   return formatted;
+  // };
+  // const formatTextWithMentions = (text: string) => {
+  //   let formatted = text;
+  //   employeeList.forEach((emp) => {
+  //     const name = emp.name;
+  //     const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&");
+  //     const regex = new RegExp(`@${escapedName}`, "g");
+  //     formatted = formatted.replace(regex, `@${name}`); // plain string
+  //   });
+  //   return formatted;
+  // };
 
   return (
     <div>
@@ -435,7 +446,7 @@ export default function Chat({ id, data }: ChatProps) {
             msg?.is_deleted !== true &&
             !editMessage &&
             msg?.position === "right";
-          console.log(msg.text, "message text");
+          // const isOwn = msg.record._id === userProfile?.id;
           return (
             <div
               key={msg.id}
@@ -534,6 +545,15 @@ export default function Chat({ id, data }: ChatProps) {
                       </button>
                     </div>
                   </div>
+                ) : msg.type === "text" ? (
+                  <CustomMessageBubble
+                    key={msg.id}
+                    text={msg.text}
+                    isOwn={msg.record._id === userProfile?.id}
+                    isDeleted={msg.is_deleted}
+                    employeeList={employeeList}
+                    date={msg.date}
+                  />
                 ) : (
                   <MessageBox
                     id={msg.id}
@@ -544,11 +564,12 @@ export default function Chat({ id, data }: ChatProps) {
                     data={
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
-                    text={
-                      msg.is_deleted
-                        ? "deleted message"
-                        : formatTextWithMentions(msg.text)
-                    }
+                    // text={
+                    //   msg.is_deleted
+                    //     ? "deleted message"
+                    //     : formatTextWithMentions(msg.text)
+                    // }
+                    text={msg.is_deleted ? "deleted message" : msg.text}
                     date={new Date(msg.date)}
                     className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
                     title=""
