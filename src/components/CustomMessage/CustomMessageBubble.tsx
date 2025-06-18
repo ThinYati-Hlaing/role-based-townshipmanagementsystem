@@ -9,18 +9,12 @@ interface CustomMessageBubbleProps {
   date: Date;
 }
 
-const timeAgo = (date: Date) => {
-  const now = new Date();
-  const diffMs = now?.getTime() - date?.getTime();
-  const diffSec = Math.floor(diffMs / 1000);
-
-  if (diffSec < 60) return `${diffSec} second${diffSec !== 1 ? "s" : ""} ago`;
-  const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin} minute${diffMin !== 1 ? "s" : ""} ago`;
-  const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) return `${diffHour} hour${diffHour !== 1 ? "s" : ""} ago`;
-  const diffDay = Math.floor(diffHour / 24);
-  return `${diffDay} day${diffDay !== 1 ? "s" : ""} ago`;
+const formatTime = (date: Date) => {
+  return date.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
 };
 
 const formatTextWithMentions = (
@@ -47,7 +41,7 @@ const CustomMessageBubble: React.FC<CustomMessageBubbleProps> = ({
   date,
 }) => {
   const alignment = isOwn ? "justify-end mr-4" : "justify-start ml-4";
-  const bubbleColor = isOwn ? "bg-[#e6f6ee]" : "bg-[#e6f6ee]";
+  const bubbleColor = isOwn ? "bg-[#e6f6ee]" : "bg-[#fef8e8]";
 
   return (
     <div className={`flex ${alignment} mb-2`}>
@@ -63,7 +57,7 @@ const CustomMessageBubble: React.FC<CustomMessageBubbleProps> = ({
               }}
             />
             <div className="mt-1 flex justify-end text-xs text-gray-400">
-              {timeAgo(date)}
+              {formatTime(date)}
             </div>
           </>
         )}
