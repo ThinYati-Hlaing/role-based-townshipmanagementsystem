@@ -25,8 +25,8 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
   useEffect(() => {
     setFilteredOptions(
       options?.filter((option: any) =>
-        option?.name?.toLowerCase().includes(search.toLowerCase())
-      )
+        option?.name?.toLowerCase().includes(search.toLowerCase()),
+      ),
     );
   }, [options, search]);
 
@@ -35,14 +35,14 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
     setSearch(query);
     setFilteredOptions(
       options?.filter((option: any) =>
-        option?.name?.toLowerCase().includes(query.toLowerCase())
-      )
+        option?.name?.toLowerCase().includes(query.toLowerCase()),
+      ),
     );
   };
 
   const handleSelect = (id: number) => {
     setSelectedValues((prev: number[]) =>
-      prev?.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev?.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -110,7 +110,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-30 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[22%] lg:right-[2%] lg:w-[25%]">
+        <div className="custom-scrollbar absolute top-20 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[22%] lg:right-[2%] lg:w-[30%]">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img

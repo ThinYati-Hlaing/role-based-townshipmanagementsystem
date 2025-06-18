@@ -46,6 +46,6 @@ export const ROUTE_PATHs = {
   CHECKAPPROVALDETAILS: "/work-item/checkapprovaldetails/:checkapprovalId",
   PLANSREPORTS: "/plansreports",
   // CHAT: "/discussion",
-  KNOWLEDGESHARINGCHAT: "/knowledge-sharing/discussion",
+  KNOWLEDGESHARINGCHAT: "/sharingdiscussion/:id",
   CHAT: "/discussion/:id",
 };

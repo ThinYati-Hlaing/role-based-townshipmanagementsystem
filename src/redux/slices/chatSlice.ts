@@ -95,8 +95,20 @@ const chatSlice = createSlice({
       state.messages = [];
       state.messageIds = [];
     },
+    updateMessageInList: (
+      state,
+      action: PayloadAction<{ id: string | number; newText: string }>,
+    ) => {
+      const { id, newText } = action.payload;
+      const msgIndex = state.messages.findIndex((msg) => msg.id === id);
+      if (msgIndex !== -1) {
+        state.messages[msgIndex].text = newText;
+        state.messages[msgIndex].is_edited = true;
+      }
+    },
   },
 });
 
-export const { addMessages, resetMessages } = chatSlice.actions;
+export const { addMessages, resetMessages, updateMessageInList } =
+  chatSlice.actions;
 export default chatSlice.reducer;

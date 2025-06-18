@@ -25,20 +25,23 @@ export default function AnnouncementInChat({
         setSelectedAnnouncement(match);
       }
     }
-  }, [announcementList, announcementId, setSelectedAnnouncement]);
+  }, [announcementList, setSelectedAnnouncement]);
 
   return (
     <div>
       {announcementList?.data?.length > 0 ? (
-        <div className="custom-scrollbar max-h-[calc(100vh-120px)] overflow-hidden overflow-y-auto">
-          {announcementList.data.map(
-            (announcement: {
-              id: number;
-              title: string;
-              created_by: { name: string };
-              approved_at: string;
-              date: string;
-            }) => (
+        <div className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto">
+          {announcementList.data.map((rawAnnouncement: any) => {
+            const announcement = {
+              id: rawAnnouncement.id,
+              title: rawAnnouncement.title,
+              created_by:
+                rawAnnouncement.created_by || rawAnnouncement.create_by,
+              approved_at: rawAnnouncement.approved_at,
+              date: rawAnnouncement.date || rawAnnouncement.create_at,
+            };
+
+            return (
               <div
                 key={announcement.id}
                 className={`mb-4 cursor-pointer space-y-2 rounded-md p-2 shadow-md ${
@@ -70,8 +73,8 @@ export default function AnnouncementInChat({
                     })()}
                 </p>
               </div>
-            ),
-          )}
+            );
+          })}
         </div>
       ) : (
         <div>No Data Available</div>

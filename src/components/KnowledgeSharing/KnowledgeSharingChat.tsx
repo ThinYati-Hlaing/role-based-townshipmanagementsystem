@@ -20,9 +20,8 @@ const KnowledgeSharingChat = () => {
   const [selectedKnowledge, setSelectedKnowledge] =
     useState<TypeofKnowledgeSharing | null>(null);
   const { data: knowledgeLists } = useGetKnowledgeListQuery({
-    per_page: 10000,
+    per_page: 99999,
   });
-  console.log(knowledgeLists, "knowledgeLists in chat");
 
   const [
     knowledgeSharingDetailFun,
@@ -41,21 +40,13 @@ const KnowledgeSharingChat = () => {
     }
   };
   return (
-    // <div className="flex flex-col px-3 py-3">
-    //   <div className="flex py-1">
-    //     <Link to={`/knowledge-sharing`} className="flex space-x-3">
-    //       <img src={backarrow} className="w-[10px]" alt="arrow" />
-    //       <span className="font-semibold">Knowledge Sharing </span>
-    //     </Link>
-    //   </div>
-    // </div>
     <>
       <div className="flex flex-row items-center space-x-4 p-2 pb-0">
         <img
           src={localIcon.back}
           alt="back"
           className="cursor-pointer"
-          onClick={() => navigate("/announcement")}
+          onClick={() => navigate("/knowledge-sharing")}
         />
         <span>Knowledge Sharing</span>
       </div>
@@ -67,7 +58,7 @@ const KnowledgeSharingChat = () => {
             announcementList={knowledgeLists}
           />
         </div>
-        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-120px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
+        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-160px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
           <div className="absolute bottom-1 w-full">
             {isLoading ? (
               <div className="flex justify-center py-4">
@@ -79,7 +70,7 @@ const KnowledgeSharingChat = () => {
                 data={knowledgeSharingDetail.discussion}
               />
             ) : (
-              <div className="absolute bottom-100 w-full px-4">
+              <div className="absolute bottom-90 w-full px-4">
                 No data available.
               </div>
             )}
