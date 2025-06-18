@@ -24,7 +24,6 @@ import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
-import DOMPurify from "dompurify";
 
 type ChatProps = {
   id: number;
@@ -409,33 +408,18 @@ export default function Chat({ id, data }: ChatProps) {
     mentionTriggerIndexRef.current = null;
   };
 
-  // const formatTextWithMentions = (text: any) => {
-  //   let formatted = text;
-  //   employeeList.forEach((emp) => {
-  //     const name = emp.name;
-  //     const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
-  //     const regex = new RegExp(`@${escapedName}`, "g");
-  //     formatted = formatted.replace(
-  //       regex,
-  //       `<span style="color:#2b6cb0">@${name}</span>`,
-  //     );
-  //   });
-  //   return formatted;
-  // };
-
-  const formatTextWithMentions = (text: string) => {
+  const formatTextWithMentions = (text: any) => {
     let formatted = text;
     employeeList.forEach((emp) => {
       const name = emp.name;
-      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&");
+      const escapedName = name.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"); // Escape special chars
       const regex = new RegExp(`@${escapedName}`, "g");
       formatted = formatted.replace(
         regex,
         `<span style="color:#2b6cb0">@${name}</span>`,
       );
     });
-
-    return DOMPurify.sanitize(formatted); // sanitize before rendering as HTML
+    return formatted;
   };
 
   return (
@@ -560,7 +544,7 @@ export default function Chat({ id, data }: ChatProps) {
                     data={
                       msg.type !== "text" && msg.data ? msg.data : undefined
                     }
-                    text={[
+                    text={
                       msg.is_deleted ? (
                         "deleted message"
                       ) : (
@@ -570,8 +554,8 @@ export default function Chat({ id, data }: ChatProps) {
                             __html: formatTextWithMentions(msg.text),
                           }}
                         />
-                      ),
-                    ]}
+                      )
+                    }
                     date={new Date(msg.date)}
                     className={`${msg.is_deleted ? "deleted-message" : ""} ${msg.position === "left" ? "incoming-message" : "outgoing-message"}`}
                     title=""
