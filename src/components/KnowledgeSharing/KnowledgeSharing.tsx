@@ -111,7 +111,7 @@ const KnowledgeSharing = () => {
                 </td>
                 <td className="border border-gray-300 p-3 text-center">
                   {/* {knowledgeList?.date} */}
-                  {formatDateTime(knowledgeList?.date)} 
+                  {formatDateTime(knowledgeList?.date)}
                 </td>
                 <td className="border border-gray-300 text-center">
                   <div className="flex items-center justify-center space-x-2">
@@ -155,7 +155,7 @@ const KnowledgeSharing = () => {
           knowledgeListId={knowledgeListId}
           onClose={() => {
             setModalOpen(false);
-          }} 
+          }}
         />
       )}
     </div>
