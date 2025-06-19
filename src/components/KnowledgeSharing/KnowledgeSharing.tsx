@@ -15,7 +15,7 @@ const KnowledgeSharing = () => {
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
-    "create",
+    "create"
   );
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -83,16 +83,16 @@ const KnowledgeSharing = () => {
         <table className="w-full table-fixed border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className="border border-gray-300 lg:w-80  p-3">Title</th>
+              <th className=" w-44 border border-gray-300 lg:w-80  p-3">
+                Title
+              </th>
               <th className="border border-gray-300 w-32 p-3 text-center">
                 Date
               </th>
-              <th className="border border-gray-300 p-3 lg:w-4xl">Title</th>
-              <th className="w-44 border border-gray-300 p-3">Date</th>
               <th className="w-44 border border-gray-300 p-3 text-center">
                 Action
               </th>
-            </tr>
+            </tr> 
           </thead>
           <tbody>
             {knowledgeLists?.data?.map((knowledgeList, index) => (
