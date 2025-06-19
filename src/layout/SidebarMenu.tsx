@@ -25,7 +25,7 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
     "Cash Collection": "cash_collection ",
     // Add more mappings as needed
   };
-  console.log("updateStatus", updateStatus);
+  // console.log("updateStatus", updateStatus);
 
   useEffect(() => {
     const isMenuActive =
@@ -50,12 +50,11 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
           dispatchStore(sidebarSlice?.actions.toggleState());
         }
       }}
-      className="flex items-center w-full p-0 m-0 border-b border-[#DDDDDD]"
+      className="m-0 flex w-full items-center border-b border-[#DDDDDD] p-0"
     >
       <NavLink
         to={menuItem.route}
-        className={`flex w-full px-4 py-4 gap-2 hover:bg-primary hover:text-secondary
-          ${isActiveRoute && " bg-primary text-secondary"} `}
+        className={`hover:bg-primary hover:text-secondary flex w-full gap-2 px-4 py-4 ${isActiveRoute && "bg-primary text-secondary"} `}
         onMouseEnter={(e) => {
           const img = e.currentTarget.querySelector("img");
           if (img && !isActiveRoute) img.src = menuItem.activeIcon;
@@ -67,7 +66,7 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
       >
         <span className="relative flex-shrink-0">
           <img
-            className={`transition-transform whitespace-nowrap duration-[400ms] ease-in-out ${
+            className={`whitespace-nowrap transition-transform duration-[400ms] ease-in-out ${
               isOpen ? "translate-x-0" : "translate-x-[50%]"
             }`}
             src={isActiveRoute ? menuItem.activeIcon : menuItem?.icon}
@@ -76,11 +75,11 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
           {!isOpen &&
             MENU_UPDATE_STATUS_MAP[menuItem.label] &&
             updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.label]] === true && (
-              <span className="absolute top-0 -right-4 inline-block  w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white"></span>
+              <span className="absolute top-0 -right-4 inline-block h-2.5 w-2.5 rounded-full border-2 border-white bg-green-500"></span>
             )}
         </span>
         <span
-          className={`relative flex leading-[0.9rem] items-center whitespace-nowrap transition-all duration-200 ease-in-out m-0 p-0${
+          className={`relative m-0 flex items-center leading-[0.9rem] whitespace-nowrap transition-all duration-200 ease-in-out p-0${
             isOpen ? "w-full opacity-100" : "max-w-0 opacity-0"
           }`}
         >

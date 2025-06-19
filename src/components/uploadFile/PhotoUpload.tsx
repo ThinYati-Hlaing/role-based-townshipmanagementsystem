@@ -147,7 +147,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               <img
                 src={data?.file_url || data?.image_url}
                 alt="upload"
-                className={`h-full rounded-full object-cover`}
+                className={`h-[100px] w-[100px] rounded-full object-cover`}
               />
             </div>
           ))

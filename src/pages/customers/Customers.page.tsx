@@ -69,10 +69,10 @@ export default function Customers() {
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccessModal || false
+    location.state?.showSuccessModal || false,
   );
   const [showUpdateSuccess, setShowUpdateSuccess] = useState(
-    location?.state?.showUpdateSuccessModal || false
+    location?.state?.showUpdateSuccessModal || false,
   );
 
   useEffect(() => {
@@ -178,7 +178,7 @@ export default function Customers() {
       .filter((createdBy: any) => createdBy !== null)
       .filter(
         (value: any, index: number, self: any[]) =>
-          index === self.findIndex((v) => v.id === value.id)
+          index === self.findIndex((v) => v.id === value.id),
       )
       .map((createdBy: { name: string; id: number }) => ({
         label: createdBy.name,
@@ -308,8 +308,8 @@ export default function Customers() {
             />
           </div>
         </div>
-        <div className="flex w-full flex-row gap-4 p-4">
-          <div className="custom-scrollbar max-h-screen w-1/3 overflow-y-auto bg-[color:var(--color-yellow-50)] p-2">
+        <div className="grid grid-cols-[3fr_6fr] gap-4 p-4">
+          <div className="custom-scrollbar max-h-screen overflow-y-auto bg-[color:var(--color-yellow-50)] p-2">
             <span>Customer List & Details</span>
             {customerData?.length > 0 ? (
               <div>
@@ -326,10 +326,10 @@ export default function Customers() {
                       height={40}
                     />
                     <div key={customer.id}>
-                      <div className="flex flex-row items-center space-x-8">
-                        <div>
+                      <div className="flex flex-row items-center justify-between gap-2">
+                        <div className="wrap max-w-[60%]">
                           <span>{customer?.name}</span>
-                          <span>({customer?.type?.name})</span>
+                          <span className="ml-1">({customer?.type?.name})</span>
                         </div>
 
                         {customer?.delete_request_status === true && (
@@ -359,7 +359,7 @@ export default function Customers() {
               <div>No data</div>
             )}
           </div>
-          <div className="min-h-screen w-2/3 bg-gray-100">
+          <div className="min-h-screen bg-gray-100">
             <CustomerLocationsInMap
               customerLocations={customerLocations}
               handleMarkerClick={handleMarkerClick}
