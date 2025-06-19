@@ -49,6 +49,12 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
     );
   };
 
+  useEffect(() => {
+    if (isModalOpen) {
+      setSearch("");
+    }
+  }, [isModalOpen]);
+
   const handleSelect = (id: number | undefined) => {
     setSelectedCustomer(id);
     setIsModalOpen(false);
@@ -98,7 +104,10 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
                 className="h-4 w-4 cursor-pointer"
                 src={LocalIcon.close}
                 alt=""
-                onClick={() => handleSelect(undefined)}
+                onClick={() => {
+                  setSelectedCustomer(null);
+                  setIsModalOpen(false);
+                }}
               />
             </span>
           ) : (
@@ -109,7 +118,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
       </div>
 
       {isModalOpen && (
-        <div className="custom-scrollbar absolute top-20 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg sm:right-[-1%] md:right-0 md:w-[23%] lg:right-[3%] lg:w-[30%]">
+        <div className="custom-scrollbar absolute top-20 mt-2 ml-4 max-h-screen overflow-y-auto rounded-lg bg-[color:var(--color-yellow-50)] p-4 shadow-lg sm:right-[1%] md:right-[2%] md:w-[30%] lg:right-[3%] lg:w-[30%]">
           <div className="subtitle-3 mb-4">Employee</div>
           <div className="relative flex flex-row items-center rounded border border-[color:var(--color-yellow-600)]">
             <img

@@ -568,7 +568,7 @@ export default function Chat({ id, data }: ChatProps) {
                         <img
                           src={msg.data.uri}
                           alt="Image message"
-                          className="max-h-[200px] max-w-[200px] rounded-md object-cover"
+                          className="h-[200px] w-[200px] rounded-md object-cover"
                         />
                         <div className="mt-1 text-right text-xs text-gray-500">
                           {new Date(msg.date).toLocaleTimeString([], {
@@ -581,7 +581,7 @@ export default function Chat({ id, data }: ChatProps) {
                   </div>
                 ) : msg.type === "file" && msg.data?.uri ? (
                   <div
-                    className={`rounded-md p-2 shadow-md ${
+                    className={`mb-2 rounded-md p-2 shadow ${
                       msg.record._id === userProfile?.id
                         ? "mr-4 justify-end bg-[#e6f6ee]"
                         : "ml-4 justify-start bg-[#fef8e8]"
@@ -594,6 +594,7 @@ export default function Chat({ id, data }: ChatProps) {
                     ) : (
                       <>
                         <div className="flex flex-row items-center gap-2">
+                          <img src={localIcon.PDF} alt="pdffile" />
                           <a
                             href={msg.data.uri}
                             target="_blank"

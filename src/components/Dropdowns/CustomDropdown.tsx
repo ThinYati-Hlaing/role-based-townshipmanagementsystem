@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import LocalIcon from "../../assets/index";
 import CreateAddressModal from "../modal/CreateAddressModal";
 import EditAddressModal from "../modal/EditAddressModal";
+import DeleteAddressModal from "../modal/DeleteAddressModal";
+import { useDeleteCustomerLocationMutation } from "@/services/endpoints/customer.api";
 
 interface CustomerLocation {
   id: number;
@@ -64,10 +66,28 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
     useState<boolean>(false);
   const [selectedAddress, setSelectedAddress] =
     useState<CustomerLocation | null>(null);
+  const [addressDeleteModal, setAddressDeleteModal] = useState(false);
 
   const handleAddressSelect = (name: string, id: number): void => {
     setTitle(name, id); // now passes both to parent
     setAddressModalVisible(false);
+  };
+
+  const [deleteCustomerLocation] = useDeleteCustomerLocationMutation();
+  console.log(selectedAddress, "selected address in custom dropdown");
+  const handleAddressDelete = async () => {
+    try {
+      const response = await deleteCustomerLocation({
+        id: selectedAddress?.id,
+      }).unwrap();
+      if (response?.success) {
+        setAddressDeleteModal(false);
+      } else {
+        console.error("Delete failed:", response.message);
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+    }
   };
 
   return (
@@ -87,7 +107,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
         />
       </div>
       {isAddressModalVisible && (
-        <div className="custom-scrollbar absolute top-32 max-h-screen overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-0 md:w-[23%] lg:right-[2%] lg:w-[25%]">
+        <div className="custom-scrollbar absolute top-22 max-h-screen overflow-auto rounded-lg border border-gray-200 bg-[color:var(--color-yellow-50)] p-4 shadow-lg md:right-[2%] md:w-[30%] lg:right-[2%] lg:w-[30%]">
           <div className="mb-4 flex items-center justify-between">
             <span className="subtitle-3">Address</span>
             <button
@@ -127,7 +147,15 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
                       setSelectedAddress(address);
                     }}
                   />
-                  <img className="h-4 w-4" src={LocalIcon.deleteIcon} alt="" />
+                  <img
+                    className="h-4 w-4"
+                    src={LocalIcon.deleteIcon}
+                    alt=""
+                    onClick={() => {
+                      setAddressDeleteModal(true);
+                      setSelectedAddress(address);
+                    }}
+                  />
                 </div>
                 <li key={index} className="flex cursor-pointer flex-col">
                   <span
@@ -153,6 +181,14 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
             ))}
           </ul>
         </div>
+      )}
+      {addressDeleteModal && (
+        <DeleteAddressModal
+          title="Delete address"
+          description="Are you sure you want to delete this address?"
+          setDeleteModal={setAddressDeleteModal}
+          handleAddressDelete={handleAddressDelete}
+        />
       )}
     </>
   );

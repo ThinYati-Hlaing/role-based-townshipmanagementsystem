@@ -45,6 +45,7 @@ const Announcement = () => {
   >(skipToken);
 
   const { data: userProfile } = useGetProfileQuery({});
+  console.log(userProfile, "userprofile in announcement");
 
   const announcementParams = {
     page_no: currentPage,
@@ -216,18 +217,20 @@ const Announcement = () => {
                         </button>
                       ) : (
                         <div className="flex flex-row items-center space-x-2">
-                          <img
-                            src={localIcon?.discussion}
-                            alt="discussion"
-                            width={20}
-                            height={20}
-                            className="cursor-pointer"
-                            onClick={() => {
-                              // setSelecte
-                              // dAnnouncementId(announcement?.id);
-                              navigate(`/discussion/${announcement?.id}`);
-                            }}
-                          />
+                          {announcement?.status !== "reject" && (
+                            <img
+                              src={localIcon?.discussion}
+                              alt="discussion"
+                              width={20}
+                              height={20}
+                              className="cursor-pointer"
+                              onClick={() => {
+                                // setSelecte
+                                // dAnnouncementId(announcement?.id);
+                                navigate(`/discussion/${announcement?.id}`);
+                              }}
+                            />
+                          )}
                           {userProfile?.id === announcement?.create_by?.id &&
                             userProfile?.update?.has_announcement_update ===
                               true && (

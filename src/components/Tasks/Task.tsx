@@ -34,18 +34,18 @@ const Task: React.FC<CardTitleProps> = ({
         </div>
 
         {tasks?.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 mt-2">
+          <div className="mt-2 grid grid-cols-1 gap-4">
             {tasks.map((task) => (
               <div
                 key={task.id}
-                className="relative  mx-2 px-3 cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 shadow-md"
+                className="relative mx-2 cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 px-3 shadow-md"
                 onClick={() =>
                   navigate(`/task-detail/${task?.id}`, {
                     state: { townshipId, address, state },
                   })
                 }
               >
-                <p className=" body-2 block max-w-[200px] mt-1.5 truncate leading-[30px]">
+                <p className="body-2 mt-1.5 block max-w-[200px] truncate leading-[30px]">
                   {task.has_task_update && (
                     <span className="absolute top-2 left-1 inline-block h-2 w-2 rounded-full bg-green-500"></span>
                   )}
@@ -74,7 +74,7 @@ const Task: React.FC<CardTitleProps> = ({
             ))}
           </div>
         ) : (
-          <p className="text-gray-500">No tasks available.</p>
+          <p className="p-2 text-gray-500">No tasks available.</p>
         )}
       </div>
     </>

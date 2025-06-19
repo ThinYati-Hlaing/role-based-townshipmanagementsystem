@@ -25,6 +25,7 @@ import customerAddressEdit from "./img/icons/customer-address-edit.svg";
 import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 import Sent from "./img/icons/Sent.svg";
 import plus from "./img/icons/plus.svg";
+import PDF from "./img/icons/pdf.svg";
 
 // sidebarIcons
 import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
@@ -141,6 +142,7 @@ interface Icons {
   activeCashCollectionIcon: string;
   Sent: string;
   plus: string;
+  PDF: string;
 }
 
 const icons: Icons = {
@@ -210,6 +212,7 @@ const icons: Icons = {
   activeCashCollectionIcon,
   Sent,
   plus,
+  PDF,
 };
 
 export default icons;
