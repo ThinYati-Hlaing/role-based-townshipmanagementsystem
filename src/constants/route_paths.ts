@@ -47,5 +47,6 @@ export const ROUTE_PATHs = {
   PLANSREPORTS: "/plansreports",
   // CHAT: "/discussion",
   KNOWLEDGESHARINGCHAT: "/sharingdiscussion/:id",
+  TASKCHAT: "/taskdiscussion/:id",
   CHAT: "/discussion/:id",
 };

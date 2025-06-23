@@ -1,7 +1,7 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import LocalIcon from "../../assets/index";
 import { Breadcrumb } from "../index";
-import { HeaderDetail, MenuDetail } from "../../components/index";
+import { TaskHeaderDetail, MenuDetail } from "../../components/index";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 
 const TaskDetail = () => {
@@ -13,6 +13,7 @@ const TaskDetail = () => {
   const id = Number(taskId);
 
   const { data: taskDetail } = useGetTaskDetailQuery({ id });
+  console.log(taskDetail, "task detailllllll");
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
@@ -29,7 +30,7 @@ const TaskDetail = () => {
         </Link>
         <span>Task Detail</span>
       </div>
-      <HeaderDetail task={taskDetail} />
+      <TaskHeaderDetail task={taskDetail} />
       <MenuDetail townshipId={townshipId} />
     </>
   );

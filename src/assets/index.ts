@@ -26,6 +26,7 @@ import customerAddressDelete from "./img/icons/customer-address-delete.svg";
 import Sent from "./img/icons/Sent.svg";
 import plus from "./img/icons/plus.svg";
 import PDF from "./img/icons/pdf.svg";
+import chat from "./img/icons/chat.svg";
 
 // sidebarIcons
 import workItemsIcon from "../assets/sidebarIcon/workItemsIcon.svg";
@@ -143,6 +144,7 @@ interface Icons {
   Sent: string;
   plus: string;
   PDF: string;
+  chat: string;
 }
 
 const icons: Icons = {
@@ -213,6 +215,7 @@ const icons: Icons = {
   Sent,
   plus,
   PDF,
+  chat,
 };
 
 export default icons;

@@ -41,6 +41,7 @@ import CasherRemittanceDetailPage from "@/pages/cashercollection/CasherRemittanc
 // import ChatPage from "@/pages/Chat/Chat.page";
 import KnowledgeSharingChatPage from "@/pages/KnowledgeSharing/KnowledgeSharingChat.page";
 import ChatPage from "@/pages/announcement/AnnouncementChat.page";
+import TaskDiscussionPage from "@/pages/TaskDetail/TaskDiscussion.page";
 
 export const routeConfigLists = [
   {
@@ -654,6 +655,24 @@ export const routeConfigLists = [
         >
           <PageTitle title="chat page" />
           <ChatPage />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.TASKCHAT,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="chat page" />
+          <TaskDiscussionPage />
         </ProtectedRoute>
       </>
     ),
