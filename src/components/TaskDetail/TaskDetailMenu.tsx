@@ -15,7 +15,6 @@ interface MenuDetailProps {
 }
 
 const MenuDetail: React.FC<MenuDetailProps> = ({ townshipId }) => {
-  console.log(townshipId, "townshipppp");
   const navigate = useNavigate();
 
   const { data: profile } = useGetProfileQuery({});

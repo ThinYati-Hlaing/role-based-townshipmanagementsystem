@@ -15,6 +15,7 @@ interface CustomDropdownProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
+  setDateModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const SingleSelect: React.FC<CustomDropdownProps> = ({
@@ -24,6 +25,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   isModalOpen,
   setIsModalOpen,
   setAddressModalVisible,
+  setDateModalVisible,
 }) => {
   console.log(selectedCustomer, "selectedeeeeeee");
   console.log("options", options);
@@ -93,6 +95,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
         className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
         onClick={() => {
           setIsModalOpen(true);
+          setDateModalVisible && setDateModalVisible(false);
           setAddressModalVisible && setAddressModalVisible(false);
         }}
       >

@@ -6,8 +6,8 @@ interface HeaderDetailProps {
   task: any;
 }
 
-const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
-  console.log(task?.can_update, "task?.status");
+const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
+  console.log(task?.can_update, task, "task?.status");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState(task?.status);
 
@@ -50,8 +50,20 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.status} alt="" className="h-10 w-10" />
           <span>
-            Status - {task?.status}{" "}
-            {task?.can_update ? (
+            Status -{" "}
+            {task?.status == "to_do"
+              ? "To Do"
+              : task?.status == "done"
+                ? "Done"
+                : "In Progress"}{" "}
+            {task?.status == "to_do" ? (
+              <button
+                className="cursor-pointer text-blue-500"
+                onClick={openModal}
+              >
+                Status update
+              </button>
+            ) : task?.status == "in_progress" ? (
               <button
                 className="cursor-pointer text-blue-500"
                 onClick={openModal}
@@ -113,4 +125,4 @@ const HeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
     </div>
   );
 };
-export default HeaderDetail;
+export default TaskHeaderDetail;

@@ -111,7 +111,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
       console.error("Upload failed", err);
     }
   };
-  console.log(photo, "hhh");
+  console.log(photo, "photo in uploadphoto");
   return (
     <div className="mt-4 mb-4 flex flex-col gap-2">
       {onePhoto || isOnePhoto ? (
@@ -201,7 +201,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
               </button>
               {data.type === "image" ? (
                 <img
-                  src={data.file_url}
+                  src={data.file_url || data.image_url}
                   alt="upload"
                   className="h-[100px] w-full rounded object-cover"
                 />

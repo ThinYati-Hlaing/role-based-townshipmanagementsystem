@@ -7,7 +7,6 @@ import {
 } from "@/services/endpoints/announcement.api";
 import { useNavigate } from "react-router-dom";
 import Chat from "../Chat/Chat";
-import { Breadcrumb } from "@/pages";
 
 type Announcement = {
   id: number;
@@ -42,11 +41,9 @@ export default function AnnouncementChat() {
       await announcementDetailFun({ id: selectedAnnouncement.id });
     }
   };
-  const breadcrumbItems = [{ label: "Announcements", path: "/announcement" }];
 
   return (
     <>
-      <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center space-x-4 p-2 pb-0">
         <img
           src={localIcon.back}

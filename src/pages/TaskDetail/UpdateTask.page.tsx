@@ -16,6 +16,11 @@ import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useEditTaskMutation } from "../../services/endpoints/task.api";
 import { useState } from "react";
 
+import dayjs from "dayjs";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { StaticDatePicker } from "@mui/x-date-pickers/StaticDatePicker";
+
 type UploadedPhoto = {
   id: string | number;
   file_url: string;
@@ -26,7 +31,6 @@ type UploadedPhoto = {
 export default function UpdateTask() {
   const location = useLocation();
   const task = location.state?.task;
-  console.log(task?.customer?.id, "task in update task");
   const townshipId = location.state?.townshipId;
 
   const navigate = useNavigate();
@@ -44,7 +48,7 @@ export default function UpdateTask() {
   );
   // console.log(customerLocationId, "customerLocationId");
 
-  const [date, setDate] = useState<string>(() => {
+  const [date, setDate] = useState<any>(() => {
     if (!task?.create_date) return "";
 
     const parts = task.create_date.split("/");
@@ -59,10 +63,22 @@ export default function UpdateTask() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
+  const [dateModalVisible, setDateModalVisible] = useState(true);
   const [photos, setPhotos] = useState<UploadedPhoto[]>(
-    task?.attachment_ids || [],
+    (task?.attachment_ids || []).map((file: any) => {
+      const isImage =
+        (file?.mimetype && file.mimetype.startsWith("image")) ||
+        /\.(jpg|jpeg|png|gif|webp)$/i.test(
+          file?.image_url || file?.file_url || "",
+        );
+
+      return {
+        ...file,
+        type: isImage ? "image" : "file",
+      };
+    }),
   );
-  console.log(photos, "photosssss");
+
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
   console.log(isMapModalVisible, "isMapModalVisible");
   const [mapCoordinates, setMapCoordinates] = useState<{
@@ -86,7 +102,6 @@ export default function UpdateTask() {
     township_id: townshipId,
     per_page: 9999,
   });
-  console.log(employeeList, "employeeListtttt");
 
   const customerParams = {
     page_no: 1,
@@ -147,6 +162,7 @@ export default function UpdateTask() {
     { label: "Taskdetail", path: "/task-detail" },
     { label: "Taskupdate", path: "/update-task" },
   ];
+  console.log(photos, "photos in update");
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
@@ -177,19 +193,31 @@ export default function UpdateTask() {
                 </span>
               </div>
             </div>
-            <div className="mb-4">
+            {/* <div className="mb-4">
               <input
                 type="date"
                 name="date"
                 id="date"
                 placeholder="Start Date(Optional)"
                 className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
-                value={date}
+                value={startDate}
                 onChange={(e) => {
-                  setDate(e.target.value);
+                  setStartDate(e.target.value);
                 }}
               />
+            </div> */}
+            <div
+              className="relative mb-4 flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
+              onClick={() => {
+                setDateModalVisible(true);
+                setIsModalOpen(false);
+                setCustomerModalVisible(false);
+                setAddressModalVisible(false);
+              }}
+            >
+              <span className="text-gray-700">{date || "Select  Date"}</span>
             </div>
+
             <div className="mb-4">
               <input
                 value={title}
@@ -219,6 +247,7 @@ export default function UpdateTask() {
                 isModalOpen={isModalOpen}
                 setIsModalOpen={setIsModalOpen}
                 setAddressModalVisible={setAddressModalVisible}
+                setDateModalVisible={setDateModalVisible}
               />
               <input
                 type="button"
@@ -235,6 +264,7 @@ export default function UpdateTask() {
                 isModalOpen={customerModalVisible}
                 setIsModalOpen={setCustomerModalVisible}
                 setAddressModalVisible={setAddressModalVisible}
+                setDateModalVisible={setDateModalVisible}
               />
             </div>
             <div className="mb-4 w-full">
@@ -250,6 +280,7 @@ export default function UpdateTask() {
                 isModalOpen={isModalOpen}
                 setIsModalOpen={setIsModalOpen}
                 onViewMap={openMapModal}
+                setDateModalVisible={setDateModalVisible}
               />
             </div>
             <PhotoUpload
@@ -268,7 +299,23 @@ export default function UpdateTask() {
               />
             </div>
           </div>
-          <div className="w-1/3"></div>
+          <div className="w-1/3">
+            {dateModalVisible && (
+              <div>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <StaticDatePicker
+                    defaultValue={dayjs(date || new Date())}
+                    onChange={(value) => {
+                      if (value) {
+                        setDate(value.format("YYYY-MM-DD"));
+                        setDateModalVisible(false);
+                      }
+                    }}
+                  />
+                </LocalizationProvider>
+              </div>
+            )}
+          </div>
         </div>
       </>
     </>
