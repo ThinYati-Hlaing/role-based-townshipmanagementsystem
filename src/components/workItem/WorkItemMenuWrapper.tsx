@@ -25,6 +25,8 @@ const WorkItemMenuWrapper = ({
     keyword: debouncedSearchText,
     lang,
   });
+
+  console.log("regions", regions);
   const {
     setCheckInOutTownshipId,
     checkInOuttownshipId,
@@ -37,17 +39,47 @@ const WorkItemMenuWrapper = ({
   const [searchParams] = useSearchParams();
 
   const regionId = searchParams.get("region");
-  const { data: updateStatus } = useGetTownshipsDetailQuery({
-    id: checkInOuttownshipId,
-    lang,
-  });
-  console.log(updateStatus, "updateStatus");
-  console.log(regionId, "regionId");
+  const { data: updateStatus } = useGetTownshipsDetailQuery(
+    {
+      id: checkInOuttownshipId,
+      lang,
+    },
+    {
+      skip: !checkInOuttownshipId || !lang,
+    }
+  );
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setSearchText(value);
   };
+
+  // useEffect(() => {
+  //   if (!checkInOuttownshipId && regions?.data && regions.data.length > 0) {
+  //     setCheckInOutTownshipId(regions.data[0].id);
+  //   }
+  // });
+  // useEffect(() => {
+  //   If no regionId in URL and no region selected, set the first region as default
+  //   if (
+  //     !regionId &&
+  //     regions?.data &&
+  //     regions.data.length > 0 &&
+  //     !selectedRegion &&
+  //     !checkInOuttownshipId
+  //   ) {
+  //     const firstRegion = regions.data[0];
+  //     setSelectedRegion(`${firstRegion.state.state}, ${firstRegion.township}`);
+  //     setCheckInOutTownshipId(firstRegion.id);
+  //   }
+  // }, [
+  //   regionId,
+  //   regions,
+  //   selectedRegion,
+  //   setSelectedRegion,
+  //   setCheckInOutTownshipId,
+  //   checkInOuttownshipId,
+  // ]);
 
   useEffect(() => {
     if (regionId && regions?.data) {
@@ -123,7 +155,9 @@ const WorkItemMenuWrapper = ({
             )}
           </div>
         </div>
-        {selectedRegion && updateStatus && <Menubar updateStatus={updateStatus} />}
+        {selectedRegion && updateStatus && (
+          <Menubar updateStatus={updateStatus} />
+        )}
       </div>
       {children}
     </>
