@@ -28,7 +28,7 @@ const TasksDetail: React.FC<TaskDetailProps> = ({ selectedTask }) => {
 
         <span className="font-medium">Address</span>
         <span>-</span>
-        <span>{selectedTask?.location}</span>
+        <span>{selectedTask?.customer?.location?.title}</span>
 
         <span className="font-medium">Start Date</span>
         <span>-</span>

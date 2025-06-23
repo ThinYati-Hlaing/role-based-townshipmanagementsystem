@@ -46,6 +46,7 @@ interface handleAddressSelectProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   onViewMap?: (lat: number, lng: number) => void;
+  setDateModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const CustomDropdown: React.FC<handleAddressSelectProps> = ({
@@ -57,6 +58,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   setAddressModalVisible,
   setIsModalOpen,
   onViewMap,
+  setDateModalVisible,
 }) => {
   console.log(addresses, "addresses in custom dropdown");
 
@@ -100,6 +102,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
           value={title}
           readOnly
           onClick={() => {
+            setDateModalVisible?.(false);
             setAddressModalVisible((prev) => !prev);
             setIsModalOpen(false);
           }}

@@ -54,7 +54,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
       </div>
 
       {isOpen && (
-        <div className="custom-scrollbar absolute z-2 mt-2 w-full overflow-y-auto rounded border bg-white shadow-lg">
+        <div className="custom-scrollbar absolute z-2 mt-2 w-full overflow-y-auto rounded border border-[color:var(--color-green-300)] bg-white shadow-lg">
           <ul className="max-h-40 p-2">
             <div className="relative w-full">
               <img
@@ -72,13 +72,16 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
             </div>
             {filteredOptions?.length > 0 ? (
               filteredOptions?.map((option: any) => (
-                <li
-                  key={option.id}
-                  className="cursor-pointer p-2 hover:bg-gray-200"
-                  onClick={() => handleSelect(option)}
-                >
-                  {option.name || `${option.state.state},${option.township}`}
-                </li>
+                <>
+                  <li
+                    key={option.id}
+                    className="cursor-pointer p-2 hover:bg-gray-200"
+                    onClick={() => handleSelect(option)}
+                  >
+                    {option.name || `${option.state.state},${option.township}`}
+                  </li>
+                  <div className="border-b-[0.5px] border-gray-100"></div>
+                </>
               ))
             ) : (
               <li className="p-2 text-gray-500">No results found</li>

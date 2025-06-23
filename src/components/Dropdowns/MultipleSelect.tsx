@@ -8,6 +8,7 @@ interface CustomDropdownProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAddressModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  setDateModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const MultipleSelect: React.FC<CustomDropdownProps> = ({
@@ -17,6 +18,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
   isModalOpen,
   setIsModalOpen,
   setAddressModalVisible,
+  setDateModalVisible,
 }) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
@@ -79,6 +81,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
         className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
         onClick={() => {
           setIsModalOpen(true);
+          setDateModalVisible && setDateModalVisible(false);
           setAddressModalVisible(false);
         }}
       >
@@ -86,8 +89,7 @@ const MultipleSelect: React.FC<CustomDropdownProps> = ({
           {selectedValues?.length > 0 ? (
             selectedValues?.map((id) => {
               const user = options?.find((opt: any) => opt.id === id);
-              console.log(options, user, "optionssss");
-              console.log(selectedValues, id, "selectedValues");
+
               return (
                 <span
                   key={id}

@@ -20,6 +20,11 @@ import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { useLangStore } from "@/hooks/useLangStore";
 import useTranslation from "@/hooks/useTranslation";
 
+import dayjs from "dayjs";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { StaticDatePicker } from "@mui/x-date-pickers/StaticDatePicker";
+
 type UploadedPhoto = {
   id: string | number;
   file_url: string;
@@ -45,7 +50,7 @@ export default function Create() {
 
   const [title, setTitle] = React.useState<string>("");
   const [description, setDescription] = React.useState<string>("");
-  const [date, startDate] = React.useState<string>("");
+  const [date, setDate] = React.useState<string>("");
 
   const [personName, setPersonName] = React.useState<number[]>([]);
   const [customerName, setCustomerName] = React.useState<number>();
@@ -58,6 +63,7 @@ export default function Create() {
   const [isAddressModalVisible, setAddressModalVisible] = useState(false);
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [isMapModalVisible, setIsMapModalVisible] = useState(false);
+  const [dateModalVisible, setDateModalVisible] = useState(true);
   // const [mapCoordinates, setMapCoordinates] = useState<{
   //   lat: number;
   //   lng: number;
@@ -137,7 +143,7 @@ export default function Create() {
   console.log(filteredCustomerLocations, "filterrrrr");
   useEffect(() => {
     if (filteredCustomerLocations?.length > 0) {
-      setAddress(filteredCustomerLocations[0].name);
+      setAddress(filteredCustomerLocations[0].location_name);
       setCustomerLocationId(filteredCustomerLocations[0].id);
     } else {
       setAddress("");
@@ -239,7 +245,7 @@ export default function Create() {
               <span>Address - {selectedRegion}</span>
             </div>
           </div>
-          <div className="mb-4">
+          {/* <div className="mb-4">
             <input
               type="date"
               value={date}
@@ -250,7 +256,21 @@ export default function Create() {
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
             {errors.date && <span className="text-red-500">{errors.date}</span>}
+          </div> */}
+
+          <div
+            className="relative mb-4 flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
+            onClick={() => {
+              setDateModalVisible(true);
+              setIsModalOpen(false);
+              setCustomerModalVisible(false);
+              setAddressModalVisible(false);
+            }}
+          >
+            <span className="text-gray-700">{date || "Select Date"}</span>
           </div>
+          {errors.date && <span className="text-red-500">{errors.date}</span>}
+
           <div className="mb-4">
             <input
               type="text"
@@ -287,6 +307,7 @@ export default function Create() {
                 isModalOpen={isModalOpen}
                 setIsModalOpen={setIsModalOpen}
                 setAddressModalVisible={setAddressModalVisible}
+                setDateModalVisible={setDateModalVisible}
               />
               <input
                 type="button"
@@ -299,7 +320,6 @@ export default function Create() {
               <span className="text-red-500">{errors.personName}</span>
             )}
           </div>
-
           <div className="mb-4 w-full">
             <SingleSelect
               options={customerList?.data}
@@ -308,6 +328,7 @@ export default function Create() {
               isModalOpen={customerModalVisible}
               setIsModalOpen={setCustomerModalVisible}
               setAddressModalVisible={setAddressModalVisible}
+              setDateModalVisible={setDateModalVisible}
             />
             {errors.customerName && (
               <span className="text-red-500">{errors.customerName}</span>
@@ -327,11 +348,12 @@ export default function Create() {
               isModalOpen={isModalOpen}
               setIsModalOpen={setIsModalOpen}
               onViewMap={openMapModal}
+              setDateModalVisible={setDateModalVisible}
             />
+            {errors.address && (
+              <span className="text-red-500">{errors.address}</span>
+            )}
           </div>
-          {errors.address && (
-            <span className="text-red-500">{errors.address}</span>
-          )}
           <PhotoUpload
             photo={photos}
             setPhoto={setPhotos}
@@ -341,7 +363,7 @@ export default function Create() {
           <div className="mb-4 w-full">
             <input
               type="button"
-              value="Create Task"
+              value="Assign"
               disabled={!isFormValid}
               onClick={handleCreateTask}
               className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
@@ -349,7 +371,23 @@ export default function Create() {
           </div>
         </div>
 
-        <div className="w-1/3"></div>
+        <div className="w-1/3">
+          {dateModalVisible && (
+            <div>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <StaticDatePicker
+                  defaultValue={dayjs(date || new Date())}
+                  onChange={(value) => {
+                    if (value) {
+                      setDate(value.format("YYYY-MM-DD"));
+                      setDateModalVisible(false);
+                    }
+                  }}
+                />
+              </LocalizationProvider>
+            </div>
+          )}
+        </div>
       </div>
       {isMapModalVisible && selectedLocation && (
         <MapModal
