@@ -26,7 +26,7 @@ const months = [
   "December",
 ];
 const CheckInOutHistory = () => {
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId: storeTownshipId } = useTownshipStore();
   const currentDate = new Date();
   const currentYear = currentDate.getFullYear();
   const minYear = 2020;
@@ -37,7 +37,7 @@ const CheckInOutHistory = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
   const regionId = searchParams.get("region");
-  const townshipId = regionId ? Number(regionId) : checkInOuttownshipId;
+  const townshipId = regionId ? Number(regionId) : storeTownshipId;
 
   const { modalOpen, setModalToggle, setModalData, data } =
     useCheckInOutHistoryModal();
@@ -60,7 +60,7 @@ const CheckInOutHistory = () => {
       year: year,
     },
     {
-      skip: !checkInOuttownshipId,
+      skip: !townshipId,
     }
   );
 

@@ -76,13 +76,13 @@ export default function VehiclesDetailPage() {
   });
 
   const pending = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "pending",
+    (task: { status: string }) => task.status === "pending"
   );
   const approve = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "approve",
+    (task: { status: string }) => task.status === "approve"
   );
   const reject = maintenanceRequestList?.data?.filter(
-    (task: { status: string }) => task.status === "reject",
+    (task: { status: string }) => task.status === "reject"
   );
 
   return (
@@ -186,7 +186,7 @@ export default function VehiclesDetailPage() {
                       received_at: string;
                       returned_at: string;
                     },
-                    index: number,
+                    index: number
                   ) => (
                     <tr key={caruses.id}>
                       <td className="border-b border-[#DDDDDD] px-4 py-4 text-[color:var(--color-neutral-1)]">
@@ -202,7 +202,7 @@ export default function VehiclesDetailPage() {
                         {caruses?.returned_at}
                       </td>
                     </tr>
-                  ),
+                  )
                 )
               ) : (
                 <tr>
@@ -233,21 +233,21 @@ export default function VehiclesDetailPage() {
         <MaintenanceRequest
           title="Pending"
           status={pending}
-          // townshipId={checkInOuttownshipId}
+          // townshipId={townshipId}
           // address={selectedAddress}
           // state={selectedState}
         />
         <MaintenanceRequest
           title="Approve"
           status={approve}
-          // townshipId={checkInOuttownshipId}
+          // townshipId={townshipId}
           // address={selectedAddress}
           // state={selectedState}
         />
         <MaintenanceRequest
           title="Reject"
           status={reject}
-          // townshipId={checkInOuttownshipId}
+          // townshipId={townshipId}
           // address={selectedAddress}
           // state={selectedState}
         />

@@ -21,7 +21,7 @@ const TeamTask: FC = () => {
   const location = useLocation();
   const lang = useLangStore((state) => state.lang);
   const { t } = useTranslation();
-  const { checkInOuttownshipId, selectedRegion } = useTownshipStore();
+  const { townshipId, selectedRegion } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
     location.state?.showSuccess || false
   );
@@ -40,7 +40,7 @@ const TeamTask: FC = () => {
 
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
-    township_id: checkInOuttownshipId,
+    township_id: townshipId,
     per_page: 99999,
   });
 
@@ -55,7 +55,7 @@ const TeamTask: FC = () => {
   );
 
   const { data: taskList } = useGetTaskListsQuery({
-    id: checkInOuttownshipId ? checkInOuttownshipId : "all",
+    id: townshipId ? townshipId : "all",
     params: taskParams,
   });
   useEffect(() => {
@@ -119,7 +119,7 @@ const TeamTask: FC = () => {
         />
       </div> */}
       <WorkItemMenuWrapper>
-        {checkInOuttownshipId && (
+        {townshipId && (
           <>
             <div className="flex flex-row items-center justify-between p-4 select-none">
               <SearchableDropdown
@@ -133,7 +133,7 @@ const TeamTask: FC = () => {
                 onClick={() => {
                   navigate("/create", {
                     state: {
-                      townshipId: checkInOuttownshipId,
+                      townshipId: townshipId,
                       selectedRegion: selectedRegion,
                     },
                   });
@@ -145,21 +145,21 @@ const TeamTask: FC = () => {
               <Task
                 title="To do"
                 tasks={todoTasks}
-                townshipId={checkInOuttownshipId}
+                townshipId={townshipId}
                 // address={selectedAddress}
                 // state={selectedState}
               />
               <Task
                 title="In Progress"
                 tasks={inProgressTasks}
-                townshipId={checkInOuttownshipId}
+                townshipId={townshipId}
                 // address={selectedAddress}
                 // state={selectedState}
               />
               <Task
                 title="Done"
                 tasks={doneTasks}
-                townshipId={checkInOuttownshipId}
+                townshipId={townshipId}
                 // address={selectedAddress}
                 // state={selectedState}
               />

@@ -26,13 +26,8 @@ const WorkItemMenuWrapper = ({
     lang,
   });
 
-  console.log("regions", regions);
-  const {
-    setCheckInOutTownshipId,
-    checkInOuttownshipId,
-    setSelectedRegion,
-    selectedRegion,
-  } = useTownshipStore();
+  const { setTownshipId, townshipId, setSelectedRegion, selectedRegion } =
+    useTownshipStore();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
@@ -41,11 +36,11 @@ const WorkItemMenuWrapper = ({
   const regionId = searchParams.get("region");
   const { data: updateStatus } = useGetTownshipsDetailQuery(
     {
-      id: checkInOuttownshipId,
+      id: townshipId,
       lang,
     },
     {
-      skip: !checkInOuttownshipId || !lang,
+      skip: !townshipId || !lang,
     }
   );
 
@@ -53,33 +48,6 @@ const WorkItemMenuWrapper = ({
     const value = e.target.value;
     setSearchText(value);
   };
-
-  // useEffect(() => {
-  //   if (!checkInOuttownshipId && regions?.data && regions.data.length > 0) {
-  //     setCheckInOutTownshipId(regions.data[0].id);
-  //   }
-  // });
-  // useEffect(() => {
-  //   If no regionId in URL and no region selected, set the first region as default
-  //   if (
-  //     !regionId &&
-  //     regions?.data &&
-  //     regions.data.length > 0 &&
-  //     !selectedRegion &&
-  //     !checkInOuttownshipId
-  //   ) {
-  //     const firstRegion = regions.data[0];
-  //     setSelectedRegion(`${firstRegion.state.state}, ${firstRegion.township}`);
-  //     setCheckInOutTownshipId(firstRegion.id);
-  //   }
-  // }, [
-  //   regionId,
-  //   regions,
-  //   selectedRegion,
-  //   setSelectedRegion,
-  //   setCheckInOutTownshipId,
-  //   checkInOuttownshipId,
-  // ]);
 
   useEffect(() => {
     if (regionId && regions?.data) {
@@ -90,16 +58,16 @@ const WorkItemMenuWrapper = ({
         setSelectedRegion(
           `${selectedRegionData.state.state}, ${selectedRegionData.township}`
         );
-        setCheckInOutTownshipId(selectedRegionData.id);
+        setTownshipId(selectedRegionData.id);
       }
     }
-  }, [regionId, regions, setSelectedRegion, setCheckInOutTownshipId]);
+  }, [regionId, regions, setSelectedRegion, setTownshipId]);
 
   const handleRegionSelect = (region: string, id: number) => {
     setSelectedRegion(region); // Update the selected region
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
-    setCheckInOutTownshipId(id); // Set the township ID in the store
+    setTownshipId(id); // Set the township ID in the store
     if (onRegionSelect) {
       onRegionSelect(region); // Call the onRegionSelect function if provided
     }

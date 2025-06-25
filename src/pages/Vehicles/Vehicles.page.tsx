@@ -16,7 +16,7 @@ import Breadcrumb from "@/layout/Breadcrumb";
 
 export default function VehiclesPage() {
   const navigate = useNavigate();
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
   const [showVehiclesList, setShowVehiclesList] = useState(true);
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
   const [
@@ -42,11 +42,11 @@ export default function VehiclesPage() {
     type_id: typeSelected?.value,
     employee_id: employeeSelected?.value,
     status: "",
-    township_id: checkInOuttownshipId || "all",
+    township_id: townshipId || "all",
   };
   const { data: vehiclesList } = useGetVehiclesListQuery({
     params: vehicleParams,
-    id: checkInOuttownshipId ? checkInOuttownshipId : 1,
+    id: townshipId ? townshipId : 1,
   });
 
   // const { data: maintenanceRequestList } = useGetMaintenanceRequestListQuery({
@@ -72,7 +72,7 @@ export default function VehiclesPage() {
     (type: { id: number; name: string }) => ({
       value: type.id,
       label: type.name,
-    }),
+    })
   );
   const handleTypeSelect = (option: { label: string; value: number }) => {
     setTypeSelected(option);
@@ -81,7 +81,7 @@ export default function VehiclesPage() {
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchCustomerKeyword,
     per_page: 9999,
-    township_id: checkInOuttownshipId ? checkInOuttownshipId : "all",
+    township_id: townshipId ? townshipId : "all",
   });
   const employeeOptions = employeeList?.data?.map(
     (employee: {
@@ -95,7 +95,7 @@ export default function VehiclesPage() {
         id: employee.user_role.id,
         name: employee.user_role.name,
       },
-    }),
+    })
   );
   const handleEmployeeSelect = (option: {
     label: string;
@@ -233,7 +233,7 @@ export default function VehiclesPage() {
                         )}
                       </div>
                     </div>
-                  ),
+                  )
                 )}
               </div>
             ) : (
@@ -246,7 +246,7 @@ export default function VehiclesPage() {
                   ?.filter((vehicle: { has_maintenance_request: boolean }) =>
                     showMaintenanceRequestedVehicles
                       ? vehicle.has_maintenance_request
-                      : true,
+                      : true
                   )
                   .map(
                     (vehicle: {
@@ -297,7 +297,7 @@ export default function VehiclesPage() {
                           )}
                         </div>
                       </div>
-                    ),
+                    )
                   )}
               </div>
             ) : (

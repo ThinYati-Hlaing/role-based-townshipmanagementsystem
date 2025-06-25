@@ -20,13 +20,13 @@ const CashReceivedTable = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
   const { data: cashReceives, refetch } = useGetCashReceiveListQuery(
-    checkInOuttownshipId
+    townshipId
       ? {
           page_no: currentPage,
           per_page: perPage,
-          township_id: checkInOuttownshipId,
+          township_id: townshipId,
           status: "to_remit",
         }
       : skipToken

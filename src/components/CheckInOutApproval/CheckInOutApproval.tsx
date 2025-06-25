@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import Pagination from "../Pagination/Pagination";
 
 const CheckInOutApproval = () => {
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const statusParam = searchParams.get("status") || "pending";
   const [status, setStatus] = useState(statusParam);
@@ -16,12 +16,12 @@ const CheckInOutApproval = () => {
     {
       page_no: currentPage,
       per_page: perPage,
-      township_id: checkInOuttownshipId,
+      township_id: townshipId,
       approval_status: status,
       with_approval: true,
     },
     {
-      skip: !checkInOuttownshipId,
+      skip: !townshipId,
     }
   );
   console.log(approvals, "approvals");

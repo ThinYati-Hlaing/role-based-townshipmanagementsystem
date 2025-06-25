@@ -69,7 +69,7 @@ const CashCreateRemittance = () => {
   const [selectedTypeId, setSelectedTypeId] = useState<number | "">("");
   const [searchText, setSearchText] = useState<string>("");
 
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
   const [checkedRows, setCheckedRows] = useState<number[]>([]);
   const [viewDetail, setViewDetail] = useState(false);
   const navigate = useNavigate();
@@ -92,11 +92,10 @@ const CashCreateRemittance = () => {
   const [filteredOptions, setFilteredOptions] = useState<CashReceive[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<CashReceive[]>([]);
 
-
   const { data: cashReceives } = useGetCashReceiveListQuery(
-    checkInOuttownshipId
+    townshipId
       ? {
-          township_id: checkInOuttownshipId,
+          township_id: townshipId,
           status: "to_remit",
         }
       : skipToken
@@ -108,7 +107,6 @@ const CashCreateRemittance = () => {
       skip: !editId,
     }
   );
-
 
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
   const [createCashReceipt] = useCreateCasheceiptMutation();
@@ -279,7 +277,7 @@ const CashCreateRemittance = () => {
       } else {
         await createCashRemit({
           data: {
-            township_id: checkInOuttownshipId,
+            township_id: townshipId,
             remark: data.remarks,
             total_amount: paymentMethods.reduce(
               (sum, pm) => sum + Number(pm.amount),

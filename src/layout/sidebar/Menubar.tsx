@@ -5,8 +5,6 @@ import { NavLink, useLocation } from "react-router-dom";
 const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
   const { data: userProfile } = useGetProfileQuery({});
 
-  console.log(updateStatus, "updateStatussss");
-
   const MENUBAR_UPDATE_STATUS_MAP: Record<
     string,
     keyof typeof updateStatus.update

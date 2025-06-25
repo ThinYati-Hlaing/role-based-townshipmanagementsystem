@@ -11,12 +11,12 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import localIcon from "../../assets/index";
 
 export default function PlansAndReportsPage() {
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
   const plansandReportsParams = {
     per_page: 9999,
   };
   const { data: plansandreports } = useGetPlansReportsQuery({
-    id: checkInOuttownshipId,
+    id: townshipId,
     params: plansandReportsParams,
   });
   console.log(plansandreports, "plansssss");
@@ -47,7 +47,7 @@ export default function PlansAndReportsPage() {
                     create_date: string;
                   };
                 },
-                index: number,
+                index: number
               ) => {
                 return (
                   <div className="p-2">
@@ -109,7 +109,7 @@ export default function PlansAndReportsPage() {
                     </Accordion>
                   </div>
                 );
-              },
+              }
             )}
           </div>
         ) : (

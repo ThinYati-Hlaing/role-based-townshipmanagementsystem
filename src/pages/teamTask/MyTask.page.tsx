@@ -15,7 +15,7 @@ export default function MyTask() {
   //   address: selectedAddress,
   //   state: selectedState,
   // } = townshipStore();
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
 
   // const { data: regions } = useGetTownshipsQuery({
   //   keyword: debouncedSearchText,
@@ -40,7 +40,7 @@ export default function MyTask() {
   };
   const { data: taskList } = useGetTaskListsQuery({
     params: taskParams,
-    id: checkInOuttownshipId ? checkInOuttownshipId : "all",
+    id: townshipId ? townshipId : "all",
   });
   console.log(taskList, "taskList");
   const todoTasks = taskList?.data?.filter(
@@ -76,21 +76,21 @@ export default function MyTask() {
             <Task
               title="To Do"
               tasks={todoTasks}
-              townshipId={checkInOuttownshipId}
+              townshipId={townshipId}
               // address={selectedAddress}
               // state={selectedState}
             />
             <Task
               title="In Progress"
               tasks={inProgressTasks}
-              townshipId={checkInOuttownshipId}
+              townshipId={townshipId}
               // address={selectedAddress}
               // state={selectedState}
             />
             <Task
               title="Done"
               tasks={doneTasks}
-              townshipId={checkInOuttownshipId}
+              townshipId={townshipId}
               // address={selectedAddress}
               // state={selectedState}
             />

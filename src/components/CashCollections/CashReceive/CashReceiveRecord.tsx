@@ -55,7 +55,7 @@ const CashReceiveRecord = () => {
   const [searchParams] = useSearchParams();
   const editId = searchParams.get("id");
 
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
 
   const [createCashReceive] = useCreateCashReceiveCollectionMutation();
   const [updateCashReceive] = useUpdateCashReceiveMutation();
@@ -69,7 +69,7 @@ const CashReceiveRecord = () => {
 
   const { data: customerList } = useGetCustomerListsQuery({
     params: customerParams,
-    township_id: checkInOuttownshipId,
+    township_id: townshipId,
   });
 
   const { data: cashReceive, refetch } =
@@ -126,7 +126,7 @@ const CashReceiveRecord = () => {
       } else {
         await createCashReceive({
           data: {
-            township_id: checkInOuttownshipId,
+            township_id: townshipId,
             customer_id: selectedCustomer,
             amount: formData.amount,
             remark: formData.remarks,

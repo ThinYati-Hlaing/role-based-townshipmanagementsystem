@@ -51,16 +51,16 @@ const CashRemittanceTable = () => {
 
   const navigate = useNavigate();
 
-  const { checkInOuttownshipId } = useTownshipStore();
+  const { townshipId } = useTownshipStore();
 
   const queryParams =
-    checkInOuttownshipId == null
+    townshipId == null
       ? skipToken
       : status === "Confirmed"
         ? {
             page_no: currentPage,
             per_page: perPage,
-            township_id: checkInOuttownshipId,
+            township_id: townshipId,
             my_remittance: true,
             status: "confirm",
             year: year,
@@ -69,7 +69,7 @@ const CashRemittanceTable = () => {
         : {
             page_no: currentPage,
             per_page: perPage,
-            township_id: checkInOuttownshipId,
+            township_id: townshipId,
             my_remittance: true,
             status: "draft",
             year: year,
