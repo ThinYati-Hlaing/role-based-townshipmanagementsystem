@@ -6,6 +6,7 @@ import {
   useDeleteMediaMutation,
 } from "@/services/endpoints/media.api";
 import LocalIcon from "@/assets/index";
+import useTranslation from "@/hooks/useTranslation";
 interface FileItem {
   file_url: string;
   image_url?: string;
@@ -34,6 +35,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
   renderTrigger,
   // customPreview,
 }) => {
+  const { t } = useTranslation();
   const [isOnePhoto] = useState(false);
   const [uploadPhoto] = usePhotoUploadMutation();
   const [deleteMedia] = useDeleteMediaMutation();
@@ -132,7 +134,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
                   "absolute top-2 left-28 z-10 w-60 transform cursor-pointer rounded border border-gray-300 px-4 py-2 text-gray-600 shadow-md"
                 }
               >
-                Remove Profile Picture
+                {t("Remove Profile Picture")}
               </button>
               <button
                 type="button"
@@ -141,7 +143,7 @@ const PhotoUpload: FC<PhotoUploadProps> = ({
                 }
                 onClick={() => fileInputRef.current?.click()}
               >
-                Upload Profile Picture
+                {t("Upload Profile Picture")}
               </button>
 
               <img

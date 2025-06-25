@@ -22,7 +22,6 @@ const breadcrumbItems = [
   { label: "Employee Profile", path: "" },
 ];
 
-
 const EmployeeProfile = () => {
   const { employeeId } = useParams();
 
@@ -33,7 +32,7 @@ const EmployeeProfile = () => {
   const navigate = useNavigate();
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-    null
+    null,
   );
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
@@ -44,17 +43,16 @@ const EmployeeProfile = () => {
     params: { employee_id: employeeId },
   });
 
-
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do"
+    (task: any) => task.status === "to_do",
   );
 
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress"
+    (task: any) => task.status === "in_progress",
   );
 
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done"
+    (task: any) => task.status === "done",
   );
 
   return (
@@ -90,7 +88,7 @@ const EmployeeProfile = () => {
                       />
                       <a
                         href={`tel:${employeeProfile?.phone}`}
-                        className=" hover:underline"
+                        className="hover:underline"
                       >
                         {employeeProfile?.phone}
                       </a>
@@ -101,7 +99,7 @@ const EmployeeProfile = () => {
                       <img src={email} className="size-5" alt="email" />
                       <a
                         href={`mailto:${employeeProfile?.email}`}
-                        className=" hover:underline"
+                        className="hover:underline"
                       >
                         {employeeProfile?.email}
                       </a>
@@ -137,7 +135,7 @@ const EmployeeProfile = () => {
             <button
               onClick={() =>
                 navigate(
-                  `/customers?created_by_id=${employeeId}&region=${regionParam}`
+                  `/customers?created_by_id=${employeeId}&region=${regionParam}`,
                 )
               }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
@@ -148,7 +146,7 @@ const EmployeeProfile = () => {
             <button
               onClick={() =>
                 navigate(
-                  `/checkinout?employeeId=${employeeId}&region=${regionParam}`
+                  `/checkinout?employeeId=${employeeId}&region=${regionParam}`,
                 )
               }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
@@ -198,7 +196,7 @@ const EmployeeProfile = () => {
                           state: string;
                           township: { name: string };
                         },
-                        index
+                        index,
                       ) => (
                         <tr
                           key={index}
@@ -217,7 +215,7 @@ const EmployeeProfile = () => {
                             {`${history?.state},${history?.township?.name}`}
                           </td>
                         </tr>
-                      )
+                      ),
                     )}
                 </tbody>
               </table>
@@ -228,18 +226,9 @@ const EmployeeProfile = () => {
         <div className="flex flex-col gap-4">
           <h6 className="px-2">Tasks</h6>
           <div className="flex flex-row gap-4">
-            <Task
-              title="To Do"
-              tasks={todoTasks}
-            />
-            <Task
-              title="In Progress"
-              tasks={inProgressTasks}
-            />
-            <Task
-              title="Done"
-              tasks={doneTasks}
-            />
+            <Task title="To Do" tasks={todoTasks} />
+            <Task title="In Progress" tasks={inProgressTasks} />
+            <Task title="Done" tasks={doneTasks} />
           </div>
         </div>
       </div>

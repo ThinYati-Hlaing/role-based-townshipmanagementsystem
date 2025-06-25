@@ -15,6 +15,7 @@ import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 import AddressMap from "../../components/Map/AddressMap";
 import { useLangStore } from "@/hooks/useLangStore";
 import { PhotoUpload } from "@/components";
+import useTranslation from "@/hooks/useTranslation";
 
 type UploadedPhoto = {
   id: string | number;
@@ -25,6 +26,7 @@ type UploadedPhoto = {
 
 export default function CreateCustomer() {
   const lang = useLangStore((state) => state.lang);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const townshipId = location.state?.townshipId;
@@ -265,7 +267,7 @@ export default function CreateCustomer() {
                 onClick={onClick}
                 className="flex cursor-pointer items-center gap-2 rounded border border-blue-500 px-4 py-2 text-blue-500 hover:bg-blue-50"
               >
-                <span>Upload Profile Picture</span>
+                <span>{t("Upload Profile Picture")}</span>
               </div>
             </div>
           )}
@@ -281,14 +283,14 @@ export default function CreateCustomer() {
             name="name"
             id="name"
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Name *"
+            placeholder={`${t("Name")} *`}
             required
           />
           {errors.customerName && (
             <p className="text-sm text-red-500">{errors.customerName}</p>
           )}
           <OneSelect
-            placeholder="Customer Type"
+            placeholder={`${t("Customer Type")} *`}
             options={customerTypeOptions}
             selected={customerTypeSelected}
             onSelect={handleTypeSelect}
@@ -362,7 +364,7 @@ export default function CreateCustomer() {
                 name="nrc_number"
                 id="nrc_number"
                 className="rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-                placeholder="NRC Number"
+                placeholder={t("NRC Number")}
               />
               {errors.nrcNumber && (
                 <p className="text-sm text-red-500">{errors.nrcNumber}</p>
@@ -378,7 +380,7 @@ export default function CreateCustomer() {
                 name="phone_1"
                 id="phone_1"
                 className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-                placeholder="Phone Number 1 *"
+                placeholder={`${t("Phone Number")} 1 *`}
               />
               {errors.phone1 && (
                 <p className="text-sm text-red-500">{errors.phone1}</p>
@@ -391,7 +393,7 @@ export default function CreateCustomer() {
               name="phone2"
               id="phone2"
               className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="Phone Number 2 (optional)"
+              placeholder={`${t("Phone Number")} 2 (optional)`}
             />
           </div>
           <div>
@@ -402,7 +404,7 @@ export default function CreateCustomer() {
               name="supplier_companies"
               id="supplier_companies"
               className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="Supplier companies (optional)"
+              placeholder={`${t("Supplier Companies")} (optional)`}
             />
           </div>
           <div className="flex w-full flex-row items-center gap-4">
@@ -413,14 +415,14 @@ export default function CreateCustomer() {
               name="acre"
               id="acre"
               className="mb-2 w-[10%] rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-              placeholder="Acre *"
+              placeholder={`${t("Acre")} *`}
             />
             {errors.acre && (
               <p className="text-sm text-red-500">{errors.acre}</p>
             )}
             <div className="mb-2 w-[90%]">
               <MultipleDropdown
-                placeholder="Crop Type *"
+                placeholder={`${t("Crop Type")} *`}
                 options={cropOptions}
                 selected={cropSelected}
                 onSelect={(option) =>
@@ -447,7 +449,7 @@ export default function CreateCustomer() {
               id="remark"
               value={remark}
               onChange={(e) => setRemark(e.target.value)}
-              placeholder="Remark(optional)"
+              placeholder={`${t("Remark")} (optional)`}
               className="h-30 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
             ></textarea>
           </div>
@@ -463,7 +465,7 @@ export default function CreateCustomer() {
             name="address_title"
             id="address_title"
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Title *"
+            placeholder={`${t("Title")} *`}
           />
           {errors.addressTitle && (
             <p className="text-sm text-red-500">{errors.addressTitle}</p>
@@ -475,7 +477,7 @@ export default function CreateCustomer() {
             name="address_name"
             id="address_name"
             className="mb-2 w-full rounded-md border border-[var(--color-green-400)] px-4 py-2 focus:outline-none"
-            placeholder="Address *"
+            placeholder={`${t("Address")} *`}
           />
           {errors.address && (
             <p className="text-sm text-red-500">{errors.address}</p>
@@ -510,7 +512,7 @@ export default function CreateCustomer() {
             onClick={handleCreateCustomer}
             disabled={!isFormValid}
           >
-            Save
+            {t("Save")}
           </button>
         </div>
       </div>

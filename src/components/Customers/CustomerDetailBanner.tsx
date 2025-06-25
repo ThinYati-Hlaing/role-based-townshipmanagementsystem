@@ -1,6 +1,7 @@
 import React from "react";
 import localIcon from "../../assets/index";
 import { useNavigate } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 
 interface bannerProps {
   customerDetail: {
@@ -46,6 +47,7 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
   setReason,
 }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   if (!customerDetail) return null;
   const { name, land_acre, crops, remark, phone, suppliers, type, township } =
@@ -91,7 +93,7 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
           <span className="font-medium">Land Acre</span>
           <span>-</span>
           <span>{land_acre} acre</span>
-          <span className="font-medium">Crops</span>
+          <span className="font-medium">{t("Crops")}</span>
           <span>-</span>
           <span>
             {crops?.length > 0

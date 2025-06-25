@@ -1,9 +1,11 @@
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { menubar } from "../../constants/menubar";
 import { NavLink, useLocation } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 
 const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
   const { data: userProfile } = useGetProfileQuery({});
+  const { t } = useTranslation();
 
   console.log(updateStatus, "updateStatussss");
 
@@ -44,8 +46,8 @@ const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
 
   return (
     <div>
-      <div className="overflow-x-auto xl:overflow-x-hidden scrollbar-thin">
-        <div className="flex items-center space-x-4 rounded-lg p-2 w-[100px] sm:w-[300px] md:w-[500px] lg:w-[600px] xl:w-[800px] 2xl:w-[1280px]">
+      <div className="scrollbar-thin overflow-x-auto xl:overflow-x-hidden">
+        <div className="flex w-[100px] items-center space-x-4 rounded-lg p-2 sm:w-[300px] md:w-[500px] lg:w-[600px] xl:w-[800px] 2xl:w-[1280px]">
           {filteredMenuBarItems.map((item, index) => (
             <div className="flex-shrink-0" key={index}>
               <NavLink
@@ -65,7 +67,7 @@ const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
                 <div className="relative flex items-center gap-2 whitespace-nowrap">
                   <img src={item.icon} alt={item.label} className="h-5 w-5" />
                   <div>
-                    {item.label}
+                    {t(item.label)}
                     {MENUBAR_UPDATE_STATUS_MAP[item.label] &&
                       updateStatus?.update[
                         MENUBAR_UPDATE_STATUS_MAP[item.label]

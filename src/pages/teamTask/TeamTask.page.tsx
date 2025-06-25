@@ -23,7 +23,7 @@ const TeamTask: FC = () => {
   const { t } = useTranslation();
   const { checkInOuttownshipId, selectedRegion } = useTownshipStore();
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccess || false
+    location.state?.showSuccess || false,
   );
 
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -51,7 +51,7 @@ const TeamTask: FC = () => {
       employee_id: employeeId ? employeeId : "",
       lang,
     }),
-    [employeeId, lang]
+    [employeeId, lang],
   );
 
   const { data: taskList } = useGetTaskListsQuery({
@@ -75,13 +75,13 @@ const TeamTask: FC = () => {
   }, [showSuccess]);
 
   const todoTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "to_do"
+    (task: { status: string }) => task.status === "to_do",
   );
   const inProgressTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "in_progress"
+    (task: { status: string }) => task.status === "in_progress",
   );
   const doneTasks = taskList?.data?.filter(
-    (task: { status: string }) => task.status === "done"
+    (task: { status: string }) => task.status === "done",
   );
 
   const handleSelect = (selectedOption: { id: number; name: string }) => {
@@ -125,7 +125,7 @@ const TeamTask: FC = () => {
               <SearchableDropdown
                 options={employeeList?.data}
                 onSelect={handleSelect}
-                placeholder="Employee"
+                placeholder={t("employee")}
                 searchKeyword={searchKeyword}
                 setSearchKeyword={setSearchKeyword}
               />
@@ -143,21 +143,21 @@ const TeamTask: FC = () => {
             </div>
             <div className="flex flex-row gap-4 p-4 pt-0">
               <Task
-                title="To do"
+                title={t("to do")}
                 tasks={todoTasks}
                 townshipId={checkInOuttownshipId}
                 // address={selectedAddress}
                 // state={selectedState}
               />
               <Task
-                title="In Progress"
+                title={t("in progress")}
                 tasks={inProgressTasks}
                 townshipId={checkInOuttownshipId}
                 // address={selectedAddress}
                 // state={selectedState}
               />
               <Task
-                title="Done"
+                title={t("done")}
                 tasks={doneTasks}
                 townshipId={checkInOuttownshipId}
                 // address={selectedAddress}

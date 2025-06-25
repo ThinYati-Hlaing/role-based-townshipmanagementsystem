@@ -10,6 +10,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "@/store/useTownshipStore";
 import { useLangStore } from "@/hooks/useLangStore";
 import { useSearchParams } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 
 const WorkItemMenuWrapper = ({
   children,
@@ -19,6 +20,7 @@ const WorkItemMenuWrapper = ({
   onRegionSelect?: (region: string | null) => void;
 }) => {
   const lang = useLangStore((state) => state.lang);
+  const { t } = useTranslation();
   const [searchText, setSearchText] = useState("");
   const debouncedSearchText = useDebounce(searchText, 300);
   const { data: regions } = useGetTownshipsQuery({
@@ -46,7 +48,7 @@ const WorkItemMenuWrapper = ({
     },
     {
       skip: !checkInOuttownshipId || !lang,
-    }
+    },
   );
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,11 +86,11 @@ const WorkItemMenuWrapper = ({
   useEffect(() => {
     if (regionId && regions?.data) {
       const selectedRegionData = regions.data.find(
-        (region) => region.id === Number(regionId)
+        (region) => region.id === Number(regionId),
       );
       if (selectedRegionData) {
         setSelectedRegion(
-          `${selectedRegionData.state.state}, ${selectedRegionData.township}`
+          `${selectedRegionData.state.state}, ${selectedRegionData.township}`,
         );
         setCheckInOutTownshipId(selectedRegionData.id);
       }
@@ -117,7 +119,7 @@ const WorkItemMenuWrapper = ({
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
               className="flex w-[350px] cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
             >
-              {selectedRegion || "Select Region"}
+              {selectedRegion || t("Select Region")}
               <div>
                 <img src={dropdownIcon} alt="select region" />
               </div>
@@ -142,7 +144,7 @@ const WorkItemMenuWrapper = ({
                       onClick={() =>
                         handleRegionSelect(
                           `${region?.state?.state}, ${region.township}`,
-                          region.id
+                          region.id,
                         )
                       }
                       className="cursor-pointer px-4 py-2 hover:bg-gray-100"

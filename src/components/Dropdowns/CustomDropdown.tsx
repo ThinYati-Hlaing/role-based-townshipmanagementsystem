@@ -4,6 +4,7 @@ import CreateAddressModal from "../modal/CreateAddressModal";
 import EditAddressModal from "../modal/EditAddressModal";
 import DeleteAddressModal from "../modal/DeleteAddressModal";
 import { useDeleteCustomerLocationMutation } from "@/services/endpoints/customer.api";
+import useTranslation from "@/hooks/useTranslation";
 
 interface CustomerLocation {
   id: number;
@@ -60,8 +61,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
   onViewMap,
   setDateModalVisible,
 }) => {
-  console.log(addresses, "addresses in custom dropdown");
-
+  const { t } = useTranslation();
   const [showCreateAddressModal, setShowCreateAddressModal] =
     useState<boolean>(false);
   const [showEditAddressModal, setShowEditAddressModal] =
@@ -98,7 +98,7 @@ const CustomDropdown: React.FC<handleAddressSelectProps> = ({
         {" "}
         <input
           type="text"
-          placeholder="Select an address"
+          placeholder={t("Select Address")}
           value={title}
           readOnly
           onClick={() => {

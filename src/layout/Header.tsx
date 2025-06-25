@@ -17,9 +17,11 @@ import { dispatchStore } from "@/lib/dispatchStore";
 import sidebarSlice from "../redux/slices/sidebar/sidebarSlice";
 import SidebarOpenIcon from "../assets/sidebarIcon/menu-arrowopen.svg";
 import SidebarCloseIcon from "../assets/sidebarIcon/menu-arrowclose.svg";
+import useTranslation from "@/hooks/useTranslation";
 
 export const Header = () => {
   const { lang, changeLang } = useLangStore();
+  const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [languageIcon, setLanguageIcon] = useState(english);
   const [_, setLanguageText] = useState("MM");
@@ -71,7 +73,7 @@ export const Header = () => {
   return (
     <>
       <header
-        className="fixed top-0 z-[2]  flex h-[55px] lg:justify-end md:justify-end items-center bg-white pe-3 py-1 transition-[width] duration-300 ease-in-out"
+        className="fixed top-0 z-[2] flex h-[55px] items-center bg-white py-1 pe-3 transition-[width] duration-300 ease-in-out md:justify-end lg:justify-end"
         style={{ width: headerWidth }}
       >
         {modalOpen && (
@@ -85,7 +87,7 @@ export const Header = () => {
             e.stopPropagation();
             dispatchStore(sidebarSlice?.actions.toggleState());
           }}
-          className={` -ml-3 flex h-[55px] items-center  `}
+          className={`-ml-3 flex h-[55px] items-center`}
           style={
             isOpen
               ? { width: " calc(100% - 250px)" }
@@ -93,7 +95,7 @@ export const Header = () => {
           }
         >
           <img
-            className={`h-[23px] min-w-[23px] min-h-[23px] cursor-pointer bg-white/40 ${
+            className={`h-[23px] min-h-[23px] min-w-[23px] cursor-pointer bg-white/40 ${
               isOpen ? "" : ""
             }`}
             src={isOpen ? SidebarOpenIcon : SidebarCloseIcon}
@@ -105,12 +107,12 @@ export const Header = () => {
           />
         </div>
         <div
-          className={`${isOpen ? "hidden" : "flex"} lg:flex md:flex justify-end items-end`}
+          className={`${isOpen ? "hidden" : "flex"} items-end justify-end md:flex lg:flex`}
         >
-          <div className=" flex items-center">
-            <div className="flex items-center lg:justify-end  md:justify-end lg:mr-4 md:mr-4 xs:mr-[30px] mr-3 w-[350px] space-x-2">
+          <div className="flex items-center">
+            <div className="xs:mr-[30px] mr-3 flex w-[350px] items-center space-x-2 md:mr-4 md:justify-end lg:mr-4 lg:justify-end">
               <div
-                className=" flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
+                className="flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
                 onClick={toggleLanguageIcon}
               >
                 <img
@@ -143,7 +145,7 @@ export const Header = () => {
             </div>
           </div>
           {dropdownOpen && (
-            <div className="absolute top-17 lg:right-2 md:right-2 right-[22%] w-48 rounded-md border border-gray-200 bg-white shadow-lg">
+            <div className="absolute top-17 right-[22%] w-48 rounded-md border border-gray-200 bg-white shadow-lg md:right-2 lg:right-2">
               <ul className="py-1.5">
                 <li className="border-b-1 border-b-[#DDDDDD] py-1">
                   <div
@@ -152,10 +154,10 @@ export const Header = () => {
                   >
                     <img
                       src={userProfile}
-                      alt="Change Password"
+                      alt="profile"
                       className="inline-block h-6 w-6"
                     />
-                    <span className="ml-2">Profile</span>
+                    <span className="ml-2">{t("Profile")}</span>
                   </div>
                 </li>
                 <li className="border-b-1 border-b-[#DDDDDD] py-1">
@@ -171,7 +173,7 @@ export const Header = () => {
                       alt="Change Password"
                       className="inline-block h-5 w-5"
                     />
-                    <span className="ml-2">Change Password</span>
+                    <span className="ml-2">{t("Change Password")}</span>
                   </div>
                 </li>
                 <li className="py-1">
@@ -187,7 +189,7 @@ export const Header = () => {
                       alt="Logout"
                       className="inline-block h-4 w-4"
                     />
-                    <span className="ml-2">Logout</span>
+                    <span className="ml-2">{t("Logout")}</span>
                   </div>
                 </li>
               </ul>

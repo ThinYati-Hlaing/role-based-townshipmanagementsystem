@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import {
   TasksDetail,
   PlansReportsDetail,
@@ -9,6 +9,7 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import { useGetTaskDetailQuery } from "@/services/endpoints/task.api";
+import useTranslation from "@/hooks/useTranslation";
 
 interface MenuDetailProps {
   townshipId: number;
@@ -16,6 +17,7 @@ interface MenuDetailProps {
 
 const MenuDetail: React.FC<MenuDetailProps> = ({ townshipId }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const { data: profile } = useGetProfileQuery({});
   const { taskId } = useParams();
@@ -42,7 +44,7 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ townshipId }) => {
               } hover:bg-[color:var(--color-green-200)]`}
               onClick={() => setActiveTab(tab)}
             >
-              {tab}
+              {t(tab)}
             </button>
           ))}
         </div>
@@ -56,7 +58,7 @@ const MenuDetail: React.FC<MenuDetailProps> = ({ townshipId }) => {
                 })
               }
             >
-              Update Task
+              {t("update")}
             </button>
           )}
         </div>

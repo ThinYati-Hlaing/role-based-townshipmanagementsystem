@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import LocalIcon from "../../assets/index";
+import useTranslation from "@/hooks/useTranslation";
 
 interface Option {
   id: number;
@@ -27,8 +28,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
   setAddressModalVisible,
   setDateModalVisible,
 }) => {
-  console.log(selectedCustomer, "selectedeeeeeee");
-  console.log("options", options);
+  const { t } = useTranslation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filteredOptions, setFilteredOptions] = useState<Option[]>(options);
@@ -114,7 +114,7 @@ const SingleSelect: React.FC<CustomDropdownProps> = ({
               />
             </span>
           ) : (
-            <span className="text-gray-500">Select Customer</span>
+            <span className="text-gray-500">{t("Select Customer")}</span>
           )}
         </div>
         <img className="absolute right-2" src={LocalIcon.smallDown} alt="" />

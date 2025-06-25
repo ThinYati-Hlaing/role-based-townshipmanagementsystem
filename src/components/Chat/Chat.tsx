@@ -64,8 +64,8 @@ export default function Chat({ id, data }: ChatProps) {
   const [employeeList, setEmployeeList] = useState<EmployeeListType[]>([]);
   const [showMentionList, setShowMentionList] = useState(false);
   const [mentionSearch, setMentionSearch] = useState("");
-  const [mentionIndex, setMentionIndex] = useState(0); // for keyboard nav
-  console.log(setMentionIndex);
+  const [mentionIndex, _] = useState(0); // for keyboard nav
+  // console.log(setMentionIndex);
   const [isFetchingOld, setIsFetchingOld] = useState(false);
 
   const dispatch = useDispatch();
@@ -91,13 +91,12 @@ export default function Chat({ id, data }: ChatProps) {
     const fetchEmployees = async () => {
       try {
         const response = await getEmployeeListFun({ data: param }).unwrap();
-        console.log(response, "response");
         // const uniqueData = Array.from(
         //   new Map(response.data.map((emp) => [emp.id, emp])).values(),
         // );
         setEmployeeList(response?.data);
       } catch (err) {
-        console.error("Failed to fetch employee list", err);
+        // console.error("Failed to fetch employee list", err);
       }
     };
 
@@ -138,19 +137,19 @@ export default function Chat({ id, data }: ChatProps) {
   useEffect(() => {
     const updateRef = ref(db, `chats/${discussion.unique_key}/message_edited`);
     updateListenerRef.current = onValue(updateRef, () => {
-      console.log(
-        "update message firebase trigger",
-        isUpdateInitialRef.current,
-      );
+      // console.log(
+      //   "update message firebase trigger",
+      //   isUpdateInitialRef.current,
+      // );
       if (isUpdateInitialRef.current === true) {
         isUpdateInitialRef.current = false;
         return;
       }
 
-      console.log("this is message selected ......", selectedMessage, messages);
+      // console.log("this is message selected ......", selectedMessage, messages);
 
       if (selectedMessage?.record?.id === userProfile?.id) {
-        console.log("Own message edited — skipping re-fetch.");
+        // console.log("Own message edited — skipping re-fetch.");
         return;
       }
     });
@@ -167,10 +166,10 @@ export default function Chat({ id, data }: ChatProps) {
   useEffect(() => {
     const deleteRef = ref(db, `chats/${discussion.unique_key}/message_deleted`);
     deleteListenerRef.current = onValue(deleteRef, () => {
-      console.log(
-        "delete message firebase trigger",
-        isDeleteInitialRef.current,
-      );
+      // console.log(
+      //   "delete message firebase trigger",
+      //   isDeleteInitialRef.current,
+      // );
       if (isDeleteInitialRef.current === true) {
         isDeleteInitialRef.current = false;
         return;
@@ -207,7 +206,7 @@ export default function Chat({ id, data }: ChatProps) {
           }
         }, 50);
       } else {
-        console.warn("No pointerId found in discussion detail response.");
+        // console.warn("No pointerId found in discussion detail response.");
       }
     } catch (err) {
       console.error("Failed to get discussion detail", err);
@@ -215,12 +214,12 @@ export default function Chat({ id, data }: ChatProps) {
   };
 
   const getNewMessageFun = async () => {
-    console.log("calll get new message", messages);
+    // console.log("calll get new message", messages);
     try {
       const response = (await getNewMessage({
         id: discussion.id,
       }).unwrap()) as Message[];
-      console.log("response get new message", response);
+      // console.log("response get new message", response);
 
       dispatch(
         addMessages({ newMessages: response, currentUserId: userProfile?.id }),
@@ -301,7 +300,7 @@ export default function Chat({ id, data }: ChatProps) {
   };
 
   const handleDeleteMessage = async (messageId: number | string) => {
-    console.log("this is delete function", messageId);
+    // console.log("this is delete function", messageId);
 
     try {
       await deleteMessage({
@@ -408,7 +407,7 @@ export default function Chat({ id, data }: ChatProps) {
         className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto"
       >
         {messages.map((msg: any) => {
-          console.log(msg.data, "message type");
+          // console.log(msg.data, "message type");
           const isHovered = hoveredId === msg.id;
           const isEditable =
             msg?.is_deleted !== true &&

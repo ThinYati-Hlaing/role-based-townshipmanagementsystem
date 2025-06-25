@@ -1,3 +1,4 @@
+import useTranslation from "@/hooks/useTranslation";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -26,6 +27,7 @@ const Task: React.FC<CardTitleProps> = ({
   state,
 }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   return (
     <>
       <div className="custom-scrollbar relative h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5]">
@@ -55,19 +57,20 @@ const Task: React.FC<CardTitleProps> = ({
                   {task.description}
                 </p>
                 <p className="body-3 text-sm leading-[30px]">
-                  Assign by:{" "}
+                  {t("Assign By")}:{" "}
                   <span className="text-sm"> {task?.assignor?.name}</span>
                 </p>
                 {(task?.status === "done" ||
                   task?.status === "in_progress") && (
                   <p className="text-sm">
-                    start date:{" "}
+                    {t("start date")}:{" "}
                     <span className="text-sm">{task?.start_date}</span>
                   </p>
                 )}
                 {task?.status === "done" && (
                   <p className="text-sm">
-                    end date: <span className="text-sm">{task?.end_date}</span>
+                    {t("end date")}:{" "}
+                    <span className="text-sm">{task?.end_date}</span>
                   </p>
                 )}
               </div>
