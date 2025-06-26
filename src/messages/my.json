@@ -66,5 +66,7 @@
   "Upload Profile Picture": "ပရိုဖိုင်ပုံတင်မည်",
   "Remove Profile Picture": "ပရိုဖိုင်ပုံကို ဖယ်ရှားမည်",
   "Select Customer": "ဖောက်သည်ကိုရွေးချယ်ပါ",
-  "Select Address": "လိပ်စာကိုရွေးချယ်ပါ"
+  "Select Address": "လိပ်စာကိုရွေးချယ်ပါ",
+  "Assign": "တာဝန်ပေးမည်",
+  "Self Assign": "ကိုယ်တိုင်တာဝန်ပေးမည်"
 }

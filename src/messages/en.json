@@ -65,5 +65,7 @@
   "Upload Profile Picture": "Upload Profile Picture",
   "Remove Profile Picture": "Remove Profile Picture",
   "Select Customer": "Select Customer",
-  "Select Address": "Select Address"
+  "Select Address": "Select Address",
+  "Assign": "Assign",
+  "Self Assign": "Self Assign"
 }

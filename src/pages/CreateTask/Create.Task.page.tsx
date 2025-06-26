@@ -46,7 +46,6 @@ export default function Create() {
   ];
 
   const { data: user } = useGetProfileQuery({});
-  console.log(user, "user");
 
   const [title, setTitle] = React.useState<string>("");
   const [description, setDescription] = React.useState<string>("");
@@ -231,18 +230,22 @@ export default function Create() {
             className="cursor-pointer"
           />
         </Link>
-        <span>Create Task</span>
+        <span>{t("Create Task")}</span>
       </div>
       <div className="flex flex-row gap-4 p-4 pt-0">
         <div className="w-2/3">
           <div className="mb-4 rounded-lg shadow-md">
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.calendar_icon} alt="" />
-              <span>Date - {new Date().toLocaleDateString()}</span>
+              <span>
+                {t("Date")} - {new Date().toLocaleDateString()}
+              </span>
             </div>
             <div className="flex flex-row items-center gap-2">
               <img src={LocalIcon.map} alt="" />
-              <span>Address - {selectedRegion}</span>
+              <span>
+                {t("Address")} - {selectedRegion}
+              </span>
             </div>
           </div>
           {/* <div className="mb-4">
@@ -311,7 +314,7 @@ export default function Create() {
               />
               <input
                 type="button"
-                value="Self Assign"
+                value={t("Self Assign")}
                 className="cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]"
                 onClick={handleSelfAssign}
               />
@@ -363,7 +366,7 @@ export default function Create() {
           <div className="mb-4 w-full">
             <input
               type="button"
-              value="Assign"
+              value={t("Assign")}
               disabled={!isFormValid}
               onClick={handleCreateTask}
               className={`w-full rounded-lg ${isFormValid ? "cursor-pointer bg-[color:var(--color-green-500)]" : "cursor-not-allowed bg-[color:var(--color-green-300)] opacity-50"} px-4 py-2 text-sm text-white hover:bg-[color:var(--color-green-700)]`}
