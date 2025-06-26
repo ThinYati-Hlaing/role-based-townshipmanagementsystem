@@ -8,14 +8,16 @@ import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import Pagination from "../Pagination/Pagination";
 import { useLangStore } from "@/hooks/useLangStore";
 import { useNavigate } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 // import { Link, useNavigate } from "react-router-dom";
 
 const KnowledgeSharing = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"edit" | "create" | "view">(
-    "create"
+    "create",
   );
   const [knowledgeListId, setKnowledgeListId] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -74,7 +76,7 @@ const KnowledgeSharing = () => {
           onClick={handleCreateKnowledge}
           className="bg-green cursor-pointer rounded-md px-4 py-2 text-white"
         >
-          Create
+          {t("create")}
         </button>
       </div>
 
@@ -83,16 +85,14 @@ const KnowledgeSharing = () => {
         <table className="w-full table-fixed border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
           <thead>
             <tr className="bg-[#FBE9B8] text-left">
-              <th className=" w-44 border border-gray-300 lg:w-80  p-3">
-                Title
-              </th>
-              <th className="border border-gray-300 w-32 p-3 text-center">
+              <th className="w-44 border border-gray-300 p-3 lg:w-80">Title</th>
+              <th className="w-32 border border-gray-300 p-3 text-center">
                 Date
               </th>
               <th className="w-44 border border-gray-300 p-3 text-center">
                 Action
               </th>
-            </tr> 
+            </tr>
           </thead>
           <tbody>
             {knowledgeLists?.data?.map((knowledgeList, index) => (

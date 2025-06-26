@@ -56,7 +56,7 @@ const Task: React.FC<CardTitleProps> = ({
                 <p className="body-3 line-clamp-3 block max-w-[200px] truncate leading-[30px]">
                   {task.description}
                 </p>
-                <p className="body-3 text-sm leading-[30px]">
+                <p className="text-sm">
                   {t("Assign By")}:{" "}
                   <span className="text-sm"> {task?.assignor?.name}</span>
                 </p>

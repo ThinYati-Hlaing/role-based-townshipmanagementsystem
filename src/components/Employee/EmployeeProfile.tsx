@@ -16,18 +16,19 @@ import { useGetEmployeeListDetailQuery } from "@/services/endpoints/employeeList
 import { useState } from "react";
 import Task from "@/components/Tasks/Task";
 import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
-
-const breadcrumbItems = [
-  { label: "Work Items", path: "/work-item" },
-  { label: "Employee Profile", path: "" },
-];
+import useTranslation from "@/hooks/useTranslation";
 
 const EmployeeProfile = () => {
   const { employeeId } = useParams();
+  const { t } = useTranslation();
 
   const [searchParams] = useSearchParams();
   const statusParam = searchParams.get("status");
   const regionParam = searchParams.get("region");
+  const breadcrumbItems = [
+    { label: "Work Items", path: "/work-item" },
+    { label: `${t("employee")} Profile`, path: "" },
+  ];
 
   const navigate = useNavigate();
 
@@ -110,7 +111,7 @@ const EmployeeProfile = () => {
             </div>
             <div className="space-y-2">
               <div className="flex space-x-12">
-                <p className="text-sm font-semibold">Status</p>
+                <p className="text-sm font-semibold">{t("status")}</p>
                 {statusParam === "In Service" ? (
                   <p className="text-sm text-gray-700">{"- " + statusParam}</p>
                 ) : (
@@ -123,7 +124,7 @@ const EmployeeProfile = () => {
                 <p className="text-sm text-gray-700">{`- ${employeeProfile?.viber}`}</p>
               </div>
               <div className="flex space-x-8">
-                <p className="text-sm font-semibold">Address</p>
+                <p className="text-sm font-semibold">{t("Address")}</p>
                 <p className="text-sm text-gray-700">
                   {`-  
                   ${employeeProfile?.address}`}
@@ -141,7 +142,7 @@ const EmployeeProfile = () => {
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={customer} alt="customer" />
-              <span className="text-md text-[#00763A]">Customers</span>
+              <span className="text-md text-[#00763A]">{t("Customers")}</span>
             </button>
             <button
               onClick={() =>
@@ -159,7 +160,7 @@ const EmployeeProfile = () => {
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
             >
               <img src={vehicle} alt="vehicle" />
-              <span className="text-md text-[#00763A]">Vehicles</span>
+              <span className="text-md text-[#00763A]">{t("Vehicles")}</span>
             </button>
           </div>
         </div>
@@ -226,9 +227,9 @@ const EmployeeProfile = () => {
         <div className="flex flex-col gap-4">
           <h6 className="px-2">Tasks</h6>
           <div className="flex flex-row gap-4">
-            <Task title="To Do" tasks={todoTasks} />
-            <Task title="In Progress" tasks={inProgressTasks} />
-            <Task title="Done" tasks={doneTasks} />
+            <Task title={t("to do")} tasks={todoTasks} />
+            <Task title={t("in progress")} tasks={inProgressTasks} />
+            <Task title={t("done")} tasks={doneTasks} />
           </div>
         </div>
       </div>

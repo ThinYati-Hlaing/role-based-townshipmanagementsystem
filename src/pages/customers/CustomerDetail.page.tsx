@@ -16,6 +16,7 @@ import {
   DeleteAddressModal,
   MapModal,
 } from "../../components/index";
+import useTranslation from "@/hooks/useTranslation";
 interface CustomerLocation {
   id: number;
   title: string;
@@ -26,8 +27,8 @@ interface CustomerLocation {
 
 export default function CustomerDetail() {
   const { id } = useParams();
-  console.log(id, "idddddd");
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [customerDeleteModal, setCustomerDeleteModal] = useState(false);
   const [showAddressTable, setShowAddressTable] = useState(false);
   const [createAddressModal, setCreateAddressModal] = useState(false);
@@ -150,7 +151,7 @@ export default function CustomerDetail() {
         className="mb-2 flex cursor-pointer flex-row items-center justify-between gap-4 rounded-md border border-gray-100 p-2 shadow"
         onClick={() => setShowAddressTable(!showAddressTable)}
       >
-        <span>Address</span>
+        <span>{t("Address")}</span>
         <div className="flex flex-row items-center justify-end gap-2">
           <button
             className="cursor-pointer rounded bg-[var(--color-green-500)] px-2 py-1 text-white"
@@ -273,13 +274,16 @@ export default function CustomerDetail() {
       <span className="sub-title-3 font-bold">Customer Tasks</span>
       <div className="mt-4 flex flex-row gap-4">
         <div className="w-full">
-          <CustomerRelatedTasks tasks={todoTasks} title="To Do" />
+          <CustomerRelatedTasks tasks={todoTasks} title={t("to do")} />
         </div>
         <div className="w-full">
-          <CustomerRelatedTasks tasks={inProgressTasks} title="In Progress" />
+          <CustomerRelatedTasks
+            tasks={inProgressTasks}
+            title={t("in progress")}
+          />
         </div>
         <div className="w-full">
-          <CustomerRelatedTasks tasks={doneTasks} title="Done" />
+          <CustomerRelatedTasks tasks={doneTasks} title={t("done")} />
         </div>
       </div>
       {deleteAddressModal && (

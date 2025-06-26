@@ -15,6 +15,7 @@ import DeleteAddressModal from "../modal/DeleteAddressModal";
 import Pagination from "../Pagination/Pagination";
 import AnnouncementViewModal from "./AnnouncementViewModal";
 import { useNavigate } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 
 // type UploadedPhoto = {
 //   id: string;
@@ -25,6 +26,7 @@ import { useNavigate } from "react-router-dom";
 
 const Announcement = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [searchAnnouncementKeyword, setSearchAnnouncementKeyword] =
     useState("");
   const [announcementConfirmModal, setAnnouncementConfirmModal] =
@@ -105,7 +107,7 @@ const Announcement = () => {
             className="cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white"
             onClick={() => setAnnouncementCreateModal(true)}
           >
-            Create
+            {t("create")}
           </button>
         )}
       </div>
@@ -307,8 +309,8 @@ const Announcement = () => {
       )}
       {announcementDeleteModal && (
         <DeleteAddressModal
-          title="Delete announcement"
-          description="Are you sure you want to delete this announcement?"
+          title={t("Delete announcement")}
+          description={t("Are you sure you want to delete this announcement?")}
           setDeleteModal={setAnnouncementDeleteModal}
           handleAddressDelete={handleAnnoucementDelete}
         />

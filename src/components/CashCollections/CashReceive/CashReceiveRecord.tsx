@@ -12,6 +12,7 @@ import {
   useUpdateCashReceiveMutation,
 } from "@/services/endpoints/cashcollection.api";
 import { useForm } from "react-hook-form";
+import useTranslation from "@/hooks/useTranslation";
 
 type FileItem = {
   id: string | number;
@@ -42,12 +43,15 @@ const CashReceiveRecord = () => {
       remarks: "",
     },
   });
-
+  const { t } = useTranslation();
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "Cash Collection", path: "/cashcollection" },
-    { label: "Cash Received", path: "/cashcollection" },
-    { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
+    { label: t("Cash Collection"), path: "/cashcollection" },
+    { label: t("Cash Received"), path: "/cashcollection" },
+    {
+      label: t("Record Cash Received"),
+      path: "/work-item/cashcollectiondetails",
+    },
   ];
 
   const [photos, setPhotos] = useState<FileItem[]>([]);
@@ -77,7 +81,7 @@ const CashReceiveRecord = () => {
       { id: editId },
       {
         skip: !editId,
-      }
+      },
     );
 
   useEffect(() => {
@@ -97,7 +101,7 @@ const CashReceiveRecord = () => {
           id: attachment.id,
           file_url: attachment.image_url,
           type: attachment.image_url ? "image" : "file",
-        }))
+        })),
       );
       setCustomerModalVisible(true);
     }

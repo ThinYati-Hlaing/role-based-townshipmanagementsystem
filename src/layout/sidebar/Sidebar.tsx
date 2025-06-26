@@ -1,4 +1,4 @@
-import { menuItems } from "../../constants/menuItems";
+import { useMenuItems } from "../../constants/menuItems";
 import { useGetProfileQuery } from "../../services/endpoints/auth.api";
 import SidebarMenu from "../SidebarMenu";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,7 @@ import { Tooltip } from "react-tooltip";
 import { useEffect } from "react";
 import { setState } from "@/redux/slices/sidebar/sidebarSlice";
 export const Sidebar = () => {
+  const menuItems = useMenuItems();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -45,28 +46,49 @@ export const Sidebar = () => {
       </aside>
     );
   }
-  const ALWAYS_VISIBLE = ["Work Items", "Rules and Regulations"];
+  // const ALWAYS_VISIBLE = ["Work Items", "Rules and Regulations"];
 
-  // Filter menu items based on menu_access
+  // // Filter menu items based on menu_access
+
+  // const MENU_PERMISSION_MAP: Record<
+  //   string,
+  //   keyof typeof userProfile.menu_access
+  // > = {
+  //   "My Tasks": "show_my_tasks_menu",
+  //   "Team Tasks": "show_team_tasks_menu",
+  //   "Cash Collection": "show_cash_collection_cashier_menu",
+  //   Announcements: "show_announcement_menu",
+  //   Suggestions: "show_suggestion_menu",
+  //   "Knowledge Sharing": "show_knowledge_sharing_menu",
+  //   Employee: "show_employee_menu",
+  // };
+
+  const ALWAYS_VISIBLE = ["WORKITEM", "RULESANDREGULATIONS"];
 
   const MENU_PERMISSION_MAP: Record<
     string,
     keyof typeof userProfile.menu_access
   > = {
-    "My Tasks": "show_my_tasks_menu",
-    "Team Tasks": "show_team_tasks_menu",
-    "Cash Collection": "show_cash_collection_cashier_menu",
-    Announcements: "show_announcement_menu",
-    Suggestions: "show_suggestion_menu",
-    "Knowledge Sharing": "show_knowledge_sharing_menu",
-    Employee: "show_employee_menu",
+    MYTASKS: "show_my_tasks_menu",
+    TEAMTASKS: "show_team_tasks_menu",
+    CASHERCOLLECTION: "show_cash_collection_cashier_menu",
+    ANNOUNCEMENT: "show_announcement_menu",
+    SUGGESTION: "show_suggestion_menu",
+    KNOWLEDGESHARING: "show_knowledge_sharing_menu",
+    EMPLOYEE: "show_employee_menu",
   };
-  const filteredMenuItems = menuItems.filter((item) => {
-    if (ALWAYS_VISIBLE.includes(item.label)) return true;
+  // const filteredMenuItems = menuItems.filter((item: any) => {
+  //   if (ALWAYS_VISIBLE.includes(item.label)) return true;
 
-    // Get the corresponding permission key from the map
-    const permissionKey = MENU_PERMISSION_MAP[item.label];
+  //   // Get the corresponding permission key from the map
+  //   const permissionKey = MENU_PERMISSION_MAP[item.label];
 
+  //   return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
+  // });
+  const filteredMenuItems = menuItems.filter((item: any) => {
+    if (ALWAYS_VISIBLE.includes(item.key)) return true;
+
+    const permissionKey = MENU_PERMISSION_MAP[item.key];
     return permissionKey && userProfile?.menu_access?.[permissionKey] === true;
   });
   return (

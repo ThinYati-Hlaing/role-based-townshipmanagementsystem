@@ -1,9 +1,9 @@
-import { menubar } from '../constants/menubar';
+import { menubar } from "../constants/menubar";
 type MenuItem = {
-    id: number;
-    icon: string;
-    activeIcon?: string;
-    label: string;
-    route: string;
-}
-
+  id: number;
+  key?: string;
+  icon: string;
+  activeIcon?: string;
+  label: string;
+  route: string;
+};

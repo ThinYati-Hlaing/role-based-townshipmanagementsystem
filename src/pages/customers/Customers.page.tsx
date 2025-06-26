@@ -69,10 +69,10 @@ export default function Customers() {
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
   const [showSuccess, setShowSuccess] = useState(
-    location.state?.showSuccessModal || false
+    location.state?.showSuccessModal || false,
   );
   const [showUpdateSuccess, setShowUpdateSuccess] = useState(
-    location?.state?.showUpdateSuccessModal || false
+    location?.state?.showUpdateSuccessModal || false,
   );
 
   useEffect(() => {
@@ -178,7 +178,7 @@ export default function Customers() {
       .filter((createdBy: any) => createdBy !== null)
       .filter(
         (value: any, index: number, self: any[]) =>
-          index === self.findIndex((v) => v.id === value.id)
+          index === self.findIndex((v) => v.id === value.id),
       )
       .map((createdBy: { name: string; id: number }) => ({
         label: createdBy.name,

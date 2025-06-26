@@ -1,3 +1,4 @@
+import useTranslation from "@/hooks/useTranslation";
 import React from "react";
 
 interface CustomerRelatedTasksProps {
@@ -15,6 +16,7 @@ const CustomerRelatedTasks: React.FC<CustomerRelatedTasksProps> = ({
   tasks,
   title,
 }) => {
+  const { t } = useTranslation();
   return (
     <div>
       <div className="custom-scrollbar h-[calc(100vh-100px)] w-full overflow-y-auto rounded bg-[#f5f5f5] p-4">
@@ -31,7 +33,7 @@ const CustomerRelatedTasks: React.FC<CustomerRelatedTasksProps> = ({
                   {task.description}
                 </p>
                 <p className="subtitle-3 text-sm leading-[30px]">
-                  Assign by: {task.assignor.name}
+                  {t("Assign By")}: {task.assignor.name}
                 </p>
               </div>
             ))}

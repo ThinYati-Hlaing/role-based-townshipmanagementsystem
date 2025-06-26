@@ -1,3 +1,4 @@
+import useTranslation from "@/hooks/useTranslation";
 import localIcon from "../../assets/index";
 interface DeleteAddressModalProps {
   title: string;
@@ -11,6 +12,7 @@ const DeleteAddressModal: React.FC<DeleteAddressModalProps> = ({
   setDeleteModal,
   handleAddressDelete,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
       <div className="m-4 w-[350px] rounded-lg border-l-[5px] border-[color:var(--color-red-700)] bg-white p-4 shadow-md">
@@ -26,13 +28,13 @@ const DeleteAddressModal: React.FC<DeleteAddressModalProps> = ({
             className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-300)] px-4 py-2 shadow-md"
             onClick={() => setDeleteModal(false)}
           >
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             className="w-full cursor-pointer rounded-md border bg-[color:var(--color-red-700)] px-4 py-2 text-white shadow-md"
             onClick={handleAddressDelete}
           >
-            Delete
+            {t("Delete")}
           </button>
         </div>
       </div>

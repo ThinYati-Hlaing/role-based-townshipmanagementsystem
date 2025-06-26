@@ -102,7 +102,7 @@ const TeamTask: FC = () => {
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "My Tasks", path: "/mytasks" },
+    { label: t("myTasks"), path: "/mytasks" },
   ];
 
   return (
