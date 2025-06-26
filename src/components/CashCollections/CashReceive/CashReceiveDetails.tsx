@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import backarrow from "../../../assets/images/icon/backarrow.svg";
 import { useGetCashCollectionReceiveDetailListQuery } from "@/services/endpoints/cashcollection.api";
 import { useEffect } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 type Attachment = {
   image_url: string;
@@ -20,10 +21,11 @@ type CashReceiveDetail = {
 };
 
 const CashReceiveDetails = () => {
+  const { t } = useTranslation();
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "Cash Collection", path: "/cashcollection" },
-    { label: "Cash Received", path: "" },
+    { label: t("Cash Collection"), path: "/cashcollection" },
+    // { label: "Cash Received", path: "" },
   ];
   const { cashreceiveId } = useParams();
 
@@ -36,11 +38,10 @@ const CashReceiveDetails = () => {
     refetch();
   }, []);
 
-
   return (
     <div>
       <Breadcrumb items={breadcrumbItems} />
-      <div className="flex flex-col justify-between px-3  py-3">
+      <div className="flex flex-col justify-between px-3 py-3">
         <div className="flex">
           <Link
             to={`/cashcollection?status=receive`}
@@ -52,10 +53,10 @@ const CashReceiveDetails = () => {
         </div>
 
         <div className="mt-4 flex">
-          <div className="w-[100px] ">
+          <div className="w-[100px]">
             <p className="font-[600]"> Detail Form</p>
           </div>
-          <div className="flex flex-col px-4 ml-16">
+          <div className="ml-16 flex flex-col px-4">
             <div className="mt-4">
               <div className="space-y-1">
                 <div className="flex space-x-12">
@@ -87,12 +88,11 @@ const CashReceiveDetails = () => {
                     {"- " + cashReceiveDetail?.remark}
                   </p>
                 </div>
-                <div className="mt-4 mb-4 flex  gap-2">
+                <div className="mt-4 mb-4 flex gap-2">
                   {cashReceiveDetail?.attachments?.map((attachment, index) => (
                     <img
                       key={index}
-                      className=" w-24 sm:w-32 md:w-40 lg:w-48 xl:w-56 
-      min-w-[80px] max-x-full h-auto  max-w-xs min-h-[150px] space-x-2 "
+                      className="max-x-full h-auto min-h-[150px] w-24 max-w-xs min-w-[80px] space-x-2 sm:w-32 md:w-40 lg:w-48 xl:w-56"
                       src={attachment?.image_url}
                       alt="image"
                     />

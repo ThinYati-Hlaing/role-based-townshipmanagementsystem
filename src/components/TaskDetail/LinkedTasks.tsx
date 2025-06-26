@@ -1,3 +1,4 @@
+import useTranslation from "@/hooks/useTranslation";
 import { useUnlinkRelatedTasksMutation } from "@/services/endpoints/task.api";
 import { useParams } from "react-router-dom";
 
@@ -14,6 +15,7 @@ const LinkedTasks: React.FC<LinkUnlinkPros> = ({
 }) => {
   const { taskId } = useParams();
   const id = Number(taskId);
+  const { t } = useTranslation();
 
   const [unlinkTasks] = useUnlinkRelatedTasksMutation();
 
@@ -57,7 +59,9 @@ const LinkedTasks: React.FC<LinkUnlinkPros> = ({
               <p className="line-clamp-3 block max-w-[200px] truncate leading-[30px]">
                 {task.description}
               </p>
-              <p>Assign by: {task.assignor.name}</p>
+              <p>
+                {t("Assign By")}: {task.assignor.name}
+              </p>
             </div>
           ))
         ) : (

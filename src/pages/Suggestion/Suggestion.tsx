@@ -11,8 +11,10 @@ import {
   useCreateSuggestionMutation,
   useGetSuggestionListQuery,
 } from "@/services/endpoints/suggestion.api";
+import useTranslation from "@/hooks/useTranslation";
 
 export default function Suggestion() {
+  const { t } = useTranslation();
   const [remark, setRemark] = useState<string>("");
   const [photos, setPhotos] = useState<UploadedPhoto[]>();
   const [suggestionType, setSuggestionType] = useState<number | "">("");
@@ -48,7 +50,7 @@ export default function Suggestion() {
     <div>
       <div className="mb-4 w-3/4 rounded-lg bg-white p-6 shadow-lg">
         <div className="mb-2 flex flex-row items-center justify-between">
-          <span className="sub-title-2 font-semibold">Suggestion</span>
+          <span className="sub-title-2 font-semibold">{t("Suggestion")}</span>
         </div>
         <div className="mb-4">
           <select
@@ -56,8 +58,8 @@ export default function Suggestion() {
             onChange={(e) => setSuggestionType(Number(e.target.value))}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
           >
-            <option value="" disabled>
-              suggestion type
+            <option value="" disabled className="text-xs">
+              {t("Suggestion Type")}
             </option>
             {suggestionList?.map((type: { id: number; type_name: string }) => (
               <option key={type.id} value={type.id}>
@@ -73,7 +75,7 @@ export default function Suggestion() {
             value={remark}
             onChange={(e) => setRemark(e?.target?.value)}
             className="w-full rounded border border-[color:var(--color-green-300)] p-2 focus:outline-none"
-            placeholder="Remark"
+            placeholder={t("Remark")}
           ></textarea>
         </div>
         <div>
@@ -87,7 +89,7 @@ export default function Suggestion() {
 
         <div className="flex justify-end gap-2">
           <button className="w-full cursor-pointer rounded-lg border border-[color:var(--color-neutral-3)] bg-white px-4 py-2 shadow-lg">
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             className={`w-full rounded-lg px-4 py-2 text-white shadow-lg ${
@@ -97,7 +99,7 @@ export default function Suggestion() {
             }`}
             onClick={handleCreateSuggestion}
           >
-            Save
+            {t("Save")}
           </button>
         </div>
       </div>

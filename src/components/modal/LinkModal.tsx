@@ -6,6 +6,7 @@ import {
   useLinkRelatedTasksMutation,
 } from "../../services/endpoints/task.api";
 import { useParams } from "react-router-dom";
+import useTranslation from "@/hooks/useTranslation";
 
 type LinkModalProps = {
   onClick?: () => void;
@@ -21,9 +22,9 @@ const LinkModal: React.FC<LinkModalProps> = ({
   onSave,
   townshipId,
 }) => {
-  console.log(townshipId, "iii");
   const { taskId } = useParams();
   const id = Number(taskId);
+  const { t } = useTranslation();
   const taskParams = {
     per_page: 99999,
     origin_task_id: id,
@@ -119,7 +120,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
             <div>
               <LinkUnlinkTasks
                 title={todoTasks}
-                status={"To Do"}
+                status={t("to do")}
                 selectedTasks={selectedTasks}
                 toggleTask={toggleTask}
               />
@@ -127,7 +128,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
             <div>
               <LinkUnlinkTasks
                 title={inProgressTasks}
-                status={"In Progress"}
+                status={t("in progress")}
                 selectedTasks={selectedTasks}
                 toggleTask={toggleTask}
               />
@@ -135,7 +136,7 @@ const LinkModal: React.FC<LinkModalProps> = ({
             <div>
               <LinkUnlinkTasks
                 title={doneTasks}
-                status={"Done"}
+                status={t("done")}
                 selectedTasks={selectedTasks}
                 toggleTask={toggleTask}
               />
@@ -147,13 +148,13 @@ const LinkModal: React.FC<LinkModalProps> = ({
               className="mt-4 cursor-pointer rounded-lg border border-[color:var(--color-neutral-300)] px-3 py-1 shadow-lg"
               onClick={onClick}
             >
-              Cancel
+              {t("Cancel")}
             </button>
             <button
               className="mt-4 cursor-pointer rounded-lg bg-[color:var(--color-green-500)] px-3 py-1 text-white shadow-lg"
               onClick={handleLinkTask}
             >
-              Save
+              {t("Save")}
             </button>
           </div>
         </div>

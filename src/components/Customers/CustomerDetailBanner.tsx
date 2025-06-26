@@ -79,20 +79,22 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
                 })
               }
             >
-              Update
+              {t("update")}
             </button>
             <button
               className="cursor-pointer rounded-md border border-[color:var(--color-red-500)] px-2 py-2 text-[color:var(--color-red-500)] shadow-md"
               onClick={() => setCustomerDeleteModal(true)}
             >
-              Delete
+              {t("Delete")}
             </button>
           </div>
         </div>
         <div className="grid grid-cols-[180px_10px_auto] gap-x-2 gap-y-1">
           <span className="font-medium">Land Acre</span>
           <span>-</span>
-          <span>{land_acre} acre</span>
+          <span>
+            {land_acre} {t("Acre")}
+          </span>
           <span className="font-medium">{t("Crops")}</span>
           <span>-</span>
           <span>
@@ -100,10 +102,10 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
               ? crops.map((crop) => crop.name).join(", ")
               : "-"}
           </span>
-          <span className="font-medium">Supplier companies</span>
+          <span className="font-medium">{t("Supplier Companies")}</span>
           <span>-</span>
           <span>{suppliers}</span>
-          <span className="font-medium">Remark</span>
+          <span className="font-medium">{t("Remark")}</span>
           <span>-</span>
           <span>{remark}</span>
         </div>
@@ -118,11 +120,11 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
                 width={30}
                 height={30}
               />
-              <span>Delete Customer Profile</span>
+              <span>{t("Delete customer profile")}</span>
             </div>
             <div>
               <p className="text-sm">
-                Are you sure you want to delete this customer profile?
+                {t("Are you sure you want to delete this customer profile?")}
               </p>
               <textarea
                 name="reason"
@@ -130,7 +132,7 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
                 onChange={(e) => setReason(e.target.value)}
                 id="reason"
                 className="mt-2 h-[100px] w-full rounded-md border border-[color:var(--color-green-500)] p-2 focus:outline-none"
-                placeholder="Reason for customer profile deletion"
+                placeholder={t("Reason for customer profile deletion")}
               ></textarea>
             </div>
             <div className="mt-2 flex w-full flex-row items-center justify-center gap-2">
@@ -138,13 +140,13 @@ const CustomerDetailBanner: React.FC<bannerProps> = ({
                 className="w-full cursor-pointer rounded-md border border-[color:var(--color-neutral-300)] px-4 py-2 shadow-md"
                 onClick={() => setCustomerDeleteModal(false)}
               >
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 className="w-full cursor-pointer rounded-md border bg-[color:var(--color-red-700)] px-4 py-2 text-white shadow-md"
                 onClick={customerDeleteHandler}
               >
-                Delete
+                {t("Delete")}
               </button>
             </div>
           </div>

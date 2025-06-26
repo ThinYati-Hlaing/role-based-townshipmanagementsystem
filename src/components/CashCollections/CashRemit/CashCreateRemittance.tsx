@@ -24,6 +24,7 @@ import ArrowTopRightIcon from "../../../assets/images/icon/arrow-top-right.svg";
 import DeleteIcon from "../../../assets/images/icon/deletecircle.svg";
 import { useForm } from "react-hook-form";
 import CashReceiveDetailModal from "@/components/modal/CashReceiveDetailModal";
+import useTranslation from "@/hooks/useTranslation";
 
 type UploadedPhoto = {
   id: string | number;
@@ -47,12 +48,16 @@ const CashCreateRemittance = () => {
       remarks: "",
     },
   });
+  const { t } = useTranslation();
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "Cash Collection", path: "/cashcollection" },
-    { label: "Cash Received", path: "/cashcollection" },
-    { label: "Record Cash Received", path: "/work-item/cashcollectiondetails" },
+    { label: t("Cash Collection"), path: "/cashcollection" },
+    { label: t("Cash Received"), path: "/cashcollection" },
+    {
+      label: t("Record Cash Received"),
+      path: "/work-item/cashcollectiondetails",
+    },
   ];
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
@@ -98,14 +103,14 @@ const CashCreateRemittance = () => {
           township_id: townshipId,
           status: "to_remit",
         }
-      : skipToken
+      : skipToken,
   );
 
   const { data: cashRemit, refetch } = useGetCashCollectionRemitDetailListQuery(
     { id: editId },
     {
       skip: !editId,
-    }
+    },
   );
 
   const [createCashRemit] = useCreateCashRemitCollectionMutation();
@@ -135,14 +140,14 @@ const CashCreateRemittance = () => {
           amount: item.amount,
           date: item.date || "", // Provide default if missing
           remark: item.remark || "", // Provide default if missing
-        }))
+        })),
       );
       setPaymentMethods(
         (cashRemit?.payment_receipts?.map((receipt) => ({
           id: receipt?.id,
           type: receipt?.payment_type?.name || "",
           amount: receipt?.amount,
-        })) as { id: any; type: string; amount: string | number }[]) || []
+        })) as { id: any; type: string; amount: string | number }[]) || [],
       );
       setPhotos(
         (
@@ -155,7 +160,7 @@ const CashCreateRemittance = () => {
           id: Number(attachment.id),
           file_url: attachment.image_url,
           type: attachment.image_url ? "image" : "file",
-        }))
+        })),
       );
       setAmount(true);
     }
@@ -170,7 +175,7 @@ const CashCreateRemittance = () => {
     remark.trim().length > 0;
   const handleCheckboxChange = (id: number) => {
     setCheckedRows((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
   const handleRemove = async (id: number) => {
@@ -180,10 +185,10 @@ const CashCreateRemittance = () => {
         remittance_id: id,
       }).unwrap();
       setCheckedRows((prev: number[]) =>
-        prev.filter((item) => item !== Number(id))
+        prev.filter((item) => item !== Number(id)),
       );
       setSelectedOptions(
-        selectedOptions.filter((item) => item.id !== Number(id))
+        selectedOptions.filter((item) => item.id !== Number(id)),
       );
     } catch (error) {
       console.error("Failed to delete cash receive:", error);
@@ -192,7 +197,7 @@ const CashCreateRemittance = () => {
 
   const handleSaveCheckedRows = () => {
     const selected = filteredOptions.filter((item) =>
-      checkedRows.includes(item.id)
+      checkedRows.includes(item.id),
     );
     setSelectedOptions(selected);
     setCustomerModalVisible(false);
@@ -260,7 +265,7 @@ const CashCreateRemittance = () => {
             remark: data.remarks,
             total_amount: paymentMethods.reduce(
               (sum, pm) => sum + Number(pm.amount),
-              0
+              0,
             ),
             attachment_ids: validPhotos,
             cash_receive_ids: selectedOptions.map((item) => item.id),
@@ -281,7 +286,7 @@ const CashCreateRemittance = () => {
             remark: data.remarks,
             total_amount: paymentMethods.reduce(
               (sum, pm) => sum + Number(pm.amount),
-              0
+              0,
             ),
             attachment_ids: photos.map((photo) => (photo as any).id),
             cash_receive_ids: checkedRows,
@@ -301,7 +306,7 @@ const CashCreateRemittance = () => {
   };
   const totalAmount = selectedOptions.reduce(
     (sum, pm) => sum + Number(pm.amount),
-    0
+    0,
   );
 
   return (
@@ -325,7 +330,7 @@ const CashCreateRemittance = () => {
             <div className="flex flex-row gap-4 p-4 pt-4">
               <div className="">
                 <div className="mb-4 max-w-[200px] sm:min-w-[300px] md:min-w-[300px] lg:min-w-[500px] xl:min-w-[600px]">
-                  <div className="  max-w-[350px] lg:max-w-full xl:max-w-full">
+                  <div className="max-w-[350px] lg:max-w-full xl:max-w-full">
                     <div
                       onClick={handleOpenCustomerModal}
                       className="relative flex cursor-pointer flex-row items-center rounded-lg border border-green-400 px-3 py-2"
@@ -341,8 +346,8 @@ const CashCreateRemittance = () => {
                     </div>
                   </div>
                   {selectedOptions?.map((selectedReceive) => (
-                    <div className="max-w-[350px] lg:max-w-full xl:max-w-full flex px-3 my-1 rounded-md bg-[#FEF8E8] py-2">
-                      <div className="flex w-full justify-between items-center">
+                    <div className="my-1 flex max-w-[350px] rounded-md bg-[#FEF8E8] px-3 py-2 lg:max-w-full xl:max-w-full">
+                      <div className="flex w-full items-center justify-between">
                         <div>
                           {selectedReceive?.customer_id?.name}
                           {selectedReceive?.customer_id?.type_id?.name && (
@@ -373,7 +378,7 @@ const CashCreateRemittance = () => {
                     </div>
                   ))}
                   {totalAmount > 0 && (
-                    <div className="max-w-[350px] lg:max-w-full xl:max-w-full flex   justify-between items-center gap-1 px-3 rounded-md bg-[#FBE9B8] py-2">
+                    <div className="flex max-w-[350px] items-center justify-between gap-1 rounded-md bg-[#FBE9B8] px-3 py-2 lg:max-w-full xl:max-w-full">
                       <span> Total Amount</span>
                       <span>{totalAmount + "Ks"}</span>
                     </div>
@@ -383,7 +388,7 @@ const CashCreateRemittance = () => {
                   <span className="text-red-500">{errors.customerName}</span>
                 )} */}
                 </div>
-                <div className="focus:shadow-outline max-w-[350px] lg:max-w-full xl:max-w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none">
+                <div className="focus:shadow-outline max-w-[350px] rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none lg:max-w-full xl:max-w-full">
                   <div
                     className="cursor-pointer"
                     onClick={() => setAmount(true)}
@@ -426,14 +431,14 @@ const CashCreateRemittance = () => {
                               );
                             })}
 
-                          <div className="flex justify-between items-center gap-x-3 w-full max-w-xl">
+                          <div className="flex w-full max-w-xl items-center justify-between gap-x-3">
                             <select
                               name="cash-remittance"
                               value={selectedTypeId}
                               onChange={(e) =>
                                 setSelectedTypeId(Number(e.target.value))
                               }
-                              className="w-full sm:w-48 flex-1 min-w-0 cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
+                              className="w-full min-w-0 flex-1 cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none sm:w-48"
                             >
                               <option value="" disabled hidden>
                                 Type
@@ -450,7 +455,7 @@ const CashCreateRemittance = () => {
                               placeholder="Amount"
                               value={paymentAmount}
                               onChange={(e) => setPaymentAmount(e.target.value)}
-                              className="w-full sm:w-48 flex-1 min-w-0  cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none"
+                              className="w-full min-w-0 flex-1 cursor-pointer rounded-md border px-4 py-2 focus-visible:outline-none sm:w-48"
                             />
                             <button
                               type="button"
@@ -468,7 +473,7 @@ const CashCreateRemittance = () => {
                   <span className="text-red-500">{errors.title}</span>
                 )} */}
                 </div>
-                <div className=" max-w-[350px] lg:max-w-full xl:max-w-full">
+                <div className="max-w-[350px] lg:max-w-full xl:max-w-full">
                   <PhotoUpload
                     photo={photos}
                     setPhoto={setPhotos}
@@ -477,7 +482,7 @@ const CashCreateRemittance = () => {
                   />
                 </div>
 
-                <div className="mb-4 w-full  max-w-[350px] lg:max-w-full xl:max-w-full">
+                <div className="mb-4 w-full max-w-[350px] lg:max-w-full xl:max-w-full">
                   <textarea
                     {...register("remarks", {
                       required: "Remarks is required",
@@ -487,7 +492,7 @@ const CashCreateRemittance = () => {
                     placeholder="Remarks*"
                   />
                 </div>
-                <div className="mb-4 w-full  max-w-[350px] lg:max-w-full xl:max-w-full">
+                <div className="mb-4 w-full max-w-[350px] lg:max-w-full xl:max-w-full">
                   <input
                     type="submit"
                     value={editId ? "Update" : "Create"}
@@ -506,7 +511,7 @@ const CashCreateRemittance = () => {
           <div className="fixed inset-0 z-30 bg-black opacity-50"></div>
           <div className="fixed inset-0 z-40 flex items-center justify-center">
             <div className="mt-6 h-5/6 w-3/4 rounded-lg bg-white px-5 shadow-lg">
-              <div className="flex items-center justify-between pt-4 py-4">
+              <div className="flex items-center justify-between py-4 pt-4">
                 <div className="mr-2 flex w-full items-center rounded-md border-2 border-[#DDA718] bg-white">
                   <img src={search} alt="Search" className="ml-3 h-4 w-4" />
 
@@ -529,7 +534,7 @@ const CashCreateRemittance = () => {
                 <div className="my-2 space-x-2 rounded-md border border-dashed border-gray-300 p-1.5">
                   {checkedRows?.map((id) => {
                     const user = filteredOptions?.find(
-                      (filteredOption) => filteredOption.id === id
+                      (filteredOption) => filteredOption.id === id,
                     );
                     console.log("checkedRows", checkedRows);
                     console.log("cashReceives", cashReceives);

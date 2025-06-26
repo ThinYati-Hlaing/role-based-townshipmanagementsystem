@@ -12,8 +12,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import useAuth from "../../hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import { useState } from "react";
+import useTranslation from "@/hooks/useTranslation";
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
 
@@ -46,9 +48,9 @@ export default function LoginPage() {
         error?.error?.status === 400 &&
         error?.error?.data?.success === false
       ) {
-        setErrorMessage("Username or password is incorrect.");
+        setErrorMessage(t("Username or password is incorrect."));
       } else {
-        setErrorMessage("An unexpected error occurred. Please try again.");
+        setErrorMessage(t("An unexpected error occurred. Please try again."));
       }
     }
   };
@@ -63,7 +65,7 @@ export default function LoginPage() {
         )}
         <div className="relative flex min-h-screen flex-col items-center justify-center bg-white">
           <img src={logo} alt="Logo" className="h-32 w-32" />
-          <h1 className="text-2xl font-semibold">Mingalar Hninthar</h1>
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <form
             onSubmit={handleSubmit(handleLogin)}
             className="w-full max-w-sm"
@@ -73,7 +75,7 @@ export default function LoginPage() {
             )}
             <input
               type="text"
-              placeholder="Username"
+              placeholder={t("username")}
               className="mb-3 w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
               {...register("username")}
             />
@@ -84,7 +86,7 @@ export default function LoginPage() {
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
-                placeholder="Password"
+                placeholder={t("password")}
                 className="w-full rounded-lg border border-gray-300 p-3 focus:ring-2 focus:ring-green-500 focus:outline-none"
                 {...register("password")}
               />
@@ -107,10 +109,10 @@ export default function LoginPage() {
               type="submit"
               className="mt-4 w-full cursor-pointer rounded-lg bg-green-600 py-3 text-white hover:bg-green-700"
             >
-              Login
+              {t("Login")}
             </button>
             <div className="mt-3 text-center text-gray-600">
-              Forgot password?
+              {t("forgot password")}
               <button
                 type="button"
                 onClick={() => setForgotPasswordModal(true)}
@@ -127,10 +129,12 @@ export default function LoginPage() {
           <div className="z-40 w-[350px] rounded-lg border-l-4 border-[#0066ff] bg-white px-5 py-3 shadow-lg">
             <div className="flex items-center space-x-2">
               <img src={forgotPassword} className="h-8 w-8" />
-              <h6 className="font-semibold">Forgot Password</h6>
+              <h6 className="font-semibold">{t("forgot password")}</h6>
             </div>
             <p className="mt-2 text-sm text-gray-700">
-              Forgot your password? Please contact the admin! Admin Phone:{" "}
+              {t(
+                "If you don't remember your password, please contact to admin. Admin Phone Number -",
+              )}{" "}
               <a href="tel:09695584631" className="text-blue-600 underline">
                 09 695584631
               </a>

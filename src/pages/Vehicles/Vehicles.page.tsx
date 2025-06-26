@@ -17,7 +17,7 @@ import useTranslation from "@/hooks/useTranslation";
 
 export default function VehiclesPage() {
   const navigate = useNavigate();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const { townshipId } = useTownshipStore();
   const [showVehiclesList, setShowVehiclesList] = useState(true);
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
@@ -74,7 +74,7 @@ export default function VehiclesPage() {
     (type: { id: number; name: string }) => ({
       value: type.id,
       label: type.name,
-    })
+    }),
   );
   const handleTypeSelect = (option: { label: string; value: number }) => {
     setTypeSelected(option);
@@ -97,7 +97,7 @@ export default function VehiclesPage() {
         id: employee.user_role.id,
         name: employee.user_role.name,
       },
-    })
+    }),
   );
   const handleEmployeeSelect = (option: {
     label: string;
@@ -138,7 +138,7 @@ export default function VehiclesPage() {
             </div>
             <div className="w-70">
               <OneSelect
-                placeholder="Type"
+                placeholder={t("Type")}
                 options={typeOptions}
                 selected={typeSelected}
                 onSelect={handleTypeSelect}
@@ -147,7 +147,7 @@ export default function VehiclesPage() {
             </div>
             <div className="w-70">
               <OneSelect
-                placeholder="Employee"
+                placeholder={t("employee")}
                 options={employeeOptions}
                 selected={employeeSelected}
                 onSelect={handleEmployeeSelect}
@@ -235,7 +235,7 @@ export default function VehiclesPage() {
                         )}
                       </div>
                     </div>
-                  )
+                  ),
                 )}
               </div>
             ) : (
@@ -248,7 +248,7 @@ export default function VehiclesPage() {
                   ?.filter((vehicle: { has_maintenance_request: boolean }) =>
                     showMaintenanceRequestedVehicles
                       ? vehicle.has_maintenance_request
-                      : true
+                      : true,
                   )
                   .map(
                     (vehicle: {
@@ -299,7 +299,7 @@ export default function VehiclesPage() {
                           )}
                         </div>
                       </div>
-                    )
+                    ),
                   )}
               </div>
             ) : (

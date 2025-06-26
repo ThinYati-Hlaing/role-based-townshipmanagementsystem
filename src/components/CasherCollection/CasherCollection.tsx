@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import CasherRemittanceTable from "./CasherRemittanceTable";
 import { skipToken } from "@reduxjs/toolkit/query";
 import Pagination from "../Pagination/Pagination";
+import { useLangStore } from "@/hooks/useLangStore";
 
 // const years = Array.from({ length: 6 }, (_, i) => 2020 + i).sort(
 //   (a, b) => b - a
@@ -49,7 +50,7 @@ const CasherCollection = () => {
   const [isMonthYearDropdownOpen, setIsMonthYearDropdownOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
-
+  const lang = useLangStore((state) => state.lang);
   const currentDate = new Date();
 
   const defaultValue = `${months[currentDate.getMonth()]}, ${currentDate.getFullYear()}`;
@@ -85,6 +86,7 @@ const CasherCollection = () => {
   const navigate = useNavigate();
   const { data: regions } = useGetTownshipsQuery({
     keyword: debouncedRegionSearchText,
+    lang: lang,
   });
 
   const [selectedRegion, setSelectedRegion] = useState<string>("");
@@ -104,7 +106,7 @@ const CasherCollection = () => {
           keyword: debouncedEmployeeSearchText,
           township_id: isRegionId,
         }
-      : skipToken
+      : skipToken,
   );
   const { data: cashReceiveLists } = useGetCashReceiveListQuery(
     isRegionId !== null && isRegionId !== undefined
@@ -117,7 +119,7 @@ const CasherCollection = () => {
           month: monthNumber,
           year: yearNumber,
         }
-      : skipToken
+      : skipToken,
   );
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -146,19 +148,19 @@ const CasherCollection = () => {
 
   return (
     <div className="flex flex-col justify-center">
-      <div className="flex justify-between items-center gap-3  px-3 py-3">
+      <div className="flex items-center justify-between gap-3 px-3 py-3">
         <div className="w-full">
           <select
             onChange={(e) => {
               const selectedValue = (e.target as HTMLSelectElement).value;
               setCashtype(selectedValue);
               navigate(
-                `/cashercollection?status=${selectedValue === "cashreceive" ? "cashreceive" : "cashremitted"}`
+                `/cashercollection?status=${selectedValue === "cashreceive" ? "cashreceive" : "cashremitted"}`,
               );
             }}
             value={cashtype}
             name="cash-collection"
-            className="w-full cursor-pointer rounded-md border border-[#54C38A] px-4  py-2 focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
+            className="w-full cursor-pointer rounded-md border border-[#54C38A] px-4 py-2 focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
           >
             <option value="cashreceive">Cash Receive</option>
             <option value="cashremitted">Cash Remitted</option>
@@ -168,7 +170,7 @@ const CasherCollection = () => {
         <div className="w-full">
           <div
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex cursor-pointer items-center justify-between rounded-md border border-[#54C38A] select-none px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
+            className="flex cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm select-none focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
           >
             {selectedRegion ||
               `${regions?.data[0]?.state?.state}, ${regions?.data[0]?.township}`}
@@ -196,7 +198,7 @@ const CasherCollection = () => {
                     onClick={() =>
                       handleRegionSelect(
                         `${region?.state?.state}, ${region.township}`,
-                        region.id
+                        region.id,
                       )
                     }
                     className="cursor-pointer px-4 py-2 hover:bg-gray-100"
@@ -212,7 +214,7 @@ const CasherCollection = () => {
         <div className="w-full">
           <div
             onClick={() => setIsEmployeeDropdown(!isEmployeeDropdown)}
-            className="flex cursor-pointer items-center justify-between rounded-md border border-[#54C38A] select-none px-4 py-2 text-left text-[16px] text-black shadow-sm focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
+            className="flex cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 text-left text-[16px] text-black shadow-sm select-none focus:ring-0 focus:ring-[#54C38A] focus:outline-none"
           >
             {selectedEmployee || " Employee"}
             <div>
@@ -220,7 +222,7 @@ const CasherCollection = () => {
             </div>
           </div>
           {isEmployeeDropdown && (
-            <div className="absolute z-10 mt-1  rounded-md border-gray-300 bg-white shadow-lg">
+            <div className="absolute z-10 mt-1 rounded-md border-gray-300 bg-white shadow-lg">
               <div className="flex items-center border-b border-gray-300">
                 <img src={search} alt="Search" className="ml-3 h-3 w-3" />
 
@@ -247,14 +249,14 @@ const CasherCollection = () => {
           )}
         </div>
 
-        <div className="w-full relative">
+        <div className="relative w-full">
           <div
-            className="w-full cursor-pointer select-none rounded-md border border-[#54C38A] px-4 py-2 flex justify-between items-center"
+            className="flex w-full cursor-pointer items-center justify-between rounded-md border border-[#54C38A] px-4 py-2 select-none"
             onClick={() => setIsMonthYearDropdownOpen((prev) => !prev)}
           >
             <span>{selected}</span>
             <svg
-              className={`w-4 h-4 ml-2 transition-transform ${isMonthYearDropdownOpen ? "rotate-180" : ""}`}
+              className={`ml-2 h-4 w-4 transition-transform ${isMonthYearDropdownOpen ? "rotate-180" : ""}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -269,14 +271,14 @@ const CasherCollection = () => {
           </div>
           {isMonthYearDropdownOpen && (
             <ul
-              className="absolute z-10 mt-1 w-full max-h-48 overflow-y-auto bg-white border border-[#54C38A] rounded-md shadow-lg"
+              className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-md border border-[#54C38A] bg-white shadow-lg"
               style={{ minWidth: "100%" }}
             >
               {monthYearOptions.map((option, index) => (
                 <li
                   value={index}
                   key={option}
-                  className={`px-4 py-2 cursor-pointer hover:bg-green-100 ${selected === option ? "bg-green-50 font-bold" : ""}`}
+                  className={`cursor-pointer px-4 py-2 hover:bg-green-100 ${selected === option ? "bg-green-50 font-bold" : ""}`}
                   onClick={() => {
                     setSelected(option);
                     setIsMonthYearDropdownOpen(false);
@@ -292,17 +294,17 @@ const CasherCollection = () => {
 
       {/* Receive Table */}
       {cashtype === "cashreceive" && (
-        <div className="overflow-x-auto border border-collapse border-gray-200 bg-[#FFFFFF] rounded-md mx-3">
-          <table className="w-full overflow-auto table-fixed ">
+        <div className="mx-3 border-collapse overflow-x-auto rounded-md border border-gray-200 bg-[#FFFFFF]">
+          <table className="w-full table-fixed overflow-auto">
             <thead>
               <tr className="bg-[#FBE9B8] text-left">
-                <th className="border border-gray-300 w-16 p-3">No</th>
-                <th className="border border-gray-300 w-2/6 p-3">Employee</th>
-                <th className="border border-gray-300 w-2/6 p-3">Customer</th>
-                <th className="border border-gray-300 w-1/6 p-3">Amount</th>
-                <th className="border border-gray-300 w-1/6 p-3">Region</th>
-                <th className="border border-gray-300 w-1/6 p-3">Date</th>
-                <th className="border border-gray-300 w-1/6 p-3 text-center">
+                <th className="w-16 border border-gray-300 p-3">No</th>
+                <th className="w-2/6 border border-gray-300 p-3">Employee</th>
+                <th className="w-2/6 border border-gray-300 p-3">Customer</th>
+                <th className="w-1/6 border border-gray-300 p-3">Amount</th>
+                <th className="w-1/6 border border-gray-300 p-3">Region</th>
+                <th className="w-1/6 border border-gray-300 p-3">Date</th>
+                <th className="w-1/6 border border-gray-300 p-3 text-center">
                   Action
                 </th>
               </tr>
@@ -350,7 +352,7 @@ const CasherCollection = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="text-center text-gray-500 p-3">
+                  <td colSpan={7} className="p-3 text-center text-gray-500">
                     No data available
                   </td>
                 </tr>

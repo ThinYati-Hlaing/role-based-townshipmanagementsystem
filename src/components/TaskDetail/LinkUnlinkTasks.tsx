@@ -1,3 +1,5 @@
+import useTranslation from "@/hooks/useTranslation";
+
 type LinkUnlinkPros = {
   title: any;
   status: string;
@@ -10,6 +12,7 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
   selectedTasks,
   toggleTask,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="custom-scrollbar h-[calc(100vh-200px)] overflow-y-auto rounded-lg bg-[#f5f5f5] shadow-md">
       <div className="sticky top-0 z-10 w-full bg-[#f5f5f5] pt-2 pb-2">
@@ -33,7 +36,9 @@ const LinkUnlinkTasks: React.FC<LinkUnlinkPros> = ({
               <p className="line-clamp-3 block max-w-[200px] truncate leading-[30px]">
                 {task.description}
               </p>
-              <p>Assign by: {task.assignor.name}</p>
+              <p>
+                {t("Assign By")}: {task.assignor.name}
+              </p>
             </div>
           ))
         ) : (
