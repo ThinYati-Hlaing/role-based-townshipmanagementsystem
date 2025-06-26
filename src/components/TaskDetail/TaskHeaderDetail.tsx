@@ -2,12 +2,13 @@ import { useState } from "react";
 import LocalIcon from "../../assets/index";
 import localIcon from "../../assets/index";
 import { useEditTaskMutation } from "@/services/endpoints/task.api";
+import useTranslation from "@/hooks/useTranslation";
 interface HeaderDetailProps {
   task: any;
 }
 
 const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
-  console.log(task?.can_update, task, "task?.status");
+  const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState(task?.status);
 
@@ -39,18 +40,20 @@ const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
       <div className="m-4 rounded-lg border border-gray-300 p-2 shadow-lg">
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.calendar_icon} alt="" className="h-10 w-10" />
-          <span>Date - {task?.create_date}</span>
+          <span>
+            {t("Date")} - {task?.create_date}
+          </span>
         </div>
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.map} alt="" className="h-10 w-10" />
           <span>
-            Region - {task?.region?.state?.name}, {task?.region?.name}
+            {t("Region")} - {task?.region?.state?.name}, {task?.region?.name}
           </span>
         </div>
         <div className="flex flex-row items-center gap-2">
           <img src={LocalIcon.status} alt="" className="h-10 w-10" />
           <span>
-            Status -{" "}
+            {t("status")} -{" "}
             {task?.status == "to_do"
               ? "To Do"
               : task?.status == "done"
@@ -61,14 +64,14 @@ const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
                 className="cursor-pointer text-blue-500"
                 onClick={openModal}
               >
-                Status update
+                Status {t("update")}
               </button>
             ) : task?.status == "in_progress" ? (
               <button
                 className="cursor-pointer text-blue-500"
                 onClick={openModal}
               >
-                Status update
+                Status {t("update")}
               </button>
             ) : (
               ""

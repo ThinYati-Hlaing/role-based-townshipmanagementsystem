@@ -278,7 +278,7 @@ export default function Create() {
               onChange={(e) => setTitle(e.target.value)}
               name="title"
               id="title"
-              placeholder="Title *"
+              placeholder={`${t("Title")} *`}
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
             />
             {errors.title && (
@@ -292,7 +292,7 @@ export default function Create() {
               name="description"
               id="description"
               className="focus:shadow-outline w-full rounded-lg border border-green-400 px-3 py-2 leading-tight text-gray-700 focus:outline-none"
-              placeholder="Tasks *"
+              placeholder={`${t("Task")} *`}
             ></textarea>
             {errors.description && (
               <span className="text-red-500">{errors.description}</span>

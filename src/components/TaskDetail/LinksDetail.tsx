@@ -2,6 +2,7 @@ import { useState } from "react";
 import LinkModal from "../modal/LinkModal";
 import { useGetTaskDetailQuery } from "../../services/endpoints/task.api";
 import LinkedTasks from "./LinkedTasks";
+import useTranslation from "@/hooks/useTranslation";
 
 interface LinkDetailProps {
   selectedTask: any;
@@ -12,6 +13,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({
   selectedTask,
   townshipId,
 }) => {
+  const { t } = useTranslation();
   const [showLinkModal, setShowLinkModal] = useState<boolean>(false);
   const [linkedTasks, setLinkedTasks] = useState<number[]>([]);
   const [selectedTasks, setSelectedTasks] = useState<number[]>([]);
@@ -54,7 +56,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({
         <div>
           <LinkedTasks
             title={todoTasks}
-            status={"To Do"}
+            status={t("to do")}
             selectedTasks={linkedTasks}
             toggleTask={toggleTask}
           />
@@ -62,7 +64,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({
         <div>
           <LinkedTasks
             title={inProgressTasks}
-            status={"In Progress"}
+            status={t("in progress")}
             selectedTasks={linkedTasks}
             toggleTask={toggleTask}
           />
@@ -70,7 +72,7 @@ const LinksDetail: React.FC<LinkDetailProps> = ({
         <div>
           <LinkedTasks
             title={doneTasks}
-            status={"Done"}
+            status={t("done")}
             selectedTasks={linkedTasks}
             toggleTask={toggleTask}
           />

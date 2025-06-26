@@ -9,6 +9,7 @@ import { useState } from "react";
 import { PhotoUpload } from "../../components/index";
 import { useForm } from "react-hook-form";
 import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
+import useTranslation from "@/hooks/useTranslation";
 
 type UploadedPhoto = {
   id: string | number;
@@ -26,6 +27,7 @@ type MaintenanceFormInputs = {
 
 export default function VehiclesDetailPage() {
   const { vehicleId } = useParams();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [maintenanceRequestModal, setMaintenanceRequestModal] = useState(false);
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
@@ -107,11 +109,11 @@ export default function VehiclesDetailPage() {
         <div>
           <span className="sub-title-3">{vehicleDetail?.model}</span>
           <div className="grid grid-cols-[100px_10px_auto] gap-x-2 gap-y-1">
-            <span className="font-medium">Type</span>
+            <span className="font-medium">{t("Type")}</span>
             <span>-</span>
             <span>{vehicleDetail?.type?.type_name}</span>
 
-            <span className="font-medium">Status</span>
+            <span className="font-medium">{t("status")}</span>
             <span>-</span>
             <span>
               {vehicleDetail?.status === "service in" ? (
@@ -121,15 +123,15 @@ export default function VehiclesDetailPage() {
               )}
             </span>
 
-            <span className="font-medium">Condition</span>
+            <span className="font-medium">{t("Condition")}</span>
             <span>-</span>
             <span>{vehicleDetail?.condition?.condition_name}</span>
 
-            <span className="font-medium">Brand</span>
+            <span className="font-medium">{t("Brand")}</span>
             <span>-</span>
             <span>{vehicleDetail?.model}</span>
 
-            <span className="font-medium">Note</span>
+            <span className="font-medium">{t("Note")}</span>
             <span>-</span>
             <span>{vehicleDetail?.note}</span>
           </div>
@@ -225,27 +227,27 @@ export default function VehiclesDetailPage() {
           className="ml-4 cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white shadow-md hover:bg-[color:var(--color-green-600)]"
           onClick={() => setMaintenanceRequestModal(true)}
         >
-          Request Maintenance
+          {t("Request Maintenance")}
         </button>
       </div>
 
       <div className="flex flex-row gap-4 p-4">
         <MaintenanceRequest
-          title="Pending"
+          title={t("Pending")}
           status={pending}
           // townshipId={townshipId}
           // address={selectedAddress}
           // state={selectedState}
         />
         <MaintenanceRequest
-          title="Approve"
+          title={t("Approve")}
           status={approve}
           // townshipId={townshipId}
           // address={selectedAddress}
           // state={selectedState}
         />
         <MaintenanceRequest
-          title="Reject"
+          title={t("Reject")}
           status={reject}
           // townshipId={townshipId}
           // address={selectedAddress}
@@ -261,7 +263,7 @@ export default function VehiclesDetailPage() {
           >
             <div>
               <div className="mb-2 flex flex-row items-center justify-between">
-                <span>Request Maintenance</span>
+                <span>{t("Request Maintenance")}</span>
                 <img
                   src={localIcon.BlackClose}
                   alt="close"

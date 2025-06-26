@@ -79,7 +79,7 @@ const MaintenanceRequest: React.FC<CardTitleProps> = ({ title, status }) => {
           )}
         </div>
       ) : (
-        <p className="text-gray-500">No tasks available.</p>
+        <p className="p-4 text-gray-500">No tasks available.</p>
       )}
     </div>
   );

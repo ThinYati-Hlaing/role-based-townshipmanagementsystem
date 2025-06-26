@@ -256,7 +256,7 @@ export default function Customers() {
             <img
               src={localIcon?.yellowSearch}
               alt=""
-              className="absolute top-2 left-4"
+              className="absolute top-5 left-4"
               width={30}
               height={30}
             />
@@ -335,22 +335,24 @@ export default function Customers() {
                         {customer?.delete_request_status === true && (
                           <div className="flex flex-row items-center gap-2">
                             <div className="h-2 w-3 rounded-full bg-[var(--color-red-500)]"></div>
-                            <span className="body-3 text-sm text-[var(--color-neutral-500)]">
-                              Delete Requested
+                            <span className="body-3 text-xs text-[var(--color-neutral-500)]">
+                              {t("Delete Requested")}
                             </span>
                           </div>
                         )}
                       </div>
                       <div>{customer?.phone}</div>
                       <p>
-                        Crops:{" "}
+                        {t("Crops")}:{" "}
                         {customer?.crops?.length > 0
                           ? customer.crops
                               .map((crop: { name: string }) => crop.name)
                               .join(", ")
                           : "-"}
                       </p>
-                      <p>Created by: {customer?.created_by?.name}</p>
+                      <p>
+                        {t("Created by")}: {customer?.created_by?.name}
+                      </p>
                     </div>
                   </div>
                 ))}

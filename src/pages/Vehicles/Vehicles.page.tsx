@@ -12,10 +12,12 @@ import { useGetEmployeeListsQuery } from "@/services/endpoints/employee.api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useNavigate } from "react-router-dom";
 import Breadcrumb from "@/layout/Breadcrumb";
+import useTranslation from "@/hooks/useTranslation";
 // import MaintenanceRequest from "@/components/Vehicles/MaintenaceRequest";
 
 export default function VehiclesPage() {
   const navigate = useNavigate();
+  const {t} = useTranslation();
   const { townshipId } = useTownshipStore();
   const [showVehiclesList, setShowVehiclesList] = useState(true);
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
@@ -165,7 +167,7 @@ export default function VehiclesPage() {
                 setShowMaintenanceRequestedVehicles(false);
               }}
             >
-              Vehicles List
+              {t("Vehicle List")}
             </button>
             <button
               className={`cursor-pointer rounded-lg px-2 py-2 text-[color:var(--color-green-500)] shadow-md ${
@@ -178,7 +180,7 @@ export default function VehiclesPage() {
                 setShowVehiclesList(false);
               }}
             >
-              Maintenance Requested Vehicles
+              {t("Maintenance Requested Vehicles")}
             </button>
           </div>
           {showVehiclesList &&
