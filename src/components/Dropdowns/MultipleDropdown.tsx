@@ -4,7 +4,6 @@ interface Option {
   label: string;
   value: any;
 }
-
 interface MultipleDropdown {
   options: Option[];
   selected: Option[];
@@ -31,9 +30,9 @@ export default function MultiSelectDropdown({
         className="flex cursor-pointer items-center rounded-md border border-[var(--color-green-500)] px-3 py-2"
         onClick={() => setOpen(!open)}
       >
-        {selected.length > 0 ? (
+        {selected?.length > 0 ? (
           <div className="flex flex-wrap gap-1">
-            {selected.map((item) => (
+            {selected?.map((item) => (
               <span
                 key={item.value}
                 className="flex items-center gap-1 rounded bg-[var(--color-yellow-100)] px-2 py-1 text-sm"
@@ -75,7 +74,7 @@ export default function MultiSelectDropdown({
             options.map((option) => (
               <div
                 key={option.value}
-                className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-[var(--color-yellow-100)]"
+                className="flex cursor-pointer items-center gap-2 border-b-1 border-gray-200 px-4 py-2 hover:bg-[var(--color-yellow-100)]"
                 onClick={() => {
                   isSelected(option) ? onRemove(option) : onSelect(option);
                 }}

@@ -8,7 +8,7 @@ import useTranslation from "@/hooks/useTranslation";
 const TasksDetail: React.FC<TaskDetailProps> = ({ selectedTask }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  console.log(selectedTask?.id, "id in task detail");
+  // console.log(selectedTask?.region, "selectedTask in task detail");
   return (
     <>
       <div className="flex flex-row justify-between">
@@ -45,7 +45,9 @@ const TasksDetail: React.FC<TaskDetailProps> = ({ selectedTask }) => {
           <div
             className="flex cursor-pointer flex-row items-center gap-2 rounded-md border border-gray-100 px-4 py-2"
             onClick={() => {
-              navigate(`/taskdiscussion/${selectedTask?.id}`);
+              navigate(
+                `/taskdiscussion/${selectedTask?.id}?TownshipId=${selectedTask?.region?.id}`,
+              );
             }}
           >
             <img src={localIcon?.chat} alt="chat" className="h-4 w-4" />

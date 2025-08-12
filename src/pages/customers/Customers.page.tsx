@@ -9,7 +9,6 @@ import localIcon from "../../assets/index";
 import { useEffect, useState } from "react";
 import { townshipStore } from "../../store/townshipStore";
 import { useDebounce } from "../../hooks/useDebounce";
-// import { useGetTownshipsQuery } from "@/services/endpoints/township.api";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useLocation, useNavigate } from "react-router-dom";
 import CustomerLocationsInMap from "@/components/Map/CustomerLocationsInMap";
@@ -18,7 +17,7 @@ import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
 import { useTownshipStore } from "../../store/useTownshipStore";
 import { useLangStore } from "@/hooks/useLangStore";
 import useTranslation from "@/hooks/useTranslation";
-
+import MultipleDropdown from "../../components/Dropdowns/MultipleDropdown";
 interface CustomerLocation {
   id: number;
   customer: {
@@ -47,24 +46,20 @@ export default function Customers() {
   ];
   const navigate = useNavigate();
   const location = useLocation();
-
   const { townshipId } = useTownshipStore();
-
   const [typeSelected, setTypeSelected] = useState<{
     label: string;
     value: number;
   } | null>(null);
-  const [cropSelected, setCropSelected] = useState<{
-    label: string;
-    value: number;
-  } | null>(null);
+  const [cropSelected, setCropSelected] = useState<
+    { label: string; value: number }[]
+  >([]);
   const [createdBySelected, setCreatedBySelected] = useState<{
     label: string;
     value: number;
   } | null>(null);
   const [open, setOpen] = useState(false);
   console.log(open, "open");
-  // const [searchKeyword, setSearchKeyword] = useState("");
   const [searchCustomerKeyword, setSearchCustomerKeyword] = useState("");
   const [selectedCustomer, setSelectedCustomer] =
     useState<CustomerLocation | null>(null);
@@ -95,27 +90,8 @@ export default function Customers() {
       return () => clearTimeout(timer);
     }
   }, [showSuccess, showUpdateSuccess, navigate]);
-
   const { id: selectedTownshipId } = townshipStore();
-
-  // const debouncedSearchText = useDebounce(searchKeyword, 300);
   const debouncedSearchCustomerText = useDebounce(searchCustomerKeyword, 300);
-
-  // const { data: regions } = useGetTownshipsQuery({
-  //   keyword: debouncedSearchText,
-  // });
-
-  // const townshipSelect = (selectedOption: {
-  //   id: number;
-  //   township: string;
-  //   state: { id: number; state: string };
-  // }) => {
-  //   setTownship({
-  //     id: selectedOption.id,
-  //     address: selectedOption.township,
-  //     state: selectedOption.state.state,
-  //   });
-  // };
 
   const [customerParams, setCustomerParams] = useState({
     page_no: 1,
@@ -203,7 +179,11 @@ export default function Customers() {
   };
 
   const handleCropSelect = (option: any) => {
-    setCropSelected(option);
+    setCropSelected((prev) =>
+      prev.find((item) => item.value === option.value)
+        ? prev
+        : [...prev, option],
+    );
     setCustomerParams((prev) => ({
       ...prev,
       crop_id: option.value,
@@ -211,8 +191,10 @@ export default function Customers() {
     setOpen(false);
   };
 
-  const handleCropRemove = () => {
-    setCropSelected(null);
+  const handleCropRemove = (option: any) => {
+    setCropSelected((prev) =>
+      prev.filter((item) => item.value !== option.value),
+    );
     setCustomerParams((prev) => ({
       ...prev,
       crop_id: undefined,
@@ -239,24 +221,13 @@ export default function Customers() {
   return (
     <div>
       <Breadcrumb items={breadcrumbItems} />
-      {/* <div className="flex flex-row items-center justify-start gap-2 p-4">
-        <label>Region:</label>
-        <SearchableDropdown
-          options={regions?.data}
-          onSelect={townshipSelect}
-          placeholder="Regions"
-          searchKeyword={searchKeyword}
-          setSearchKeyword={setSearchKeyword}
-        />
-      </div>
-      <Menubar /> */}
       <WorkItemMenuWrapper>
         <div className="relative mt-4 flex flex-row items-center gap-2 px-4">
           <div>
             <img
               src={localIcon?.yellowSearch}
               alt=""
-              className="absolute top-5 left-4"
+              className="absolute top-2 left-4"
               width={30}
               height={30}
             />
@@ -267,7 +238,7 @@ export default function Customers() {
               name="search"
               id=""
               placeholder="search"
-              className="w-64 rounded-md border border-[color:var(--color-yellow-500)] px-8 py-2 focus:outline-none"
+              className="w-64 rounded-md border border-[color:var(--color-yellow-500)] py-2 ps-8 pe-2 focus:outline-none"
             />
           </div>
           <div className="w-48">
@@ -280,8 +251,8 @@ export default function Customers() {
             />
           </div>
           <div className="w-48">
-            <OneSelect
-              placeholder="Crop Type"
+            <MultipleDropdown
+              placeholder={`${t("Crop Type")} *`}
               options={cropOptions}
               selected={cropSelected}
               onSelect={handleCropSelect}

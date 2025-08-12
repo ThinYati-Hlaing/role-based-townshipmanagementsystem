@@ -17,6 +17,7 @@ export default function MyTask() {
   //   state: selectedState,
   // } = townshipStore();
   const { townshipId } = useTownshipStore();
+  const { t } = useTranslation();
 
   // const { data: regions } = useGetTownshipsQuery({
   //   keyword: debouncedSearchText,
@@ -57,9 +58,8 @@ export default function MyTask() {
   console.log(todoTasks, "todoTasks");
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "Team Tasks", path: "/team-task" },
+    { label: t("Team Tasks"), path: "/team-task" },
   ];
-  const { t } = useTranslation();
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
