@@ -21,7 +21,8 @@ export const useMenuItems = (): MenuItem[] => {
       icon: Icons.teamTasks,
       activeIcon: ActiveIcon.activeTeamTaskIcon,
       label: t("Team Tasks"),
-      route: ROUTE_PATHs.TEAMTASKS,
+      // route: ROUTE_PATHs.TEAMTASKS,
+      route: "/team-tasks",
     },
 
     {

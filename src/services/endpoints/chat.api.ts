@@ -26,6 +26,14 @@ export const chatApi = baseApi.injectEndpoints({
       }),
       providesTags: [revalidate.chat],
     }),
+    getMentionList: builder.query({
+      query: (data: any) => ({
+        url: `/chat/employee`,
+        method: "GET",
+        params: data.data,
+      }),
+      providesTags: [revalidate.chat],
+    }),
     createMessage: builder.mutation({
       query: (data: any) => ({
         url: `/discussion/${data?.id}/message`,
@@ -61,6 +69,8 @@ export const {
   useLazyGetNewMessageListQuery,
   useLazyGetOldMessageListQuery,
   useLazyGetDiscussionDetailQuery,
+  useLazyGetMentionListQuery,
+  useGetMentionListQuery,
   useCreateMessageMutation,
   useUpdateMessageMutation,
   useDeleteMessageMutation,

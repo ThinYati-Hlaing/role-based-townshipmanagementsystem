@@ -13,18 +13,20 @@ import {
   useLazyGetNewMessageListQuery,
   useLazyGetOldMessageListQuery,
   useLazyGetDiscussionDetailQuery,
+  useLazyGetMentionListQuery,
   useCreateMessageMutation,
   useUpdateMessageMutation,
   useDeleteMessageMutation,
   useSendAttachmentMutation,
 } from "@/services/endpoints/chat.api";
-import { useLazyGetEmployeeListQuery } from "@/services/endpoints/employeeList.api.ts";
+// import { useLazyGetEmployeeListQuery } from "@/services/endpoints/employeeList.api.ts";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
 import { db } from "../../Firebase/firebase.ts";
 import { onValue, ref, Unsubscribe } from "firebase/database";
 import localIcon from "../../assets/index";
 import { ChatMessage } from "../../types/chat";
 import CustomMessageBubble from "../CustomMessage/CustomMessageBubble.tsx";
+import { useSearchParams } from "react-router-dom";
 
 type ChatProps = {
   id: number;
@@ -39,6 +41,8 @@ type DiscussionDetailResponse = {
 };
 
 export default function Chat({ id, data }: ChatProps) {
+  const [searchParams] = useSearchParams();
+  const townshipId = searchParams.get("TownshipId");
   const listenerRef = useRef<Unsubscribe | null>(null);
   const isInitialRef = useRef(true);
   const updateListenerRef = useRef<Unsubscribe | null>(null);
@@ -65,9 +69,7 @@ export default function Chat({ id, data }: ChatProps) {
   const [showMentionList, setShowMentionList] = useState(false);
   const [mentionSearch, setMentionSearch] = useState("");
   const [mentionIndex, _] = useState(0); // for keyboard nav
-  // console.log(setMentionIndex);
   const [isFetchingOld, setIsFetchingOld] = useState(false);
-
   const dispatch = useDispatch();
   const messages = useSelector((state: RootState) => state.chat.messages);
   const { data: userProfile } = useGetProfileQuery({});
@@ -78,26 +80,20 @@ export default function Chat({ id, data }: ChatProps) {
   const [getOldMessages] = useLazyGetOldMessageListQuery();
   const [getDiscussionDetailFun] = useLazyGetDiscussionDetailQuery();
   const [onSendAttachment] = useSendAttachmentMutation();
-  const [getEmployeeListFun] = useLazyGetEmployeeListQuery();
+  const [getMentionList] = useLazyGetMentionListQuery();
 
   const discussion = data;
 
   useEffect(() => {
-    const param = {
-      per_page: 100000,
-      page_no: 1,
-      township_id: 1,
-    };
+    const param: any = {};
+    if (townshipId) {
+      param.township_id = townshipId;
+    }
     const fetchEmployees = async () => {
       try {
-        const response = await getEmployeeListFun({ data: param }).unwrap();
-        // const uniqueData = Array.from(
-        //   new Map(response.data.map((emp) => [emp.id, emp])).values(),
-        // );
-        setEmployeeList(response?.data);
-      } catch (err) {
-        // console.error("Failed to fetch employee list", err);
-      }
+        const response = await getMentionList({ data: param }).unwrap();
+        setEmployeeList(response as EmployeeListType[]);
+      } catch (err) {}
     };
 
     fetchEmployees();
@@ -137,17 +133,10 @@ export default function Chat({ id, data }: ChatProps) {
   useEffect(() => {
     const updateRef = ref(db, `chats/${discussion.unique_key}/message_edited`);
     updateListenerRef.current = onValue(updateRef, () => {
-      // console.log(
-      //   "update message firebase trigger",
-      //   isUpdateInitialRef.current,
-      // );
       if (isUpdateInitialRef.current === true) {
         isUpdateInitialRef.current = false;
         return;
       }
-
-      // console.log("this is message selected ......", selectedMessage, messages);
-
       if (selectedMessage?.record?.id === userProfile?.id) {
         // console.log("Own message edited — skipping re-fetch.");
         return;
@@ -166,10 +155,6 @@ export default function Chat({ id, data }: ChatProps) {
   useEffect(() => {
     const deleteRef = ref(db, `chats/${discussion.unique_key}/message_deleted`);
     deleteListenerRef.current = onValue(deleteRef, () => {
-      // console.log(
-      //   "delete message firebase trigger",
-      //   isDeleteInitialRef.current,
-      // );
       if (isDeleteInitialRef.current === true) {
         isDeleteInitialRef.current = false;
         return;
@@ -206,7 +191,6 @@ export default function Chat({ id, data }: ChatProps) {
           }
         }, 50);
       } else {
-        // console.warn("No pointerId found in discussion detail response.");
       }
     } catch (err) {
       console.error("Failed to get discussion detail", err);
@@ -481,7 +465,7 @@ export default function Chat({ id, data }: ChatProps) {
 
                         if (match) {
                           setShowMentionList(true);
-                          setMentionSearch(match[1]);
+                          setMentionSearch(match[1] ?? "");
                           mentionTriggerIndexRef.current =
                             cursor - match[0].length;
                         } else {
@@ -680,7 +664,7 @@ export default function Chat({ id, data }: ChatProps) {
 
             if (match) {
               setShowMentionList(true);
-              setMentionSearch(match[1]);
+              setMentionSearch(match[1] ?? "");
               mentionTriggerIndexRef.current = cursor - match[0].length;
             } else {
               setShowMentionList(false);
@@ -729,11 +713,31 @@ export default function Chat({ id, data }: ChatProps) {
           </div>
         </div>
       )}
-      {showMentionList && mentionSearch && (
+      {/* {showMentionList && mentionSearch && (
         <div className="custom-scrollbar absolute bottom-[60px] left-[60px] z-50 max-h-[200px] w-[250px] overflow-y-auto rounded-md border border-gray-300 bg-white shadow-lg">
           {employeeList
             .filter((e) =>
               e.name.toLowerCase().includes(mentionSearch.toLowerCase()),
+            )
+            .map((employee, i) => (
+              <div
+                key={`${employee.id}-${i}`}
+                className={`cursor-pointer p-2 hover:bg-gray-100 ${i === mentionIndex ? "bg-gray-200" : ""}`}
+                onClick={() => handleMentionSelect(employee)}
+              >
+                {employee.name}
+              </div>
+            ))}
+        </div>
+      )} */}
+      {showMentionList && (
+        <div className="custom-scrollbar absolute bottom-[60px] left-[60px] z-50 max-h-[200px] w-[250px] overflow-y-auto rounded-md border border-gray-300 bg-white shadow-lg">
+          {employeeList
+            .filter(
+              (e) =>
+                mentionSearch
+                  ? e.name.toLowerCase().includes(mentionSearch.toLowerCase())
+                  : true, // show all if empty
             )
             .map((employee, i) => (
               <div

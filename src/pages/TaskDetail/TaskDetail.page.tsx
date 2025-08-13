@@ -18,6 +18,7 @@ const TaskDetail = () => {
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
     { label: "My Tasks", path: "/team-task" },
+    { label: "Taskdetail", path: "/" },
   ];
 
   return (
