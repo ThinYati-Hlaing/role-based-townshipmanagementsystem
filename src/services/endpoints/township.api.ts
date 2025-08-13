@@ -8,6 +8,12 @@ const townshipApi = baseApi.injectEndpoints({
         method: "GET",
       }),
     }),
+    getState: builder.query<StateResType, any>({
+      query: ({ lang = "en" }) => ({
+        url: `/work/state?lang=${lang}`,
+        method: "GET",
+      }),
+    }),
     getTownshipsDetail: builder.query<TownshipDetailType, any>({
       query: ({ id, lang }) => ({
         url: `/work/township/${id}?lang=${lang}`,
@@ -17,4 +23,10 @@ const townshipApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetTownshipsQuery, useLazyGetTownshipsQuery, useGetTownshipsDetailQuery } = townshipApi;
+export const {
+  useGetTownshipsQuery,
+  useGetStateQuery,
+  useLazyGetTownshipsQuery,
+  useLazyGetStateQuery,
+  useGetTownshipsDetailQuery,
+} = townshipApi;

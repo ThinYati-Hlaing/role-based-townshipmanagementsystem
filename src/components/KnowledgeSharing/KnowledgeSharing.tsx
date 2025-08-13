@@ -76,7 +76,7 @@ const KnowledgeSharing = () => {
           onClick={handleCreateKnowledge}
           className="bg-green cursor-pointer rounded-md px-4 py-2 text-white"
         >
-          {t("create")}
+          {t("Create")}
         </button>
       </div>
 

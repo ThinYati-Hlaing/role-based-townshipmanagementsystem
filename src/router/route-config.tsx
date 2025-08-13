@@ -6,6 +6,7 @@ import {
   DashboardPage,
   LoginPage,
   TeamTask,
+  TeamTasks,
   Create,
   WorkItemPage,
   MyTask,
@@ -201,8 +202,26 @@ export const routeConfigLists = [
             "deputy division manager",
           ]}
         >
-          <PageTitle title="TeamTask" />
+          <PageTitle title="TeamTasks" />
           <TeamTask />
+        </ProtectedRoute>
+      </>
+    ),
+  },
+  {
+    path: ROUTE_PATHs.TEAM_TASKS,
+    element: (
+      <>
+        <ProtectedRoute
+          allowRoles={[
+            "admin",
+            "supervisor",
+            "area manager",
+            "deputy division manager",
+          ]}
+        >
+          <PageTitle title="TeamTask" />
+          <TeamTasks />
         </ProtectedRoute>
       </>
     ),

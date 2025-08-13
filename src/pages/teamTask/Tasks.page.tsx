@@ -5,16 +5,17 @@ import Task from "../../components/Tasks/Task";
 import { useNavigate } from "react-router-dom";
 import { useGetEmployeeListsQuery } from "../../services/endpoints/employee.api";
 import { useGetTaskListsQuery } from "../../services/endpoints/task.api";
-// import { useGetTownshipsQuery } from "../../services/endpoints/township.api";
+// import { useLazyGetStateQuery } from "@/services/endpoints/township.api";
 import Breadcrumb from "../../layout/Breadcrumb";
 // import Menubar from "@/layout/sidebar/Menubar";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useTownshipStore } from "../../store/useTownshipStore";
 import { useLocation } from "react-router-dom";
 import localIcon from "../../assets/index";
-import WorkItemMenuWrapper from "../../components/workItem/WorkItemMenuWrapper";
 import { useLangStore } from "@/hooks/useLangStore";
 import useTranslation from "@/hooks/useTranslation";
+// import OneSelect from "@/components/Dropdowns/OneSelect";
+import WorkItemMenuWrapper from "@/components/workItem/WorkItemMenuWrapper";
 
 const TeamTask: FC = () => {
   const navigate = useNavigate();
@@ -25,6 +26,14 @@ const TeamTask: FC = () => {
   const [showSuccess, setShowSuccess] = useState(
     location.state?.showSuccess || false,
   );
+  // const [stateSelected, setStateSelected] = useState<{
+  //   label: string;
+  //   value: number;
+  // } | null>(null);
+  // const [townshipSelected, setTownshipSelected] = useState<{
+  //   label: string;
+  //   value: number;
+  // } | null>(null);
 
   const [searchKeyword, setSearchKeyword] = useState("");
 
@@ -37,7 +46,26 @@ const TeamTask: FC = () => {
 
   // const [originTaskId, setOriginTaskId] = useState<number | null>(null);
   const debouncedSearchText = useDebounce(searchKeyword, 300);
+  // const [getStates, { data: stateData }] = useLazyGetStateQuery();
 
+  // useEffect(() => {
+  //   getStates({});
+  // }, [getStates]);
+
+  // const stateOptions =
+  //   stateData?.map((t: any) => ({
+  //     label: t.name,
+  //     value: t.id,
+  //   })) || [];
+
+  // const townshipOptions = stateSelected
+  //   ? stateData
+  //       ?.find((state: any) => state.id === stateSelected.value)
+  //       ?.townships.map((township: any) => ({
+  //         label: township.name,
+  //         value: township.id,
+  //       })) || []
+  //   : [];
   const { data: employeeList } = useGetEmployeeListsQuery({
     keyword: searchKeyword,
     township_id: townshipId,
@@ -102,22 +130,12 @@ const TeamTask: FC = () => {
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: t("myTasks"), path: "/mytasks" },
+    { label: t("Team Task"), path: "/team-task" },
   ];
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
-      {/* <div className="flex flex-row items-center justify-start gap-2 p-4">
-        <label>Region:</label>
-        <SearchableDropdown
-          options={regions?.data}
-          onSelect={townshipSelect}
-          placeholder="Regions"
-          searchKeyword={searchKeyword}
-          setSearchKeyword={setSearchKeyword}
-        />
-      </div> */}
       <WorkItemMenuWrapper>
         {townshipId && (
           <>
@@ -138,7 +156,7 @@ const TeamTask: FC = () => {
                     },
                   });
                 }}
-                name={t("create")}
+                name={t("Create")}
               />
             </div>
             <div className="flex flex-row gap-4 p-4 pt-0">

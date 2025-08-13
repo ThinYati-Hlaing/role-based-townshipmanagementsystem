@@ -40,7 +40,7 @@ const Task: React.FC<CardTitleProps> = ({
             {tasks.map((task) => (
               <div
                 key={task.id}
-                className="relative mx-2 cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 px-3 shadow-md"
+                className="relative mx-2 cursor-pointer space-y-2 rounded-lg bg-[#FBE9B8] p-2 px-3 leading-8 shadow-md"
                 onClick={() =>
                   navigate(`/task-detail/${task?.id}`, {
                     state: { townshipId, address, state },

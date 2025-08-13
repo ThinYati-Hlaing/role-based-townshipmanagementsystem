@@ -107,7 +107,7 @@ const Announcement = () => {
             className="cursor-pointer rounded-md bg-[color:var(--color-green-500)] px-4 py-2 text-white"
             onClick={() => setAnnouncementCreateModal(true)}
           >
-            {t("create")}
+            {t("Create")}
           </button>
         )}
       </div>
