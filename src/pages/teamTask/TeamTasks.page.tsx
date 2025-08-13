@@ -70,8 +70,8 @@ export default function MyTask() {
   );
   console.log(todoTasks, "todoTasks");
   const breadcrumbItems = [
-    { label: "Work Items", path: "/work-item" },
-    { label: t("My Task"), path: "/mytasks" },
+    // { label: "Work Items", path: "/work-item" },
+    { label: t("Team Task"), path: "/team-tasks" },
   ];
   return (
     <>
