@@ -5,7 +5,7 @@ export const employeeApi = baseApi.injectEndpoints({
     getEmployeeLists: builder.query({
       query: (data) => ({
         url: `/employee`,
-        method: "GET",
+        method: "GET",       
         params: data.data,
       }),
     }),

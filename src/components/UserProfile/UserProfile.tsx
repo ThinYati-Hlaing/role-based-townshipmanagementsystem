@@ -10,10 +10,12 @@ import { useState } from "react";
 import Task from "@/components/Tasks/Task";
 import { useGetTaskListsQuery } from "@/services/endpoints/task.api";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
+import useTranslation from "@/hooks/useTranslation";
 
 const UserProfile = () => {
   const { userId } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
     null
@@ -21,6 +23,7 @@ const UserProfile = () => {
   const { data: userProfile } = useGetEmployeeListDetailQuery({
     id: userId,
   });
+
   const { data: profileData } = useGetProfileQuery({});
 
   console.log(userProfile, "userProfile");
@@ -65,10 +68,14 @@ const UserProfile = () => {
                 <p className="mb-2">
                   {`${userProfile?.name} (${userProfile?.user_role?.name})`}
                 </p>
-                <div className="flex justify-center items-center space-x-4">
-                  <div className="flex space-x-2">
+                <div className="flex items-center space-x-4">
+                  <div className="flex space-x-2 w-[130px]">
                     <img src={phonecall} className="" alt="phonenumber" />
-                    <span>{userProfile?.phone}</span>
+                    {userProfile?.phone ? (
+                      <span>{userProfile?.phone}</span>
+                    ) : (
+                      <span>-</span>
+                    )}
                   </div>
                   <div className="flex space-x-2">
                     <img src={email} className="" alt="email" />
@@ -78,17 +85,22 @@ const UserProfile = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <div className="flex space-x-12">
-                <p className="font-semibold text-sm">Status</p>
-                {}
+              <div className="flex">
+                <p className="font-semibold text-sm w-[100px]">{t("Status")}</p>
+                <p className="text-gray-700 text-sm">
+                  {`-  
+                   ${""}`}
+                </p>
               </div>
 
-              <div className="flex space-x-14">
-                <p className="font-semibold text-sm">Viber</p>
-                <p className="text-gray-700 text-sm">{`- ${userProfile?.viber}`}</p>
+              <div className="flex">
+                <p className="font-semibold text-sm w-[100px]">{t("Viber")}</p>
+                <p className="text-gray-700 text-sm">{`${userProfile?.viber ? userProfile.viber : "-"}`}</p>
               </div>
-              <div className="flex space-x-8">
-                <p className="font-semibold text-sm">Address</p>
+              <div className="flex">
+                <p className="font-semibold text-sm w-[100px]">
+                  {t("Address")}
+                </p>
                 <p className="text-gray-700 text-sm">
                   {`-  
                    ${userProfile?.address}`}
@@ -102,32 +114,34 @@ const UserProfile = () => {
               className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
             >
               <img src={customer} alt="customer" />
-              <span className="text-md text-[#00763A]">Customers</span>
+              <span className="text-md text-[#00763A]">{t("Customers")}</span>
             </button>
             <button
               onClick={() => navigate("/checkInOut")}
               className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
             >
               <img src={checkdone} alt="checkdone" />
-              <span className="text-md text-[#00763A]">Check In/Out</span>
+              <span className="text-md text-[#00763A]">
+                {t("Check In/Out")}
+              </span>
             </button>
             <button
-              onClick={() => navigate("/vehicle")}
+              onClick={() => navigate("/vehicles")}
               className="flex border-2 border-[#00763A] px-3 py-1.5 space-x-1 rounded-xl cursor-pointer"
             >
               <img src={vehicle} alt="vehicle" />
-              <span className="text-md text-[#00763A]">Vehicles</span>
+              <span className="text-md text-[#00763A]">{t("Vehicles")}</span>
             </button>
           </div>
         </div>
 
-        <div className="px-3 py-2">
+        <div className="py-2">
           <AccordionWrapper
             isOpen={activeAccordionId === 1}
             onToggle={() =>
               setActiveAccordionId((prev) => (prev === 1 ? null : 1))
             }
-            title="Employee History"
+            title={t("Employee History")}
             total={userProfile?.history?.length || 0}
           >
             <div className="overflow-x-auto ">
@@ -180,12 +194,12 @@ const UserProfile = () => {
           </AccordionWrapper>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <h6 className="px-2">Tasks</h6>
+        <div className="flex flex-col gap-4 px-4">
+          <h6 className="px-2 py-2">{t("Tasks")}</h6>
           <div className="flex flex-row gap-4">
-            <Task title="To Do" tasks={todoTasks} />
-            <Task title="In Progress" tasks={inProgressTasks} />
-            <Task title="Done" tasks={doneTasks} />
+            <Task title={t("To Do")} tasks={todoTasks} />
+            <Task title={t("In Progress")} tasks={inProgressTasks} />
+            <Task title={t("Done")} tasks={doneTasks} />
           </div>
         </div>
       </div>

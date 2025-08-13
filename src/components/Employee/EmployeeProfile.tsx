@@ -33,7 +33,7 @@ const EmployeeProfile = () => {
   const navigate = useNavigate();
 
   const [activeAccordionId, setActiveAccordionId] = useState<number | null>(
-    null,
+    null
   );
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
@@ -45,15 +45,15 @@ const EmployeeProfile = () => {
   });
 
   const todoTasks = taskList?.data?.filter(
-    (task: any) => task.status === "to_do",
+    (task: any) => task.status === "to_do"
   );
 
   const inProgressTasks = taskList?.data?.filter(
-    (task: any) => task.status === "in_progress",
+    (task: any) => task.status === "in_progress"
   );
 
   const doneTasks = taskList?.data?.filter(
-    (task: any) => task.status === "done",
+    (task: any) => task.status === "done"
   );
 
   return (
@@ -111,7 +111,7 @@ const EmployeeProfile = () => {
             </div>
             <div className="space-y-2">
               <div className="flex space-x-12">
-                <p className="text-sm font-semibold">{t("status")}</p>
+                <p className="text-sm font-semibold w-[100px]">{t("Status")}</p>
                 {statusParam === "In Service" ? (
                   <p className="text-sm text-gray-700">{"- " + statusParam}</p>
                 ) : (
@@ -120,11 +120,17 @@ const EmployeeProfile = () => {
               </div>
 
               <div className="flex space-x-14">
-                <p className="text-sm font-semibold">Viber</p>
-                <p className="text-sm text-gray-700">{`- ${employeeProfile?.viber}`}</p>
+                <p className="text-sm font-semibold">{t("Viber")}</p>
+                <p className="text-sm text-gray-700">
+                  {" "}
+                  {`${employeeProfile?.viber ? employeeProfile.viber : "-"}`}
+                  {/* {`- ${employeeProfile?.viber}`} */}
+                </p>
               </div>
-              <div className="flex space-x-8">
-                <p className="text-sm font-semibold">{t("Address")}</p>
+              <div className="flex space-x-12">
+                <p className="text-sm font-semibold w-[100px]">
+                  {t("Address")}
+                </p>
                 <p className="text-sm text-gray-700">
                   {`-  
                   ${employeeProfile?.address}`}
@@ -136,7 +142,7 @@ const EmployeeProfile = () => {
             <button
               onClick={() =>
                 navigate(
-                  `/customers?created_by_id=${employeeId}&region=${regionParam}`,
+                  `/customers?created_by_id=${employeeId}&region=${regionParam}`
                 )
               }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
@@ -147,7 +153,7 @@ const EmployeeProfile = () => {
             <button
               onClick={() =>
                 navigate(
-                  `/checkinout?employeeId=${employeeId}&region=${regionParam}`,
+                  `/checkinout?employeeId=${employeeId}&region=${regionParam}`
                 )
               }
               className="flex cursor-pointer space-x-1 rounded-xl border-2 border-[#00763A] px-3 py-1.5"
@@ -165,13 +171,13 @@ const EmployeeProfile = () => {
           </div>
         </div>
 
-        <div className="px-3 py-2">
+        <div className="py-2">
           <AccordionWrapper
             isOpen={activeAccordionId === 1}
             onToggle={() =>
               setActiveAccordionId((prev) => (prev === 1 ? null : 1))
             }
-            title="Employee History"
+            title={t("Employee History")}
             total={employeeProfile?.history?.length || 0}
           >
             <div className="overflow-x-auto">
@@ -197,7 +203,7 @@ const EmployeeProfile = () => {
                           state: string;
                           township: { name: string };
                         },
-                        index,
+                        index
                       ) => (
                         <tr
                           key={index}
@@ -216,7 +222,7 @@ const EmployeeProfile = () => {
                             {`${history?.state},${history?.township?.name}`}
                           </td>
                         </tr>
-                      ),
+                      )
                     )}
                 </tbody>
               </table>
@@ -224,7 +230,7 @@ const EmployeeProfile = () => {
           </AccordionWrapper>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 px-4">
           <h6 className="px-2">Tasks</h6>
           <div className="flex flex-row gap-4">
             <Task title={t("to do")} tasks={todoTasks} />

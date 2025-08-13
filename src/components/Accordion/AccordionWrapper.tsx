@@ -16,7 +16,7 @@ const AccordionWrapper = ({
 }) => {
   const contentEl = useRef<HTMLDivElement>(null);
   return (
-    <div className="rounded-md border border-[#888888] px-0 py-1 dark:border-strokedark dark:shadow-none ">
+    <div className="rounded-md border border-[#888888] mx-4 dark:border-strokedark dark:shadow-none ">
       <button
         onClick={onToggle}
         className={`flex w-full items-center justify-between gap-1 cursor-pointer ${
@@ -26,7 +26,7 @@ const AccordionWrapper = ({
       >
         <div className="flex justify-center items-center space-x-1">
           <h4
-            className={` text-left text-sm px-2 font-semibold${
+            className={` text-left text-sm px-2 font-semibold ${
               isOpen ? "text-black" : ""
             }`}
           >

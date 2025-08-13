@@ -55,7 +55,7 @@ export default function Create() {
   const [customerName, setCustomerName] = React.useState<number>();
   const [address, setAddress] = React.useState<string>("");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
-    null,
+    null
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
@@ -137,7 +137,7 @@ export default function Create() {
           name: string;
         };
       };
-    }) => loc.customer?.id === customerName,
+    }) => loc.customer?.id === customerName
   );
   console.log(filteredCustomerLocations, "filterrrrr");
   useEffect(() => {

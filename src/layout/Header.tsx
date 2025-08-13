@@ -73,7 +73,7 @@ export const Header = () => {
   return (
     <>
       <header
-        className="fixed top-0 z-[2] flex h-[55px] items-center bg-white py-1 pe-3 transition-[width] duration-300 ease-in-out md:justify-end lg:justify-end"
+        className="fixed top-0 z-[2] flex h-[55px] items-center bg-white py-1 transition-[width] duration-300 ease-in-out md:justify-end lg:justify-end"
         style={{ width: headerWidth }}
       >
         {modalOpen && (
@@ -110,9 +110,9 @@ export const Header = () => {
           className={`${isOpen ? "hidden" : "flex"} items-end justify-end md:flex lg:flex`}
         >
           <div className="flex items-center">
-            <div className="xs:mr-[30px] mr-3 flex w-[350px] items-center space-x-2 md:mr-4 md:justify-end lg:mr-4 lg:justify-end">
+            <div className="xs:mr-[30px] mr-3 flex w-[350px] justify-end items-center space-x-2 md:mr-4  lg:mr-4">
               <div
-                className="flex cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
+                className="flex w-[100px] justify-center cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
                 onClick={toggleLanguageIcon}
               >
                 <img
@@ -121,7 +121,7 @@ export const Header = () => {
                   className="h-6 w-6"
                 />
                 <span className="ml-2 text-sm font-semibold select-none">
-                  {lang === "my" ? "MM" : "Eng"}
+                  {lang === "my" ? "Eng" : "MM"}
                 </span>
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full">
