@@ -5,7 +5,7 @@ import {
   AnnouncementPage,
   DashboardPage,
   LoginPage,
-  TeamTask,
+  Tasks,
   TeamTasks,
   Create,
   WorkItemPage,
@@ -191,7 +191,7 @@ export const routeConfigLists = [
     ),
   },
   {
-    path: ROUTE_PATHs.TEAM_TASK,
+    path: ROUTE_PATHs.TASKS,
     element: (
       <>
         <ProtectedRoute
@@ -202,8 +202,8 @@ export const routeConfigLists = [
             "deputy division manager",
           ]}
         >
-          <PageTitle title="TeamTasks" />
-          <TeamTask />
+          <PageTitle title="Tasks" />
+          <Tasks />
         </ProtectedRoute>
       </>
     ),

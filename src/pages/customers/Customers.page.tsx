@@ -7,7 +7,7 @@ import {
 } from "@/services/endpoints/customer.api";
 import localIcon from "../../assets/index";
 import { useEffect, useState } from "react";
-import { townshipStore } from "../../store/townshipStore";
+// import { townshipStore } from "../../store/townshipStore";
 import { useDebounce } from "../../hooks/useDebounce";
 import OneSelect from "../../components/Dropdowns/OneSelect";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -90,7 +90,7 @@ export default function Customers() {
       return () => clearTimeout(timer);
     }
   }, [showSuccess, showUpdateSuccess, navigate]);
-  const { id: selectedTownshipId } = townshipStore();
+  // const { id: selectedTownshipId } = townshipStore();
   const debouncedSearchCustomerText = useDebounce(searchCustomerKeyword, 300);
 
   const [customerParams, setCustomerParams] = useState({
@@ -120,7 +120,6 @@ export default function Customers() {
   });
 
   const customerData = customerList?.data;
-  console.log(customerData, "customerData");
 
   const { data: customerTypeList } = useGetCustomerTypeListsQuery({});
   const typeOptions =
@@ -223,11 +222,11 @@ export default function Customers() {
       <Breadcrumb items={breadcrumbItems} />
       <WorkItemMenuWrapper>
         <div className="relative mt-4 flex flex-row items-center gap-2 px-4">
-          <div>
+          <div className="flex items-center justify-center">
             <img
               src={localIcon?.yellowSearch}
               alt=""
-              className="absolute top-2 left-4"
+              className="absolute left-4"
               width={30}
               height={30}
             />
@@ -272,7 +271,7 @@ export default function Customers() {
             <Button
               onClick={() => {
                 navigate("/create-customer", {
-                  state: { townshipId: selectedTownshipId },
+                  state: { townshipId: townshipId },
                 });
               }}
               name={t("create")}

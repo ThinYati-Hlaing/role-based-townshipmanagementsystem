@@ -1,31 +1,30 @@
 type EmployeeListType = {
   id: number;
   name: string;
-  //  image: string;
-  //  phone: string;
-  //  mobile: string;
-  //  contact: string;
-  //  action: string;
-  //  viber_ph_no: string;
-  //  user_role: {
-  //      id: number;
-  //      name : string
-  //  };
-  //  township: {
-  //      id : number;
-  //      name : string
-  //  };
-  //  state:{
-  //      id : number;
-  //      name : string
-
-  //  };
-  //  employee: {
-  //    id: number;
-  //    name: string;
-  //    position: string;
-  //    phone: string;
-  //  }
+  image: string;
+  phone: string;
+  mobile: string;
+  contact: string;
+  action: string;
+  viber_ph_no: string;
+  user_role: {
+    id: number;
+    name: string;
+  };
+  township: {
+    id: number;
+    name: string;
+  };
+  state: {
+    id: number;
+    name: string;
+  };
+  employee: {
+    id: number;
+    name: string;
+    position: string;
+    phone: string;
+  };
 };
 type EmployeeListResType = {
   current_page: number;

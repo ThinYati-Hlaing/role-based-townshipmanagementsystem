@@ -17,7 +17,7 @@ import useTranslation from "@/hooks/useTranslation";
 // import OneSelect from "@/components/Dropdowns/OneSelect";
 import WorkItemMenuWrapper from "@/components/workItem/WorkItemMenuWrapper";
 
-const TeamTask: FC = () => {
+const Tasks: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const lang = useLangStore((state) => state.lang);
@@ -217,4 +217,4 @@ const TeamTask: FC = () => {
   );
 };
 
-export default TeamTask;
+export default Tasks;

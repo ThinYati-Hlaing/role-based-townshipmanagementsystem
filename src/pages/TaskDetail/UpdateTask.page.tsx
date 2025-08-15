@@ -147,7 +147,7 @@ export default function UpdateTask() {
         },
       }).unwrap();
       if (response?.success === true) {
-        navigate("/team-task", { state: { showSuccess: true } });
+        navigate("/tasks", { state: { showSuccess: true } });
       } else {
         setShowSuccessModal(false);
       }
@@ -168,7 +168,7 @@ export default function UpdateTask() {
       <Breadcrumb items={breadcrumbItems} />
       <>
         <div className="flex flex-row items-center gap-4 p-4">
-          <Link to="/team-task">
+          <Link to="/tasks">
             <img
               src={LocalIcon.back}
               alt=""

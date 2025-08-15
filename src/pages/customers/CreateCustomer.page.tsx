@@ -30,6 +30,7 @@ export default function CreateCustomer() {
   const navigate = useNavigate();
   const location = useLocation();
   const townshipId = location.state?.townshipId;
+  console.log(townshipId, "tonnnnnnn");
 
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
   const [customerName, setCustomerName] = useState<string>("");

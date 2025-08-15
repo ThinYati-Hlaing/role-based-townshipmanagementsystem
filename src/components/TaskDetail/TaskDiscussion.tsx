@@ -19,7 +19,7 @@ export default function TaskDiscussion() {
           src={localIcon.back}
           alt="back"
           className="cursor-pointer"
-          onClick={() => navigate("/team-task")}
+          onClick={() => navigate("/tasks")}
         />
         <span>Discussion</span>
       </div>

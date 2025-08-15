@@ -9,7 +9,7 @@ export { default as Menubar } from "../layout/sidebar/Menubar";
 export { default as Create } from "./CreateTask/Create.Task.page";
 export { default as UpdateTask } from "./TaskDetail/UpdateTask.page";
 export { default as MyTask } from "./teamTask/MyTask.page";
-export { default as TeamTask } from "./teamTask/Tasks.page";
+export { default as Tasks } from "./teamTask/Tasks.page";
 export { default as TeamTasks } from "./teamTask/TeamTasks.page";
 export { default as Customers } from "./customers/Customers.page";
 export { default as CreateCustomer } from "./customers/CreateCustomer.page";

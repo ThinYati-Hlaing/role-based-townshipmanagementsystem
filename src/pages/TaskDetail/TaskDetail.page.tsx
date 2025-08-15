@@ -17,7 +17,7 @@ const TaskDetail = () => {
 
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
-    { label: "My Tasks", path: "/team-task" },
+    { label: "My Tasks", path: "/tasks" },
     { label: "Taskdetail", path: "/" },
   ];
 
@@ -25,7 +25,7 @@ const TaskDetail = () => {
     <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center gap-2 p-4 pb-0">
-        <Link to="/team-task">
+        <Link to="/tasks">
           {" "}
           <img src={LocalIcon.back} alt="" />
         </Link>
