@@ -59,19 +59,21 @@ const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
               : task?.status == "done"
                 ? "Done"
                 : "In Progress"}{" "}
-            {task?.status == "to_do" ? (
+            {task?.status == "to_do" && task?.can_update == true ? (
               <button
                 className="cursor-pointer text-blue-500"
                 onClick={openModal}
               >
-                Status {t("update")}
+                {/* Status {t("update")} */}
+                Status Update
               </button>
-            ) : task?.status == "in_progress" ? (
+            ) : task?.status == "in_progress" && task?.can_update == true ? (
               <button
                 className="cursor-pointer text-blue-500"
                 onClick={openModal}
               >
-                Status {t("update")}
+                {/* Status {t("update")} */}
+                Status Update
               </button>
             ) : (
               ""
@@ -101,7 +103,7 @@ const TaskHeaderDetail: React.FC<HeaderDetailProps> = ({ task }) => {
                     onChange={(e) => setSelectedStatus(e.target.value)}
                     className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-none sm:text-sm"
                   >
-                    {task?.can_update ? (
+                    {task?.can_update === true ? (
                       <>
                         <option value="to_do">To Do</option>
                         <option value="in_progress">In Progress</option>

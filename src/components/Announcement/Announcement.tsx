@@ -4,18 +4,20 @@ import {
   useGetAnnouncementListQuery,
 } from "@/services/endpoints/announcement.api";
 import { useGetProfileQuery } from "@/services/endpoints/auth.api";
-import localIcon from "../../assets/index";
 import { useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useNavigate } from "react-router-dom";
+
+import useTranslation from "@/hooks/useTranslation";
+import localIcon from "../../assets/index";
+
 import EditAnnouncementModal from "./EditAnnouncementModal";
 import CreateAnnouncementModal from "./CreateAnnouncementModal";
 import ConfirmAnnouncementModal from "./ConfirmAnnouncementModal";
-import { skipToken } from "@reduxjs/toolkit/query";
 import DeleteAddressModal from "../modal/DeleteAddressModal";
 import Pagination from "../Pagination/Pagination";
 import AnnouncementViewModal from "./AnnouncementViewModal";
-import { useNavigate } from "react-router-dom";
-import useTranslation from "@/hooks/useTranslation";
 
 // type UploadedPhoto = {
 //   id: string;
@@ -37,17 +39,15 @@ const Announcement = () => {
   const [announcementViewModal, setAnnouncementViewModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
-
+  const [selectedAnnouncementId, setSelectedAnnouncementId] = useState<
+    number | typeof skipToken
+  >(skipToken);
   const debouncedSearchAnnouncementText = useDebounce(
     searchAnnouncementKeyword,
     300,
   );
-  const [selectedAnnouncementId, setSelectedAnnouncementId] = useState<
-    number | typeof skipToken
-  >(skipToken);
 
   const { data: userProfile } = useGetProfileQuery({});
-  console.log(userProfile, "userprofile in announcement");
 
   const announcementParams = {
     page_no: currentPage,
@@ -56,8 +56,6 @@ const Announcement = () => {
   };
   const { data: announcementList } =
     useGetAnnouncementListQuery(announcementParams);
-
-  console.log(announcementList, "announcementList");
 
   const { data: announcementDetail } = useGetAnnouncementDetailQuery(
     selectedAnnouncementId !== skipToken
@@ -227,8 +225,6 @@ const Announcement = () => {
                               height={20}
                               className="cursor-pointer"
                               onClick={() => {
-                                // setSelecte
-                                // dAnnouncementId(announcement?.id);
                                 navigate(`/discussion/${announcement?.id}`);
                               }}
                             />

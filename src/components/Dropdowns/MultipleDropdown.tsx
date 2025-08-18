@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useState, useRef, useEffect } from "react";
 interface Option {
   label: string;
   value: any;
@@ -11,7 +10,6 @@ interface MultipleDropdown {
   onRemove: (option: Option) => void;
   placeholder?: string;
 }
-
 export default function MultiSelectDropdown({
   options,
   selected,
@@ -20,12 +18,29 @@ export default function MultiSelectDropdown({
   placeholder,
 }: MultipleDropdown) {
   const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const isSelected = (option: Option) =>
     selected.some((item) => item.value === option.value);
 
   return (
-    <div className="relative">
+    <div className="relative" ref={dropdownRef}>
       <div
         className="flex cursor-pointer items-center rounded-md border border-[var(--color-green-500)] px-3 py-2"
         onClick={() => setOpen(!open)}

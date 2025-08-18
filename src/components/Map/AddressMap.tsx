@@ -14,7 +14,7 @@ interface MapComponentProps {
   setMapLocation: any;
 }
 
-const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE";
+const googleMapsApiKey = "";
 
 const MapComponent: React.FC<MapComponentProps> = ({
   setMapLocation,

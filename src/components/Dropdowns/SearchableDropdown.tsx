@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import LocalIcon from "../../assets/index";
 
 type Option = {
@@ -26,14 +26,30 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
   searchKeyword = "",
   setSearchKeyword,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-
+  const [isOpen, setOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState<Option | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleSelect = (option: Option) => {
     setSelectedOption(option);
     onSelect(option);
-    setIsOpen(false);
+    setOpen(false);
     if (setSearchKeyword) setSearchKeyword("");
   };
 
@@ -43,10 +59,10 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
   });
 
   return (
-    <div className="relative w-[284px]">
+    <div className="relative w-[284px]" ref={dropdownRef}>
       <div
         className="cursor-pointer rounded-lg border border-[color:var(--color-green-300)] bg-white p-2"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setOpen(!isOpen)}
       >
         {selectedOption
           ? selectedOption.name || selectedOption.township
