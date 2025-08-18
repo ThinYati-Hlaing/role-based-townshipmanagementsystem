@@ -1,4 +1,4 @@
-import { Breadcrumb, TeamTask } from "@/pages";
+import { Breadcrumb, Tasks } from "@/pages";
 import NoDataImg from "../notFound/NoDataImg";
 import WorkItemMenuWrapper from "./WorkItemMenuWrapper";
 import { useTownshipStore } from "@/store/useTownshipStore";
@@ -25,7 +25,7 @@ const WorkItems = () => {
           </WorkItemMenuWrapper>
         </div>
       ) : (
-        <TeamTask />
+        <Tasks />
       )}
     </>
   );

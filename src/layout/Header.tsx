@@ -24,16 +24,15 @@ export const Header = () => {
   const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [languageIcon, setLanguageIcon] = useState(
-    lang === "my" ? myanmar : english
+    lang === "my" ? myanmar : english,
   );
   const [_, setLanguageText] = useState(lang === "my" ? "MM" : "Eng");
   const [modalOpen, setModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+  const [headerWidth, setHeaderWidth] = useState("100%");
 
   const isOpen = useSelector((state: RootState) => state.sidebar);
   const navigate = useNavigate();
-
-  const [headerWidth, setHeaderWidth] = useState("100%");
 
   useEffect(() => {
     const handleResize = () => {
@@ -75,7 +74,7 @@ export const Header = () => {
   return (
     <>
       <header
-        className="fixed top-0 z-[2] flex h-[55px] items-center bg-white py-1 transition-[width] duration-300 ease-in-out md:justify-end lg:justify-end"
+        className="fixed top-0 z-[2] flex h-[70px] items-center bg-white py-1 transition-[width] duration-300 ease-in-out md:justify-end lg:justify-end"
         style={{ width: headerWidth }}
       >
         {modalOpen && (
@@ -89,7 +88,7 @@ export const Header = () => {
             e.stopPropagation();
             dispatchStore(sidebarSlice?.actions.toggleState());
           }}
-          className={`-ml-3 flex h-[55px] items-center`}
+          className={`-ml-3 flex h-[70px] items-center`}
           style={
             isOpen
               ? { width: " calc(100% - 250px)" }
@@ -112,15 +111,15 @@ export const Header = () => {
           className={`${isOpen ? "hidden" : "flex"} items-end justify-end md:flex lg:flex`}
         >
           <div className="flex items-center">
-            <div className="xs:mr-[30px] mr-3 flex w-[350px] justify-end items-center space-x-2 md:mr-4  lg:mr-4 user-select-none">
+            <div className="xs:mr-[30px] mr-3 flex w-[350px] items-center justify-end space-x-2 md:mr-4 lg:mr-4">
               <div
-                className="flex w-[100px] justify-center cursor-pointer user-select-none items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
+                className="flex w-[100px] cursor-pointer items-center justify-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
                 onClick={toggleLanguageIcon}
               >
                 <img
                   src={languageIcon}
                   alt="Language Change"
-                  className="h-6 w-6 user-select-none"
+                  className="user-select-none h-6 w-6"
                 />
                 <span className="ml-2 text-sm font-semibold select-none">
                   {lang === "my" ? "MM" : "Eng"}

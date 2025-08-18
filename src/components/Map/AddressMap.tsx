@@ -11,10 +11,18 @@ interface MapComponentProps {
     lat: number;
     lng: number;
   };
-  setMapLocation: any;
+  setMapLocation: (lat: number, lng: number) => void;
 }
 
 const googleMapsApiKey = "AIzaSyB7fbPdevYiD3SB3wmlvZ36ubTH3Y--qGE";
+
+// Define Myanmar boundaries
+const myanmarBounds: google.maps.LatLngBoundsLiteral = {
+  north: 28.547835,
+  south: 9.784742,
+  west: 92.172697,
+  east: 101.170105,
+};
 
 const MapComponent: React.FC<MapComponentProps> = ({
   setMapLocation,
@@ -22,7 +30,6 @@ const MapComponent: React.FC<MapComponentProps> = ({
 }) => {
   const [markerPosition, setMarkerPosition] =
     useState<google.maps.LatLngLiteral | null>(initialLocation ?? null);
-  console.log(markerPosition, "markerPosition");
 
   const handleMapClick = (event: google.maps.MapMouseEvent) => {
     if (!event.latLng) return;
@@ -34,8 +41,8 @@ const MapComponent: React.FC<MapComponentProps> = ({
 
   const handleMapLoad = (map: google.maps.Map) => {
     if (markerPosition) {
-      map.setCenter(markerPosition); // or use map.panTo(markerPosition);
-      map.setZoom(16); // Set a close zoom so it's visible in small height
+      map.setCenter(markerPosition);
+      map.setZoom(16);
     }
   };
 
@@ -47,6 +54,14 @@ const MapComponent: React.FC<MapComponentProps> = ({
         center={markerPosition ?? { lat: 16.8, lng: 96.15 }}
         onClick={handleMapClick}
         onLoad={handleMapLoad}
+        options={{
+          restriction: {
+            latLngBounds: myanmarBounds,
+            strictBounds: true,
+          },
+          minZoom: 6,
+          maxZoom: 18,
+        }}
       >
         {markerPosition && <Marker position={markerPosition} />}
       </GoogleMap>

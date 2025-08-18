@@ -5,6 +5,7 @@ export const ROUTE_PATHs = {
   ANNOUNCEMENT: "/announcement",
   MY_TASK: "/mytasks",
   TEAM_TASK: "/tasks",
+  TASKS: "/tasks",
   TEAM_TASKS: "/team-tasks",
   CREATE: "/create",
   UPDATETASK: "/update-task/:taskId",

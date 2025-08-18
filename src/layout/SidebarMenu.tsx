@@ -17,15 +17,23 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
 
   const { data: updateStatus } = useGetUpdateStatusQuery({});
 
+  // const MENU_UPDATE_STATUS_MAP: Record<string, keyof typeof updateStatus> = {
+  //   "My Tasks": "has_my_task_update",
+  //   "Team Tasks": "has_team_task_update",
+  //   Announcements: "has_announcement_update",
+  //   "Knowledge Sharing": "has_sharing_update",
+  //   "Cash Collection": "cash_collection ",
+  //   // Add more mappings as needed
+  // };
+
   const MENU_UPDATE_STATUS_MAP: Record<string, keyof typeof updateStatus> = {
     MYTASKS: "has_my_task_update",
     TEAMTASKS: "has_team_task_update",
     ANNOUNCEMENT: "has_announcement_update",
     KNOWLEDGESHARING: "has_sharing_update",
-    CASHERCOLLECTION: "cash_collection ",
-    // Add more mappings as needed
+    CASHERCOLLECTION: "cash_collection",
+    // add more if API grows
   };
-  // console.log("updateStatus", updateStatus);
 
   useEffect(() => {
     const isMenuActive =
@@ -54,7 +62,7 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
     >
       <NavLink
         to={menuItem.route}
-        className={`relative hover:bg-primary hover:text-secondary flex w-full gap-2 px-4 py-4 ${isActiveRoute && "bg-primary text-secondary"} `}
+        className={`hover:bg-primary hover:text-secondary relative flex w-full gap-2 px-4 py-4 ${isActiveRoute && "bg-primary text-secondary"} `}
         onMouseEnter={(e) => {
           const img = e.currentTarget.querySelector("img");
           if (img && !isActiveRoute) img.src = menuItem.activeIcon;

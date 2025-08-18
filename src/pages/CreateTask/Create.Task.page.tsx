@@ -55,7 +55,7 @@ export default function Create() {
   const [customerName, setCustomerName] = React.useState<number>();
   const [address, setAddress] = React.useState<string>("");
   const [customerLocationId, setCustomerLocationId] = useState<number | null>(
-    null
+    null,
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerModalVisible, setCustomerModalVisible] = useState(false);
@@ -137,7 +137,7 @@ export default function Create() {
           name: string;
         };
       };
-    }) => loc.customer?.id === customerName
+    }) => loc.customer?.id === customerName,
   );
   console.log(filteredCustomerLocations, "filterrrrr");
   useEffect(() => {
@@ -199,7 +199,7 @@ export default function Create() {
       const response = await createTask(body).unwrap();
       console.log(response, "response");
       if (response?.success === true) {
-        navigate("/team-task", { state: { showSuccess: true } });
+        navigate("/tasks", { state: { showSuccess: true } });
       } else {
         setShowSuccessModal(false);
       }
@@ -221,7 +221,7 @@ export default function Create() {
     <>
       <Breadcrumb items={breadcrumbItems} />
       <div className="flex flex-row items-center gap-4 p-4">
-        <Link to="/team-task">
+        <Link to="/tasks">
           <img
             src={LocalIcon.back}
             alt=""
