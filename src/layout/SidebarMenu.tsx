@@ -18,8 +18,8 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
   const { data: updateStatus } = useGetUpdateStatusQuery({});
 
   const MENU_UPDATE_STATUS_MAP: Record<string, keyof typeof updateStatus> = {
-    MyTasks: "has_my_task_update",
-    TeamTasks: "has_team_task_update",
+    MYTASKS: "has_my_task_update",
+    TEAMTASKS: "has_team_task_update",
     ANNOUNCEMENT: "has_announcement_update",
     KNOWLEDGESHARING: "has_sharing_update",
     CASHERCOLLECTION: "cash_collection ",
@@ -84,7 +84,7 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
           }`}
         >
           {menuItem.label}
-          {MENU_UPDATE_STATUS_MAP[menuItem.key] &&   
+          {MENU_UPDATE_STATUS_MAP[menuItem.key] &&
             updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.key]] === true && (
               <span className="absolute top-1.5 -right-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green-500"></span>
             )}

@@ -112,15 +112,15 @@ export const Header = () => {
           className={`${isOpen ? "hidden" : "flex"} items-end justify-end md:flex lg:flex`}
         >
           <div className="flex items-center">
-            <div className="xs:mr-[30px] mr-3 flex w-[350px] justify-end items-center space-x-2 md:mr-4  lg:mr-4">
+            <div className="xs:mr-[30px] mr-3 flex w-[350px] justify-end items-center space-x-2 md:mr-4  lg:mr-4 user-select-none">
               <div
-                className="flex w-[100px] justify-center cursor-pointer items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
+                className="flex w-[100px] justify-center cursor-pointer user-select-none items-center rounded-md border-2 border-[#54C38A] px-4 py-1.5 shadow-sm"
                 onClick={toggleLanguageIcon}
               >
                 <img
                   src={languageIcon}
                   alt="Language Change"
-                  className="h-6 w-6"
+                  className="h-6 w-6 user-select-none"
                 />
                 <span className="ml-2 text-sm font-semibold select-none">
                   {lang === "my" ? "MM" : "Eng"}
@@ -147,7 +147,7 @@ export const Header = () => {
             </div>
           </div>
           {dropdownOpen && (
-            <div className="absolute top-17 right-[22%] w-48 rounded-md border border-gray-200 bg-white shadow-lg md:right-2 lg:right-2">
+            <div className="absolute top-17 w-48 rounded-md border border-gray-200 bg-white shadow-lg md:right-2 lg:right-2">
               <ul className="py-1.5">
                 <li className="border-b-1 border-b-[#DDDDDD] py-1">
                   <div
