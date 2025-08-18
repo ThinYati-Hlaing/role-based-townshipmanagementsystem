@@ -69,7 +69,7 @@ const WorkItemMenuWrapper = ({
     setSelectedRegion(region); // Update the selected region
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
-    setTownshipId(id); // Set the township ID in the store
+    setTownshipId(id); // Set the township ID in the store 
     if (onRegionSelect) {
       onRegionSelect(region); // Call the onRegionSelect function if provided
     }

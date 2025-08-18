@@ -1,7 +1,7 @@
 import { create } from "zustand";
 type TownshipState = {
   townshipId: number | null;
-  setTownshipId: (id: number) => void;
+  setTownshipId: (id: number | null) => void;
   selectedRegion: string | null;
   setSelectedRegion: (region: string | null) => void;
 }; 

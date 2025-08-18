@@ -88,8 +88,12 @@ const UserProfile = () => {
               <div className="flex">
                 <p className="font-semibold text-sm w-[100px]">{t("Status")}</p>
                 <p className="text-gray-700 text-sm">
-                  {`-  
-                   ${""}`}
+                  -{" "}
+                  {userProfile?.is_resigned ? (
+                    <span className="text-sm text-red-500">Resigned</span>
+                  ) : (
+                    "In Service"
+                  )}
                 </p>
               </div>
 

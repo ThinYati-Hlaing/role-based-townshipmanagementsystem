@@ -12,7 +12,7 @@ const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
     keyof typeof updateStatus.update
   > = {
     "My Tasks": "my_task",
-    "Team Tasks": "team_task",
+    Tasks: "team_task",
     "Cash Collection": "cash_collection",
     Vehicles: "maintenance_approval",
     "Check-in/out": "check_in_out_approval",
@@ -24,7 +24,7 @@ const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
     keyof typeof userProfile.menu_access
   > = {
     "My Tasks": "show_my_tasks_menu",
-    "Team Tasks": "show_team_tasks_menu",
+    Tasks: "show_team_tasks_menu",
     "Plans & Reports": "show_plans_reports_menu",
     Customers: "show_customers_menu",
     "Cash Collection": "show_cash_collection_employee_menu",

@@ -54,6 +54,7 @@ type EmployeeListDetailResType = {
   email: string;
   address: string;
   resign_date: string;
+  is_resigned: boolean;
   history: [];
 };
 
