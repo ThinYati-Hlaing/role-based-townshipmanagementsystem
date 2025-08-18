@@ -39,9 +39,9 @@ type EmployeeListType = {
 
 
  type EmployeeListDetailResType = {
-    id : number;
-    name : string;
-    image : string;
+   id : number;
+   name : string;
+   image : string;
    total_pages: number;
    total_items:number;
     user_role: {
@@ -57,6 +57,7 @@ type EmployeeListType = {
     email : string;
     address : string;
     resign_date : string;
+   is_resigned: boolean;
     history : []
  }
 

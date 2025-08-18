@@ -23,7 +23,6 @@ const EmployeeProfile = () => {
   const { t } = useTranslation();
 
   const [searchParams] = useSearchParams();
-  const statusParam = searchParams.get("status");
   const regionParam = searchParams.get("region");
   const breadcrumbItems = [
     { label: "Work Items", path: "/work-item" },
@@ -38,7 +37,7 @@ const EmployeeProfile = () => {
   const { data: employeeProfile } = useGetEmployeeListDetailQuery({
     id: employeeId,
   });
-
+  console.log(employeeProfile, "employeeProfile");
   const { data: taskList } = useGetTaskListsQuery({
     id: regionParam,
     params: { employee_id: employeeId },
@@ -110,24 +109,25 @@ const EmployeeProfile = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <div className="flex space-x-12">
+              <div className="flex ">
                 <p className="text-sm font-semibold w-[100px]">{t("Status")}</p>
-                {statusParam === "In Service" ? (
-                  <p className="text-sm text-gray-700">{"- " + statusParam}</p>
+                -{" "}
+                {employeeProfile ===
+                undefined ? null : employeeProfile.is_resigned ? (
+                  <span className="text-sm text-red-500 ml-2">Resigned</span>
                 ) : (
-                  <p className="text-sm text-red-500">{"- " + statusParam}</p>
+                  "In Service"
                 )}
               </div>
 
-              <div className="flex space-x-14">
-                <p className="text-sm font-semibold">{t("Viber")}</p>
+              <div className="flex">
+                <p className="text-sm font-semibold w-[100px]">{t("Viber")}</p>
                 <p className="text-sm text-gray-700">
-                  {" "}
-                  {`${employeeProfile?.viber ? employeeProfile.viber : "-"}`}
+                  - {`${employeeProfile?.viber ? employeeProfile.viber : " "}`}
                   {/* {`- ${employeeProfile?.viber}`} */}
                 </p>
               </div>
-              <div className="flex space-x-12">
+              <div className="flex">
                 <p className="text-sm font-semibold w-[100px]">
                   {t("Address")}
                 </p>

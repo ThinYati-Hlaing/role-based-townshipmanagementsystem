@@ -9,7 +9,7 @@ export const useMenuItems = (): MenuItem[] => {
   return [
     {
       id: 1,
-      key: "MYTASKS",
+      key: "MYTASKSs",
       icon: Icons.myTasksIcon,
       activeIcon: ActiveIcon.activeMyTaskIcon,
       label: t("myTasks"),

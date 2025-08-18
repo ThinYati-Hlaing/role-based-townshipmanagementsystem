@@ -3,6 +3,7 @@ import { useLogoutMutation } from "@/services/endpoints/auth.api";
 import { useDispatch } from "react-redux";
 import { systemLogout } from "@/redux/slices/auth/auth.slice";
 import { useEmployeeAccordionIdStore } from "@/store/useEmployeeStore";
+import { useTownshipStore } from "@/store/useTownshipStore";
 const LogoutModal = ({
   // isLogoutOpen,
   onLogoutClose,
@@ -18,6 +19,9 @@ const LogoutModal = ({
 
     useEmployeeAccordionIdStore.getState().clearActiveAccordionId();
     useEmployeeAccordionIdStore.persist.clearStorage();
+
+    useTownshipStore.getState().setTownshipId(null);
+    useTownshipStore.getState().setSelectedRegion(null);
     onLogoutClose(); // Close the modal after logout
   };
 

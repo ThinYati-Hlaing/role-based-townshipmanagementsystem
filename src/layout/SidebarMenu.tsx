@@ -18,11 +18,11 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
   const { data: updateStatus } = useGetUpdateStatusQuery({});
 
   const MENU_UPDATE_STATUS_MAP: Record<string, keyof typeof updateStatus> = {
-    "My Tasks": "has_my_task_update",
-    "Team Tasks": "has_team_task_update",
-    Announcements: "has_announcement_update",
-    "Knowledge Sharing": "has_sharing_update",
-    "Cash Collection": "cash_collection ",
+    MyTasks: "has_my_task_update",
+    TeamTasks: "has_team_task_update",
+    ANNOUNCEMENT: "has_announcement_update",
+    KNOWLEDGESHARING: "has_sharing_update",
+    CASHERCOLLECTION: "cash_collection ",
     // Add more mappings as needed
   };
   // console.log("updateStatus", updateStatus);
@@ -54,7 +54,7 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
     >
       <NavLink
         to={menuItem.route}
-        className={`hover:bg-primary hover:text-secondary flex w-full gap-2 px-4 py-4 ${isActiveRoute && "bg-primary text-secondary"} `}
+        className={`relative hover:bg-primary hover:text-secondary flex w-full gap-2 px-4 py-4 ${isActiveRoute && "bg-primary text-secondary"} `}
         onMouseEnter={(e) => {
           const img = e.currentTarget.querySelector("img");
           if (img && !isActiveRoute) img.src = menuItem.activeIcon;
@@ -73,8 +73,8 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
             alt={menuItem.label}
           />
           {!isOpen &&
-            MENU_UPDATE_STATUS_MAP[menuItem.label] &&
-            updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.label]] === true && (
+            MENU_UPDATE_STATUS_MAP[menuItem.key] &&
+            updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.key]] === true && (
               <span className="absolute top-0 -right-4 inline-block h-2.5 w-2.5 rounded-full border-2 border-white bg-green-500"></span>
             )}
         </span>
@@ -84,8 +84,8 @@ const SidebarMenu: React.FC<MenuItemProps> = ({ menuItem }) => {
           }`}
         >
           {menuItem.label}
-          {MENU_UPDATE_STATUS_MAP[menuItem.label] &&
-            updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.label]] === true && (
+          {MENU_UPDATE_STATUS_MAP[menuItem.key] &&   
+            updateStatus?.[MENU_UPDATE_STATUS_MAP[menuItem.key]] === true && (
               <span className="absolute top-1.5 -right-1.5 inline-block h-1.5 w-1.5 rounded-full bg-green-500"></span>
             )}
         </span>

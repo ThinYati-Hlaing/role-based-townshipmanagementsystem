@@ -23,8 +23,10 @@ export const Header = () => {
   const { lang, changeLang } = useLangStore();
   const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [languageIcon, setLanguageIcon] = useState(myanmar);
-  const [_, setLanguageText] = useState("MM");
+  const [languageIcon, setLanguageIcon] = useState(
+    lang === "my" ? myanmar : english
+  );
+  const [_, setLanguageText] = useState(lang === "my" ? "MM" : "Eng");
   const [modalOpen, setModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
@@ -121,7 +123,7 @@ export const Header = () => {
                   className="h-6 w-6"
                 />
                 <span className="ml-2 text-sm font-semibold select-none">
-                  {lang === "my" ? "Eng" : "MM"}
+                  {lang === "my" ? "MM" : "Eng"}
                 </span>
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full">
