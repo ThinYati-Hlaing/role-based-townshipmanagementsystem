@@ -56,8 +56,8 @@ type EmployeeListType = {
     viber : string;
     email : string;
     address : string;
-    resign_date : string;
-   is_resigned: boolean;
+    resign_date : string;   
+    is_resigned: boolean;
     history : []
  }
 
