@@ -209,9 +209,17 @@ export default function MaintenanceRequestDetailPage() {
         <div>
           <div className="flex flex-row items-center space-x-4 p-4">
             {vehicleDetail?.image ? (
-              <img src={vehicleDetail?.image} alt="" width={200} height={200} />
+              <img
+                src={vehicleDetail?.image}
+                alt=""
+                className="h-30 w-full object-cover"
+              />
             ) : (
-              <img src={localIcon?.car} alt="" width={200} height={200} />
+              <img
+                src={localIcon?.car}
+                alt=""
+                className="h-30 w-full object-cover"
+              />
             )}
             <div>
               <span className="sub-title-3">{vehicleDetail?.model}</span>

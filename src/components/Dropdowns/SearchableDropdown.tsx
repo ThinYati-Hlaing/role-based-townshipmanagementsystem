@@ -76,7 +76,7 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
               <img
                 src={LocalIcon.search}
                 alt=""
-                className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform"
+                className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform cursor-pointer"
               />
               <input
                 type="text"
@@ -109,7 +109,8 @@ const SearchableDropdown: React.FC<DropdownProps> = ({
         <img
           src={LocalIcon.smallDown}
           alt=""
-          className="absolute top-1/2 right-3 -translate-y-1/2 transform"
+          className="absolute top-1/2 right-3 -translate-y-1/2 transform cursor-pointer"
+          onClick={() => setOpen(!isOpen)}
         />
       </div>
     </div>

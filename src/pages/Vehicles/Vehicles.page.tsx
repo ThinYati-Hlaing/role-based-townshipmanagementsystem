@@ -210,14 +210,13 @@ export default function VehiclesPage() {
                         <img
                           src={vehicle.image}
                           alt={vehicle.name}
-                          className="h-32 w-full object-cover"
+                          className="h-30 w-full object-cover"
                         />
                       ) : (
                         <img
                           src={localIcon.car}
                           alt="no-image"
-                          width={200}
-                          height={100}
+                          className="h-30 w-full object-cover"
                         />
                       )}
                       <div className="space-y-2">
@@ -274,14 +273,13 @@ export default function VehiclesPage() {
                           <img
                             src={vehicle.image}
                             alt={vehicle.name}
-                            className="h-32 w-full object-cover"
+                            className="h-30 w-full object-cover"
                           />
                         ) : (
                           <img
                             src={localIcon.car}
                             alt="no-image"
-                            width={200}
-                            height={100}
+                            className="h-30 w-full object-cover"
                           />
                         )}
                         <div className="space-y-2">
