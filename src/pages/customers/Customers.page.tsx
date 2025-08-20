@@ -143,6 +143,7 @@ export default function Customers() {
     township_id: townshipId ? townshipId : "all",
     params: customerLocationParams,
   });
+  console.log(customerLocations, "customer locationssss");
 
   const handleMarkerClick = (customer: any) => {
     setSelectedCustomer(customer);

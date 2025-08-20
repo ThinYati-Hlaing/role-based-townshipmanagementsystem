@@ -30,7 +30,7 @@ export default function AnnouncementInChat({
   return (
     <div>
       {announcementList?.data?.length > 0 ? (
-        <div className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto">
+        <div className="custom-scrollbar max-h-[calc(100vh-12vh)] overflow-hidden overflow-y-auto">
           {announcementList.data.map((rawAnnouncement: any) => {
             const announcement = {
               id: rawAnnouncement.id,

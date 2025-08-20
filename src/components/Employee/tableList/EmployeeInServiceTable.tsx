@@ -31,16 +31,17 @@ const EmployeeInServiceTable = ({
   const indexOfLastItem = currentPage * perPage;
   const indexOfFirstItem = indexOfLastItem - perPage;
   const currentItems = EmployeeLists.slice(indexOfFirstItem, indexOfLastItem);
+  console.log(currentItems, "current items");
 
   return (
-    <div className="overflow-x-auto ">
+    <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-gray-300 bg-[#FFFFFF] shadow-lg">
         <thead>
           <tr className="bg-[#FBE9B8] text-left">
-            <th className="border border-gray-300 p-3 w-16">No</th>
-            <th className="border border-gray-300 p-3 w-1/4">Name</th>
-            <th className="border border-gray-300 p-3 w-1/4">Position</th>
-            <th className="border border-gray-300 p-3 w-1/4">Contact</th>
+            <th className="w-16 border border-gray-300 p-3">No</th>
+            <th className="w-1/4 border border-gray-300 p-3">Name</th>
+            <th className="w-1/4 border border-gray-300 p-3">Position</th>
+            <th className="w-1/4 border border-gray-300 p-3">Contact</th>
             <th className="border border-gray-300 p-3 text-center">Action</th>
           </tr>
         </thead>
@@ -50,10 +51,10 @@ const EmployeeInServiceTable = ({
               key={employeeList.id}
               className="hover:bg-(--sidebar-primary-foreground)"
             >
-              <td className="border border-gray-300 p-3 items-start">
+              <td className="items-start border border-gray-300 p-3">
                 {(currentPage - 1) * perPage + index + 1}
               </td>
-              <td className="border border-gray-300 p-3 ">
+              <td className="border border-gray-300 p-3">
                 {employeeList?.name}
               </td>
               <td className="border border-gray-300 p-3">
