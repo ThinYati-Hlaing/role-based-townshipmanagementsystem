@@ -26,7 +26,9 @@ const Employee = () => {
   const { data: employeeData } = useGetEmployeeListQuery({
     keyword: debouncedSearchText,
     lang,
+
   });
+  console.log(employeeData, "employeeData");
 
   const { data: EmployeeResignedLists } = useGetEmployeeResignedListQuery({
     keyword: debouncedSearchText,
@@ -104,7 +106,6 @@ const Employee = () => {
       setActiveAccordionId(id);
     }
   };
-
   return (
     <div className="space-y-2 bg-white px-2 py-2">
       <h6 className="">Employee</h6>
@@ -120,7 +121,7 @@ const Employee = () => {
                 }`}
                 onClick={() => handleTabChange("In Service")}
               >
-                {`In Service (${employeeData?.data?.length})`}
+                {`In Service (${employeeData?.total_items})`}
               </button>
               <button
                 className={`cursor-pointer rounded-md border bg-[#FFFFFF] px-2 py-2 text-[14px] ${

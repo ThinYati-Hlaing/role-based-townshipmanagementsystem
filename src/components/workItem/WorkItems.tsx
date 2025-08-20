@@ -12,7 +12,7 @@ const WorkItems = () => {
 
   const handleRegionSelect = (region: string | null) => {
     setSelectedRegion(region);
-    navigate("/team-task");
+    navigate("/tasks");
   };
 
   return (

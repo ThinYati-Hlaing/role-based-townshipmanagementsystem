@@ -188,7 +188,7 @@ const KnowledgeSharingModal = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-1/2 cursor-pointer rounded-lg border px-2 py-2 hover:bg-gray-100"
+                    className="w-1/2 cursor-pointer rounded-lg border px-2 py-2"
                   >
                     Cancel
                   </button>
