@@ -54,11 +54,11 @@ const WorkItemMenuWrapper = ({
   useEffect(() => {
     if (regionId && regions?.data) {
       const selectedRegionData = regions.data.find(
-        (region) => region.id === Number(regionId),
+        (region) => region.id === Number(regionId)
       );
       if (selectedRegionData) {
         setSelectedRegion(
-          `${selectedRegionData.state.state}, ${selectedRegionData.township}`,
+          `${selectedRegionData.state.state}, ${selectedRegionData.township}`
         );
         setTownshipId(selectedRegionData.id);
       }
@@ -69,7 +69,7 @@ const WorkItemMenuWrapper = ({
     setSelectedRegion(region); // Update the selected region
     setIsDropdownOpen(false); // Close the dropdown
     setSearchText(""); // Clear the search text
-    setTownshipId(id); // Set the township ID in the store 
+    setTownshipId(id); // Set the township ID in the store
     if (onRegionSelect) {
       onRegionSelect(region); // Call the onRegionSelect function if provided
     }
@@ -112,10 +112,10 @@ const WorkItemMenuWrapper = ({
                       onClick={() =>
                         handleRegionSelect(
                           `${region?.state?.state}, ${region.township}`,
-                          region.id,
+                          region.id
                         )
                       }
-                      className="cursor-pointer px-4 py-2 hover:bg-gray-100"
+                      className="cursor-pointer px-4 py-2"
                     >
                       {region?.state?.state + ", " + region.township}
                     </li>

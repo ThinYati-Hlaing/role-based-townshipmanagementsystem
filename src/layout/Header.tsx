@@ -125,23 +125,25 @@ export const Header = () => {
                   {lang === "my" ? "MM" : "Eng"}
                 </span>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full">
-                <img
-                  className="h-10 w-10"
-                  src={profileData?.image}
-                  alt="profile"
-                />
-              </div>
-              <div className="mr-4 ml-2 text-left">
-                <p className="font-semibold">{profileData?.name}</p>
-                <p className="text-sm">{profileData?.user_role?.name}</p>
-              </div>
-              <div className="cursor-pointer" onClick={toggleDropdown}>
-                <img
-                  src={dropdownIcon}
-                  alt="Dropdown Icon"
-                  className={dropdownOpen ? "rotate-180" : ""}
-                />
+              <div className="flex items-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full">
+                  <img
+                    className="h-10 w-10"
+                    src={profileData?.image}
+                    alt="profile"
+                  />
+                </div>
+                <div className="mr-4 ml-2 text-left">
+                  <p className="font-semibold">{profileData?.name}</p>
+                  <p className="text-sm">{profileData?.user_role?.name}</p>
+                </div>
+                <div className="cursor-pointer" onClick={toggleDropdown}>
+                  <img
+                    src={dropdownIcon}
+                    alt="Dropdown Icon"
+                    className={dropdownOpen ? "rotate-180" : ""}
+                  />
+                </div>
               </div>
             </div>
           </div>
