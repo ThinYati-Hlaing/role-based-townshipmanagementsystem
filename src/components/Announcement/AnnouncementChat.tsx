@@ -61,7 +61,7 @@ export default function AnnouncementChat() {
             announcementList={announcementList}
           />
         </div>
-        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-12vh)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
+        <div className="over-flow-y-auto custom-scrollbar relative max-h-[calc(100vh-160px)] overflow-hidden rounded-md bg-[color:var(--color-blue-50)] shadow-md">
           <div className="absolute bottom-1 w-full">
             {isLoading ? (
               <div className="flex justify-center py-4">
@@ -73,7 +73,7 @@ export default function AnnouncementChat() {
                 data={announcementDetail.discussion}
               />
             ) : (
-              <div className="absolute bottom-90 w-full px-4">
+              <div className="absolute bottom-80 w-full px-4">
                 No data available.
               </div>
             )}

@@ -36,14 +36,14 @@ export default function TaskDiscussion() {
                 data={taskDetail.discussion}
               />
             ) : (
-              <div className="absolute bottom-90 w-full px-4">
+              <div className="absolute bottom-80 w-full px-4">
                 No data available.
               </div>
             )}
           </div>
         </div>
         <div>
-          <div className="mb-4 rounded-md bg-[color:var(--color-green-50)] p-4">
+          <div className="mb-4 max-h-[200px] overflow-y-scroll rounded-md bg-[color:var(--color-green-50)] p-4">
             {taskDetail?.assignee?.length > 0 ? (
               <div>
                 <span className="text-lg font-semibold">
@@ -67,7 +67,7 @@ export default function TaskDiscussion() {
               <>No members found</>
             )}
           </div>
-          <div className="rounded-md bg-[color:var(--color-green-50)] p-4">
+          <div className="max-h-[200px] overflow-y-scroll rounded-md bg-[color:var(--color-green-50)] p-4">
             <div className="subtitle-1 font-semibold">Task</div>
             <div className="subtitle-3 font-semibold">{taskDetail?.title}</div>
             <div className="subtitle-3">{taskDetail?.description}</div>

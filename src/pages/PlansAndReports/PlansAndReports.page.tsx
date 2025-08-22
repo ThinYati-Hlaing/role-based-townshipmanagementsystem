@@ -47,11 +47,11 @@ export default function PlansAndReportsPage() {
                     create_date: string;
                   };
                 },
-                index: number
+                index: number,
               ) => {
                 return (
-                  <div className="p-2">
-                    <Accordion className="p-2 pt-0" key={`other-${index}`}>
+                  <div className="p-2" key={plan?.task?.id ?? `plan-${index}`}>
+                    <Accordion className="p-2 pt-0">
                       <AccordionSummary
                         expandIcon={<ExpandMoreIcon />}
                         aria-controls="panel1-content"
@@ -109,7 +109,7 @@ export default function PlansAndReportsPage() {
                     </Accordion>
                   </div>
                 );
-              }
+              },
             )}
           </div>
         ) : (

@@ -15,7 +15,8 @@ const EditPlans: React.FC<CreatProps> = ({
   const [description, setDescription] = useState<string>(
     plan?.description || "",
   );
-  const [updateReport] = useUpdateReportMutation();
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [updateReport, { isLoading }] = useUpdateReportMutation();
   const { refetch } = useGetTaskDetailQuery({ id: taskId });
 
   const handleUpdateReport = async () => {
@@ -27,8 +28,15 @@ const EditPlans: React.FC<CreatProps> = ({
       console.log(response, "response");
       await refetch();
       setShowEditReport(false);
-    } catch (error) {
-      console.error("Error creating plan:", error);
+    } catch (error: any) {
+      console.log(
+        error?.data?.message ||
+          "You cannot edit this plan as it was created more than one hour ago.",
+      );
+      setErrorMessage(
+        error?.data?.message ||
+          "You cannot edit this plan as it was created more than one hour ago.",
+      );
     }
   };
 
@@ -53,12 +61,16 @@ const EditPlans: React.FC<CreatProps> = ({
             Cancel
           </button>
           <button
-            className="w-full cursor-pointer rounded-lg bg-[color:var(--color-green-500)] py-2 text-white shadow-lg hover:bg-[color:var(--color-green-600)]"
-            onClick={handleUpdateReport}
+            className={`w-full rounded-lg py-2 text-white shadow-lg ${isLoading ? "cursor-not-allowed bg-[color:var(--color-green-300)]" : "cursor-pointer bg-[color:var(--color-green-500)] hover:bg-[color:var(--color-green-600)]"} `}
+            onClick={isLoading ? undefined : handleUpdateReport}
+            disabled={isLoading}
           >
-            Save
+            {isLoading ? "Saving..." : "Save"}
           </button>
         </div>
+        {errorMessage && (
+          <p className="mt-2 text-sm text-red-500">{errorMessage}</p>
+        )}
       </div>
     </div>
   );

@@ -52,7 +52,7 @@ const Menubar = ({ updateStatus }: { updateStatus: TownshipDetailType }) => {
                 to={item.route}
                 className={({ isActive }) => {
                   const isDefaultActive =
-                    item.label === "Team Tasks" &&
+                    item.label === "Tasks" &&
                     (location.pathname === "/work-item" ||
                       location.pathname === "");
                   return `flex items-center gap-2 rounded-lg bg-[#E6F6EE] px-4 py-2 text-[16px] font-[500] text-green-700 transition duration-200 hover:bg-[#8AD6AF] ${

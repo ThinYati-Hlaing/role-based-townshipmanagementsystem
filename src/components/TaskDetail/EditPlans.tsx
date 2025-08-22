@@ -25,9 +25,16 @@ const EditPlans: React.FC<CreatProps> = ({ setShowEditPlan, plan }) => {
 
     try {
       const response = await updatePlan({ id: plan?.id, data }).unwrap();
-      console.log(response, "response");
+      console.log(response, "✅ success response");
     } catch (error: any) {
-      setErrorMessage(error?.data?.message);
+      console.log(
+        error?.data?.message ||
+          "You cannot edit this plan as it was created more than one hour ago.",
+      );
+      setErrorMessage(
+        error?.data?.message ||
+          "You cannot edit this plan as it was created more than one hour ago.",
+      );
     }
   };
 

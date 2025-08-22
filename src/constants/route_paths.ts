@@ -25,7 +25,7 @@ export const ROUTE_PATHs = {
 
   // MenuBar
   MYTASKS: "/mytasks",
-  TEAMTASKS: "/team-task",
+  TEAMTASKS: "/tasks",
   VEHICLES: "/vehicles",
   VEHICLESDETAIL: "/vehicle/:vehicleId",
   MAINTENANCEREQUESTDETAIL: "/maintenance-request-detail/:requestId",

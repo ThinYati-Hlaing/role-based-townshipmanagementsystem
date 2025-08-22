@@ -388,7 +388,7 @@ export default function Chat({ id, data }: ChatProps) {
       <div
         ref={messageContainerRef}
         onScroll={handleScroll}
-        className="custom-scrollbar max-h-[calc(100vh-12vh)] overflow-hidden overflow-y-auto"
+        className="custom-scrollbar max-h-[calc(100vh-160px)] overflow-hidden overflow-y-auto pt-[100px]"
       >
         {messages.map((msg: any) => {
           // console.log(msg.data, "message type");
